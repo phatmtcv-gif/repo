@@ -1,0 +1,26 @@
+//Auth
+export const STORAGE_TOKEN = 'access_token';
+export const STORAGE_REFRESH_TOKEN = 'refresh_token';
+
+//API
+export const BASE_API_URL = import.meta.env.VITE_BASE_API_URL;
+export const FIREBASE_CONFIG = import.meta.env.VITE_FIREBASE_CONFIG
+export const FIREBASE_APP_VAPID_KEY = import.meta.env.VITE_FIREBASE_APP_VAPID_KEY;
+
+//Language
+export const LANG_CODES = {
+  en: 'en',
+  vi: 'vi'
+};
+export const LANGUAGES = [
+  { name: 'English', code: LANG_CODES.en },
+  { name: 'VietNam', code: LANG_CODES.vi }
+];
+export const DEFAULT_LANG = LANG_CODES.en;
+
+//Format
+export const DATE_TIME_FORMAT = 'DD/MM/YYYY hh:mm:ss';
+export const DATE_TIME_FORMAT_DAYS = 'DD/MM/YYYY (ddd) HH:mm';
+export const DATE_FORMAT = 'DD/MM/YYYY';
+export const TIME_FORMAT = 'HH:mm';
+export const DATE_TIME_SECOND_FORMAT = 'DD/MM/YYYY HH:mm:ss';

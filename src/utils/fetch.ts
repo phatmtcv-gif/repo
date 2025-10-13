@@ -1,0 +1,129 @@
+import { BASE_API_URL, STORAGE_TOKEN } from './constants';
+import { getLocalStorage } from './storage';
+
+export class HttpError extends Error {
+  response: Response;
+
+  constructor(response: Response) {
+    const { status, statusText } = response;
+    super(statusText || String(status));
+    this.name = 'HttpError';
+    this.response = response;
+  }
+}
+
+function newHeaders(headerOptions?: HeadersInit): Headers {
+  return new Headers(headerOptions);
+}
+
+function getHeaders(headerOptions?: HeadersInit): Headers {
+  const token = getLocalStorage(STORAGE_TOKEN, '');
+  const headers = newHeaders({
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...headerOptions
+  });
+  return headers;
+}
+
+function getJSONHeaders(headerOptions?: HeadersInit): Headers {
+  const headers = getHeaders(headerOptions);
+  headers.set('Content-Type', 'application/json');
+  return headers;
+}
+
+interface RequestOptions extends RequestInit {
+  host?: string;
+  responseType?: 'json' | 'text' | 'blob';
+}
+
+async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const { headers, method = 'GET', host = BASE_API_URL, responseType = 'json', ...restOptions } = options;
+
+  const apiURL = `${host}${path}`;
+  const requestOptions: RequestInit = {
+    method,
+    headers,
+    ...restOptions
+  };
+
+  const response = await fetch(apiURL, requestOptions);
+
+  if (response.ok) {
+    return (await response[responseType]()) as T;
+  }
+
+  throw new HttpError(response);
+}
+
+export function getAPI<T>(path: string, options: Partial<RequestOptions> = {}): Promise<T> {
+  return request<T>(path, {
+    method: 'GET',
+    headers: getHeaders(options.headers),
+    ...options
+  });
+}
+
+export function postAPI<T>(path: string, options: Partial<RequestOptions & { body?: BodyInit }> = {}): Promise<T> {
+  return request<T>(path, {
+    method: 'POST',
+    headers: getHeaders(options.headers),
+    body: options.body,
+    ...options
+  });
+}
+
+export function postJSON<T>(path: string, options: Partial<RequestOptions & { body?: unknown }> = {}): Promise<T> {
+  return request<T>(path, {
+    method: 'POST',
+    headers: getJSONHeaders(options.headers),
+    body: JSON.stringify(options.body ?? {}),
+    ...options
+  });
+}
+
+export function putAPI<T>(path: string, options: Partial<RequestOptions & { body?: BodyInit }> = {}): Promise<T> {
+  return request<T>(path, {
+    method: 'PUT',
+    headers: getHeaders(options.headers),
+    body: options.body,
+    ...options
+  });
+}
+
+export function putJSON<T>(path: string, options: Partial<RequestOptions & { body?: unknown }> = {}): Promise<T> {
+  return request<T>(path, {
+    method: 'PUT',
+    headers: getJSONHeaders(options.headers),
+    body: JSON.stringify(options.body ?? {}),
+    ...options
+  });
+}
+
+export function patchAPI<T>(
+  path: string,
+  options: Partial<RequestOptions & { body?: BodyInit | null }> = {}
+): Promise<T> {
+  return request<T>(path, {
+    method: 'PATCH',
+    headers: getHeaders(options.headers),
+    body: options.body ?? undefined,
+    ...options
+  });
+}
+
+export function patchJSON<T>(path: string, options: Partial<RequestOptions & { body?: unknown }> = {}): Promise<T> {
+  return request<T>(path, {
+    method: 'PATCH',
+    headers: getJSONHeaders(options.headers),
+    body: JSON.stringify(options.body ?? {}),
+    ...options
+  });
+}
+
+export function deleteAPI<T>(path: string, options: Partial<RequestOptions> = {}): Promise<T> {
+  return request<T>(path, {
+    method: 'DELETE',
+    headers: getHeaders(options.headers),
+    ...options
+  });
+}
