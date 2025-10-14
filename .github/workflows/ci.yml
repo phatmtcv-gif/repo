@@ -1,0 +1,21 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main, dev ]
+
+jobs:
+  build:
+    name: Build with Docker Compose
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build new image
+        run: sudo docker compose -p bacsioi-webapps-dev build
+
+      - name: Deploy with minimal downtime
+        run: sudo docker compose -p bacsioi-webapps-dev up -d
