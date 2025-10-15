@@ -6,5 +6,28 @@ $screen-xl: 1199px;
 $screen-xxl: 1400px;
 
 //Colors
-$primary: #2331f2;
-$secondary: #6c757d;
+$primary-main: #2331f2;
+$primary-48: #0050ff7a;
+$primary-contrast-text: #ffffff;
+$text-primary: #212b36;
+$grey-200: #f4f6f8;
+
+// Size
+$button-min-width: 64px;
+$label-icon: 16px;
+$label-min-width: 24px;
+
+//radius
+$button-radius: 8px;
+$label-radius: 6px;
+
+//padding
+$button-medium-px: 12px;
+$label-px: 6px;
+
+//gap
+$label-spacing: 6px;
+
+// Shadows
+$shadow-card: 0px 12px 24px -4px #919eab1f;
+$shadow-card2: 0px 0px 2px 0px #919eab33;

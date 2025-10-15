@@ -19,13 +19,8 @@ function App() {
       <I18nProvider>
         <ConfigProvider
           theme={{
-            components: {
-              Button: {
-                colorPrimary: '#2331F2'
-              },
-              Checkbox: {
-                colorPrimary: '#2331F2'
-              }
+            token: {
+              fontFamily: `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`
             }
           }}
         >

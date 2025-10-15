@@ -1,5 +1,4 @@
 import { Breadcrumb, theme } from 'antd';
-import { useIntl } from 'react-intl';
 import { Link, useLocation } from 'react-router-dom';
 
 import { ROUTES } from '@/utils';
@@ -15,7 +14,6 @@ const routeNameMap = Object.entries(ROUTES).reduce(
 
 const DynamicBreadcrumb: React.FC = () => {
   const location = useLocation();
-  const { formatMessage } = useIntl();
   const pathSnippets = location.pathname.split('/').filter((i) => i);
 
   const {
@@ -26,11 +24,7 @@ const DynamicBreadcrumb: React.FC = () => {
     const url = `/${pathSnippets.slice(0, index + 1).join('/')}`;
     return (
       <Breadcrumb.Item key={url}>
-        {ROUTES.HOME !== url ? (
-          <Link to={url}>{routeNameMap[url] || url}</Link>
-        ) : (
-          formatMessage({ id: 'breadcrumb.home', defaultMessage: 'Home' })
-        )}
+        {ROUTES.HOME !== url ? <Link to={url}>{routeNameMap[url] || url}</Link> : 'Home'}
       </Breadcrumb.Item>
     );
   });
@@ -38,7 +32,7 @@ const DynamicBreadcrumb: React.FC = () => {
   return (
     <Breadcrumb style={{ padding: '16px 24px 0', backgroundColor: colorBgContainer }}>
       <Breadcrumb.Item>
-        <Link to={ROUTES.HOME}>{formatMessage({ id: 'breadcrumb.home', defaultMessage: 'Home' })}</Link>
+        <Link to={ROUTES.HOME}>{'Home'}</Link>
       </Breadcrumb.Item>
       {breadcrumbItems}
     </Breadcrumb>
