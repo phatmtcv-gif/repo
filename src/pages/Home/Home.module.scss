@@ -32,6 +32,9 @@
 }
 
 .searchHeader {
+  display: flex;
+  align-items: center;
+
   .searchText {
     display: inline-block;
     margin-left: 8px;
