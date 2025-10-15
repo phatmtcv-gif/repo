@@ -1,12 +1,14 @@
-import { Badge, Button, Layout } from 'antd';
+import { Layout } from 'antd';
 import React from 'react';
 
 import { BacSiOiLogoImg } from '@/assets/Icons';
+import { Badge, Button } from '@/components/ui';
 
 import { EnvironmentOutlined } from '@ant-design/icons';
 
 import styles from './Header.module.scss';
-import LanguageSwitcher from './LanguageSwitcher';
+
+// import LanguageSwitcher from './LanguageSwitcher';
 
 const { Header: AntHeader } = Layout;
 
@@ -67,20 +69,17 @@ const Header: React.FC = () => {
           </a>
           <a href='#' className={styles.navLink}>
             Thông tin y tế
-            <Badge count='Mới' className={styles.badge} />
+            <Badge className={styles.badge}>Mới</Badge>
           </a>
+          <Button className={styles.pharmacyBtn} variant='outlined' icon={<EnvironmentOutlined />}>
+            Tìm nhà thuốc
+          </Button>
         </nav>
 
-        <Button className={styles.pharmacyBtn} icon={<EnvironmentOutlined />}>
-          Tìm nhà thuốc
-        </Button>
-
         <div className={styles.auth}>
-          <Button className={styles.authRegister}>Đăng ký</Button>
-          <Button type='primary' className={styles.authLogin}>
-            Đăng nhập
-          </Button>
-          <LanguageSwitcher />
+          <Button variant='outlined'>Đăng ký</Button>
+          <Button variant='filled'>Đăng nhập</Button>
+          {/* <LanguageSwitcher /> */}
         </div>
       </div>
     </AntHeader>

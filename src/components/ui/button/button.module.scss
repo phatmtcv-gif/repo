@@ -1,0 +1,32 @@
+.filled {
+  width: 98px;
+  height: 40px;
+  min-width: $button-min-width;
+  border-radius: $button-radius;
+  padding: $button-medium-px;
+  background-color: $primary-main;
+  color: $primary-contrast-text;
+
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: center;
+}
+
+.outlined {
+  width: 80px;
+  height: 40px;
+  min-width: 64px;
+  border-radius: 8px;
+  padding: 12px;
+  background-color: transparent;
+  border: 1px solid $primary-48;
+  color: $primary-main;
+
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: center;
+}

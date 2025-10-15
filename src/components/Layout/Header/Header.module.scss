@@ -1,13 +1,10 @@
 .header {
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  padding: 0 24px;
-  height: 80px;
+  height: 84px;
   display: flex;
   align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+  background: $primary-contrast-text;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 5px 0;
 }
 
 .container {
@@ -15,7 +12,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1328px;
   margin: 0 auto;
   gap: 32px;
 }
@@ -23,12 +20,12 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .logoImage {
-  width: 48px;
-  height: 48px;
+  width: 74px;
+  height: 74px;
 
   img {
     width: 100%;
@@ -47,25 +44,19 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
   flex: 1;
   margin-left: 48px;
 }
 
 .navLink {
-  font-size: 15px;
-  font-weight: 500;
-  color: #333333;
-  text-decoration: none;
-  position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  transition: color 0.3s ease;
-
-  &:hover {
-    color: #1890ff;
-  }
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+  color: $text-primary;
 }
 
 .badge {
@@ -81,65 +72,14 @@
 }
 
 .pharmacyBtn {
-  border: 1px solid #d9d9d9 !important;
-  border-radius: 8px !important;
-  height: 40px !important;
-  padding: 0 20px !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  color: #1890ff !important;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.3s ease;
-
-  &:hover {
-    border-color: #1890ff !important;
-    color: #1890ff !important;
-  }
-
-  :global(.anticon) {
-    font-size: 16px;
-  }
+  width: 150px;
+  height: 40px;
 }
 
 .auth {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.authRegister {
-  border: 1px solid #1890ff !important;
-  border-radius: 8px !important;
-  height: 40px !important;
-  padding: 0 24px !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  color: #1890ff !important;
-  background: transparent !important;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: #e6f7ff !important;
-    border-color: #1890ff !important;
-    color: #1890ff !important;
-  }
-}
-
-.authLogin {
-  border-radius: 8px !important;
-  height: 40px !important;
-  padding: 0 24px !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  background: #1890ff !important;
-  border: none !important;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: #40a9ff !important;
-  }
 }
 
 // Responsive Design
