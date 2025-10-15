@@ -1,10 +1,9 @@
 import { Layout } from 'antd';
 import React from 'react';
 
-import { BacSiOiLogoImg } from '@/assets/Icons';
+import { IconMarkerPin01 } from '@/assets/Icons';
+import { BacSiOiLogoImg } from '@/assets/images';
 import { Badge, Button } from '@/components/ui';
-
-import { EnvironmentOutlined } from '@ant-design/icons';
 
 import styles from './Header.module.scss';
 
@@ -71,7 +70,7 @@ const Header: React.FC = () => {
             Thông tin y tế
             <Badge className={styles.badge}>Mới</Badge>
           </a>
-          <Button className={styles.pharmacyBtn} variant='outlined' icon={<EnvironmentOutlined />}>
+          <Button className={styles.pharmacyBtn} variant='outlined' icon={<IconMarkerPin01 />}>
             Tìm nhà thuốc
           </Button>
         </nav>

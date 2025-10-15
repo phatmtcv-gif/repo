@@ -2,3 +2,4 @@ export { default as DynamicBreadcrumb } from './DynamicBreadcrumb';
 export * from './status';
 export { default as Button } from './button/button';
 export { default as Badge } from './Badge/Badge';
+export { default as Select } from './Select/Select';

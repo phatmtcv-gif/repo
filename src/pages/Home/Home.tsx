@@ -1,13 +1,8 @@
-import { Select } from 'antd';
-
-import { doctorHoldingStethoscopeImg } from '@/assets/Icons';
-import { Button } from '@/components/ui';
-
-import { EnvironmentOutlined } from '@ant-design/icons';
+import { IconDoctor } from '@/assets/Icons';
+import { doctorHoldingStethoscopeImg } from '@/assets/images';
+import { Button, Select } from '@/components/ui';
 
 import styles from './Home.module.scss';
-
-const { Option } = Select;
 
 export default function Home() {
   return (
@@ -76,7 +71,7 @@ export default function Home() {
 
         <div className={styles.searchCard}>
           <div className={styles.searchHeader}>
-            <EnvironmentOutlined className={styles.searchIcon} />
+            <IconDoctor />
             <span className={styles.searchText}>Hãy cho chúng tôi biết bạn đang gặp vấn đề gì về sức khỏe?</span>
           </div>
 
@@ -86,23 +81,24 @@ export default function Home() {
               placeholder='Tôi đau ở vùng này'
               suffixIcon={<span className={styles.arrow}>▼</span>}
               size='large'
-            >
-              <Option value='head'>Đầu</Option>
-              <Option value='chest'>Ngực</Option>
-              <Option value='stomach'>Bụng</Option>
-              <Option value='back'>Lưng</Option>
-            </Select>
+              options={[
+                { value: 'head', label: 'Đầu' },
+                { value: 'chest', label: 'Ngực' },
+                { value: 'stomach', label: 'Bung' },
+                { value: 'back', label: 'Lưng' }
+              ]}
+            />
 
             <Select
               className={styles.select}
               placeholder='Mô tả chi tiết'
-              suffixIcon={<span className={styles.arrow}>▼</span>}
               size='large'
-            >
-              <Option value='mild'>Đau nhẹ</Option>
-              <Option value='moderate'>Đau vừa</Option>
-              <Option value='severe'>Đau nhiều</Option>
-            </Select>
+              options={[
+                { value: 'mild', label: 'Đau nhẹ' },
+                { value: 'moderate', label: 'Đau vừa' },
+                { value: 'severe', label: 'Đau nhiều' }
+              ]}
+            />
 
             <Button variant='filled' size='large' className={styles.searchButton}>
               Tìm Bác sĩ
