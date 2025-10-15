@@ -1,0 +1,14 @@
+.customSelect {
+  :global(.ant-select-selector) {
+    border: 2px solid $primary-main;
+
+    &:hover {
+      border: 2px solid $primary-main;
+    }
+  }
+
+}
+
+:global(.ant-select-focused .ant-select-selector) {
+    border: 2px solid $primary-main;
+}
