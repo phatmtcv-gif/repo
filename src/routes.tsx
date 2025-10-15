@@ -4,6 +4,7 @@ import { AntdLayout } from '@/components/Layout';
 import { ROUTES } from '@/utils';
 
 const Home = lazy(() => import('pages/Home'));
+const SearchResults = lazy(() => import('pages/SearchResults'));
 const Login = lazy(() => import('pages/Login'));
 const NotFoundPage = lazy(() => import('pages/NotFoundPage'));
 const SignUp = lazy(() => import('pages/SignUp'));
@@ -17,6 +18,10 @@ const routes = [
       {
         index: true,
         element: <Home />
+      },
+      {
+        path: ROUTES.SEARCH_RESULTS,
+        element: <SearchResults />
       }
     ]
   },

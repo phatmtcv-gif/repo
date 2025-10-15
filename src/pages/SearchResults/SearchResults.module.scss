@@ -1,0 +1,142 @@
+.SearchResults {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  width: 100%;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.tag {
+  background-color: #e6f0ff;
+  color: #1a5cff;
+  border: none;
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 4px;
+  margin-bottom: 24px;
+  display: inline-block;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+
+  :global(.ant-card-body) {
+    padding: 32px;
+  }
+}
+
+.cardTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+}
+
+.symptoms {
+  margin-bottom: 24px;
+}
+
+.symptomRow {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.symptomLabel {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.symptomValue {
+  font-size: 14px;
+  color: #1a1a1a;
+  text-align: right;
+  line-height: 1.6;
+
+  &.italic {
+    font-style: italic;
+    color: #999;
+  }
+}
+
+.disclaimer {
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  margin: 24px 0;
+}
+
+.primaryBtn {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+  background-color: #1a5cff;
+  border-radius: 8px;
+  margin-bottom: 16px;
+
+  &:hover {
+    background-color: #0047e6;
+  }
+}
+
+.divider {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin: 16px 0;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.actionBtn {
+  width: 100%;
+  height: 48px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #d9d9d9;
+
+  &:hover {
+    border-color: #1a5cff;
+    color: #1a5cff;
+  }
+}
+
+@media (max-width: 768px) {
+  .symptomRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .symptomValue {
+    text-align: left;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
