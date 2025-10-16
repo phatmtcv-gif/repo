@@ -1,0 +1,16 @@
+.customTag {
+  display: inline-flex;
+  align-items: center;
+  height: $label-height;
+  min-width: $label-min-width;
+  border-radius: $label-radius;
+  background-color: $primary-16;
+  color: $primary-dark;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  text-align: center;
+  border: none;
+  padding: 0 $label-px;
+}
