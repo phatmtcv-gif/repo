@@ -1,8 +1,10 @@
 import { Form } from 'antd';
+import { useNavigate } from 'react-router-dom';
 
 import { Ellipse, IconBacSiOiTextLarge, IconDoctor } from '@/assets/Icons';
 import { doctorHoldingStethoscopeImg } from '@/assets/images';
 import { Button, Select } from '@/components/ui';
+import { ROUTES } from '@/utils';
 
 import styles from './Home.module.scss';
 
@@ -13,9 +15,11 @@ interface FindDoctorValuesForm {
 
 export default function Home() {
   const [form] = Form.useForm();
+  const navigate = useNavigate();
 
   const onFinish = async (values: FindDoctorValuesForm) => {
     console.log('Form values:', values);
+    navigate(ROUTES.SEARCH_RESULTS);
   };
 
   return (

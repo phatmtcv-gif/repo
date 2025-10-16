@@ -1,8 +1,7 @@
-import { Card, Tag } from 'antd';
+import { Card } from 'antd';
 
-import { Button } from '@/components/ui';
-
-import { EnvironmentOutlined, FileTextOutlined, SearchOutlined } from '@ant-design/icons';
+import { IconFile, IconPharmacy, IconSearch } from '@/assets/Icons';
+import { Button, Tag } from '@/components/ui';
 
 import styles from './SearchResults.module.scss';
 
@@ -41,7 +40,7 @@ export default function SearchResults() {
       <div className={styles.container}>
         <h1 className={styles.title}>Kết quả tìm kiếm</h1>
 
-        <Tag className={styles.tag}>Di ứng hải sản hoặc mẻ day cấp tính</Tag>
+        <Tag>Di ứng hải sản hoặc mẻ day cấp tính</Tag>
 
         <Card className={styles.card}>
           <h2 className={styles.cardTitle}>Mô tả triệu chứng ban đầu</h2>
@@ -57,17 +56,17 @@ export default function SearchResults() {
 
           <p className={styles.disclaimer}>Nhận định sơ bộ (không thay thế chẩn đoán y tế)</p>
 
-          <Button variant='filled' size='large' icon={<SearchOutlined />} className={styles.primaryBtn} block>
+          <Button variant='filled' size='large' icon={<IconSearch />} className={styles.primaryBtn} block>
             Tìm bác sĩ tư vấn
           </Button>
 
           <div className={styles.divider}>Hoặc</div>
 
           <div className={styles.actions}>
-            <Button variant='outlined' size='large' icon={<EnvironmentOutlined />} className={styles.actionBtn}>
+            <Button variant='outlined' size='large' icon={<IconPharmacy />} className={styles.actionBtn}>
               Tìm nhà thuốc gần nhất
             </Button>
-            <Button variant='outlined' size='large' icon={<FileTextOutlined />} className={styles.actionBtn}>
+            <Button variant='outlined' size='large' icon={<IconFile />} className={styles.actionBtn}>
               Đọc thêm bài viết
             </Button>
           </div>

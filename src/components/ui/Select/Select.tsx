@@ -18,6 +18,7 @@ export default function Select({ label, options, className, ...props }: SelectPr
       options={options}
       {...props}
       suffixIcon={<IconArrowDown />}
+      popupClassName={styles.customPopup}
     />
   );
 }

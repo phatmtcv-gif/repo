@@ -3,3 +3,7 @@ export { default as IconMarkerPin01 } from './icon_marker_pin_01';
 export { default as IconDoctor } from './icon_doctor';
 export { default as IconBacSiOiTextLarge } from './icon_bacSiOi_text_large';
 export { default as Ellipse } from './Ellipse';
+export { default as IconLogoText } from './icon_logo_text';
+export { default as IconSearch } from './icon_search';
+export { default as IconFile } from './icon_file';
+export { default as IconPharmacy } from './icon_pharmacy';
