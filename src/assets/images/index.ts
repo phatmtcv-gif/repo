@@ -1,4 +1,7 @@
 import BacSiOiLogoImg from './BacSiOi.logo.jpg';
+import Certificate from './certificate.png';
+import Confetti from './confetti.png';
+import Doctor from './doctor.png';
 import doctorHoldingStethoscopeImg from './doctorHoldingStethoscope.jpg';
 
-export { BacSiOiLogoImg, doctorHoldingStethoscopeImg };
+export { BacSiOiLogoImg, doctorHoldingStethoscopeImg, Doctor, Certificate, Confetti };

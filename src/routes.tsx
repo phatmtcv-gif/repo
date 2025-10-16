@@ -5,6 +5,9 @@ import { ROUTES } from '@/utils';
 
 const Home = lazy(() => import('pages/Home'));
 const SearchResults = lazy(() => import('pages/SearchResults'));
+const ListDoctors = lazy(() => import('pages/ListDoctors'));
+const DoctorProfile = lazy(() => import('pages/DoctorProfile'));
+const SuccessBooking = lazy(() => import('pages/SuccessBooking'));
 const Login = lazy(() => import('pages/Login'));
 const NotFoundPage = lazy(() => import('pages/NotFoundPage'));
 const SignUp = lazy(() => import('pages/SignUp'));
@@ -22,6 +25,18 @@ const routes = [
       {
         path: ROUTES.SEARCH_RESULTS,
         element: <SearchResults />
+      },
+      {
+        path: ROUTES.LIST_DOCTORS,
+        element: <ListDoctors />
+      },
+      {
+        path: ROUTES.DOCTOR_PROFILE,
+        element: <DoctorProfile />
+      },
+      {
+        path: ROUTES.SUCCESS_BOOKING,
+        element: <SuccessBooking />
       }
     ]
   },
