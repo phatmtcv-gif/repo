@@ -3,7 +3,7 @@ export const ROUTES = {
   SEARCH_RESULTS: '/search-results',
   LIST_DOCTORS: '/doctors',
   DOCTOR_PROFILE: '/doctors/:id',
-  APPOINTMENT_SUCCESSFUL: '/appointment-successful',
+  SUCCESS_BOOKING: '/success-booking',
   SIGN_IN: '/sign-in',
   SIGN_UP: '/sign-up',
   ACCESS_DENIED: '/access-denied'
