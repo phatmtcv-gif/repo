@@ -1,8 +1,10 @@
 import { Card } from 'antd';
 import { useIntl } from 'react-intl';
+import { useNavigate } from 'react-router-dom';
 
 import { IconFile, IconPharmacy, IconSearch } from '@/assets/Icons';
 import { Button, Tag } from '@/components/ui';
+import { ROUTES } from '@/utils';
 
 import styles from './SearchResults.module.scss';
 
@@ -37,6 +39,11 @@ const symptoms = [
 
 export default function SearchResults() {
   const { formatMessage } = useIntl();
+  const navigate = useNavigate();
+
+  const handleFindDoctorAdvice = () => {
+    navigate(ROUTES.LIST_DOCTORS);
+  };
 
   return (
     <div className={styles.SearchResults}>
@@ -63,7 +70,14 @@ export default function SearchResults() {
             })}
           </p>
 
-          <Button variant='filled' size='large' icon={<IconSearch />} className={styles.primaryBtn} block>
+          <Button
+            variant='filled'
+            size='large'
+            icon={<IconSearch />}
+            className={styles.primaryBtn}
+            onClick={handleFindDoctorAdvice}
+            block
+          >
             {formatMessage({ id: 'search_results_button' })}
           </Button>
 
