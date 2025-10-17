@@ -4,7 +4,7 @@ export const STORAGE_REFRESH_TOKEN = 'refresh_token';
 
 //API
 export const BASE_API_URL = import.meta.env.VITE_BASE_API_URL;
-export const FIREBASE_CONFIG = import.meta.env.VITE_FIREBASE_CONFIG
+export const FIREBASE_CONFIG = import.meta.env.VITE_FIREBASE_CONFIG;
 export const FIREBASE_APP_VAPID_KEY = import.meta.env.VITE_FIREBASE_APP_VAPID_KEY;
 
 //Language
@@ -16,7 +16,7 @@ export const LANGUAGES = [
   { name: 'English', code: LANG_CODES.en },
   { name: 'VietNam', code: LANG_CODES.vi }
 ];
-export const DEFAULT_LANG = LANG_CODES.en;
+export const DEFAULT_LANG = LANG_CODES.vi;
 
 //Format
 export const DATE_TIME_FORMAT = 'DD/MM/YYYY hh:mm:ss';
