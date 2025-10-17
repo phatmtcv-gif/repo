@@ -38,9 +38,7 @@ export default function Home() {
           <div className={styles.heroTitle}>
             <IconBacSiOiTextLarge />
           </div>
-          <h2 className={styles.heroSubtitle}>
-            {formatMessage({ id: 'home_page_subtitle', defaultMessage: 'Đúng thầy, đúng bệnh' })}
-          </h2>
+          <h2 className={styles.heroSubtitle}>{formatMessage({ id: 'home_page_subtitle' })}</h2>
         </div>
         <div className={styles.Ellipse}>
           <Ellipse />
@@ -51,8 +49,7 @@ export default function Home() {
             <IconDoctor />
             <span className={styles.searchText}>
               {formatMessage({
-                id: 'home_page_search_placeholder',
-                defaultMessage: 'Hãy cho chúng tôi biết bạn đang gặp vấn đề gì về sức khỏe?'
+                id: 'home_page_search_placeholder'
               })}
             </span>
           </div>
@@ -68,8 +65,7 @@ export default function Home() {
             <Form.Item name='painLocation' rules={[{ required: true }]}>
               <Select
                 className={styles.select}
-                placeholder={formatMessage({ id: 'select_pain_location', defaultMessage: 'Tôi đau ở vùng này' })}
-                suffixIcon={<span className={styles.arrow}>▼</span>}
+                placeholder={formatMessage({ id: 'select_pain_location' })}
                 size='large'
                 options={[
                   { value: 'head', label: 'Đầu' },
@@ -82,7 +78,7 @@ export default function Home() {
             <Form.Item name='painDescription' rules={[{ required: true }]}>
               <Select
                 className={styles.select}
-                placeholder={formatMessage({ id: 'select_pain_description', defaultMessage: 'Mô tả chi tiết' })}
+                placeholder={formatMessage({ id: 'select_pain_description' })}
                 size='large'
                 options={[
                   { value: 'mild', label: 'Đau nhẹ' },
@@ -93,7 +89,7 @@ export default function Home() {
             </Form.Item>
             <Form.Item>
               <Button htmlType='submit' variant='filled' size='large' className={styles.searchButton}>
-                {formatMessage({ id: 'search_doctor_button', defaultMessage: 'Tìm Bác sĩ' })}
+                {formatMessage({ id: 'search_doctor_button' })}
               </Button>
             </Form.Item>
           </Form>

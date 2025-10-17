@@ -32,20 +32,20 @@ const Header: React.FC = () => {
 
         <nav className={styles.nav}>
           <a href='#' className={styles.navLink}>
-            {formatMessage({ id: 'nav_home', defaultMessage: 'Trang chủ' })}
+            {formatMessage({ id: 'nav_home' })}
           </a>
           <a href='#' className={styles.navLink}>
-            {formatMessage({ id: 'nav_health_info', defaultMessage: 'Thông tin y tế' })}
-            <Badge className={styles.badge}>{formatMessage({ id: 'badge_new', defaultMessage: 'Mới' })}</Badge>
+            {formatMessage({ id: 'nav_health_info' })}
+            <Badge className={styles.badge}>{formatMessage({ id: 'badge_new' })}</Badge>
           </a>
           <Button className={styles.pharmacyBtn} variant='outlined' icon={<IconMarkerPin01 />}>
-            {formatMessage({ id: 'nav_pharmacy', defaultMessage: 'Tìm nhà thuốc' })}
+            {formatMessage({ id: 'nav_pharmacy' })}
           </Button>
         </nav>
 
         <div className={styles.auth}>
-          <Button variant='outlined'>{formatMessage({ id: 'auth_register', defaultMessage: 'Đăng ký' })}</Button>
-          <Button variant='filled'>{formatMessage({ id: 'auth_login', defaultMessage: 'Đăng nhập' })}</Button>
+          <Button variant='outlined'>{formatMessage({ id: 'auth_register' })}</Button>
+          <Button variant='filled'>{formatMessage({ id: 'auth_login' })}</Button>
           {/* <LanguageSwitcher /> */}
         </div>
       </div>

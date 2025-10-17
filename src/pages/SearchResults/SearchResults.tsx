@@ -41,16 +41,12 @@ export default function SearchResults() {
   return (
     <div className={styles.SearchResults}>
       <div className={styles.container}>
-        <h1 className={styles.title}>
-          {formatMessage({ id: 'search_results_title', defaultMessage: 'Kết quả tìm kiếm' })}
-        </h1>
+        <h1 className={styles.title}>{formatMessage({ id: 'search_results_title' })}</h1>
 
-        <Tag>{formatMessage({ id: 'search_results_tag', defaultMessage: 'Dị ứng hải sản hoặc mề đay cấp tính' })}</Tag>
+        <Tag>{formatMessage({ id: 'search_results_tag' })}</Tag>
 
         <Card className={styles.card}>
-          <h2 className={styles.cardTitle}>
-            {formatMessage({ id: 'search_results_card_title', defaultMessage: 'Mô tả triệu chứng ban đầu' })}
-          </h2>
+          <h2 className={styles.cardTitle}>{formatMessage({ id: 'search_results_card_title' })}</h2>
 
           <div className={styles.symptoms}>
             {symptoms.map((symptom, index) => (
@@ -63,25 +59,22 @@ export default function SearchResults() {
 
           <p className={styles.disclaimer}>
             {formatMessage({
-              id: 'search_results_disclaimer',
-              defaultMessage: 'Nhận định sơ bộ (không thay thế chẩn đoán y tế)'
+              id: 'search_results_disclaimer'
             })}
           </p>
 
           <Button variant='filled' size='large' icon={<IconSearch />} className={styles.primaryBtn} block>
-            {formatMessage({ id: 'search_results_button', defaultMessage: 'Tìm bác sĩ tư vấn' })}
+            {formatMessage({ id: 'search_results_button' })}
           </Button>
 
-          <div className={styles.divider}>
-            {formatMessage({ id: 'search_results_divider', defaultMessage: 'Hoặc' })}
-          </div>
+          <div className={styles.divider}>{formatMessage({ id: 'search_results_divider' })}</div>
 
           <div className={styles.actions}>
             <Button variant='outlined' size='large' icon={<IconPharmacy />} className={styles.actionBtn}>
-              {formatMessage({ id: 'search_results_pharmacy_button', defaultMessage: 'Tìm nhà thuốc gần nhất' })}
+              {formatMessage({ id: 'search_results_pharmacy_button' })}
             </Button>
             <Button variant='outlined' size='large' icon={<IconFile />} className={styles.actionBtn}>
-              {formatMessage({ id: 'search_results_article_button', defaultMessage: 'Đọc thêm bài viết' })}
+              {formatMessage({ id: 'search_results_article_button' })}
             </Button>
           </div>
         </Card>
