@@ -1,5 +1,21 @@
 {
-  "home_page_title": "Welcome to 54Vie",
-  "sign_in_page_title": "Sign In to 54Vie",
-  "sign_up_page_title": "Create an Account"
+  "home_page_subtitle": "Right doctor, right disease",
+  "home_page_search_placeholder": "Please tell us what health issue you are facing?",
+  "select_pain_location": "I have pain in this area",
+  "select_pain_description": "Detailed description",
+  "search_doctor_button": "Find Doctor",
+  "nav_home": "Home",
+  "nav_health_info": "Health Information",
+  "nav_pharmacy": "Find Pharmacy",
+  "badge_new": "New",
+  "auth_register": "Register",
+  "auth_login": "Login",
+  "search_results_title": "Search Results",
+  "search_results_tag": "Allergic to seafood or acute urticaria",
+  "search_results_card_title": "Description of initial symptoms",
+  "search_results_disclaimer": "Preliminary assessment (not a substitute for medical diagnosis)",
+  "search_results_button": "Find Consulting Doctor",
+  "search_results_pharmacy_button": "Find Nearest Pharmacy",
+  "search_results_article_button": "Read More Articles",
+  "search_results_divider": "Or"
 }

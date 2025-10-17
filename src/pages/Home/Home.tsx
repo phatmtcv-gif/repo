@@ -1,4 +1,5 @@
 import { Form } from 'antd';
+import { useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 
 import { Ellipse, IconBacSiOiTextLarge, IconDoctor } from '@/assets/Icons';
@@ -14,6 +15,7 @@ interface FindDoctorValuesForm {
 }
 
 export default function Home() {
+  const { formatMessage } = useIntl();
   const [form] = Form.useForm();
   const navigate = useNavigate();
 
@@ -36,7 +38,7 @@ export default function Home() {
           <div className={styles.heroTitle}>
             <IconBacSiOiTextLarge />
           </div>
-          <h2 className={styles.heroSubtitle}>đúng thầy đúng bệnh</h2>
+          <h2 className={styles.heroSubtitle}>{formatMessage({ id: 'home_page_subtitle' })}</h2>
         </div>
         <div className={styles.Ellipse}>
           <Ellipse />
@@ -45,7 +47,11 @@ export default function Home() {
         <div className={styles.searchCard}>
           <div className={styles.searchHeader}>
             <IconDoctor />
-            <span className={styles.searchText}>Hãy cho chúng tôi biết bạn đang gặp vấn đề gì về sức khỏe?</span>
+            <span className={styles.searchText}>
+              {formatMessage({
+                id: 'home_page_search_placeholder'
+              })}
+            </span>
           </div>
 
           <Form
@@ -59,8 +65,7 @@ export default function Home() {
             <Form.Item name='painLocation' rules={[{ required: true }]}>
               <Select
                 className={styles.select}
-                placeholder='Tôi đau ở vùng này'
-                suffixIcon={<span className={styles.arrow}>▼</span>}
+                placeholder={formatMessage({ id: 'select_pain_location' })}
                 size='large'
                 options={[
                   { value: 'head', label: 'Đầu' },
@@ -73,7 +78,7 @@ export default function Home() {
             <Form.Item name='painDescription' rules={[{ required: true }]}>
               <Select
                 className={styles.select}
-                placeholder='Mô tả chi tiết'
+                placeholder={formatMessage({ id: 'select_pain_description' })}
                 size='large'
                 options={[
                   { value: 'mild', label: 'Đau nhẹ' },
@@ -84,7 +89,7 @@ export default function Home() {
             </Form.Item>
             <Form.Item>
               <Button htmlType='submit' variant='filled' size='large' className={styles.searchButton}>
-                Tìm Bác sĩ
+                {formatMessage({ id: 'search_doctor_button' })}
               </Button>
             </Form.Item>
           </Form>
