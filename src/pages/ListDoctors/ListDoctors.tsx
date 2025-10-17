@@ -1,17 +1,21 @@
-import { Button, Card, Dropdown, Input, Rate } from 'antd';
+import { Card, Dropdown, Form, Input, Rate } from 'antd';
 import type { MenuProps } from 'antd';
 import { useState } from 'react';
-
-import { Doctor as DoctorImg } from '@/assets/images';
+import { useIntl } from 'react-intl';
+import { useNavigate } from 'react-router-dom';
 
 import {
-  ArrowLeftOutlined,
-  ClockCircleOutlined,
-  DollarOutlined,
-  EnvironmentOutlined,
-  FilterOutlined,
-  MedicineBoxOutlined
-} from '@ant-design/icons';
+  IconBankNote,
+  IconBriefcase,
+  IconChevronLeft,
+  IconClock,
+  IconFilterOutlined,
+  IconHospital,
+  IconMarkerPin01
+} from '@/assets/Icons';
+import { Doctor as DoctorImg } from '@/assets/images';
+import { Button, Tag } from '@/components/ui';
+import { ROUTES } from '@/utils';
 
 import styles from './ListDoctors.module.scss';
 
@@ -105,36 +109,50 @@ const distanceOptions = [
 ];
 
 export default function DoctorList() {
+  const { formatMessage } = useIntl();
   const [selectedDistance, setSelectedDistance] = useState('<0.5 km');
+  const [form] = Form.useForm();
+  const navigate = useNavigate();
 
   const menuItems: MenuProps['items'] = distanceOptions.map((option) => ({
     key: option.key,
     label: option.label,
-    onClick: () => setSelectedDistance(option.label)
+    onClick: () => {
+      console.log(form.getFieldValue('address'));
+      setSelectedDistance(option.label);
+    }
   }));
+
+  const handleChoseDoctor = (doctorId: number) => {
+    const path = ROUTES.DOCTOR_PROFILE.replace(':id', doctorId.toString());
+    navigate(path);
+  };
 
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <Button type='text' icon={<ArrowLeftOutlined />} className={styles.backButton}>
-          Quay lại
+        <Button variant='outlined' icon={<IconChevronLeft />} className={styles.backButton}>
+          {formatMessage({ id: 'list_doctors_back_button' })}
         </Button>
-        <h1 className={styles.title}>Danh sách Bác sĩ</h1>
+        <h1 className={styles.title}>{formatMessage({ id: 'list_doctors_title' })}</h1>
       </div>
 
       <div className={styles.searchSection}>
-        <div className={styles.infoBox}>
-          Hãy nhập địa chỉ nhà thuốc để chúng tôi có thể cung cấp thông tin bác sĩ gần nhất cho bạn
-        </div>
+        <div className={styles.infoBox}>{formatMessage({ id: 'list_doctors_info_box' })}</div>
 
-        <div className={styles.searchBar}>
-          <Input placeholder='Nhập địa chỉ của bạn' className={styles.searchInput} />
+        <Form form={form} className={styles.searchBar}>
+          <Form.Item name='address' className={styles.searchInput}>
+            <Input
+              placeholder={formatMessage({ id: 'list_doctors_search_placeholder' })}
+              className={styles.searchInput}
+            />
+          </Form.Item>
           <Dropdown menu={{ items: menuItems }} trigger={['click']} placement='bottomRight'>
-            <Button icon={<FilterOutlined />} className={styles.filterButton}>
+            <Button variant='outlined' icon={<IconFilterOutlined />} className={styles.filterButton}>
               {selectedDistance}
             </Button>
           </Dropdown>
-        </div>
+        </Form>
       </div>
 
       <div className={styles.doctorList}>
@@ -142,61 +160,61 @@ export default function DoctorList() {
           <Card key={doctor.id} className={styles.doctorCard}>
             <div className={styles.cardContent}>
               <div className={styles.doctorImage}>
-                <img src={doctor.image || '/placeholder.svg'} alt={doctor.name} />
+                <img src={doctor.image} alt={doctor.name} />
               </div>
 
               <div className={styles.doctorInfo}>
                 <h3 className={styles.doctorName}>{doctor.name}</h3>
 
-                <div className={styles.hospitalBadge}>
-                  <EnvironmentOutlined />
+                <Tag className={styles.hospitalBadge}>
+                  <IconHospital />
                   <span>{doctor.hospital}</span>
-                </div>
+                </Tag>
 
                 <div className={styles.detailsGrid}>
                   <div className={styles.detailRow}>
                     <div className={styles.detailItem}>
-                      <MedicineBoxOutlined className={styles.icon} />
-                      <span className={styles.label}>Chuyên khoa</span>
+                      <IconBriefcase />
+                      <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_specialization' })}</span>
                     </div>
                     <span className={styles.value}>{doctor.degree}</span>
                   </div>
 
                   <div className={styles.detailRow}>
                     <div className={styles.detailItem}>
-                      <EnvironmentOutlined className={styles.icon} />
-                      <span className={styles.label}>Địa chỉ</span>
+                      <IconMarkerPin01 color='secondary' />
+                      <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_location' })}</span>
                     </div>
                     <span className={styles.value}>{doctor.location}</span>
                   </div>
 
                   <div className={styles.detailRow}>
                     <div className={styles.detailItem}>
-                      <ClockCircleOutlined className={styles.icon} />
-                      <span className={styles.label}>Thời gian khám</span>
+                      <IconClock />
+                      <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_time' })}</span>
                     </div>
                     <span className={styles.value}>{doctor.time}</span>
                   </div>
 
                   <div className={styles.detailRow}>
                     <div className={styles.detailItem}>
-                      <DollarOutlined className={styles.icon} />
-                      <span className={styles.label}>Phí khám tham khảo</span>
+                      <IconBankNote />
+                      <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_fee' })}</span>
                     </div>
                     <span className={styles.value}>{doctor.fee}</span>
                   </div>
-                </div>
 
-                <div className={styles.rating}>
-                  <Rate disabled defaultValue={doctor.rating} />
-                  <span className={styles.reviewCount}>({doctor.reviews})</span>
+                  <div className={styles.rating}>
+                    <Rate disabled defaultValue={doctor.rating} />
+                    <span className={styles.reviewCount}>({doctor.reviews})</span>
+                  </div>
                 </div>
               </div>
 
               <div className={styles.actionSection}>
                 <div className={styles.distance}>Cách bạn {doctor.distance}</div>
-                <Button type='primary' className={styles.selectButton}>
-                  Chọn bác sĩ
+                <Button variant='filled' className={styles.selectButton} onClick={() => handleChoseDoctor(doctor.id)}>
+                  {formatMessage({ id: 'select_doctor_button' })}
                 </Button>
               </div>
             </div>

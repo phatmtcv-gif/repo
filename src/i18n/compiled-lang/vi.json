@@ -17,5 +17,14 @@
   "search_results_button": "Tìm bác sĩ tư vấn",
   "search_results_pharmacy_button": "Tìm nhà thuốc gần nhất",
   "search_results_article_button": "Đọc thêm bài viết",
-  "search_results_divider": "Hoặc"
+  "search_results_divider": "Hoặc",
+  "list_doctors_back_button": "Quay lại",
+  "list_doctors_title": "Danh sách Bác sĩ",
+  "list_doctors_info_box": "Hãy nhập địa chỉ nhà thuốc để chúng tôi có thể cung cấp thông tin bác sĩ gần nhất cho bạn",
+  "list_doctors_search_placeholder": "Nhập địa chỉ của bạn",
+  "select_doctor_button": "Chọn bác sĩ",
+  "doctor_specialization": "Chuyên khoa",
+  "doctor_location": "Địa chỉ",
+  "doctor_time": "Thời gian khám",
+  "doctor_fee": "Phí khám tham khảo"
 }
