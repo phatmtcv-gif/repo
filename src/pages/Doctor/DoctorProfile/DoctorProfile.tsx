@@ -1,30 +1,27 @@
-import { Avatar, Button, Card, Rate } from 'antd';
+import { Certificate, Doctor as DoctorImg } from '@/assets/images';
 
-import { Certificate, Doctor } from '@/assets/images';
-
-import {
-  CalendarOutlined,
-  ClockCircleOutlined,
-  EnvironmentOutlined,
-  MedicineBoxOutlined,
-  SearchOutlined
-} from '@ant-design/icons';
-
+import { DoctorCard } from '../components';
 import styles from './DoctorProfile.module.scss';
+import CertificatesSection from './components/CertificatesSection/CertificatesSection';
+import EducationSection from './components/EducationSection/EducationSection';
 import MakeAppointmentModal from './components/MakeAppointmentModal';
+import ReviewsSection from './components/ReviewsSection/ReviewsSection';
 
 const DoctorProfile = () => {
   const doctorData = {
-    name: 'PGS.TS - Nguyễn Thanh Tuyên',
-    hospital: 'Bệnh Viện Đại Học Y Dược TP.HCM',
-    specialty: 'Da liễu',
+    id: 4,
+    name: 'PGS.TS - Trần Đức Trung',
+    title: 'Răng hàm mặt',
+    hospital: 'Làm việc tại Bệnh Viện Đại Học Y Dược TP.HCM',
+    specialty: 'Chuyên khoa',
+    degree: 'Răng hàm mặt',
     location: 'P.13, Q.Bình Thạnh',
-    consultationTime: '2 giờ',
-    price: '500.000 đ/giờ',
+    time: '2 giờ',
+    fee: '500.000 đ/lần',
     rating: 4,
-    totalReviews: 28,
-    distance: '<0.5 km',
-    image: Doctor
+    reviews: 15,
+    distance: '5 km',
+    image: DoctorImg
   };
 
   const education = [
@@ -97,120 +94,14 @@ const DoctorProfile = () => {
       <h1 className={styles.title}>Thông tin Bác sĩ</h1>
       <div className={styles.container}>
         <div className={styles.leftSection}>
-          <Card className={styles.doctorCard}>
-            <div className={styles.doctorHeader}>
-              <Avatar src={doctorData.image} size={150} className={styles.avatar} />
-              <div className={styles.doctorInfo}>
-                <h2 className={styles.doctorName}>{doctorData.name}</h2>
-                <div className={styles.hospital}>
-                  <EnvironmentOutlined />
-                  <span>{doctorData.hospital}</span>
-                </div>
-              </div>
-            </div>
+          <DoctorCard doctor={doctorData} isDisplayFindAddressBtn={true} />
 
-            <div className={styles.details}>
-              <div className={styles.detailRow}>
-                <MedicineBoxOutlined />
-                <span className={styles.label}>Chuyên khoa</span>
-                <span className={styles.value}>{doctorData.specialty}</span>
-              </div>
-              <div className={styles.detailRow}>
-                <EnvironmentOutlined />
-                <span className={styles.label}>Địa chỉ</span>
-                <span className={styles.value}>{doctorData.location}</span>
-              </div>
-              <div className={styles.detailRow}>
-                <ClockCircleOutlined />
-                <span className={styles.label}>Thời gian khám</span>
-                <span className={styles.value}>{doctorData.consultationTime}</span>
-              </div>
-              <div className={styles.detailRow}>
-                <CalendarOutlined />
-                <span className={styles.label}>Phí khám tham khảo</span>
-                <span className={styles.value}>{doctorData.price}</span>
-              </div>
-            </div>
-
-            <div className={styles.rating}>
-              <span className={styles.reviewCount}>{doctorData.totalReviews} Đánh giá</span>
-              <Rate disabled defaultValue={doctorData.rating} />
-            </div>
-
-            <div className={styles.distance}>Cách bạn {doctorData.distance}</div>
-
-            <Button type='primary' size='large' block className={styles.bookButton}>
-              <CalendarOutlined />
-              Đặt lịch khám
-            </Button>
-
-            <Button size='large' block className={styles.searchButton}>
-              <SearchOutlined />
-              Tìm địa chỉ Bác sĩ
-            </Button>
-          </Card>
-
-          <div className={styles.reviewsSection}>
-            <h3 className={styles.sectionTitle}>Đánh giá của người dùng</h3>
-            <div className={styles.overallRating}>
-              <div className={styles.ratingScore}>
-                <span className={styles.score}>4/5</span>
-                <Rate disabled defaultValue={4} />
-              </div>
-              <span className={styles.totalReviews}>16 đánh giá</span>
-            </div>
-
-            {reviews.map((review, index) => (
-              <Card key={index} className={styles.reviewCard}>
-                <div className={styles.reviewHeader}>
-                  <span className={styles.reviewerName}>{review.name}</span>
-                  <span className={styles.reviewDate}>{review.date}</span>
-                </div>
-                <p className={styles.reviewComment}>{review.comment}</p>
-                <Rate disabled defaultValue={review.rating} className={styles.reviewRating} />
-              </Card>
-            ))}
-          </div>
+          <ReviewsSection reviews={reviews} />
         </div>
 
         <div className={styles.rightSection}>
-          <div className={styles.educationSection}>
-            <h3 className={styles.sectionTitle}>
-              <span className={styles.icon}>🎓</span>
-              Trình độ học vấn
-            </h3>
-            <div className={styles.timeline}>
-              {education.map((edu, index) => (
-                <div key={index} className={styles.timelineItem}>
-                  <div className={styles.timelineDot}>🎓</div>
-                  <div className={styles.timelineContent}>
-                    <div className={styles.timelineHeader}>
-                      <h4 className={styles.schoolName}>{edu.school}</h4>
-                      <span className={styles.years}>{edu.years}</span>
-                    </div>
-                    <p className={styles.degree}>{edu.degree}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.certificatesSection}>
-            <h3 className={styles.sectionTitle}>Bằng cấp/chứng chỉ</h3>
-            <div className={styles.certificates}>
-              {certificates.map((cert, index) => (
-                <Card key={index} className={styles.certificateCard}>
-                  <div className={styles.certificateContent}>
-                    <img src={cert.image || '/placeholder.svg'} alt={cert.title} className={styles.certificateImage} />
-                    <div className={styles.certificateInfo}>
-                      <h4 className={styles.certificateTitle}>{cert.title}</h4>
-                      <p className={styles.certificateYears}>{cert.years}</p>
-                    </div>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </div>
+          <EducationSection education={education} />
+          <CertificatesSection certificates={certificates} />
         </div>
       </div>
       <MakeAppointmentModal />

@@ -13,3 +13,5 @@ export { default as IconHospital } from './icon_hospital';
 export { default as IconBriefcase } from './icon_briefcase';
 export { default as IconClock } from './icon_clock';
 export { default as IconBankNote } from './icon_bank_note';
+export { default as IconCalendarCheck01 } from './icon_calendar_check_01';
+export { default as IconEducation } from './icon_education';
