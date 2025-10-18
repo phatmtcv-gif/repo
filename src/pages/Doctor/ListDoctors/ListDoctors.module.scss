@@ -1,0 +1,105 @@
+.container {
+  max-width: 760px;
+  margin: 24px auto;
+  background-color: transparent;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .backButton {
+    width: 107px;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px $button-medium-px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    text-align: center;
+    vertical-align: middle;
+    color: $text-primary;
+    border: $stroke-border;
+
+    :global(.ant-btn-icon) {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: 25px;
+    line-height: 31px;
+    letter-spacing: 0.15px;
+    color: $text-primary;
+  }
+}
+
+.searchSection {
+  padding: 16px;
+  background-color: $primary-08;
+  border-radius: 12px;
+
+  .infoBox {
+    font-weight: $body2-weight;
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: 0%;
+    color: $primary-main;
+    margin-bottom: 10px;
+  }
+
+  .searchBar {
+    display: flex;
+    gap: 10px;
+
+    .searchInput {
+      flex: 1;
+      height: 40px;
+      border-radius: $button-radius;
+      border: $border-textfield-outline;
+
+      :global(.ant-input) {
+        font-size: 14px;
+      }
+    }
+
+    .filterButton {
+      width: 118px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: $button-radius;
+      background-color: $primary-contrast-text;
+      border: $border-textfield-outline;
+      padding: 8px $text-field-outline-px;
+      font-weight: $body2-weight;
+      font-size: 15px;
+      line-height: 22px;
+      letter-spacing: 0%;
+      color: $text-primary;
+
+      :global(.ant-btn-icon) {
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+}
+
+.doctorList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+
+  :global(.ant-card-bordered) {
+    border: none;
+  }
+}

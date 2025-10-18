@@ -5,8 +5,8 @@ import { ROUTES } from '@/utils';
 
 const Home = lazy(() => import('pages/Home'));
 const SearchResults = lazy(() => import('pages/SearchResults'));
-const ListDoctors = lazy(() => import('pages/ListDoctors'));
-const DoctorProfile = lazy(() => import('pages/DoctorProfile'));
+const ListDoctors = lazy(() => import('@/pages/Doctor/ListDoctors'));
+const DoctorProfile = lazy(() => import('pages/Doctor/DoctorProfile'));
 const SuccessBooking = lazy(() => import('pages/SuccessBooking'));
 const Login = lazy(() => import('pages/Login'));
 const NotFoundPage = lazy(() => import('pages/NotFoundPage'));
