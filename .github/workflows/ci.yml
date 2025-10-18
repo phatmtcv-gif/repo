@@ -3,9 +3,7 @@ name: CI Pipeline
 on:
   push:
     branches: [ main, dev ]
-  pull_request:
-    branches: [ main, dev ]
-
+    
 jobs:
   build:
     name: Build with Docker Compose
