@@ -1,6 +1,7 @@
 {
   "home_page_subtitle": "Right doctor, right disease",
   "home_page_search_placeholder": "Please tell us what health issue you are facing?",
+  "home_page_search_placeholder_mobile": "Where does it hurt?",
   "select_pain_location": "I have pain in this area",
   "select_pain_description": "Detailed description",
   "search_doctor_button": "Find Doctor",
