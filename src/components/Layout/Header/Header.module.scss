@@ -81,8 +81,7 @@
   gap: 12px;
 }
 
-// Responsive Design
-@media (max-width: 1024px) {
+@media (max-width: $screen-lg) {
   .container {
     gap: 16px;
   }
@@ -93,7 +92,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: $screen-md) {
   .header {
     padding: 0 16px;
   }

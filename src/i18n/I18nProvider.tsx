@@ -3,8 +3,8 @@ import { IntlProvider } from 'react-intl';
 
 import { DEFAULT_LANG, LANG_CODES } from '@/utils';
 
-const orderLangDetected: () => keyof typeof LANG_CODES = () =>
-  (localStorage.getItem('lang') as keyof typeof LANG_CODES) || DEFAULT_LANG;
+const orderLangDetected: () => keyof typeof LANG_CODES = () => DEFAULT_LANG as keyof typeof LANG_CODES;
+// (localStorage.getItem('lang') as keyof typeof LANG_CODES) || DEFAULT_LANG;
 
 async function loadLangData(lang: keyof typeof LANG_CODES) {
   let messages: Record<string, string> = {};
