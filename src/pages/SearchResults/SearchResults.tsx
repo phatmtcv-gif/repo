@@ -1,50 +1,59 @@
-import { Card, Tag } from 'antd';
+import { Card } from 'antd';
+import { useIntl } from 'react-intl';
+import { useNavigate } from 'react-router-dom';
 
-import { Button } from '@/components/ui';
-
-import { EnvironmentOutlined, FileTextOutlined, SearchOutlined } from '@ant-design/icons';
+import { IconFile, IconPharmacy, IconSearch } from '@/assets/Icons';
+import { Button, Tag } from '@/components/ui';
+import { ROUTES } from '@/utils';
 
 import styles from './SearchResults.module.scss';
 
+const symptoms = [
+  {
+    label: 'Triệu chứng chính',
+    value: 'Ngạt mũi, hắt hơi liên tục, chảy nước mũi trong'
+  },
+  {
+    label: 'Vị trí xuất hiện vấn đề',
+    value: 'Mũi, vùng xoang'
+  },
+  {
+    label: 'Thời điểm khởi phát',
+    value: 'Xuất hiện sau khi tiếp xúc với bụi phấn hoa, lông thú; kéo dài đến hiện tại'
+  },
+  {
+    label: 'Triệu chứng đi kèm',
+    value: 'Ngứa mũi, mắt đỏ chảy nước mắt'
+  },
+  {
+    label: 'Lịch sử khám chữa bệnh',
+    value: 'Chưa có thông tin',
+    italic: true
+  },
+  {
+    label: 'Thuốc đang điều trị',
+    value: 'Chưa có thông tin',
+    italic: true
+  }
+];
+
 export default function SearchResults() {
-  const symptoms = [
-    {
-      label: 'Triệu chứng chính',
-      value: 'Ngạt mũi, hắt hơi liên tục, chảy nước mũi trong'
-    },
-    {
-      label: 'Vị trí xuất hiện vấn đề',
-      value: 'Mũi, vùng xoang'
-    },
-    {
-      label: 'Thời điểm khởi phát',
-      value: 'Xuất hiện sau khi tiếp xúc với bụi phấn hoa, lông thú; kéo dài đến hiện tại'
-    },
-    {
-      label: 'Triệu chứng đi kèm',
-      value: 'Ngứa mũi, mắt đỏ chảy nước mắt'
-    },
-    {
-      label: 'Lịch sử khám chữa bệnh',
-      value: 'Chưa có thông tin',
-      italic: true
-    },
-    {
-      label: 'Thuốc đang điều trị',
-      value: 'Chưa có thông tin',
-      italic: true
-    }
-  ];
+  const { formatMessage } = useIntl();
+  const navigate = useNavigate();
+
+  const handleFindDoctorAdvice = () => {
+    navigate(ROUTES.LIST_DOCTORS);
+  };
 
   return (
     <div className={styles.SearchResults}>
       <div className={styles.container}>
-        <h1 className={styles.title}>Kết quả tìm kiếm</h1>
+        <h1 className={styles.title}>{formatMessage({ id: 'search_results_title' })}</h1>
 
-        <Tag className={styles.tag}>Di ứng hải sản hoặc mẻ day cấp tính</Tag>
+        <Tag>{formatMessage({ id: 'search_results_tag' })}</Tag>
 
         <Card className={styles.card}>
-          <h2 className={styles.cardTitle}>Mô tả triệu chứng ban đầu</h2>
+          <h2 className={styles.cardTitle}>{formatMessage({ id: 'search_results_card_title' })}</h2>
 
           <div className={styles.symptoms}>
             {symptoms.map((symptom, index) => (
@@ -55,20 +64,31 @@ export default function SearchResults() {
             ))}
           </div>
 
-          <p className={styles.disclaimer}>Nhận định sơ bộ (không thay thế chẩn đoán y tế)</p>
+          <p className={styles.disclaimer}>
+            {formatMessage({
+              id: 'search_results_disclaimer'
+            })}
+          </p>
 
-          <Button variant='filled' size='large' icon={<SearchOutlined />} className={styles.primaryBtn} block>
-            Tìm bác sĩ tư vấn
+          <Button
+            variant='filled'
+            size='large'
+            icon={<IconSearch />}
+            className={styles.primaryBtn}
+            onClick={handleFindDoctorAdvice}
+            block
+          >
+            {formatMessage({ id: 'search_results_button' })}
           </Button>
 
-          <div className={styles.divider}>Hoặc</div>
+          <div className={styles.divider}>{formatMessage({ id: 'search_results_divider' })}</div>
 
           <div className={styles.actions}>
-            <Button variant='outlined' size='large' icon={<EnvironmentOutlined />} className={styles.actionBtn}>
-              Tìm nhà thuốc gần nhất
+            <Button variant='outlined' size='large' icon={<IconPharmacy />} className={styles.actionBtn}>
+              {formatMessage({ id: 'search_results_pharmacy_button' })}
             </Button>
-            <Button variant='outlined' size='large' icon={<FileTextOutlined />} className={styles.actionBtn}>
-              Đọc thêm bài viết
+            <Button variant='outlined' size='large' icon={<IconFile />} className={styles.actionBtn}>
+              {formatMessage({ id: 'search_results_article_button' })}
             </Button>
           </div>
         </Card>

@@ -6,9 +6,23 @@
       border: 2px solid $primary-main;
     }
   }
-
 }
 
 :global(.ant-select-focused .ant-select-selector) {
-    border: 2px solid $primary-main;
+  border: 2px solid $primary-main;
+}
+
+.customPopup {
+  box-shadow: $shadow-popup1, $shadow-popup2;
+
+  :global(.ant-select-item-option-content) {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    color: $text-primary;
+    font-size: $body2-size;
+    line-height: $body2-line-height;
+    letter-spacing: $body2-letter-spacing;
+    font-weight: $body2-weight;
+  }
 }
