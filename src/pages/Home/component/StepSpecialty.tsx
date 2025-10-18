@@ -1,0 +1,58 @@
+import React from 'react';
+import { Form, InputNumber, Select } from 'antd';
+import { normalizeInteger } from './validation';
+
+export interface StepSpecialtyProps {
+  onValidChange?: (valid: boolean) => void;
+}
+
+const OPTIONS = [
+  'Ngoại tổng quát',
+  'Nội tổng quát',
+  'Nhi khoa',
+  'Sản phụ khoa',
+  'Tai Mũi Họng',
+  'Răng Hàm Mặt',
+  'Da liễu',
+  'Tim mạch'
+].map(v => ({ value: v, label: v }));
+
+export function StepSpecialty({ onValidChange }: StepSpecialtyProps): React.ReactElement {
+  const [form] = Form.useForm();
+  const specialty = Form.useWatch('specialty', form);
+  const experience = Form.useWatch('experience', form);
+
+  React.useEffect(() => {
+    const n = normalizeInteger(experience);
+    const valid = Boolean(specialty) && n !== null && n <= 60;
+    onValidChange?.(valid);
+  }, [specialty, experience, onValidChange]);
+
+  return (
+    <Form form={form} layout="vertical">
+      <Form.Item label="Chuyên khoa" name="specialty" rules={[{ required: true, message: 'Vui lòng chọn chuyên khoa' }]}>
+        <Select placeholder="Ngoại tổng quát" options={OPTIONS} />
+      </Form.Item>
+      <Form.Item
+        label="Năm kinh nghiệm"
+        name="experience"
+        rules={[
+          { required: true, message: 'Vui lòng nhập số năm kinh nghiệm' },
+          {
+            validator: (_, v) => {
+              const n = normalizeInteger(v);
+              if (n === null || n > 60) return Promise.reject(new Error('Số năm kinh nghiệm không hợp lệ'));
+              return Promise.resolve();
+            }
+          }
+        ]}
+      >
+        <InputNumber min={0} max={60} step={1} placeholder="10" style={{ width: '100%' }} />
+      </Form.Item>
+    </Form>
+  );
+}
+
+export default StepSpecialty;
+
+

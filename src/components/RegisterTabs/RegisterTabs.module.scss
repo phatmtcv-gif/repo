@@ -1,0 +1,44 @@
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.pill {
+  display: inline-flex;
+  flex-direction: column; /* icon above label */
+  align-items: center;
+  row-gap: 8px;
+  padding: 16px 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  cursor: pointer;
+  color: #6b7280; /* muted */
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  width: 100%;
+  justify-content: center;
+}
+
+.icon {
+  font-size: 22px;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.pill[aria-pressed='true'] {
+  background: #fff;
+  color: $color-text;
+  border-color: $color-primary;
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.12);
+}
+
+.pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.28);
+}
+
+

@@ -1,0 +1,44 @@
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: $color-bg;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  padding: $space-lg;
+}
+
+.header {
+  display: grid;
+  // justify-items: center;
+  gap: $space-sm;
+  margin-bottom: $space-sm;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.helper {
+  text-align: center;
+  color: $color-muted;
+}
+
+.footer {
+  text-align: center;
+  margin-top: $space-lg;
+  color: $color-muted;
+}
+
+.loginLink {
+  color: $color-primary;
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: $space-lg;
+  }
+}
+
+

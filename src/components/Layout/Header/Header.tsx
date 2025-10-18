@@ -3,6 +3,7 @@ import React from 'react';
 
 import { IconMarkerPin01 } from '@/assets/Icons';
 import { BacSiOiLogoImg } from '@/assets/images';
+import { useGetRegisterModalAtom } from '@/atoms/registerModalAtom';
 import { Badge, Button } from '@/components/ui';
 
 import styles from './Header.module.scss';
@@ -12,6 +13,7 @@ import styles from './Header.module.scss';
 const { Header: AntHeader } = Layout;
 
 const Header: React.FC = () => {
+  const { openRegisterModal } = useGetRegisterModalAtom();
   return (
     <AntHeader className={styles.header}>
       <div className={styles.container}>
@@ -76,7 +78,9 @@ const Header: React.FC = () => {
         </nav>
 
         <div className={styles.auth}>
-          <Button variant='outlined'>Đăng ký</Button>
+          <Button variant='outlined' onClick={openRegisterModal}>
+            Đăng ký
+          </Button>
           <Button variant='filled'>Đăng nhập</Button>
           {/* <LanguageSwitcher /> */}
         </div>

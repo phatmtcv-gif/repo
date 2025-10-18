@@ -1,0 +1,19 @@
+.modal :global(.ant-modal-content) {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.body {
+  /* RegisterCard already provides padding and shadow */
+}
+
+@media (max-width: 360px) {
+  .modal :global(.ant-modal) {
+    width: 94% !important;
+    max-width: 94% !important;
+    margin: 0 auto;
+  }
+}
+
+
