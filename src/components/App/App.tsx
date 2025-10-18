@@ -8,8 +8,8 @@ import { SWRConfig } from 'swr';
 import { store } from '@/atoms/Store';
 import I18nProvider from '@/i18n';
 
-import Loadable from '../Loadable';
 import { MessageProvider } from '../configs/MessageContext';
+import Loadable from '../ui/Loadable';
 import Toast from '../ui/Toast';
 import Routes from './Routes';
 
