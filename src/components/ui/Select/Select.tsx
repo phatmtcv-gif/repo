@@ -7,7 +7,7 @@ import styles from './Select.module.scss';
 
 interface SelectProps extends AntdSelectProps {
   label?: string;
-  options: { value: string; label: string }[];
+  options: { value: string | number; label: string }[];
 }
 
 export default function Select({ label, options, className, ...props }: SelectProps) {
