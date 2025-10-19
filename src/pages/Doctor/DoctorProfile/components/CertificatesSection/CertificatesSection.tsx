@@ -1,5 +1,6 @@
 import { Card } from 'antd';
 import React from 'react';
+import { useIntl } from 'react-intl';
 
 import styles from './CertificatesSection.module.scss';
 
@@ -13,9 +14,10 @@ type CertificatesSectionProps = {
 
 const CertificatesSection = (props: CertificatesSectionProps) => {
   const { certificates } = props;
+  const { formatMessage } = useIntl();
   return (
     <div className={styles.certificatesSection}>
-      <h3 className={styles.sectionTitle}>Bằng cấp/chứng chỉ</h3>
+      <h3 className={styles.sectionTitle}>{formatMessage({ id: 'doctor_certificates' })}</h3>
       <div className={styles.certificates}>
         {certificates.map((cert, index) => (
           <Card key={index} className={styles.certificateCard}>

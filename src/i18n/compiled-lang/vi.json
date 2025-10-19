@@ -30,5 +30,9 @@
   "doctor_specialization": "Chuyên khoa",
   "doctor_location": "Địa chỉ",
   "doctor_time": "Thời gian khám",
-  "doctor_fee": "Phí khám tham khảo"
+  "doctor_fee": "Phí khám tham khảo",
+  "doctor_profile_title": "Thông tin Bác sĩ",
+  "feedback_of_user": "Đánh giá của người dùng",
+  "doctor_education": "Trình độ học vấn",
+  "doctor_certificates": "Bằng cấp/chứng chỉ"
 }

@@ -30,5 +30,9 @@
   "doctor_specialization": "Specialization",
   "doctor_location": "Location",
   "doctor_time": "Consultation Time",
-  "doctor_fee": "Reference Consultation Fee"
+  "doctor_fee": "Reference Consultation Fee",
+  "doctor_profile_title": "Doctor Profile",
+  "feedback_of_user": "User Feedback",
+  "doctor_education": "Education",
+  "doctor_certificates": "Certificates"
 }

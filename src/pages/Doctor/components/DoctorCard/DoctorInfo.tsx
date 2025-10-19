@@ -1,9 +1,8 @@
-import { Rate } from 'antd';
 import React from 'react';
 import { useIntl } from 'react-intl';
 
 import { IconBankNote, IconBriefcase, IconClock, IconHospital, IconMarkerPin01 } from '@/assets/Icons';
-import { Tag } from '@/components/ui';
+import { Rate, Tag } from '@/components/ui';
 
 import styles from './DoctorInfo.module.scss';
 
