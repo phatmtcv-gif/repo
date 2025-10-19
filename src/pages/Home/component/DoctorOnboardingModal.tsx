@@ -1,7 +1,7 @@
 import { Col, Modal, Row, Typography, message } from 'antd';
 import React, { useCallback, useState } from 'react';
 
-import { Confetti } from '../../../assets/images';
+import { BgUploadFile } from '../../../assets/images';
 import ProgressStep from '../../../components/ProgressStep/ProgressStep';
 import DoctorOnboardingCard from './DoctorOnboardingCard';
 import styles from './DoctorOnboardingModal.module.scss';
@@ -23,7 +23,7 @@ export function DoctorOnboardingModal({ open, onClose }: DoctorOnboardingModalPr
   return (
     <Modal className={styles.modal} open={open} onCancel={onClose} footer={null} centered destroyOnHidden>
       <div className={styles.header}>
-        <img src={Confetti} alt='Chúc mừng' className={styles.confetti} />
+        <img src={BgUploadFile} alt='Chúc mừng' className={styles.bgUploadFile} />
       </div>
       <Row justify={'start'} gutter={6} style={{ width: '50%' }}>
         <Col span={12}>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Form, InputNumber, Select } from 'antd';
+import { useIntl } from 'react-intl';
 import { normalizeInteger } from './validation';
 
 export interface StepSpecialtyProps {
@@ -15,9 +16,10 @@ const OPTIONS = [
   'Răng Hàm Mặt',
   'Da liễu',
   'Tim mạch'
-].map(v => ({ value: v, label: v }));
+].map((v) => ({ value: v, label: v }));
 
 export function StepSpecialty({ onValidChange }: StepSpecialtyProps): React.ReactElement {
+  const { formatMessage } = useIntl();
   const [form] = Form.useForm();
   const specialty = Form.useWatch('specialty', form);
   const experience = Form.useWatch('experience', form);
@@ -29,30 +31,38 @@ export function StepSpecialty({ onValidChange }: StepSpecialtyProps): React.Reac
   }, [specialty, experience, onValidChange]);
 
   return (
-    <Form form={form} layout="vertical">
-      <Form.Item label="Chuyên khoa" name="specialty" rules={[{ required: true, message: 'Vui lòng chọn chuyên khoa' }]}>
-        <Select placeholder="Ngoại tổng quát" options={OPTIONS} />
+    <Form form={form} layout='vertical'>
+      <Form.Item
+        label={formatMessage({ id: 'specialty_label' })}
+        name='specialty'
+        rules={[{ required: true, message: formatMessage({ id: 'specialty_required' }) }]}
+      >
+        <Select placeholder={formatMessage({ id: 'specialty_placeholder' })} options={OPTIONS} />
       </Form.Item>
       <Form.Item
-        label="Năm kinh nghiệm"
-        name="experience"
+        label={formatMessage({ id: 'experience_years_label' })}
+        name='experience'
         rules={[
-          { required: true, message: 'Vui lòng nhập số năm kinh nghiệm' },
+          { required: true, message: formatMessage({ id: 'experience_required' }) },
           {
             validator: (_, v) => {
               const n = normalizeInteger(v);
-              if (n === null || n > 60) return Promise.reject(new Error('Số năm kinh nghiệm không hợp lệ'));
+              if (n === null || n > 60) return Promise.reject(new Error(formatMessage({ id: 'experience_invalid' })));
               return Promise.resolve();
             }
           }
         ]}
       >
-        <InputNumber min={0} max={60} step={1} placeholder="10" style={{ width: '100%' }} />
+        <InputNumber
+          min={0}
+          max={60}
+          step={1}
+          placeholder={formatMessage({ id: 'experience_placeholder' })}
+          style={{ width: '100%' }}
+        />
       </Form.Item>
     </Form>
   );
 }
 
 export default StepSpecialty;
-
-

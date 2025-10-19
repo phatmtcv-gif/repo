@@ -1,6 +1,8 @@
 import React from 'react';
 
-import { AuditOutlined, MedicineBoxOutlined, UserOutlined } from '@ant-design/icons';
+import { IconPharmacy, IconStethoscopeIcon } from '@/assets/Icons';
+
+import { UserOutlined } from '@ant-design/icons';
 
 import styles from './RegisterTabs.module.scss';
 
@@ -12,9 +14,9 @@ export interface RegisterTabsProps {
 }
 
 const OPTIONS: Array<{ key: RegisterRole; label: string; icon: React.ReactNode }> = [
-  { key: 'patient', label: 'Bệnh nhân', icon: <UserOutlined /> },
-  { key: 'doctor', label: 'Bác sĩ', icon: <AuditOutlined /> },
-  { key: 'pharmacy', label: 'Nhà thuốc', icon: <MedicineBoxOutlined /> }
+  { key: 'patient', label: 'Bệnh nhân', icon: <UserOutlined size={24} /> },
+  { key: 'doctor', label: 'Bác sĩ', icon: <IconStethoscopeIcon size={24} /> },
+  { key: 'pharmacy', label: 'Nhà thuốc', icon: <IconPharmacy /> }
 ];
 
 export function RegisterTabs({ value, onChange }: RegisterTabsProps) {

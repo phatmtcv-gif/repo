@@ -1,3 +1,28 @@
-.field {}
-
-
+.field {
+    /* make sure the asterisk + label align nicely */
+    :global(.ant-form-item-label > label) {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+  
+  /* our composed label node */
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  /* style the star the way you like */
+  .asterisk {
+    color: #ff4d4f;  /* AntD danger color */
+    font-weight: 600;
+    line-height: 1;
+  }
+  
+  /* optional colon after the text */
+  .labelText::after {
+    color: inherit;
+  }
+  

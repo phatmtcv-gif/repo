@@ -1,48 +1,75 @@
-import { Form, Input } from 'antd';
+import { Form } from 'antd';
 import React from 'react';
+import { IntlShape, useIntl } from 'react-intl';
+
+import { Input } from '@/components/ui';
 
 import styles from './FormPassword.module.scss';
 
-export function passwordsMatchValidator(getFieldValue: (name: string) => unknown) {
+function passwordsMatchValidator(getFieldValue: (name: string) => unknown, formatMessage: IntlShape['formatMessage']) {
   return (_: unknown, value: string) => {
     if (!value || getFieldValue('password') === value) return Promise.resolve();
-    return Promise.reject(new Error('Mật khẩu xác nhận không khớp'));
+    return Promise.reject(new Error(formatMessage({ id: 'confirm_password_mismatch' })));
   };
 }
 
 export function FormPassword(): React.ReactElement {
+  const { formatMessage } = useIntl();
   return (
-    <div className={styles.group}>
+    <div>
       <Form.Item
-        label='Mật khẩu'
+        required={false}
+        label={
+          <span className={styles.label}>
+            <span className={styles.labelText}>{formatMessage({ id: 'password_label' })}</span>
+            <span className={styles.asterisk}>*</span>
+          </span>
+        }
         name='password'
         rules={[
-          { required: true, message: 'Vui lòng nhập mật khẩu' },
-          { min: 6, message: 'Mật khẩu phải có tối thiểu 6 ký tự' },
-          { max: 150, message: 'Mật khẩu quá dài' },
+          { required: true, message: formatMessage({ id: 'password_required' }) },
+          { min: 6, message: formatMessage({ id: 'password_min_length' }) },
+          { max: 150, message: formatMessage({ id: 'password_max_length' }) },
           {
             validator: (_, value: string) => {
               if (!value) return Promise.resolve(); // required rule handles empty
               // Let min/max rules handle length-specific messages
               const allowedChars = /^[A-Za-z0-9!@#$%^&*._]+$/;
-              return allowedChars.test(value) ? Promise.resolve() : Promise.reject(new Error('Mật khẩu phải hợp lệ'));
+              return allowedChars.test(value)
+                ? Promise.resolve()
+                : Promise.reject(new Error(formatMessage({ id: 'password_invalid' })));
             }
           }
         ]}
       >
-        <Input.Password aria-label='Mật khẩu' placeholder='Nhập mật khẩu của bạn' size='large' />
+        <Input.Password
+          aria-label={formatMessage({ id: 'password_label' })}
+          placeholder={formatMessage({ id: 'password_placeholder' })}
+          inputSize='large'
+        />
       </Form.Item>
 
       <Form.Item
-        label='Xác nhận Mật khẩu'
+        style={{ marginBottom: 16 }}
+        required={false}
+        label={
+          <span className={styles.label}>
+            <span className={styles.labelText}>{formatMessage({ id: 'confirm_password_label' })}</span>
+            <span className={styles.asterisk}>*</span>
+          </span>
+        }
         name='confirmPassword'
         dependencies={['password']}
         rules={[
-          { required: true, message: 'Mật khẩu xác nhận không khớp' },
-          ({ getFieldValue }) => ({ validator: passwordsMatchValidator(getFieldValue) })
+          { required: true, message: formatMessage({ id: 'confirm_password_mismatch' }) },
+          ({ getFieldValue }) => ({ validator: passwordsMatchValidator(getFieldValue, formatMessage) })
         ]}
       >
-        <Input.Password aria-label='Xác nhận mật khẩu' placeholder='Xác nhận lại mật khẩu của bạn' size='large' />
+        <Input.Password
+          aria-label={formatMessage({ id: 'confirm_password_label' })}
+          placeholder={formatMessage({ id: 'confirm_password_placeholder' })}
+          inputSize='large'
+        />
       </Form.Item>
     </div>
   );

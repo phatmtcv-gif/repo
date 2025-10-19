@@ -1,19 +1,37 @@
+.modal {
+  /* Fix the modal’s overall width */
+  width: 474px !important;
+
+  /* Keep it nicely centered even if the viewport is narrower */
+  max-width: calc(100vw - 32px);
+  gap:0;
+  padding:0;
+}
+
+/* Optional: adjust inner content, padding, radius, etc. */
 .modal :global(.ant-modal-content) {
+  border-radius: 16px;
+  padding: 24px;
+  // gap: 16px;
+  
+}
+
+/* Optional: fine-tune body spacing */
+.modal :global(.ant-modal-body) {
   padding: 0;
-  background: transparent;
-  box-shadow: none;
+  margin: 0;
 }
 
 .body {
-  /* RegisterCard already provides padding and shadow */
+  margin: 0 auto;
+  padding: 0px;
+
 }
 
-@media (max-width: 360px) {
-  .modal :global(.ant-modal) {
-    width: 94% !important;
-    max-width: 94% !important;
-    margin: 0 auto;
+/* Mobile safety net (≤ 575px) */
+@media (max-width: 575.98px) {
+  .modal {
+    width: calc(100vw - 32px) !important;
+    margin: 16px auto; /* helps if the wrap allows margins */
   }
 }
-
-

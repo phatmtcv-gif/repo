@@ -25,20 +25,18 @@ export function RegisterModal({ open, onClose, initialRole = 'doctor' }: Registe
         destroyOnHidden
         closable={true}
       >
-        <div className={styles.body}>
-          <RegisterCard
-            initialRole={initialRole}
-            onSuccess={(payload) => {
-              if (payload.role === 'doctor') {
-                // Close the register modal, then show the next step
-                onClose();
-                setShowDoctorStep(true);
-              } else {
-                onClose();
-              }
-            }}
-          />
-        </div>
+        <RegisterCard
+          initialRole={initialRole}
+          onSuccess={(payload) => {
+            if (payload.role === 'doctor') {
+              // Close the register modal, then show the next step
+              onClose();
+              setShowDoctorStep(true);
+            } else {
+              onClose();
+            }
+          }}
+        />
       </Modal>
       <DoctorOnboardingModal
         open={showDoctorStep}

@@ -1,5 +1,5 @@
 import { Button } from 'antd';
-import React, { useCallback } from 'react';
+import React from 'react';
 
 import styles from './DoctorOnboardingCard.module.scss';
 import StepDocuments from './StepDocuments';

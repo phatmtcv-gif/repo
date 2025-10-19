@@ -1,34 +1,37 @@
 .card {
   width: 100%;
-  max-width: 480px;
-  background: $color-bg;
-  border-radius: $radius-lg;
-  box-shadow: $shadow-card;
-  padding: $space-lg;
 }
+
 
 .header {
   display: grid;
-  // justify-items: center;
-  gap: $space-sm;
-  margin-bottom: $space-sm;
+  margin-bottom: 16px;
 }
 
 .title {
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 25px;
+  font-weight: 600;
   color: $color-text;
+  line-height: 31px;
+  margin-top: 16px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.15px;
+
 }
 
 .helper {
-  text-align: center;
-  color: $color-muted;
+  margin-top: 16px;
+  text-align: left;
+  color: $text-secondary;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  letter-spacing: -0.15px;
 }
 
 .footer {
   text-align: center;
-  margin-top: $space-lg;
-  color: $color-muted;
+  margin-top: $space-sm
 }
 
 .loginLink {
