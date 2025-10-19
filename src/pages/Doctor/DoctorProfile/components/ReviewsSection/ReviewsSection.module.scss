@@ -35,6 +35,13 @@
     text-align: center;
     color: $text-primary;
   }
+
+  .reviewRating {
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
 }
 
 .totalReviews {
@@ -95,8 +102,4 @@
   line-height: 26px;
   letter-spacing: 0%;
   color: $text-primary;
-}
-
-.reviewRating {
-  font-size: 16px;
 }

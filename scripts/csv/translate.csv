@@ -65,3 +65,7 @@ experience_invalid,"Years of experience is invalid","Số năm kinh nghiệm kh�
 experience_placeholder,"10","10"
 continue_button,"Continue","Tiếp tục"
 complete_button,"Complete","Hoàn tất"
+doctor_profile_title,"Doctor Profile","Thông tin Bác sĩ"
+feedback_of_user,"User Feedback","Đánh giá của người dùng"
+doctor_education,"Education","Trình độ học vấn"
+doctor_certificates,"Certificates","Bằng cấp/chứng chỉ"

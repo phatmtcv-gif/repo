@@ -1,0 +1,6 @@
+.rate {
+}
+
+:global(.ant-rate .ant-rate-star:not(:last-child)) {
+  margin-inline-end: 4px;
+}

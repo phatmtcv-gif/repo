@@ -6,3 +6,4 @@ export { default as Select } from './Select/Select';
 export { default as Tag } from './Tag/Tag';
 export { default as UploadGroup } from './Upload';
 export { default as Input } from './Input';
+export { default as Rate } from './Rate/Rate';

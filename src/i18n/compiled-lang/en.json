@@ -64,5 +64,9 @@
   "experience_invalid": "Years of experience is invalid",
   "experience_placeholder": "10",
   "continue_button": "Continue",
-  "complete_button": "Complete"
+  "complete_button": "Complete",
+  "doctor_profile_title": "Doctor Profile",
+  "feedback_of_user": "User Feedback",
+  "doctor_education": "Education",
+  "doctor_certificates": "Certificates"
 }
