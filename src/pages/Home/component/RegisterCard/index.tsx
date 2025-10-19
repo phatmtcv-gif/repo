@@ -3,12 +3,12 @@ import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { Button } from '@/components/ui';
+import AppLogo from '@/components/AppLogo/AppLogo';
+import FormName from '@/pages/Home/component/FormName/index';
+import FormPassword from '@/pages/Home/component/FormPassword/index';
+import FormPhone from '@/pages/Home/component/FormPhone/index';
+import RegisterTabs, { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
 
-import AppLogo from '../AppLogo/AppLogo';
-import { FormName } from '../FormName/FormName';
-import { FormPassword } from '../FormPassword/FormPassword';
-import { FormPhone } from '../FormPhone/FormPhone';
-import RegisterTabs, { RegisterRole } from '../RegisterTabs/RegisterTabs';
 import styles from './RegisterCard.module.scss';
 
 export interface RegisterPayload {

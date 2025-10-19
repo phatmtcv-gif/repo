@@ -1,4 +1,12 @@
 export * from './HeroBanner';
 export * from './RegisterModal';
-
-
+export * from './DoctorOnboardingModal';
+export * from './DoctorOnboardingCard';
+export { default as StepSpecialty } from './StepSpecialty/index';
+export { default as StepDocuments } from './StepDocuments/index';
+export * from './SuccessBadge';
+export { default as FormPhone } from './FormPhone/index';
+export { default as FormName } from './FormName/index';
+export { default as FormPassword } from './FormPassword/index';
+export { default as RegisterTabs } from './RegisterTabs/index';
+export { default as RegisterCard } from './RegisterCard/index';

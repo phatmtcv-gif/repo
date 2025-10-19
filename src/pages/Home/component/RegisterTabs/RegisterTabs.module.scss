@@ -1,8 +1,12 @@
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 3fr);
+.container {
+  width: 100%;
   margin-top: 12px;
-  // gap: 16px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  // padding: 0 24px;
 }
 
 .pill {
@@ -45,5 +49,3 @@
   outline: none;
   // box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.28);
 }
-
-

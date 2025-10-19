@@ -2,10 +2,10 @@ import React from 'react';
 import { useIntl } from 'react-intl';
 
 import { Button } from '@/components/ui';
+import StepDocuments from '@/pages/Home/component/StepDocuments/index';
+import StepSpecialty from '@/pages/Home/component/StepSpecialty/index';
 
 import styles from './DoctorOnboardingCard.module.scss';
-import StepDocuments from './StepDocuments';
-import StepSpecialty from './StepSpecialty';
 
 export interface DoctorOnboardingCardProps {
   onComplete?: () => void;

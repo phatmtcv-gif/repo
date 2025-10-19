@@ -3,7 +3,7 @@
     :global(.ant-form-item-label > label) {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+    //   gap: 4px;
     }
   }
   
@@ -11,7 +11,7 @@
   .label {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
   }
   
   /* style the star the way you like */
@@ -23,6 +23,11 @@
   
   /* optional colon after the text */
   .labelText::after {
+    margin-left: 2px;
     color: inherit;
+    font-size: 15px;
   }
-  
+
+  .input {
+    height: 54px;
+  }

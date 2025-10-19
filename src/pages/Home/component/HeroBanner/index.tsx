@@ -16,5 +16,3 @@ export function HeroBanner({ title, subtitle }: HeroBannerProps): React.ReactEle
 }
 
 export default HeroBanner;
-
-

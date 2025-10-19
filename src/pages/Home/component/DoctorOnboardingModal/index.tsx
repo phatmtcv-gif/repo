@@ -1,9 +1,10 @@
 import { Col, Modal, Row, Typography, message } from 'antd';
 import React, { useCallback, useState } from 'react';
 
-import { BgUploadFile } from '../../../assets/images';
-import ProgressStep from '../../../components/ProgressStep/ProgressStep';
-import DoctorOnboardingCard from './DoctorOnboardingCard';
+import { BgUploadFile } from '@/assets/images';
+import ProgressStep from '@/components/ProgressStep/ProgressStep';
+import DoctorOnboardingCard from '@/pages/Home/component/DoctorOnboardingCard/index';
+
 import styles from './DoctorOnboardingModal.module.scss';
 
 const { Title, Text } = Typography;
@@ -25,22 +26,22 @@ export function DoctorOnboardingModal({ open, onClose }: DoctorOnboardingModalPr
       <div className={styles.header}>
         <img src={BgUploadFile} alt='Chúc mừng' className={styles.bgUploadFile} />
       </div>
-      <Row justify={'start'} gutter={6} style={{ width: '50%' }}>
-        <Col span={12}>
-          <ProgressStep current={2} total={2} />
+      <Row gutter={4}>
+        <Col>
+          <ProgressStep className={styles.progress} current={2} total={2} />
         </Col>
-        <Col span={12}>
-          <ProgressStep current={percent} total={2} />
+        <Col>
+          <ProgressStep className={styles.progress} current={percent} total={2} />
         </Col>
       </Row>
 
-      <div className='text-center space-y-3 py-6'>
-        <Title level={3} className='!mb-2 !text-gray-900 !font-semibold'>
+      <div className={styles.content}>
+        <Title level={3} className={`${styles.title} !mb-2 !text-gray-900`}>
           Tài khoản của bạn đã được tạo thành công
         </Title>
         <Text className='text-gray-600 text-sm'>
-          Để <Text strong>kích hoạt tài khoản bác sĩ</Text>, vui lòng tải lên chứng chỉ hành nghề và giấy tờ liên quan để
-          kích hoạt tài khoản
+          Để <Text className={styles.boldText}>kích hoạt tài khoản bác sĩ</Text>, vui lòng tải lên chứng chỉ hành nghề
+          và giấy tờ liên quan để kích hoạt tài khoản
         </Text>
       </div>
 

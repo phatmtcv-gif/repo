@@ -3,9 +3,9 @@ import React from 'react';
 import { useIntl } from 'react-intl';
 
 import { Input, Select } from '@/components/ui';
+import { normalizeInteger } from '@/pages/Home/component/validation';
 
 import styles from './StepSpecialty.module.scss';
-import { normalizeInteger } from './validation';
 
 export interface StepSpecialtyProps {
   onValidChange?: (valid: boolean) => void;

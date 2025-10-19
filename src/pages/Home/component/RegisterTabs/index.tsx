@@ -21,21 +21,23 @@ const OPTIONS: Array<{ key: RegisterRole; label: string; icon: React.ReactNode }
 
 export function RegisterTabs({ value, onChange }: RegisterTabsProps) {
   return (
-    <div className={styles.tabs} role='tablist' aria-label='Chọn vai trò đăng ký'>
-      {OPTIONS.map((option) => (
-        <button
-          key={option.key}
-          type='button'
-          role='tab'
-          aria-selected={value === option.key}
-          aria-pressed={value === option.key}
-          className={styles.pill}
-          onClick={() => onChange(option.key)}
-        >
-          <span className={styles.icon}>{option.icon}</span>
-          <span className={styles.label}>{option.label}</span>
-        </button>
-      ))}
+    <div className={styles.container}>
+      <div className={styles.tabs} role='tablist' aria-label='Chọn vai trò đăng ký'>
+        {OPTIONS.map((option) => (
+          <button
+            key={option.key}
+            type='button'
+            role='tab'
+            aria-selected={value === option.key}
+            aria-pressed={value === option.key}
+            className={styles.pill}
+            onClick={() => onChange(option.key)}
+          >
+            <span className={styles.icon}>{option.icon}</span>
+            <span className={styles.label}>{option.label}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

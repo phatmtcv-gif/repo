@@ -1,10 +1,10 @@
 import { Modal } from 'antd';
 import React from 'react';
 
-import RegisterCard from '@/components/RegisterCard/RegisterCard';
-import type { RegisterRole } from '@/components/RegisterTabs/RegisterTabs';
+import RegisterCard from '@/pages/Home/component/RegisterCard/index';
+import type { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
 
-import { DoctorOnboardingModal } from './DoctorOnboardingModal';
+import { DoctorOnboardingModal } from '@/pages/Home/component/DoctorOnboardingModal/index';
 import styles from './RegisterModal.module.scss';
 
 export interface RegisterModalProps {
