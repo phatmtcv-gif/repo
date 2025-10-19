@@ -4,11 +4,13 @@ import { useNavigate } from 'react-router-dom';
 
 import { Ellipse, IconBacSiOiTextLarge, IconDoctor } from '@/assets/Icons';
 import { doctorHoldingStethoscopeImg } from '@/assets/images';
+import { useGetRegisterModalAtom } from '@/atoms/registerModalAtom';
 import { Button, Select } from '@/components/ui';
 import useWindowResize from '@/hooks/utils/useWindowResize';
 import { ROUTES } from '@/utils';
 
 import styles from './Home.module.scss';
+import RegisterModal from './component/RegisterModal';
 
 interface FindDoctorValuesForm {
   painLocation: string;
@@ -25,6 +27,8 @@ export default function Home() {
     console.log('Form values:', values);
     navigate(ROUTES.SEARCH_RESULTS);
   };
+  const { isVisibleRegisterModal, closeRegisterModal } = useGetRegisterModalAtom();
+  console.log('isVisibleRegisterModal: ' + isVisibleRegisterModal);
 
   return (
     <section
@@ -96,6 +100,7 @@ export default function Home() {
             </Form.Item>
           </Form>
         </div>
+        <RegisterModal open={isVisibleRegisterModal} onClose={closeRegisterModal} />
       </div>
     </section>
   );

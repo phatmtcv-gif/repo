@@ -36,7 +36,7 @@ const I18nProvider = ({ children }: { children: React.ReactNode }) => {
   });
 
   const setLang = async (lang: keyof typeof LANG_CODES) => {
-    const messages = await loadLangData(lang);
+    const messages = await loadLangData('vi');
 
     setLangData({
       lang,

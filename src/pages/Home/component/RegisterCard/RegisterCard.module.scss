@@ -1,0 +1,45 @@
+.card {
+  width: 100%;
+}
+
+
+.header {
+  display: grid;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 25px;
+  font-weight: 600;
+  color: $color-text;
+  line-height: 31px;
+  margin-top: 16px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.15px;
+
+}
+
+.helper {
+  margin-top: 16px;
+  text-align: left;
+  color: $text-secondary;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: $space-sm
+}
+
+.loginLink {
+  color: $color-primary;
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: $space-lg;
+  }
+}
