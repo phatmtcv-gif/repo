@@ -1,9 +1,10 @@
-import { Form, InputNumber } from 'antd';
+import { Form } from 'antd';
 import React from 'react';
 import { useIntl } from 'react-intl';
 
-import { Select } from '@/components/ui';
+import { Input, Select } from '@/components/ui';
 
+import styles from './StepSpecialty.module.scss';
 import { normalizeInteger } from './validation';
 
 export interface StepSpecialtyProps {
@@ -40,7 +41,11 @@ export function StepSpecialty({ onValidChange }: StepSpecialtyProps): React.Reac
         name='specialty'
         rules={[{ required: true, message: formatMessage({ id: 'specialty_required' }) }]}
       >
-        <Select placeholder={formatMessage({ id: 'specialty_placeholder' })} options={OPTIONS} />
+        <Select
+          className={styles.select}
+          placeholder={formatMessage({ id: 'specialty_placeholder' })}
+          options={OPTIONS}
+        />
       </Form.Item>
       <Form.Item
         label={formatMessage({ id: 'experience_years_label' })}
@@ -56,7 +61,8 @@ export function StepSpecialty({ onValidChange }: StepSpecialtyProps): React.Reac
           }
         ]}
       >
-        <InputNumber
+        <Input
+          type='number'
           min={0}
           max={60}
           step={1}
