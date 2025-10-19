@@ -1,5 +1,7 @@
-import { Button } from 'antd';
 import React from 'react';
+import { useIntl } from 'react-intl';
+
+import { Button } from '@/components/ui';
 
 import styles from './DoctorOnboardingCard.module.scss';
 import StepDocuments from './StepDocuments';
@@ -11,6 +13,7 @@ export interface DoctorOnboardingCardProps {
 }
 
 export function DoctorOnboardingCard({ onComplete, onNextStep }: DoctorOnboardingCardProps): React.ReactElement {
+  const { formatMessage } = useIntl();
   const [step, setStep] = React.useState<1 | 2>(1);
   const [canNext, setCanNext] = React.useState(false);
   const [canFinish, setCanFinish] = React.useState(false);
@@ -27,7 +30,7 @@ export function DoctorOnboardingCard({ onComplete, onNextStep }: DoctorOnboardin
           <StepSpecialty onValidChange={setCanNext} />
           <div className={styles.cta}>
             <Button
-              type='primary'
+              variant='filled'
               ghost
               size='large'
               block
@@ -44,7 +47,7 @@ export function DoctorOnboardingCard({ onComplete, onNextStep }: DoctorOnboardin
                 console.log('next');
               }}
             >
-              Tiếp tục
+              {formatMessage({ id: 'continue_button' })}
             </Button>
           </div>
         </>
@@ -52,8 +55,8 @@ export function DoctorOnboardingCard({ onComplete, onNextStep }: DoctorOnboardin
         <>
           <StepDocuments onCanSubmitChange={setCanFinish} />
           <div className={styles.cta}>
-            <Button type='primary' block disabled={!canFinish} onClick={handleFinish}>
-              Hoàn tất
+            <Button variant='filled' block disabled={!canFinish} onClick={handleFinish}>
+              {formatMessage({ id: 'complete_button' })}
             </Button>
           </div>
         </>

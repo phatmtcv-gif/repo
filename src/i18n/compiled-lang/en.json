@@ -58,5 +58,7 @@
   "experience_years_label": "Years of Experience",
   "experience_required": "Please enter years of experience",
   "experience_invalid": "Years of experience is invalid",
-  "experience_placeholder": "10"
+  "experience_placeholder": "10",
+  "continue_button": "Continue",
+  "complete_button": "Complete"
 }

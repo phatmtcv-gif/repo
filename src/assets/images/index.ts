@@ -5,4 +5,4 @@ import Confetti from './confetti.png';
 import Doctor from './doctor.png';
 import doctorHoldingStethoscopeImg from './doctorHoldingStethoscope.jpg';
 
-export { BacSiOiLogoImg, doctorHoldingStethoscopeImg, Doctor, Certificate, Confetti,BgUploadFile };
+export { BacSiOiLogoImg, doctorHoldingStethoscopeImg, Doctor, Certificate, Confetti, BgUploadFile };

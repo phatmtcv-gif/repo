@@ -1,6 +1,9 @@
+import { Form, InputNumber } from 'antd';
 import React from 'react';
-import { Form, InputNumber, Select } from 'antd';
 import { useIntl } from 'react-intl';
+
+import { Select } from '@/components/ui';
+
 import { normalizeInteger } from './validation';
 
 export interface StepSpecialtyProps {

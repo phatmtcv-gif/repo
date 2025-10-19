@@ -58,5 +58,7 @@
   "experience_years_label": "Năm kinh nghiệm",
   "experience_required": "Vui lòng nhập số năm kinh nghiệm",
   "experience_invalid": "Số năm kinh nghiệm không hợp lệ",
-  "experience_placeholder": "10"
+  "experience_placeholder": "10",
+  "continue_button": "Tiếp tục",
+  "complete_button": "Hoàn tất"
 }

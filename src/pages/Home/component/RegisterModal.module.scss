@@ -1,6 +1,6 @@
 .modal {
   /* Fix the modal’s overall width */
-  width: 474px !important;
+  max-width: 474px !important;
 
   /* Keep it nicely centered even if the viewport is narrower */
   max-width: calc(100vw - 32px);
