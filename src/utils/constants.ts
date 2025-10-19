@@ -24,3 +24,10 @@ export const DATE_TIME_FORMAT_DAYS = 'DD/MM/YYYY (ddd) HH:mm';
 export const DATE_FORMAT = 'DD/MM/YYYY';
 export const TIME_FORMAT = 'HH:mm';
 export const DATE_TIME_SECOND_FORMAT = 'DD/MM/YYYY HH:mm:ss';
+
+//Modal
+export const MODAL_TYPES = {
+  REGISTER_MODAL: 'REGISTER_MODAL',
+  LOGIN_MODAL: 'LOGIN_MODAL',
+  MAKE_APPOINTMENT_MODAL: 'MAKE_APPOINTMENT_MODAL'
+} as const;
