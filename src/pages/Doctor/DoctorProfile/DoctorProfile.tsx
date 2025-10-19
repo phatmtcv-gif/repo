@@ -1,6 +1,8 @@
 import { useIntl } from 'react-intl';
 
 import { Certificate, Doctor as DoctorImg } from '@/assets/images';
+import { useGetModalAtom } from '@/atoms';
+import { MODAL_TYPES } from '@/utils';
 
 import { DoctorCard } from '../components';
 import styles from './DoctorProfile.module.scss';
@@ -91,6 +93,7 @@ const reviews = [
 ];
 const DoctorProfile = () => {
   const { formatMessage } = useIntl();
+  const { isVisibleModal, closeModal } = useGetModalAtom();
 
   return (
     <>
@@ -107,7 +110,7 @@ const DoctorProfile = () => {
           <CertificatesSection certificates={certificates} />
         </div>
       </div>
-      <MakeAppointmentModal />
+      <MakeAppointmentModal open={isVisibleModal === MODAL_TYPES.MAKE_APPOINTMENT_MODAL} onClose={closeModal} />
     </>
   );
 };

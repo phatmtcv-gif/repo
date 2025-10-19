@@ -6,7 +6,7 @@ import styles from './button.module.scss';
 
 interface ButtonProps extends Omit<AntdButtonProps, 'type'> {
   variant?: 'outlined' | 'filled';
-  children: React.ReactNode;
+  children?: React.ReactNode;
   icon?: React.ReactNode;
   buttonSize?: 'small' | 'middle' | 'large';
 }

@@ -1,11 +1,5 @@
 .calendarWrapper {
-  width: 320px;
-  border-radius: 12px;
-  background: #fff;
-  padding: 12px;
-  font-family: 'Inter', sans-serif;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  position: relative;
+  width: 100%;
 }
 
 .calendarWrapper :global(.ant-picker-calendar-date-content) {

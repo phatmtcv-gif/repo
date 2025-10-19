@@ -3,8 +3,9 @@ import { useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 
 import { IconCalendarCheck01, IconSearch } from '@/assets/Icons';
+import { useGetModalAtom } from '@/atoms';
 import { Button } from '@/components/ui';
-import { ROUTES } from '@/utils';
+import { MODAL_TYPES, ROUTES } from '@/utils';
 
 import styles from './DoctorActionSection.module.scss';
 
@@ -21,6 +22,8 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
   const { formatMessage } = useIntl();
   const navigate = useNavigate();
 
+  const { openModal } = useGetModalAtom();
+
   const handleChoseDoctor = (doctorId: number) => {
     const path = ROUTES.DOCTOR_PROFILE.replace(':id', doctorId.toString());
     navigate(path);
@@ -35,7 +38,12 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
         </Button>
       )}
       {isDisplayFindAddressBtn && (
-        <Button block className={styles.selectButton} variant='filled'>
+        <Button
+          block
+          className={styles.selectButton}
+          variant='filled'
+          onClick={() => openModal(MODAL_TYPES.MAKE_APPOINTMENT_MODAL)}
+        >
           <IconCalendarCheck01 />
           {formatMessage({ id: 'find_available_appointment_button' })}
         </Button>

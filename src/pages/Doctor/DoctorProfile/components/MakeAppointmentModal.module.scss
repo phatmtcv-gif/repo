@@ -1,242 +1,165 @@
 .appointmentModal {
-  :global(.ant-modal-header) {
-    padding: 20px 24px;
-    border-bottom: 1px solid #f0f0f0;
-  }
-
-  :global(.ant-modal-title) {
-    font-size: 20px;
-    font-weight: 700;
-    color: #1a1a1a;
-  }
-
-  :global(.ant-modal-body) {
-    padding: 24px;
-  }
-
-  :global(.ant-modal-close) {
-    top: 20px;
-    right: 24px;
-  }
-}
-
-.modalContent {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  max-width: 570px;
 }
 
 .appointmentTypeSection {
+  border-bottom: $border-textfield-outline;
+  padding-bottom: 24px;
+  margin-bottom: 0;
+
   .radioGroup {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
     gap: 16px;
-    width: 100%;
-
-    :global(.ant-radio-button-wrapper) {
-      height: auto;
-      padding: 0;
-      border: 2px solid #d9d9d9;
-      border-radius: 8px;
-      text-align: left;
-
-      &::before {
-        display: none;
-      }
-
-      &:hover {
-        border-color: #4169e1;
-      }
-
-      &:global(.ant-radio-button-wrapper-checked) {
-        border-color: #4169e1;
-        background: #f0f5ff;
-
-        .radioContent {
-          color: #4169e1;
-        }
-      }
-    }
+    justify-content: space-between;
   }
 
   .radioButton {
-    height: auto;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    border: 1px solid $primary-main;
+    padding: 16px 0;
+    margin-inline-end: 0;
   }
 
   .radioContent {
-    padding: 16px 20px;
-  }
-
-  .radioTitle {
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    color: $text-primary;
   }
 
   .radioSubtitle {
-    font-size: 14px;
-    color: #8c8c8c;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0px;
+  }
+
+  :global {
+    .ant-radio-wrapper .ant-radio-inner {
+      width: 20px;
+      height: 20px;
+    }
+
+    .ant-radio-wrapper .ant-radio-checked .ant-radio-inner {
+      border-color: $primary-main;
+      background-color: unset;
+      width: 20px;
+      height: 20px;
+    }
+
+    .ant-radio-wrapper .ant-radio-inner::after {
+      background-color: $primary-main;
+      width: 20px;
+      height: 20px;
+      margin-block-start: -10px;
+      margin-inline-start: -10px;
+    }
   }
 }
 
 .priceSection {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 16px 0;
-  border-bottom: 1px solid #f0f0f0;
+  justify-content: space-between;
+  margin: 24px 0;
 
   .priceLabel {
-    font-size: 16px;
-    color: #1a1a1a;
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    text-align: center;
+    vertical-align: middle;
+    color: $black;
   }
 
   .priceValue {
-    font-size: 18px;
-    font-weight: 700;
-    color: #ff4d4f;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: -0.43px;
+    text-align: center;
+    vertical-align: middle;
+    color: $third-main;
   }
 }
 
 .dateTimeSection {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 24px;
+  justify-content: space-between;
+  // margin-bottom: 24px;
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-}
+  .datePickerWrapper {
+    max-width: 282px;
 
-.datePickerWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  .monthPicker {
-    width: 100%;
-
-    :global(.ant-picker-input) {
-      input {
-        font-size: 16px;
-        font-weight: 600;
+    :global {
+      .ant-picker-calendar .ant-picker-panel .ant-picker-body {
+        padding: 0;
       }
     }
   }
 
-  .datePicker {
-    width: 100%;
+  .timeSlotsWrapper {
+    flex: 1;
 
-    :global(.ant-picker-cell-selected) {
-      :global(.ant-picker-cell-inner) {
-        background: #4169e1;
-      }
-    }
-
-    :global(.ant-picker-cell-today) {
-      :global(.ant-picker-cell-inner) {
-        &::before {
-          border-color: #4169e1;
-        }
-      }
-    }
-  }
-}
-
-.timeSlotsWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  .timeSlotsLabel {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1a1a1a;
-  }
-
-  .timeSlots {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .timeSlotButton {
-    width: 100%;
-    height: 48px;
-    border: 1px solid #d9d9d9;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 500;
-    color: #1a1a1a;
-    background: white;
-
-    &:hover {
-      border-color: #4169e1;
-      color: #4169e1;
-    }
-
-    &.selected {
-      border-color: #4169e1;
-      background: #f0f5ff;
-      color: #4169e1;
+    .timeSlotsLabel {
       font-weight: 600;
+      font-size: 14px;
+      line-height: 19px;
+      letter-spacing: -0.15px;
+      vertical-align: middle;
+      color: $text-primary;
+    }
+
+    .timeSlots {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timeSlotButton {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 26px;
+      letter-spacing: 0px;
+      color: $text-primary;
+      border: $border-textfield-outline;
     }
   }
 }
 
 .noteSection {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  .noteLabel {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1a1a1a;
-  }
-
   .noteTextarea {
-    border-radius: 8px;
-    font-size: 14px;
-
-    &:focus {
-      border-color: #4169e1;
-      box-shadow: 0 0 0 2px rgba(65, 105, 225, 0.1);
-    }
-  }
-}
-
-.modalActions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding-top: 8px;
-
-  .cancelButton {
-    height: 44px;
-    padding: 0 32px;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 500;
-
-    &:hover {
-      border-color: #4169e1;
-      color: #4169e1;
-    }
-  }
-
-  .confirmButton {
-    height: 44px;
-    padding: 0 32px;
-    border-radius: 8px;
-    font-size: 15px;
     font-weight: 600;
-    background: #4169e1;
-    border: none;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 0px;
+    color: $text-secondary;
+  }
+  .label {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 0px;
+    color: $text-secondary;
+  }
 
-    &:hover {
-      background: #3557c7;
+  .textarea {
+    color: $text-secondary;
+    font-size: 15px;
+    font-weight: 400;
+
+    ::placeholder {
+      color: $text-secondary;
+      font-size: 15px;
+      font-weight: 400;
     }
   }
 }

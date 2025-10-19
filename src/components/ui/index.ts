@@ -8,3 +8,4 @@ export { default as UploadGroup } from './Upload';
 export { default as Input } from './Input';
 export { default as Rate } from './Rate/Rate';
 export { default as Calendar } from './Calendar/Calendar';
+export { default as Modal } from './Modal/Modal';
