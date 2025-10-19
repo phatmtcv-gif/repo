@@ -17,3 +17,5 @@ export { default as IconStethoscopeIcon } from './icon_stethoscope';
 export { default as IconCalendarCheck01 } from './icon_calendar_check_01';
 export { default as IconEducation } from './icon_education';
 export { default as IconStar } from './icon_star';
+export { default as IconArrowLeft } from './icon_arrow_left';
+export { default as IconArrowRight } from './icon_arrow_right';
