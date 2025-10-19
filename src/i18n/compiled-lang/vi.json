@@ -1,6 +1,7 @@
 {
   "home_page_subtitle": "Đúng thầy, đúng bệnh",
   "home_page_search_placeholder": "Hãy cho chúng tôi biết bạn đang gặp vấn đề gì về sức khỏe?",
+  "home_page_search_placeholder_mobile": "Bạn đau ở đâu",
   "select_pain_location": "Tôi đau ở vùng này",
   "select_pain_description": "Mô tả chi tiết",
   "search_doctor_button": "Tìm Bác sĩ",
@@ -23,6 +24,9 @@
   "list_doctors_info_box": "Hãy nhập địa chỉ nhà thuốc để chúng tôi có thể cung cấp thông tin bác sĩ gần nhất cho bạn",
   "list_doctors_search_placeholder": "Nhập địa chỉ của bạn",
   "select_doctor_button": "Chọn bác sĩ",
+  "find_doctor_address_button": "Tìm địa chỉ Bác sĩ",
+  "find_available_appointment_button": "Đặt lịch khám",
+  "doctor_reviews": "Đánh giá",
   "doctor_specialization": "Chuyên khoa",
   "doctor_location": "Địa chỉ",
   "doctor_time": "Thời gian khám",

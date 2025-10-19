@@ -1,0 +1,83 @@
+import { Rate } from 'antd';
+import React from 'react';
+import { useIntl } from 'react-intl';
+
+import { IconBankNote, IconBriefcase, IconClock, IconHospital, IconMarkerPin01 } from '@/assets/Icons';
+import { Tag } from '@/components/ui';
+
+import styles from './DoctorInfo.module.scss';
+
+type DoctorInfoProps = {
+  doctor: {
+    name: string;
+    hospital: string;
+    degree: string;
+    location: string;
+    time: string;
+    fee: string;
+    rating: number;
+    reviews: number;
+  };
+  className?: string;
+  isDisplayFindAddressBtn?: boolean;
+};
+
+const DoctorInfo = (props: DoctorInfoProps) => {
+  const { doctor, className, isDisplayFindAddressBtn } = props;
+  const { formatMessage } = useIntl();
+
+  return (
+    <div className={`${styles.doctorInfo} ${className}`}>
+      <h3 className={styles.doctorName}>{doctor.name}</h3>
+
+      <Tag className={styles.hospitalBadge}>
+        <IconHospital />
+        <span>{doctor.hospital}</span>
+      </Tag>
+
+      <div className={styles.detailsGrid} style={{ paddingLeft: isDisplayFindAddressBtn ? '20px' : '' }}>
+        <div className={styles.detailRow}>
+          <div className={styles.detailItem}>
+            <IconBriefcase />
+            <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_specialization' })}</span>
+          </div>
+          <span className={styles.value}>{doctor.degree}</span>
+        </div>
+
+        <div className={styles.detailRow}>
+          <div className={styles.detailItem}>
+            <IconMarkerPin01 color='secondary' />
+            <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_location' })}</span>
+          </div>
+          <span className={styles.value}>{doctor.location}</span>
+        </div>
+
+        <div className={styles.detailRow}>
+          <div className={styles.detailItem}>
+            <IconClock />
+            <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_time' })}</span>
+          </div>
+          <span className={styles.value}>{doctor.time}</span>
+        </div>
+
+        <div className={styles.detailRow}>
+          <div className={styles.detailItem}>
+            <IconBankNote />
+            <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_fee' })}</span>
+          </div>
+          <span className={styles.value}>{doctor.fee}</span>
+        </div>
+
+        <div className={styles.rating}>
+          {isDisplayFindAddressBtn && (
+            <span className={styles.ratingLabel}>28 {formatMessage({ id: 'doctor_reviews' })}</span>
+          )}
+          <Rate disabled defaultValue={doctor.rating} />
+          {!isDisplayFindAddressBtn && <span className={styles.reviewCount}>({doctor.reviews})</span>}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default DoctorInfo;

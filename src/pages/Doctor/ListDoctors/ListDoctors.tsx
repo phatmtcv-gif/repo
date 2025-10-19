@@ -1,22 +1,13 @@
-import { Card, Dropdown, Form, Input, Rate } from 'antd';
+import { Dropdown, Form, Input } from 'antd';
 import type { MenuProps } from 'antd';
 import { useState } from 'react';
 import { useIntl } from 'react-intl';
-import { useNavigate } from 'react-router-dom';
 
-import {
-  IconBankNote,
-  IconBriefcase,
-  IconChevronLeft,
-  IconClock,
-  IconFilterOutlined,
-  IconHospital,
-  IconMarkerPin01
-} from '@/assets/Icons';
+import { IconChevronLeft, IconFilterOutlined } from '@/assets/Icons';
 import { Doctor as DoctorImg } from '@/assets/images';
-import { Button, Tag } from '@/components/ui';
-import { ROUTES } from '@/utils';
+import { Button } from '@/components/ui';
 
+import { DoctorCard } from '../components';
 import styles from './ListDoctors.module.scss';
 
 interface Doctor {
@@ -112,7 +103,6 @@ export default function DoctorList() {
   const { formatMessage } = useIntl();
   const [selectedDistance, setSelectedDistance] = useState('<0.5 km');
   const [form] = Form.useForm();
-  const navigate = useNavigate();
 
   const menuItems: MenuProps['items'] = distanceOptions.map((option) => ({
     key: option.key,
@@ -122,11 +112,6 @@ export default function DoctorList() {
       setSelectedDistance(option.label);
     }
   }));
-
-  const handleChoseDoctor = (doctorId: number) => {
-    const path = ROUTES.DOCTOR_PROFILE.replace(':id', doctorId.toString());
-    navigate(path);
-  };
 
   return (
     <div className={styles.container}>
@@ -157,68 +142,7 @@ export default function DoctorList() {
 
       <div className={styles.doctorList}>
         {mockDoctors.map((doctor) => (
-          <Card key={doctor.id} className={styles.doctorCard}>
-            <div className={styles.cardContent}>
-              <div className={styles.doctorImage}>
-                <img src={doctor.image} alt={doctor.name} />
-              </div>
-
-              <div className={styles.doctorInfo}>
-                <h3 className={styles.doctorName}>{doctor.name}</h3>
-
-                <Tag className={styles.hospitalBadge}>
-                  <IconHospital />
-                  <span>{doctor.hospital}</span>
-                </Tag>
-
-                <div className={styles.detailsGrid}>
-                  <div className={styles.detailRow}>
-                    <div className={styles.detailItem}>
-                      <IconBriefcase />
-                      <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_specialization' })}</span>
-                    </div>
-                    <span className={styles.value}>{doctor.degree}</span>
-                  </div>
-
-                  <div className={styles.detailRow}>
-                    <div className={styles.detailItem}>
-                      <IconMarkerPin01 color='secondary' />
-                      <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_location' })}</span>
-                    </div>
-                    <span className={styles.value}>{doctor.location}</span>
-                  </div>
-
-                  <div className={styles.detailRow}>
-                    <div className={styles.detailItem}>
-                      <IconClock />
-                      <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_time' })}</span>
-                    </div>
-                    <span className={styles.value}>{doctor.time}</span>
-                  </div>
-
-                  <div className={styles.detailRow}>
-                    <div className={styles.detailItem}>
-                      <IconBankNote />
-                      <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_fee' })}</span>
-                    </div>
-                    <span className={styles.value}>{doctor.fee}</span>
-                  </div>
-
-                  <div className={styles.rating}>
-                    <Rate disabled defaultValue={doctor.rating} />
-                    <span className={styles.reviewCount}>({doctor.reviews})</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.actionSection}>
-                <div className={styles.distance}>Cách bạn {doctor.distance}</div>
-                <Button variant='filled' className={styles.selectButton} onClick={() => handleChoseDoctor(doctor.id)}>
-                  {formatMessage({ id: 'select_doctor_button' })}
-                </Button>
-              </div>
-            </div>
-          </Card>
+          <DoctorCard key={doctor.id} doctor={doctor} />
         ))}
       </div>
     </div>

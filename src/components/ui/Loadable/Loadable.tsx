@@ -1,5 +1,6 @@
-import SpinLoading from 'components/SpinLoading';
-import { Suspense, ReactNode } from 'react';
+import { ReactNode, Suspense } from 'react';
+
+import SpinLoading from '@/components/ui/SpinLoading';
 
 interface LoadableProps {
   children: ReactNode;

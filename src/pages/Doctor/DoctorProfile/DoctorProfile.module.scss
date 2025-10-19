@@ -1,0 +1,42 @@
+.title {
+  display: flex;
+  align-items: center;
+  max-width: 1152px;
+  height: 31px;
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 31px;
+  margin-bottom: 16px;
+
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 31px;
+  letter-spacing: 0.15px;
+  color: $text-primary;
+}
+.container {
+  max-width: 1152px;
+  margin: 0 auto;
+  justify-content: space-between;
+  display: flex;
+  gap: 24px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.leftSection {
+  flex: 1;
+  display: flex;
+  max-width: 662px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rightSection {
+  max-width: 466px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
