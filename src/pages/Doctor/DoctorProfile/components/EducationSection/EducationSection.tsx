@@ -1,4 +1,5 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 
 import { IconEducation } from '@/assets/Icons';
 
@@ -14,12 +15,13 @@ type EducationSectionProps = {
 
 const EducationSection = (props: EducationSectionProps) => {
   const { education } = props;
+  const { formatMessage } = useIntl();
 
   return (
     <div className={styles.educationSection}>
       <h3 className={styles.sectionTitle}>
         <IconEducation />
-        Trình độ học vấn
+        {formatMessage({ id: 'doctor_education' })}
       </h3>
       <div className={styles.timeline}>
         {education.map((edu, index) => (
