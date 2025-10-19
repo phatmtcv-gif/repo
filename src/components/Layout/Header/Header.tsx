@@ -5,9 +5,10 @@ import { useNavigate } from 'react-router-dom';
 
 import { IconLogoText, IconMarkerPin01 } from '@/assets/Icons';
 import { BacSiOiLogoImg } from '@/assets/images';
-import { useGetRegisterModalAtom } from '@/atoms/registerModalAtom';
+import { useGetModalAtom } from '@/atoms';
 import { Badge, Button } from '@/components/ui';
-import { ROUTES } from '@/utils';
+import { RegisterModal } from '@/pages/Home/component';
+import { MODAL_TYPES, ROUTES } from '@/utils';
 
 import styles from './Header.module.scss';
 
@@ -16,9 +17,11 @@ import styles from './Header.module.scss';
 const { Header: AntHeader } = Layout;
 
 const Header: React.FC = () => {
-  const { openRegisterModal } = useGetRegisterModalAtom();
+  const { openModal } = useGetModalAtom();
   const navigate = useNavigate();
   const { formatMessage } = useIntl();
+
+  const { isVisibleModal, closeModal } = useGetModalAtom();
 
   return (
     <AntHeader className={styles.header}>
@@ -46,12 +49,13 @@ const Header: React.FC = () => {
         </nav>
 
         <div className={styles.auth}>
-          <Button variant='outlined' onClick={openRegisterModal}>
+          <Button variant='outlined' onClick={() => openModal(MODAL_TYPES.REGISTER_MODAL)}>
             {formatMessage({ id: 'auth_register' })}
           </Button>
           <Button variant='filled'>{formatMessage({ id: 'auth_login' })}</Button>
           {/* <LanguageSwitcher /> */}
         </div>
+        <RegisterModal open={isVisibleModal === MODAL_TYPES.REGISTER_MODAL} onClose={closeModal} />
       </div>
     </AntHeader>
   );
