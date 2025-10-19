@@ -1,5 +1,6 @@
 export * from './HeroBanner';
 export * from './RegisterModal';
+export * from './RegisterSuccessModal';
 export * from './DoctorOnboardingModal';
 export * from './DoctorOnboardingCard';
 export { default as StepSpecialty } from './StepSpecialty/index';

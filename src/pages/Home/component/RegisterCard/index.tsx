@@ -1,9 +1,10 @@
-import { Form, message } from 'antd';
+import { Form } from 'antd';
 import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 
-import { Button } from '@/components/ui';
+import { useRegisterSuccessModalAtom } from '@/atoms/registerSuccessModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
+import { Button } from '@/components/ui';
 import FormName from '@/pages/Home/component/FormName/index';
 import FormPassword from '@/pages/Home/component/FormPassword/index';
 import FormPhone from '@/pages/Home/component/FormPhone/index';
@@ -24,19 +25,31 @@ export interface RegisterCardProps {
   onSuccess?: (payload: RegisterPayload & { role: RegisterRole }) => void;
 }
 
-export function RegisterCard({ initialRole, onSuccess }: RegisterCardProps): React.ReactElement {
+export function RegisterCard({ initialRole = 'patient', onSuccess }: RegisterCardProps): React.ReactElement {
   const [form] = Form.useForm<RegisterPayload>();
   const [loading, setLoading] = useState(false);
   const [role, setRole] = useState<RegisterRole>(initialRole ?? 'patient');
   const { formatMessage } = useIntl();
+  const { openRegisterSuccessModal } = useRegisterSuccessModalAtom();
 
   const onFinish = async (values: RegisterPayload) => {
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));
     setLoading(false);
-    message.success(formatMessage({ id: 'register_success_message' }));
+
+    // Show success modal specifically for Patient registration
+    if (role === 'patient') {
+      // First close the register modal by calling onSuccess
+      onSuccess?.({ ...values, role });
+
+      // Then show the success modal
+      openRegisterSuccessModal();
+    } else {
+      // For doctor and pharmacy, call onSuccess directly without showing modal
+      onSuccess?.({ ...values, role });
+    }
+
     console.log({ ...values, role });
-    onSuccess?.({ ...values, role });
   };
 
   return (

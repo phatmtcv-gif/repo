@@ -1,26 +1,27 @@
 import { Modal } from 'antd';
 import React from 'react';
 
+import { useGetRegisterModalAtom } from '@/atoms/registerModalAtom';
+import { DoctorOnboardingModal } from '@/pages/Home/component/DoctorOnboardingModal/index';
 import RegisterCard from '@/pages/Home/component/RegisterCard/index';
 import type { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
 
-import { DoctorOnboardingModal } from '@/pages/Home/component/DoctorOnboardingModal/index';
 import styles from './RegisterModal.module.scss';
 
 export interface RegisterModalProps {
-  open: boolean;
-  onClose: () => void;
   initialRole?: RegisterRole;
 }
 
-export function RegisterModal({ open, onClose, initialRole = 'doctor' }: RegisterModalProps): React.ReactElement {
+export function RegisterModal({ initialRole = 'patient' }: RegisterModalProps): React.ReactElement {
   const [showDoctorStep, setShowDoctorStep] = React.useState(false);
+  const { isVisibleRegisterModal, closeRegisterModal } = useGetRegisterModalAtom();
+
   return (
     <>
       <Modal
         className={styles.modal}
-        open={open}
-        onCancel={onClose}
+        open={isVisibleRegisterModal}
+        onCancel={closeRegisterModal}
         footer={null}
         centered
         destroyOnHidden
@@ -31,10 +32,14 @@ export function RegisterModal({ open, onClose, initialRole = 'doctor' }: Registe
           onSuccess={(payload) => {
             if (payload.role === 'doctor') {
               // Close the register modal, then show the next step
-              onClose();
+              closeRegisterModal();
               setShowDoctorStep(true);
+            } else if (payload.role === 'patient') {
+              // Close the register modal to allow RegisterSuccessModal to show
+              closeRegisterModal();
             } else {
-              onClose();
+              // For pharmacy and other roles, just close the modal
+              closeRegisterModal();
             }
           }}
         />
