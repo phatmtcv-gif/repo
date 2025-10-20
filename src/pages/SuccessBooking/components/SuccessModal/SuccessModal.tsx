@@ -1,9 +1,8 @@
-import { Button } from 'antd';
 import type React from 'react';
 
+import { IconSuccessBooking } from '@/assets/Icons';
 import { Confetti } from '@/assets/images';
-
-import { CheckCircleFilled } from '@ant-design/icons';
+import { Button } from '@/components/ui';
 
 import styles from './SuccessModal.module.scss';
 
@@ -20,7 +19,9 @@ export interface SuccessModalProps {
   };
   onExit?: () => void;
   onReturnHome?: () => void;
+  className?: string;
 }
+
 const SuccessModal: React.FC<SuccessModalProps> = ({
   title,
   titleHighlight,
@@ -29,24 +30,39 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
   infoBox,
   timeSlot,
   onExit,
-  onReturnHome
+  onReturnHome,
+  className
 }) => {
   return (
-    <div className={styles.successModal}>
+    <div className={`${styles.successModal} ${className}`}>
       <div className={styles.confetti} style={{ backgroundImage: `url(${Confetti})` }} />
 
-      {/* Success icon */}
       <div className={styles.iconWrapper}>
-        <CheckCircleFilled className={styles.successIcon} />
+        <IconSuccessBooking />
       </div>
 
-      {/* Title */}
       <h2 className={styles.title}>
         {title}
         {titleHighlight && <span className={styles.highlight}> {titleHighlight}</span>}
       </h2>
 
-      {/* Subtitle */}
+      <div className={styles.line}>
+        <svg width='371' height='24' viewBox='0 0 371 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+          <circle cy='12' r='12' fill='#F4F6F8' />
+          <line
+            x1='22'
+            y1='11.4'
+            x2='349'
+            y2='11.4'
+            stroke='#919EAB'
+            stroke-opacity='0.2'
+            stroke-width='1.2'
+            stroke-dasharray='6 6'
+          />
+          <circle cx='371' cy='12' r='12' fill='#F4F6F8' />
+        </svg>
+      </div>
+
       {subtitle && (
         <div className={styles.subtitle}>
           <p>{subtitle}</p>
@@ -54,7 +70,6 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
         </div>
       )}
 
-      {/* Time slot info */}
       {timeSlot && (
         <div className={styles.timeSlot}>
           <div className={styles.timeSlotRow}>
@@ -67,19 +82,17 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
         </div>
       )}
 
-      {/* Info box */}
       {infoBox && (
         <div className={styles.infoBox}>
           <p>{infoBox}</p>
         </div>
       )}
 
-      {/* Action buttons */}
       <div className={styles.actions}>
-        <Button size='large' className={styles.exitButton} onClick={onExit}>
+        <Button block variant='outlined' size='large' className={styles.exitButton} onClick={onExit}>
           Thoát
         </Button>
-        <Button type='primary' size='large' className={styles.homeButton} onClick={onReturnHome}>
+        <Button block variant='outlined' size='large' className={styles.homeButton} onClick={onReturnHome}>
           Quay về trang chủ
         </Button>
       </div>

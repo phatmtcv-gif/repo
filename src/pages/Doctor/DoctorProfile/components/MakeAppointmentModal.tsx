@@ -1,134 +1,140 @@
 import dayjs, { Dayjs } from 'dayjs';
 
-import { Button, DatePicker, Modal, Radio } from 'antd';
+import { Form, Radio } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
-import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import { Button, Calendar, Modal } from '@/components/ui';
+import { ROUTES } from '@/utils';
 
 import styles from './MakeAppointmentModal.module.scss';
 
-const MakeAppointmentModal = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [appointmentType, setAppointmentType] = useState<'online' | 'in-person'>('online');
-  const [selectedDate, setSelectedDate] = useState<Dayjs | null>(dayjs().add(2, 'day'));
-  const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('');
-  const [doctorNote, setDoctorNote] = useState<string>('');
+type MakeAppointmentModalProps = {
+  open: boolean;
+  onClose: () => void;
+};
+
+type AppointmentFormValues = {
+  appointmentType: 'online' | 'in-person';
+  selectedDate: Dayjs;
+  selectedTimeSlot: string;
+  doctorNote: string;
+};
+
+const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
+  const { open, onClose } = props;
+  const navigate = useNavigate();
+  const [form] = Form.useForm<AppointmentFormValues>();
   const timeSlots = ['12:00 - 13:00', '15:00 - 16:00', '17:00 - 18:00'];
 
-  // const handleOpenModal = () => {
-  //   setIsModalOpen(true);
-  // };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
+  const initialValues = {
+    appointmentType: 'online',
+    selectedDate: dayjs().add(2, 'day'),
+    selectedTimeSlot: '',
+    doctorNote: ''
   };
 
   const handleConfirmBooking = () => {
-    console.log('[v0] Booking confirmed:', {
-      appointmentType,
-      selectedDate: selectedDate?.format('YYYY-MM-DD'),
-      selectedTimeSlot,
-      doctorNote
-    });
-    setIsModalOpen(false);
+    form
+      .validateFields()
+      .then((values) => {
+        console.log('[v0] Booking confirmed:', {
+          ...values,
+          selectedDate: values.selectedDate?.format('YYYY-MM-DD')
+        });
+        navigate(ROUTES.SUCCESS_BOOKING);
+      })
+      .catch((info) => {
+        console.log('Validate Failed:', info);
+      });
   };
+
+  // const appointmentType = Form.useWatch('appointmentType', form);
+  // const selectedDate = Form.useWatch('selectedDate', form);
+  const selectedTimeSlot = Form.useWatch('selectedTimeSlot', form);
 
   return (
     <Modal
-      open={isModalOpen}
-      onCancel={handleCloseModal}
-      footer={null}
+      open={open}
+      okText='Xác nhận đặt lịch'
+      onOk={handleConfirmBooking}
+      cancelText='Hủy'
+      onCancel={onClose}
       width={700}
       className={styles.appointmentModal}
       title='Đặt lịch khám'
     >
-      <div className={styles.modalContent}>
-        {/* Appointment Type Selection */}
-        <div className={styles.appointmentTypeSection}>
-          <Radio.Group
-            value={appointmentType}
-            onChange={(e) => setAppointmentType(e.target.value)}
-            className={styles.radioGroup}
-          >
-            <Radio.Button value='online' className={styles.radioButton}>
+      <Form form={form} className={styles.modalContent} initialValues={initialValues}>
+        <Form.Item
+          name='appointmentType'
+          className={styles.appointmentTypeSection}
+          rules={[{ required: true, message: 'Vui lòng chọn loại khám bệnh!' }]}
+        >
+          <Radio.Group className={styles.radioGroup}>
+            <Radio value='online' className={styles.radioButton}>
               <div className={styles.radioContent}>
                 <div className={styles.radioTitle}>Khám Online</div>
                 <div className={styles.radioSubtitle}>(qua điện thoại / video)</div>
               </div>
-            </Radio.Button>
-            <Radio.Button value='in-person' className={styles.radioButton}>
+            </Radio>
+            <Radio value='in-person' className={styles.radioButton}>
               <div className={styles.radioContent}>
                 <div className={styles.radioTitle}>Khám Tại Phòng Khám</div>
                 <div className={styles.radioSubtitle}>(trực tiếp)</div>
               </div>
-            </Radio.Button>
+            </Radio>
           </Radio.Group>
-        </div>
+        </Form.Item>
 
-        {/* Price Display */}
         <div className={styles.priceSection}>
           <span className={styles.priceLabel}>Giá khám</span>
           <span className={styles.priceValue}>500.000 đ/giờ</span>
         </div>
 
-        {/* Date and Time Selection */}
         <div className={styles.dateTimeSection}>
-          <div className={styles.datePickerWrapper}>
-            <DatePicker
-              value={selectedDate}
-              onChange={(date) => setSelectedDate(date)}
-              format='MMMM YYYY'
-              picker='month'
-              className={styles.monthPicker}
-              suffixIcon={null}
-              allowClear={false}
-            />
-            <DatePicker
-              value={selectedDate}
-              onChange={(date) => setSelectedDate(date)}
-              className={styles.datePicker}
-              format='DD/MM/YYYY'
-              allowClear={false}
-            />
-          </div>
+          <Form.Item
+            name='selectedDate'
+            className={styles.datePickerWrapper}
+            rules={[{ required: true, message: 'Vui lòng chọn ngày khám!' }]}
+          >
+            <Calendar />
+          </Form.Item>
 
-          <div className={styles.timeSlotsWrapper}>
-            <div className={styles.timeSlotsLabel}>Khung giờ khám bệnh</div>
-            <div className={styles.timeSlots}>
-              {timeSlots.map((slot) => (
-                <Button
-                  key={slot}
-                  className={`${styles.timeSlotButton} ${selectedTimeSlot === slot ? styles.selected : ''}`}
-                  onClick={() => setSelectedTimeSlot(slot)}
-                >
-                  {slot}
-                </Button>
-              ))}
+          <Form.Item
+            name='selectedTimeSlot'
+            className={styles.timeSlotsWrapper}
+            rules={[{ required: true, message: 'Vui lòng chọn khung giờ khám!' }]}
+          >
+            <div>
+              <div className={styles.timeSlotsLabel}>Khung giờ khám bệnh</div>
+              <div className={styles.timeSlots}>
+                {timeSlots.map((slot) => (
+                  <Button
+                    variant='outlined'
+                    block
+                    key={slot}
+                    className={`${styles.timeSlotButton} ${selectedTimeSlot === slot ? styles.selected : ''}`}
+                    onClick={() => form.setFieldValue('selectedTimeSlot', slot)}
+                  >
+                    {slot}
+                  </Button>
+                ))}
+              </div>
             </div>
+          </Form.Item>
+        </div>
+
+        <Form.Item name='doctorNote' className={styles.noteSection}>
+          <div>
+            <label className={styles.label}>Lời nhắn cho bác sĩ</label>
+            <TextArea
+              placeholder='Ví dụ: Đau từ khi nào, có dùng thuốc gì chưa, có triệu chứng phát sinh gì không ...'
+              autoSize={{ minRows: 3, maxRows: 5 }}
+              className={styles.Textarea}
+            />
           </div>
-        </div>
-
-        {/* Doctor Note */}
-        <div className={styles.noteSection}>
-          <div className={styles.noteLabel}>Lời nhắn cho bác sĩ</div>
-          <TextArea
-            value={doctorNote}
-            onChange={(e) => setDoctorNote(e.target.value)}
-            placeholder='Ví dụ: Đau tư khi nào, có dùng thuốc gì chưa, có triệu chứng phát sinh gì không ...'
-            rows={4}
-            className={styles.noteTextarea}
-          />
-        </div>
-
-        {/* Action Buttons */}
-        <div className={styles.modalActions}>
-          <Button size='large' onClick={handleCloseModal} className={styles.cancelButton}>
-            Huỷ
-          </Button>
-          <Button type='primary' size='large' onClick={handleConfirmBooking} className={styles.confirmButton}>
-            Xác nhận đặt lịch
-          </Button>
-        </div>
-      </div>
+        </Form.Item>
+      </Form>
     </Modal>
   );
 };

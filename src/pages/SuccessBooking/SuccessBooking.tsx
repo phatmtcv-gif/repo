@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
+import { ROUTES } from '@/utils';
+
+import styles from './SuccessBooking.module.scss';
 import SuccessModal from './components/SuccessModal';
 
 const modals = [
@@ -39,16 +43,18 @@ const modals = [
 
 const SuccessBooking = () => {
   const [activeModal, setActiveModal] = useState<number | null>(null);
+  const navigate = useNavigate();
 
   console.log('activeModal', activeModal);
 
   return (
-    <div>
+    <div className={styles.successBooking}>
       <SuccessModal
-        {...modals[1]}
+        {...modals[3]}
         onExit={() => setActiveModal(null)}
         onReturnHome={() => {
           setActiveModal(null);
+          navigate(ROUTES.HOME);
           console.log('Return to home');
         }}
       />
