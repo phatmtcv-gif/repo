@@ -19,3 +19,4 @@ export { default as IconEducation } from './icon_education';
 export { default as IconStar } from './icon_star';
 export { default as IconArrowLeft } from './icon_arrow_left';
 export { default as IconArrowRight } from './icon_arrow_right';
+export { default as IconSuccessBooking } from './icon_success_booking';

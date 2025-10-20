@@ -2,8 +2,10 @@ import dayjs, { Dayjs } from 'dayjs';
 
 import { Form, Radio } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
+import { useNavigate } from 'react-router-dom';
 
 import { Button, Calendar, Modal } from '@/components/ui';
+import { ROUTES } from '@/utils';
 
 import styles from './MakeAppointmentModal.module.scss';
 
@@ -21,6 +23,7 @@ type AppointmentFormValues = {
 
 const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
   const { open, onClose } = props;
+  const navigate = useNavigate();
   const [form] = Form.useForm<AppointmentFormValues>();
   const timeSlots = ['12:00 - 13:00', '15:00 - 16:00', '17:00 - 18:00'];
 
@@ -39,6 +42,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
           ...values,
           selectedDate: values.selectedDate?.format('YYYY-MM-DD')
         });
+        navigate(ROUTES.SUCCESS_BOOKING);
       })
       .catch((info) => {
         console.log('Validate Failed:', info);
