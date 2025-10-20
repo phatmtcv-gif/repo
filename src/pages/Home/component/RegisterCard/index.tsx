@@ -2,7 +2,8 @@ import { Form } from 'antd';
 import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 
-import { useRegisterSuccessModalAtom } from '@/atoms/registerSuccessModalAtom';
+import { useGetModalAtom } from '@/atoms/ModalAtom';
+import { MODAL_TYPES } from '@/utils/constants';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import { Button } from '@/components/ui';
 import FormName from '@/pages/Home/component/FormName/index';
@@ -30,7 +31,7 @@ export function RegisterCard({ initialRole = 'patient', onSuccess }: RegisterCar
   const [loading, setLoading] = useState(false);
   const [role, setRole] = useState<RegisterRole>(initialRole ?? 'patient');
   const { formatMessage } = useIntl();
-  const { openRegisterSuccessModal } = useRegisterSuccessModalAtom();
+  const { openModal } = useGetModalAtom();
 
   const onFinish = async (values: RegisterPayload) => {
     setLoading(true);
@@ -43,7 +44,7 @@ export function RegisterCard({ initialRole = 'patient', onSuccess }: RegisterCar
       onSuccess?.({ ...values, role });
 
       // Then show the success modal
-      openRegisterSuccessModal();
+      openModal(MODAL_TYPES.REGISTER_SUCCESS_MODAL);
     } else {
       // For doctor and pharmacy, call onSuccess directly without showing modal
       onSuccess?.({ ...values, role });

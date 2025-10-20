@@ -1,4 +1,5 @@
 export * from './HeroBanner';
+export { default as LoginModal } from './LoginModal';
 export * from './RegisterModal';
 export * from './RegisterSuccessModal';
 export * from './DoctorOnboardingModal';

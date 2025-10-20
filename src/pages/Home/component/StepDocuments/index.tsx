@@ -1,5 +1,6 @@
 import { Checkbox, UploadFile } from 'antd';
 import React from 'react';
+import { useIntl } from 'react-intl';
 
 import { UploadGroup } from '@/components/ui';
 
@@ -10,14 +11,15 @@ export interface StepDocumentsProps {
 }
 
 export function StepDocuments({ onCanSubmitChange }: StepDocumentsProps): React.ReactElement {
+  const { formatMessage } = useIntl();
   const [license, setLicense] = React.useState<UploadFile[]>([]);
   const [others, setOthers] = React.useState<UploadFile[]>([]);
   const [agree, setAgree] = React.useState(false);
 
   React.useEffect(() => {
-    const can = license.length > 0 && agree;
+    const can = license.length > 0 && others.length > 0 && agree;
     onCanSubmitChange?.(can);
-  }, [license, agree, onCanSubmitChange]);
+  }, [license, others, agree, onCanSubmitChange]);
 
   return (
     <div>
@@ -27,8 +29,8 @@ export function StepDocuments({ onCanSubmitChange }: StepDocumentsProps): React.
             fileList={license}
             onChange={setLicense}
             multiple
-            label='Chứng chỉ hành nghề'
-            hint='Upload file'
+            label={formatMessage({ id: 'professional_license_label' })}
+            hint={formatMessage({ id: 'upload_file_hint' })}
             required
           />
         </div>
@@ -38,8 +40,8 @@ export function StepDocuments({ onCanSubmitChange }: StepDocumentsProps): React.
             fileList={others}
             multiple
             onChange={setOthers}
-            label='Hồ sơ chuyên môn khác'
-            hint='Upload file'
+            label={formatMessage({ id: 'other_documents_label' })}
+            hint={formatMessage({ id: 'upload_file_hint' })}
             required
           />
         </div>
@@ -47,7 +49,7 @@ export function StepDocuments({ onCanSubmitChange }: StepDocumentsProps): React.
 
       <div className={styles.footer}>
         <Checkbox checked={agree} onChange={(e) => setAgree(e.target.checked)}>
-          Tôi cam kết mọi giấy tờ và thông tin đã tải lên là chính xác, hợp pháp và tôi chịu trách nhiệm trước pháp luật
+          {formatMessage({ id: 'legal_commitment_text' })}
         </Checkbox>
       </div>
     </div>

@@ -9,6 +9,7 @@ import useWindowResize from '@/hooks/utils/useWindowResize';
 import { ROUTES } from '@/utils';
 
 import styles from './Home.module.scss';
+import LoginModal from './component/LoginModal';
 import RegisterModal from './component/RegisterModal';
 import RegisterSuccessModal from './component/RegisterSuccessModal';
 
@@ -100,6 +101,7 @@ export default function Home() {
         </div>
         <RegisterModal />
         <RegisterSuccessModal />
+        <LoginModal />
       </div>
     </section>
   );

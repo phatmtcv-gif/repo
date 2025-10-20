@@ -28,6 +28,21 @@ export interface UploadProps {
   className?: string;
   /** Custom style */
   style?: React.CSSProperties;
+  /** Custom styles for different parts of the component */
+  customStyles?: {
+    /** Custom styles for the dragger area */
+    dragger?: React.CSSProperties;
+    /** Custom styles for the label */
+    label?: React.CSSProperties;
+    /** Custom styles for the file list */
+    fileList?: React.CSSProperties;
+    /** Custom styles for individual file items */
+    fileItem?: React.CSSProperties;
+    /** Custom styles for the upload icon */
+    icon?: React.CSSProperties;
+    /** Custom styles for the hint text */
+    hint?: React.CSSProperties;
+  };
   /** File validation function */
   beforeUpload?: (file: File) => boolean | typeof Upload.LIST_IGNORE;
   /** Maximum file size in bytes */
@@ -59,8 +74,9 @@ export function UploadComponent({
   hint = 'Upload file',
   required = false,
   icon = <CloudUploadOutlined style={{ fontSize: '24px', color: '#212B36' }} />,
-  className = '',
+  className,
   style,
+  customStyles,
   beforeUpload,
   maxSize = DEFAULT_MAX_SIZE,
   acceptedTypes = DEFAULT_ACCEPTED_TYPES,
@@ -92,45 +108,54 @@ export function UploadComponent({
 
   const getFileIcon = (file: UploadFile) => {
     if (file.type?.includes('pdf')) {
-      return <FileTextOutlined style={{ color: '#ef4444' }} />;
+      return <FileTextOutlined style={{ color: '#ef4444', fontSize: '16px' }} />;
     }
     if (file.type?.includes('image')) {
-      return <FileTextOutlined style={{ color: '#10b981' }} />;
+      return <FileTextOutlined style={{ color: '#10b981', fontSize: '16px' }} />;
     }
-    return <FileTextOutlined style={{ color: '#6b7280' }} />;
+    return <FileTextOutlined style={{ color: '#10b981', fontSize: '16px' }} />;
   };
 
   return (
-    <>
+    <div className={className} style={style}>
       {label && (
-        <div className={styles.label}>
+        <div className={styles.label} style={customStyles?.label}>
           {label}
           {required && <span className={styles.required}> *</span>}
         </div>
       )}
-      <Upload.Dragger
-        multiple={multiple}
-        beforeUpload={handleBeforeUpload}
-        fileList={fileList}
-        onChange={({ fileList: newFileList }) => onChange(newFileList)}
-        accept={accept}
-        className={styles.uploadDragger}
-        listType='text'
-        showUploadList={false}
-      >
-        <p className='ant-upload-drag-icon'>{icon}</p>
-        <p className='ant-upload-hint'>{hint}</p>
-      </Upload.Dragger>
+      {fileList.length === 0 ? (
+        <Upload.Dragger
+          multiple={multiple}
+          beforeUpload={handleBeforeUpload}
+          fileList={fileList}
+          onChange={({ fileList: newFileList }) => onChange(newFileList)}
+          accept={accept}
+          className={styles.uploadDragger}
+          style={customStyles?.dragger}
+          listType='text'
+          showUploadList={false}
+        >
+          <p className='ant-upload-drag-icon' style={customStyles?.icon}>
+            {icon}
+          </p>
+          <p className='ant-upload-hint' style={customStyles?.hint}>
+            {hint}
+          </p>
+        </Upload.Dragger>
+      ) : null}
 
       {fileList.length > 0 && (
-        <div className={styles.list}>
+        <div className={styles.list} style={customStyles?.fileList}>
           {fileList.map((file) => (
-            <div key={file.uid} className={styles.item}>
-              {/* <span className={styles.icon}>{getFileIcon(file)}</span> */}
+            <div key={file.uid} className={styles.item} style={customStyles?.fileItem}>
+              <span className={styles.icon}>{getFileIcon(file)}</span>
               <span className={styles.name} title={file.name}>
                 {file.name.split('.')[0]}
               </span>
-              <span title={file?.type}>{file.type?.split('/')[1]}</span>
+              <span className={styles.extension} title={file?.type}>
+                {file.type?.split('/')[1]?.toLowerCase() || 'file'}
+              </span>
               <span className={styles.delete} onClick={() => handleRemove(file)} title='Delete file'>
                 <DeleteOutlined />
               </span>
@@ -138,7 +163,7 @@ export function UploadComponent({
           ))}
         </div>
       )}
-    </>
+    </div>
   );
 }
 

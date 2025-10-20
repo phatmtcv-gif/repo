@@ -1,3 +1,5 @@
+import { MODAL_TYPES } from '@/utils/constants';
+
 export interface ResponseVie<T> {
   code: string;
   data: T;
@@ -11,3 +13,5 @@ export interface Pagination {
   total_pages: number;
   total_items: number;
 }
+
+export type ModalType = keyof typeof MODAL_TYPES | null;
