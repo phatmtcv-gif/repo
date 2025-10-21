@@ -87,11 +87,82 @@
 }
 
 @media (max-width: $screen-lg) {
+  .hero {
+    max-width: 100%;
+    height: 380px;
+    padding: 0 24px;
+  }
+
+  .heroText {
+    margin-left: 40px;
+
+    h2 {
+      font-size: 42px;
+    }
+  }
+
+  .searchCard {
+    max-width: 720px;
+    padding: 20px;
+  }
+
+  .searchForm {
+    gap: 12px;
+
+    .select {
+      width: 240px;
+      height: 50px;
+    }
+
+    .searchButton {
+      width: 150px;
+      height: 50px;
+      font-size: 15px;
+    }
+  }
 }
 
 @media (max-width: $screen-md) {
+  .hero {
+    height: 340px;
+    padding: 0 16px;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+  }
+
+  .heroText {
+    margin-left: 30px;
+
+    h2 {
+      font-size: 36px;
+    }
+  }
+
+  .searchHeader {
+    .searchText {
+      font-size: 13px;
+    }
+  }
+  .searchCard {
+    width: 340px;
+    height: auto;
+    padding: 18px;
+    bottom: -50%;
+  }
+
   .searchForm {
     flex-direction: column;
+    width: 100%;
+
+    .select {
+      width: 100%;
+      height: 48px;
+    }
+
+    .searchButton {
+      width: 100%;
+      height: 48px;
+    }
   }
 
   .Ellipse {
@@ -100,19 +171,58 @@
     }
   }
 
-  .searchCard {
-    height: 277px;
-    bottom: -50%;
-  }
-
   :global(.ant-form-item) {
     margin-bottom: 0px;
     width: 100%;
   }
+}
+
+@media (max-width: $screen-sm) {
+  .hero {
+    height: 300px;
+    padding: 0 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+
+  .heroText {
+    margin-left: 20px;
+
+    h2 {
+      font-size: 28px;
+      letter-spacing: 0.2px;
+      margin-top: 6px;
+    }
+  }
+
+  .searchHeader {
+    .searchText {
+      font-size: 12px;
+      line-height: 16px;
+    }
+  }
+
+  .searchCard {
+    max-width: 95%;
+    padding: 16px;
+    gap: 12px;
+    bottom: -55%;
+    border-radius: 12px;
+  }
 
   .searchForm {
-    .searchButton {
-      width: 100%;
+    gap: 10px;
+    .select {
+      height: 44px;
     }
+
+    .searchButton {
+      height: 44px;
+      font-size: 14px;
+    }
+  }
+
+  .Ellipse {
+    border-bottom-left-radius: 12px;
   }
 }

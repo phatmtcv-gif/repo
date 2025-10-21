@@ -163,3 +163,256 @@
     }
   }
 }
+
+@media (max-width: $screen-lg) {
+  .appointmentModal {
+    max-width: 520px;
+  }
+
+  .appointmentTypeSection {
+    padding-bottom: 20px;
+
+    .radioGroup {
+      gap: 14px;
+    }
+
+    .radioButton {
+      padding: 14px 0;
+      border-radius: 14px;
+    }
+
+    .radioContent {
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    .radioSubtitle {
+      font-size: 11px;
+      line-height: 18px;
+    }
+
+    :global {
+      .ant-radio-wrapper .ant-radio-inner {
+        width: 18px;
+        height: 18px;
+      }
+
+      .ant-radio-wrapper .ant-radio-checked .ant-radio-inner {
+        width: 18px;
+        height: 18px;
+      }
+
+      .ant-radio-wrapper .ant-radio-inner::after {
+        width: 18px;
+        height: 18px;
+        margin-block-start: -9px;
+        margin-inline-start: -9px;
+      }
+    }
+  }
+
+  .priceSection {
+    margin: 20px 0;
+
+    .priceLabel {
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .priceValue {
+      font-size: 16px;
+      line-height: 20px;
+    }
+  }
+
+  .dateTimeSection {
+    gap: 20px;
+
+    .datePickerWrapper {
+      max-width: 250px;
+    }
+
+    .timeSlotsWrapper {
+      .timeSlotsLabel {
+        font-size: 13px;
+        line-height: 18px;
+      }
+
+      .timeSlots {
+        margin-top: 20px;
+        gap: 6px;
+      }
+
+      .timeSlotButton {
+        font-size: 14px;
+        line-height: 24px;
+      }
+    }
+  }
+
+  .noteSection {
+    .noteTextarea,
+    .label {
+      font-size: 11px;
+      line-height: 11px;
+    }
+
+    .textarea {
+      font-size: 14px;
+
+      ::placeholder {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .appointmentModal {
+    max-width: 450px;
+  }
+
+  .appointmentTypeSection {
+    padding-bottom: 18px;
+
+    .radioGroup {
+      gap: 10px;
+    }
+
+    .radioButton {
+      padding: 12px 0;
+      border-radius: 12px;
+    }
+
+    .radioContent {
+      font-size: 12px;
+      line-height: 18px;
+    }
+
+    .radioSubtitle {
+      font-size: 10px;
+      line-height: 16px;
+    }
+  }
+
+  .priceSection {
+    margin: 18px 0;
+
+    .priceLabel {
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .priceValue {
+      font-size: 15px;
+      line-height: 18px;
+    }
+  }
+
+  .dateTimeSection {
+    flex-direction: column;
+    gap: 16px;
+
+    .datePickerWrapper {
+      max-width: 100%;
+    }
+
+    .timeSlotsWrapper {
+      .timeSlotsLabel {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .timeSlots {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .timeSlotButton {
+        font-size: 13px;
+        line-height: 22px;
+        padding: 6px 8px;
+      }
+    }
+  }
+
+  .noteSection {
+    .noteTextarea,
+    .label {
+      font-size: 10px;
+      line-height: 10px;
+    }
+
+    .textarea {
+      font-size: 13px;
+
+      ::placeholder {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .appointmentModal {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .appointmentTypeSection {
+    padding-bottom: 16px;
+
+    .radioGroup {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .radioButton {
+      padding: 10px 0;
+      border-radius: 10px;
+    }
+  }
+
+  .priceSection {
+    margin: 16px 0;
+
+    .priceLabel {
+      font-size: 11px;
+      line-height: 14px;
+    }
+
+    .priceValue {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  .dateTimeSection {
+    gap: 14px;
+
+    .timeSlotsWrapper {
+      .timeSlots {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+
+      .timeSlotButton {
+        font-size: 12px;
+        line-height: 20px;
+        padding: 4px 6px;
+      }
+    }
+  }
+
+  .noteSection {
+    .textarea {
+      font-size: 12px;
+
+      ::placeholder {
+        font-size: 12px;
+      }
+    }
+  }
+}

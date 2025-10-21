@@ -140,3 +140,237 @@
 .homeButton {
   color: $primary-main;
 }
+
+@media (max-width: $screen-lg) {
+  .successModal {
+    max-width: 350px;
+    padding: 20px 14px;
+  }
+
+  .confetti {
+    height: 210px;
+  }
+
+  .iconWrapper {
+    margin-bottom: 14px;
+
+    svg {
+      width: 56px;
+      height: 56px;
+    }
+  }
+
+  .title {
+    font-size: 22px;
+    line-height: 30px;
+    margin-bottom: 42px;
+  }
+
+  .line {
+    top: 156px;
+  }
+
+  .subtitle {
+    margin-bottom: 18px;
+
+    p {
+      font-size: 13px;
+      line-height: 24px;
+
+      &.bold {
+        font-size: 13px;
+        line-height: 24px;
+      }
+    }
+  }
+
+  .timeSlot {
+    margin-bottom: 18px;
+  }
+
+  .label {
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .timeInfo {
+    font-size: 13px;
+    line-height: 22px;
+  }
+
+  .infoBox {
+    padding: 10px;
+    margin-bottom: 28px;
+
+    p {
+      font-size: 13px;
+      line-height: 20px;
+    }
+  }
+
+  .actions {
+    gap: 14px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .successModal {
+    max-width: 320px;
+    padding: 18px 12px;
+    border-radius: 14px;
+  }
+
+  .confetti {
+    height: 190px;
+  }
+
+  .iconWrapper {
+    margin-bottom: 12px;
+
+    svg {
+      width: 50px;
+      height: 50px;
+    }
+  }
+
+  .title {
+    font-size: 20px;
+    line-height: 28px;
+    margin-bottom: 36px;
+  }
+
+  .line {
+    top: 146px;
+
+    svg {
+      width: 100%;
+    }
+  }
+
+  .subtitle {
+    margin-bottom: 16px;
+
+    p {
+      font-size: 12px;
+      line-height: 22px;
+
+      &.bold {
+        font-size: 12px;
+        line-height: 22px;
+      }
+    }
+  }
+
+  .timeSlot {
+    margin-bottom: 16px;
+  }
+
+  .label {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .timeInfo {
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .infoBox {
+    padding: 10px;
+    margin-bottom: 24px;
+
+    p {
+      font-size: 12px;
+      line-height: 18px;
+    }
+  }
+
+  .actions {
+    gap: 12px;
+
+    button {
+      height: 38px;
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .successModal {
+    max-width: 290px;
+    padding: 16px 10px;
+    border-radius: 12px;
+  }
+
+  .confetti {
+    height: 170px;
+  }
+
+  .iconWrapper {
+    margin-bottom: 10px;
+
+    svg {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  .title {
+    font-size: 18px;
+    line-height: 26px;
+    margin-bottom: 30px;
+  }
+
+  .line {
+    top: 136px;
+  }
+
+  .subtitle {
+    margin-bottom: 14px;
+
+    p {
+      font-size: 11px;
+      line-height: 20px;
+
+      &.bold {
+        font-size: 11px;
+        line-height: 20px;
+      }
+    }
+  }
+
+  .timeSlot {
+    margin-bottom: 14px;
+  }
+
+  .label {
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .timeInfo {
+    font-size: 11px;
+    line-height: 18px;
+  }
+
+  .infoBox {
+    padding: 8px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+
+    p {
+      font-size: 11px;
+      line-height: 16px;
+    }
+  }
+
+  .actions {
+    gap: 10px;
+
+    button {
+      height: 36px;
+      font-size: 12px;
+      padding: 4px 10px;
+    }
+  }
+}

@@ -135,3 +135,174 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: $screen-lg) {
+  .container {
+    max-width: 520px;
+    padding: 0 16px;
+  }
+
+  .title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .cardTitle {
+    font-size: 22px;
+    line-height: 28px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    :global(.ant-card-body) {
+      padding: 20px;
+    }
+  }
+
+  .symptomRow {
+    gap: 16px;
+  }
+
+  .symptomLabel {
+    min-width: 180px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .SearchResults {
+    margin-top: 24px;
+    margin-bottom: 320px;
+  }
+
+  .container {
+    max-width: 480px;
+    padding: 0 20px;
+  }
+
+  .title {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .cardTitle {
+    font-size: 20px;
+    line-height: 26px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    margin-top: 20px;
+
+    :global(.ant-card-body) {
+      padding: 16px;
+    }
+  }
+
+  .symptomRow {
+    gap: 12px;
+    padding: 10px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .symptomLabel {
+    min-width: unset;
+    font-size: 13px;
+  }
+
+  .symptomValue {
+    font-size: 13px;
+    text-align: right;
+  }
+
+  .disclaimer {
+    font-size: 13px;
+    margin: 24px 0;
+  }
+
+  .divider {
+    margin: 14px auto;
+    font-size: 13px;
+  }
+
+  .actionBtn {
+    height: 44px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .SearchResults {
+    margin-top: 16px;
+    margin-bottom: 250px;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+
+  .title {
+    font-size: 18px;
+    line-height: 24px;
+    margin-bottom: 6px;
+  }
+
+  .cardTitle {
+    font-size: 18px;
+    line-height: 24px;
+    margin-bottom: 16px;
+  }
+
+  .card {
+    margin-top: 16px;
+
+    :global(.ant-card-body) {
+      padding: 12px;
+    }
+  }
+
+  .symptomRow {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  .symptomLabel {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .symptomValue {
+    font-size: 12px;
+    line-height: 18px;
+    text-align: left;
+  }
+
+  .disclaimer {
+    font-size: 12px;
+    line-height: 18px;
+    margin: 20px 0;
+  }
+
+  .primaryBtn {
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .divider {
+    font-size: 12px;
+    margin: 12px auto;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .actionBtn {
+    height: 40px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+}

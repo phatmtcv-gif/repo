@@ -117,3 +117,112 @@
     color: $text-primary;
   }
 }
+
+@media (max-width: $screen-lg) {
+  .userMenu {
+    width: 260px;
+  }
+
+  .notification {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .profileContainer {
+    gap: 8px;
+  }
+
+  .notification {
+    width: 28px;
+    height: 28px;
+
+    .badge {
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+      line-height: 18px;
+      top: -8px;
+      right: -6px;
+    }
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .userMenu {
+    width: 240px;
+    margin-top: 8px;
+
+    .header {
+      padding: 10px 14px;
+      gap: 12px;
+
+      .name {
+        font-size: 13px;
+        line-height: 18px;
+      }
+    }
+
+    .menuItem {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 18px;
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .notification {
+    width: 24px;
+    height: 24px;
+
+    .badge {
+      width: 16px;
+      height: 16px;
+      font-size: 10px;
+      line-height: 16px;
+      top: -6px;
+      right: -5px;
+    }
+  }
+
+  .avatar {
+    width: 24px;
+    height: 24px;
+  }
+
+  .userMenu {
+    width: 220px;
+
+    .header {
+      padding: 8px 12px;
+      gap: 10px;
+
+      .name {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .role {
+        font-size: 9px;
+        line-height: 14px;
+      }
+    }
+
+    .menuTile {
+      padding: 6px 0 3px 12px;
+      font-size: 10px;
+    }
+
+    .menuItem {
+      padding: 8px 12px;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+  }
+}

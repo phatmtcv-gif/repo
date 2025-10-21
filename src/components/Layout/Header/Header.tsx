@@ -14,13 +14,13 @@ import { Profile } from './Profile/Profile';
 const { Header: AntHeader } = Layout;
 
 const Header: React.FC = () => {
-  const [isLogin, setIsLogin] = useState(true);
+  const [isLogin, setIsLogin] = useState(false);
   const { openModal } = useGetModalAtom();
   const { formatMessage } = useIntl();
 
   useEffect(() => {
     const checkLoginStatus = () => {
-      setIsLogin(true);
+      setIsLogin(false);
     };
 
     checkLoginStatus();

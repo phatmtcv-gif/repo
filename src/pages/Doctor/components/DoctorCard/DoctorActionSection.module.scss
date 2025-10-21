@@ -35,3 +35,85 @@
   border: 1px solid $primary-main;
   margin-top: 10px;
 }
+
+@media (max-width: $screen-lg) {
+  .actionSection {
+    gap: 5px;
+    margin-bottom: 30px;
+  }
+
+  .distance {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .selectButton {
+    width: 136px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .findAddressButton {
+    font-size: 13px;
+    line-height: 18px;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .actionSection {
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .distance {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .selectButton {
+    width: 120px;
+    font-size: 12px;
+    line-height: 16px;
+    height: 36px;
+  }
+
+  .findAddressButton {
+    font-size: 12px;
+    line-height: 16px;
+    margin-top: 6px;
+    height: 36px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .actionSection {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .distance {
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  .selectButton {
+    width: 110px;
+    font-size: 11px;
+    line-height: 14px;
+    height: 32px;
+  }
+
+  .findAddressButton {
+    font-size: 11px;
+    line-height: 14px;
+    height: 32px;
+    margin-top: 0;
+    width: 110px;
+  }
+}
