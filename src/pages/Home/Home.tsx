@@ -9,6 +9,9 @@ import useWindowResize from '@/hooks/utils/useWindowResize';
 import { ROUTES } from '@/utils';
 
 import styles from './Home.module.scss';
+import LoginModal from './component/LoginModal';
+import RegisterModal from './component/RegisterModal';
+import RegisterSuccessModal from './component/RegisterSuccessModal';
 
 interface FindDoctorValuesForm {
   painLocation: string;
@@ -96,6 +99,9 @@ export default function Home() {
             </Form.Item>
           </Form>
         </div>
+        <RegisterModal />
+        <RegisterSuccessModal />
+        <LoginModal />
       </div>
     </section>
   );

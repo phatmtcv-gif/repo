@@ -5,7 +5,7 @@
   gap: 32px;
 }
 .content {
-  margin-top: $space-md;
+  margin-top: 24px; // Title to content spacing
 }
 
 .header {
@@ -15,6 +15,12 @@
   align-items: center;
   margin-bottom: 16px;
 }
+
+.bgUploadFile {
+    width: 181px;
+    height: 176px;
+}
+  
 
 .title { 
   font-family: 'Inter', sans-serif;
@@ -34,10 +40,6 @@
 
 .desc { color: #6b7280; font-size: 12px; }
 
-.bgUploadFile {
-  width: 181px;
-  height: 176px;
-}
 
 .progress {
   width: 106px;

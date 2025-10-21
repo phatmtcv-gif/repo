@@ -1,7 +1,7 @@
 .uploadContainer {
   display: flex;
-  // gap: 16px;
-  // margin-bottom: 16px;
+  gap: 16px; // Horizontal spacing between upload sections
+  margin-bottom: 24px; // Vertical space to checkbox
 }
 
 .tile {
@@ -18,5 +18,5 @@
 }
 
 .footer {
-  margin-top: 12px;
+  margin-top: 24px; // Vertical space from upload sections to checkbox
 }

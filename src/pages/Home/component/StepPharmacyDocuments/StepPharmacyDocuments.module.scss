@@ -1,0 +1,26 @@
+.uploadContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  
+  // Ensure all labels have the same height for proper alignment
+  :global(.label) {
+    min-height: 56px; // Custom height to accommodate 2-line labels
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.4;
+    padding-top: 4px; // Small padding for better visual alignment
+  }
+}
+
+.footer {
+  margin-top: 16px;
+}
