@@ -28,7 +28,6 @@ export function RegisterModal({ initialRole = 'patient' }: RegisterModalProps): 
         onCancel={closeModal}
         footer={null}
         centered
-        destroyOnHidden
         closable={true}
       >
         <RegisterCard

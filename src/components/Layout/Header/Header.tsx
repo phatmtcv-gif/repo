@@ -1,36 +1,35 @@
 import { Layout } from 'antd';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
-import { useNavigate } from 'react-router-dom';
 
-import { IconLogoText, IconMarkerPin01 } from '@/assets/Icons';
-import { BacSiOiLogoImg } from '@/assets/images';
+import { IconMarkerPin01 } from '@/assets/Icons';
 import { useGetModalAtom } from '@/atoms';
 import { Badge, Button } from '@/components/ui';
-import { MODAL_TYPES, ROUTES } from '@/utils';
+import { MODAL_TYPES } from '@/utils';
 
 import styles from './Header.module.scss';
-
-// import LanguageSwitcher from './LanguageSwitcher';
+import Logo from './Logo/Logo';
+import { Profile } from './Profile/Profile';
 
 const { Header: AntHeader } = Layout;
 
 const Header: React.FC = () => {
+  const [isLogin, setIsLogin] = useState(false);
   const { openModal } = useGetModalAtom();
-  const navigate = useNavigate();
   const { formatMessage } = useIntl();
+
+  useEffect(() => {
+    const checkLoginStatus = () => {
+      setIsLogin(false);
+    };
+
+    checkLoginStatus();
+  }, []);
 
   return (
     <AntHeader className={styles.header}>
       <div className={styles.container}>
-        <div className={styles.logo} onClick={() => navigate(ROUTES.HOME)}>
-          <div className={styles.logoImage}>
-            <img src={BacSiOiLogoImg} alt='BacsiOi Logo' />
-          </div>
-          <span className={styles.logoText}>
-            <IconLogoText />
-          </span>
-        </div>
+        <Logo />
 
         <nav className={styles.nav}>
           <a href='#' className={styles.navLink}>
@@ -45,15 +44,20 @@ const Header: React.FC = () => {
           </Button>
         </nav>
 
-        <div className={styles.auth}>
-          <Button variant='outlined' onClick={() => openModal(MODAL_TYPES.REGISTER_MODAL)}>
-            {formatMessage({ id: 'auth_register' })}
-          </Button>
-          <Button onClick={() => openModal(MODAL_TYPES.LOGIN_MODAL)} variant='filled'>
-            {formatMessage({ id: 'auth_login' })}
-          </Button>
-          {/* <LanguageSwitcher /> */}
-        </div>
+        {isLogin ? (
+          <div className={styles.profile}>
+            <Profile name='John Doe' role='nhathuoc' />
+          </div>
+        ) : (
+          <div className={styles.auth}>
+            <Button variant='outlined' onClick={() => openModal(MODAL_TYPES.REGISTER_MODAL)}>
+              {formatMessage({ id: 'auth_register' })}
+            </Button>
+            <Button onClick={() => openModal(MODAL_TYPES.LOGIN_MODAL)} variant='filled'>
+              {formatMessage({ id: 'auth_login' })}
+            </Button>
+          </div>
+        )}
       </div>
     </AntHeader>
   );
