@@ -1,4 +1,4 @@
-import { Checkbox, Modal, Typography } from 'antd';
+import { Checkbox, Form, Modal, Typography, message } from 'antd';
 import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 
@@ -16,24 +16,29 @@ export default function LoginModal(): React.ReactElement {
   const { formatMessage } = useIntl();
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisible = isVisibleModal === MODAL_TYPES.LOGIN_MODAL;
+  const [form] = Form.useForm();
+  const [loading, setLoading] = useState(false);
 
-  const [formData, setFormData] = useState({
-    phone: '',
-    password: '',
-    rememberMe: false
-  });
+  const handleLogin = async (values: { phone: string; password: string; rememberMe: boolean }) => {
+    setLoading(true);
 
-  const handleInputChange = (field: string, value: string | boolean) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: value
-    }));
-  };
+    try {
+      // Fake API call - simulate network delay
+      await new Promise((resolve) => setTimeout(resolve, 1500));
 
-  const handleLogin = () => {
-    // TODO: Implement login logic
-    console.log('Login data:', formData);
-    closeModal();
+      // Simulate successful login
+      console.log('Login data:', values);
+
+      // Show success message
+      message.success('Đăng nhập thành công');
+
+      // Close modal after success
+      closeModal();
+    } catch {
+      message.error('Đăng nhập thất bại. Vui lòng thử lại.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleRegister = () => {
@@ -72,59 +77,77 @@ export default function LoginModal(): React.ReactElement {
         <Text className={styles.subtitle}>{formatMessage({ id: 'login_subtitle' })}</Text>
 
         {/* Form */}
-        <div className={styles.form}>
+        <Form
+          form={form}
+          onFinish={handleLogin}
+          layout='vertical'
+          className={styles.form}
+          initialValues={{ rememberMe: false }}
+        >
           {/* Phone Number Input */}
-          <div className={styles.inputGroup}>
-            <Text className={styles.label}>{formatMessage({ id: 'phone_number_label' })}</Text>
-            <Input
-              placeholder={formatMessage({ id: 'phone_number_placeholder' })}
-              value={formData.phone}
-              onChange={(e) => handleInputChange('phone', e.target.value)}
-              inputSize='large'
-            />
-          </div>
+          <Form.Item
+            name='phone'
+            label={<Text className={styles.label}>{formatMessage({ id: 'phone_number_label' })}</Text>}
+            rules={[
+              { required: true, message: 'Vui lòng nhập số điện thoại' },
+              { min: 10, message: 'Số điện thoại phải có ít nhất 10 ký tự' },
+              { pattern: /^[0-9]+$/, message: 'Số điện thoại chỉ được chứa số' }
+            ]}
+            className={styles.formItem}
+          >
+            <Input placeholder={formatMessage({ id: 'phone_number_placeholder' })} inputSize='large' />
+          </Form.Item>
 
           {/* Password Input */}
-          <div className={styles.inputGroup}>
-            <Text className={styles.label}>{formatMessage({ id: 'password_label' })}</Text>
-            <Input.Password
-              placeholder={formatMessage({ id: 'password_placeholder' })}
-              value={formData.password}
-              onChange={(e) => handleInputChange('password', e.target.value)}
-              inputSize='large'
-            />
-          </div>
+          <Form.Item
+            name='password'
+            label={<Text className={styles.label}>{formatMessage({ id: 'password_label' })}</Text>}
+            rules={[
+              { required: true, message: 'Vui lòng nhập mật khẩu' },
+              { min: 6, message: 'Mật khẩu phải có ít nhất 6 ký tự' }
+            ]}
+            className={styles.formItem}
+          >
+            <Input.Password placeholder={formatMessage({ id: 'password_placeholder' })} inputSize='large' />
+          </Form.Item>
 
           {/* Remember Me and Forgot Password */}
           <div className={styles.optionsRow}>
-            <Checkbox
-              checked={formData.rememberMe}
-              onChange={(e) => handleInputChange('rememberMe', e.target.checked)}
-              className={styles.rememberMe}
-            >
-              {formatMessage({ id: 'remember_me' })}
-            </Checkbox>
+            <Form.Item name='rememberMe' valuePropName='checked' className={styles.formItem}>
+              <Checkbox className={styles.rememberMe}>{formatMessage({ id: 'remember_me' })}</Checkbox>
+            </Form.Item>
             <Text className={styles.forgotPassword} onClick={handleForgotPassword}>
               {formatMessage({ id: 'forgot_password' })}
             </Text>
           </div>
 
           {/* Login Button */}
-          <Button variant='filled' buttonSize='large' block onClick={handleLogin} className={styles.loginButton}>
-            {formatMessage({ id: 'login_button' })}
-          </Button>
+          <Form.Item className={styles.formItem}>
+            <Button
+              variant='filled'
+              buttonSize='large'
+              block
+              htmlType='submit'
+              loading={loading}
+              className={styles.loginButton}
+            >
+              {formatMessage({ id: 'login_button' })}
+            </Button>
+          </Form.Item>
 
           {/* Register Button */}
-          <Button
-            variant='outlined'
-            buttonSize='large'
-            block
-            onClick={handleRegister}
-            className={styles.registerButton}
-          >
-            {formatMessage({ id: 'register_button' })}
-          </Button>
-        </div>
+          <Form.Item className={styles.formItem}>
+            <Button
+              variant='outlined'
+              buttonSize='large'
+              block
+              onClick={handleRegister}
+              className={styles.registerButton}
+            >
+              {formatMessage({ id: 'register_button' })}
+            </Button>
+          </Form.Item>
+        </Form>
       </div>
     </Modal>
   );

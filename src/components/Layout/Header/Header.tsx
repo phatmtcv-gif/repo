@@ -7,7 +7,6 @@ import { IconLogoText, IconMarkerPin01 } from '@/assets/Icons';
 import { BacSiOiLogoImg } from '@/assets/images';
 import { useGetModalAtom } from '@/atoms';
 import { Badge, Button } from '@/components/ui';
-import { LoginModal, RegisterModal } from '@/pages/Home/component';
 import { MODAL_TYPES, ROUTES } from '@/utils';
 
 import styles from './Header.module.scss';
@@ -55,8 +54,6 @@ const Header: React.FC = () => {
           </Button>
           {/* <LanguageSwitcher /> */}
         </div>
-        <RegisterModal />
-        <LoginModal />
       </div>
     </AntHeader>
   );
