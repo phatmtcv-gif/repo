@@ -1,0 +1,119 @@
+.profileContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notification {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: $grey-200;
+  border-radius: 25px;
+  cursor: pointer;
+
+  .badge {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: -10px;
+    right: -7px;
+    color: $error-main;
+
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    text-align: center;
+  }
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.dropdown {
+  cursor: pointer;
+  position: relative;
+}
+
+.userMenu {
+  width: 280px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 6px -2px #10182808;
+
+  box-shadow: 0px 12px 16px -4px #10182814;
+
+  background-color: $primary-contrast-text;
+  overflow: hidden;
+  margin-top: 12px;
+
+  .header {
+    display: flex;
+    align-items: center;
+    background-color: $grey-50;
+    padding: 12px 16px;
+    margin-bottom: 6px;
+    gap: 16px;
+
+    .name {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0%;
+      vertical-align: middle;
+    }
+
+    .role {
+      height: 16px;
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 16px;
+      letter-spacing: 0px;
+      text-align: center;
+    }
+
+    .benhnhan {
+      background-color: #47ebe4;
+      color: $text-primary;
+    }
+
+    .bacsi {
+      background-color: $primary-main;
+      color: $primary-contrast-text;
+    }
+
+    .nhathuoc {
+      background-color: $third-main;
+      color: $primary-contrast-text;
+    }
+  }
+
+  .menuTile {
+    padding: 8px 0 4px 16px;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 13px;
+    letter-spacing: 0.06px;
+    color: $text-secondary;
+  }
+
+  .menuItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0%;
+    color: $text-primary;
+  }
+}
