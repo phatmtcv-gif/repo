@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 
-import { AntdLayout } from '@/components/Layout';
+import { AntdLayout, ProtectedRoute } from '@/components/Layout';
 import { ROUTES } from '@/utils';
 
 const Home = lazy(() => import('pages/Home'));
@@ -32,7 +32,11 @@ const routes = [
       },
       {
         path: ROUTES.DOCTOR_PROFILE,
-        element: <DoctorProfile />
+        element: (
+          <ProtectedRoute>
+            <DoctorProfile />
+          </ProtectedRoute>
+        )
       },
       {
         path: ROUTES.SUCCESS_BOOKING,

@@ -1,0 +1,28 @@
+import { ResponseBacSiOi } from './utils';
+
+export type Role = 'patient' | 'doctor' | 'pharmacist';
+
+export interface LoginParams {
+  phone: string;
+  password: string;
+  device_id?: string;
+}
+
+export interface LoginDataResponse {
+  access_token: string;
+  refresh_token: string;
+  expires_in: number;
+  jti: string;
+}
+
+export type User = {
+  account_id: number;
+  device_id: string;
+  exp: number;
+  iat: number;
+  jti: string;
+  role: Role;
+};
+
+export type UserResponse = ResponseBacSiOi<User>;
+export type LoginResponse = ResponseBacSiOi<LoginDataResponse>;

@@ -15,7 +15,7 @@ export default function usePostAPI() {
   const errorHandler = useApiGlobalError();
 
   return useCallback(
-    async <T extends object = Record<string, unknown>, E extends object = Record<string, unknown>>(
+    async <T extends object = Record<string, unknown>>(
       path: string,
       body?: unknown,
       options?: PostAPIOptions
@@ -35,8 +35,8 @@ export default function usePostAPI() {
       } catch (error: unknown) {
         if (error instanceof Error && 'response' in error) {
           const response = error.response as Response;
-          const errorResponse = (await response.json()) as E;
-          errorHandler(errorResponse, { status: response.status });
+          const errorResponse = await response?.json();
+          errorHandler(errorResponse);
           throw errorResponse;
         }
         throw error;

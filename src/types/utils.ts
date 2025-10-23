@@ -1,10 +1,10 @@
 import { MODAL_TYPES } from '@/utils/constants';
 
-export interface ResponseVie<T> {
-  code: string;
+export interface ResponseBacSiOi<T> {
+  message: string;
+  reason: string;
   data: T;
-  description: string;
-  status: number;
+  metadata: null;
 }
 
 export interface Pagination {

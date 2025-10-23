@@ -2,10 +2,12 @@ import { Checkbox, Form, Modal, Typography, message } from 'antd';
 import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 
+import { useMeAtom } from '@/atoms';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/button/button';
+import { useGetMe, useLogin } from '@/hooks';
 import { MODAL_TYPES } from '@/utils/constants';
 
 import styles from './LoginModal.module.scss';
@@ -14,28 +16,39 @@ const { Title, Text } = Typography;
 
 export default function LoginModal(): React.ReactElement {
   const { formatMessage } = useIntl();
-  const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
-  const isVisible = isVisibleModal === MODAL_TYPES.LOGIN_MODAL;
+
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
+
+  const { setMeInfo } = useMeAtom();
+  const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
+  const isVisible = isVisibleModal === MODAL_TYPES.LOGIN_MODAL;
+
+  const login = useLogin();
+  const getMeInfo = useGetMe();
 
   const handleLogin = async (values: { phone: string; password: string; rememberMe: boolean }) => {
     setLoading(true);
 
     try {
-      // Fake API call - simulate network delay
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const res = await login({
+        phone: values.phone,
+        password: values.password,
+        device_id: 'device 1'
+      });
 
-      // Simulate successful login
-      console.log('Login data:', values);
+      if (res?.data?.access_token) {
+        const meInfo = await getMeInfo();
 
-      // Show success message
-      message.success('Đăng nhập thành công');
+        if (meInfo?.data) {
+          setMeInfo(meInfo.data);
+        }
 
-      // Close modal after success
-      closeModal();
-    } catch {
-      message.error('Đăng nhập thất bại. Vui lòng thử lại.');
+        message.success('Đăng nhập thành công');
+        closeModal();
+      }
+    } catch (error) {
+      console.log('err', error);
     } finally {
       setLoading(false);
     }
@@ -47,7 +60,6 @@ export default function LoginModal(): React.ReactElement {
   };
 
   const handleForgotPassword = () => {
-    // TODO: Implement forgot password logic
     console.log('Forgot password clicked');
   };
 
@@ -63,20 +75,16 @@ export default function LoginModal(): React.ReactElement {
       maskClosable={true}
     >
       <div className={styles.container}>
-        {/* App Logo */}
         <div className={styles.logoContainer}>
           <AppLogo />
         </div>
 
-        {/* Title */}
         <Title level={2} className={styles.title}>
           {formatMessage({ id: 'login_title' })}
         </Title>
 
-        {/* Subtitle */}
         <Text className={styles.subtitle}>{formatMessage({ id: 'login_subtitle' })}</Text>
 
-        {/* Form */}
         <Form
           form={form}
           onFinish={handleLogin}
@@ -84,7 +92,6 @@ export default function LoginModal(): React.ReactElement {
           className={styles.form}
           initialValues={{ rememberMe: false }}
         >
-          {/* Phone Number Input */}
           <Form.Item
             name='phone'
             label={<Text className={styles.label}>{formatMessage({ id: 'phone_number_label' })}</Text>}
@@ -95,10 +102,9 @@ export default function LoginModal(): React.ReactElement {
             ]}
             className={styles.formItem}
           >
-            <Input placeholder={formatMessage({ id: 'phone_number_placeholder' })} inputSize='large' />
+            <Input type='tel' placeholder={formatMessage({ id: 'phone_number_placeholder' })} inputSize='large' />
           </Form.Item>
 
-          {/* Password Input */}
           <Form.Item
             name='password'
             label={<Text className={styles.label}>{formatMessage({ id: 'password_label' })}</Text>}
@@ -111,7 +117,6 @@ export default function LoginModal(): React.ReactElement {
             <Input.Password placeholder={formatMessage({ id: 'password_placeholder' })} inputSize='large' />
           </Form.Item>
 
-          {/* Remember Me and Forgot Password */}
           <div className={styles.optionsRow}>
             <Form.Item name='rememberMe' valuePropName='checked' className={styles.formItem}>
               <Checkbox className={styles.rememberMe}>{formatMessage({ id: 'remember_me' })}</Checkbox>
@@ -121,7 +126,6 @@ export default function LoginModal(): React.ReactElement {
             </Text>
           </div>
 
-          {/* Login Button */}
           <Form.Item className={styles.formItem}>
             <Button
               variant='filled'
@@ -135,7 +139,6 @@ export default function LoginModal(): React.ReactElement {
             </Button>
           </Form.Item>
 
-          {/* Register Button */}
           <Form.Item className={styles.formItem}>
             <Button
               variant='outlined'
