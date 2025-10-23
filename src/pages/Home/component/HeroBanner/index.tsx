@@ -1,4 +1,5 @@
 import React from 'react';
+
 import styles from './HeroBanner.module.scss';
 
 export interface HeroBannerProps {

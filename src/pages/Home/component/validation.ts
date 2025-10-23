@@ -19,5 +19,3 @@ export function isValidFile(file: File): { ok: boolean; error?: string } {
   }
   return { ok: true };
 }
-
-
