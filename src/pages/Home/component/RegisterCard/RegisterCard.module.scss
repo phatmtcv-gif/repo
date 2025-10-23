@@ -2,7 +2,6 @@
   width: 100%;
 }
 
-
 .header {
   display: grid;
   margin-bottom: 16px;
@@ -16,7 +15,7 @@
   margin-top: 16px;
   font-family: 'Inter', sans-serif;
   letter-spacing: 0.15px;
-
+  // text-align: center;
 }
 
 .helper {
@@ -31,13 +30,28 @@
 
 .footer {
   text-align: center;
-  margin-top: $space-sm
+  margin-top: $space-sm;
 }
 
 .loginLink {
   color: $color-primary;
+  text-decoration: none;
+  
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
+// Form error message spacing
+:global(.ant-form-item-explain-error) {
+  margin-top: 4px;
+}
+
+:global(.ant-form-item:last-of-type .ant-form-item-explain-error) {
+  margin-bottom: 8px;
+}
+
+// Responsive design
 @media (max-width: 360px) {
   .card {
     padding: $space-lg;

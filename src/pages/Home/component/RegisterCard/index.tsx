@@ -1,15 +1,18 @@
 import { Form } from 'antd';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { useGetModalAtom } from '@/atoms/ModalAtom';
-import { MODAL_TYPES } from '@/utils/constants';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import { Button } from '@/components/ui';
+import { useRegisterDoctor, useRegisterPatient } from '@/hooks/services';
+import { messageSuccess } from '@/hooks/utils/message';
 import FormName from '@/pages/Home/component/FormName/index';
 import FormPassword from '@/pages/Home/component/FormPassword/index';
 import FormPhone from '@/pages/Home/component/FormPhone/index';
 import RegisterTabs, { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
+import type { RegisterDoctorParams, RegisterParams } from '@/types/user';
+import { MODAL_TYPES } from '@/utils/constants';
 
 import styles from './RegisterCard.module.scss';
 
@@ -26,32 +29,89 @@ export interface RegisterCardProps {
   onSuccess?: (payload: RegisterPayload & { role: RegisterRole }) => void;
 }
 
-export function RegisterCard({ initialRole = 'patient', onSuccess }: RegisterCardProps): React.ReactElement {
-  const [form] = Form.useForm<RegisterPayload>();
-  const [loading, setLoading] = useState(false);
-  const [role, setRole] = useState<RegisterRole>(initialRole ?? 'patient');
-  const { formatMessage } = useIntl();
+// Custom hook for handling registration logic
+function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProps['onSuccess']) {
   const { openModal } = useGetModalAtom();
 
-  const onFinish = async (values: RegisterPayload) => {
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 800));
-    setLoading(false);
+  const { registerPatient, isLoading: patientLoading } = useRegisterPatient();
+  const { registerDoctor, isLoading: doctorLoading } = useRegisterDoctor();
 
-    // Show success modal specifically for Patient registration
-    if (role === 'patient') {
-      // First close the register modal by calling onSuccess
-      onSuccess?.({ ...values, role });
+  const isLoading = patientLoading || doctorLoading;
 
-      // Then show the success modal
-      openModal(MODAL_TYPES.REGISTER_SUCCESS_MODAL);
-    } else {
-      // For doctor and pharmacy, call onSuccess directly without showing modal
-      onSuccess?.({ ...values, role });
-    }
+  const handleSubmit = useCallback(
+    async (values: RegisterPayload) => {
+      try {
+        if (role === 'patient') {
+          const registerData: RegisterParams = {
+            phone: values.phone,
+            password: values.password,
+            full_name: values.fullName
+          };
 
-    console.log({ ...values, role });
-  };
+          await registerPatient(registerData);
+          messageSuccess('Đăng ký thành công!', 'Tài khoản của bạn đã được tạo thành công');
+          onSuccess?.({ ...values, role });
+          openModal(MODAL_TYPES.REGISTER_SUCCESS_MODAL);
+        } else if (role === 'doctor') {
+          const registerData: RegisterDoctorParams = {
+            phone: values.phone,
+            password: values.password,
+            full_name: values.fullName
+          };
+
+          await registerDoctor(registerData);
+          messageSuccess('Đăng ký thành công!', 'Tài khoản bác sĩ của bạn đã được tạo thành công');
+          onSuccess?.({ ...values, role });
+        } else {
+          onSuccess?.({ ...values, role });
+        }
+      } catch (error) {
+        console.error('Registration failed:', error);
+      }
+    },
+    [role, registerPatient, registerDoctor, onSuccess, openModal]
+  );
+
+  return { handleSubmit, isLoading };
+}
+
+// Component for rendering role-specific form fields
+function RoleSpecificFields({ role }: { role: RegisterRole }) {
+  const { formatMessage } = useIntl();
+
+  if (role === 'pharmacy') {
+    return (
+      <>
+        <FormName
+          name='pharmacyName'
+          label={formatMessage({ id: 'pharmacy_name' })}
+          placeholder={formatMessage({ id: 'pharmacy_name_placeholder' })}
+        />
+        <FormName
+          name='representative'
+          label={formatMessage({ id: 'representative_label' })}
+          placeholder={formatMessage({ id: 'representative_placeholder' })}
+        />
+      </>
+    );
+  }
+
+  return <FormName />;
+}
+
+export function RegisterCard({ initialRole = 'patient', onSuccess }: RegisterCardProps): React.ReactElement {
+  const [form] = Form.useForm<RegisterPayload>();
+  const [role, setRole] = useState<RegisterRole>(initialRole);
+  const { formatMessage } = useIntl();
+  const { handleSubmit, isLoading } = useRegistrationHandler(role, onSuccess);
+
+  const handleRoleChange = useCallback(
+    (nextRole: RegisterRole) => {
+      setRole(nextRole);
+      form.resetFields();
+    },
+    [form]
+  );
 
   return (
     <div
@@ -66,36 +126,15 @@ export function RegisterCard({ initialRole = 'patient', onSuccess }: RegisterCar
         </div>
         <div className={styles.title}>{formatMessage({ id: 'auth_register' })}</div>
         <p className={styles.helper}>{formatMessage({ id: 'register_description' })}</p>
-        <RegisterTabs
-          value={role}
-          onChange={(nextRole) => {
-            setRole(nextRole);
-            form.resetFields();
-          }}
-        />
+        <RegisterTabs value={role} onChange={handleRoleChange} />
       </div>
 
-      <Form form={form} layout='vertical' onFinish={onFinish} scrollToFirstError>
+      <Form form={form} layout='vertical' onFinish={handleSubmit} scrollToFirstError>
         <FormPhone />
-        {role === 'pharmacy' ? (
-          <>
-            <FormName
-              name='pharmacyName'
-              label={formatMessage({ id: 'pharmacy_name' })}
-              placeholder={formatMessage({ id: 'pharmacy_name_placeholder' })}
-            />
-            <FormName
-              name='representative'
-              label={formatMessage({ id: 'representative_label' })}
-              placeholder={formatMessage({ id: 'representative_placeholder' })}
-            />
-          </>
-        ) : (
-          <FormName />
-        )}
+        <RoleSpecificFields role={role} />
         <FormPassword />
         <Form.Item noStyle>
-          <Button variant='filled' htmlType='submit' block size='large' loading={loading} style={{ height: '48px' }}>
+          <Button variant='filled' htmlType='submit' block size='large' loading={isLoading} style={{ height: '48px' }}>
             {formatMessage({ id: 'auth_register' })}
           </Button>
         </Form.Item>

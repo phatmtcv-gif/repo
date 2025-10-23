@@ -8,6 +8,20 @@ export interface LoginParams {
   device_id?: string;
 }
 
+export interface RegisterParams {
+  phone: string;
+  password: string;
+  full_name: string;
+  device_id?: string;
+}
+
+export interface RegisterDoctorParams {
+  phone: string;
+  password: string;
+  full_name: string;
+  device_id?: string;
+}
+
 export interface LoginDataResponse {
   access_token: string;
   refresh_token: string;

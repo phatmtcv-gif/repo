@@ -4,9 +4,9 @@ import React, { useContext } from 'react';
 
 import { LANGUAGES } from '@/i18n';
 import { I18nContext } from '@/i18n/I18nProvider';
+import { LANG_CODES } from '@/utils';
 
 import { GlobalOutlined } from '@ant-design/icons';
-import { LANG_CODES } from '@/utils';
 
 const LanguageSwitcher: React.FC = () => {
   const { setLang, lang } = useContext(I18nContext);

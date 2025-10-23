@@ -1,10 +1,10 @@
 import { MODAL_TYPES } from '@/utils/constants';
 
 export interface ResponseBacSiOi<T> {
-  message: string;
-  reason: string;
-  data: T;
-  metadata: null;
+  message?: string;
+  reason?: string;
+  data?: T;
+  metadata?: null;
 }
 
 export interface Pagination {

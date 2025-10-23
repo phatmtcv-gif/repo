@@ -1,6 +1,15 @@
+import useSWRMutation from 'swr/mutation';
+
 import { accessTokenAtom, store, useMeAtom } from '@/atoms';
 import { UseGetAPI, UsePostJSON } from '@/hooks/api';
-import { LoginParams, LoginResponse, UserResponse } from '@/types/user';
+import {
+  LoginDataResponse,
+  LoginParams,
+  LoginResponse,
+  RegisterDoctorParams,
+  RegisterParams,
+  UserResponse
+} from '@/types/user';
 import {
   STORAGE_REFRESH_TOKEN,
   STORAGE_TOKEN,
@@ -11,15 +20,22 @@ import {
 } from '@/utils';
 
 export const useLogin = () => {
-  const postJSON = UsePostJSON();
   const { setAccessToken } = useMeAtom();
+  const postJSON = UsePostJSON();
 
-  return async ({ phone, password, device_id }: LoginParams): Promise<LoginResponse | null> => {
-    const res = await postJSON<LoginResponse>('/api/v1/auth/login', {
-      phone,
-      password,
-      device_id
-    });
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<LoginResponse | null | undefined, Error, string, LoginParams>(
+    '/api/v1/auth/login',
+    async (url: string, { arg }: { arg: LoginParams }) => {
+      return postJSON<LoginResponse>(url, arg);
+    }
+  );
+
+  const login = async (params: LoginParams): Promise<LoginDataResponse | null | undefined> => {
+    const res = await originalTrigger(params);
 
     if (res?.data?.access_token) {
       setLocalStorage(STORAGE_TOKEN, res.data.access_token);
@@ -28,7 +44,86 @@ export const useLogin = () => {
       setLocalStorage(STORAGE_TOKEN_EXPIRY, (Date.now() + res.data.expires_in * 1000).toString());
     }
 
-    return res;
+    return res?.data;
+  };
+
+  return {
+    login,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
+  };
+};
+
+export const useRegisterPatient = () => {
+  const { setAccessToken } = useMeAtom();
+  const postJSON = UsePostJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<LoginResponse | null, Error, string, RegisterParams>(
+    '/api/v1/patient/register',
+    async (url: string, { arg }: { arg: RegisterParams }) => {
+      return postJSON<LoginResponse>(url, arg);
+    }
+  );
+
+  const registerPatient = async (params: RegisterParams): Promise<LoginDataResponse | null | undefined> => {
+    const res = await originalTrigger(params);
+
+    if (res?.data?.access_token) {
+      setLocalStorage(STORAGE_TOKEN, res.data.access_token);
+      setAccessToken(res.data.access_token);
+      setLocalStorage(STORAGE_REFRESH_TOKEN, res.data.refresh_token);
+      setLocalStorage(STORAGE_TOKEN_EXPIRY, (Date.now() + res.data.expires_in * 1000).toString());
+    }
+
+    return res?.data;
+  };
+
+  return {
+    registerPatient,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
+  };
+};
+
+export const useRegisterDoctor = () => {
+  const { setAccessToken } = useMeAtom();
+  const postJSON = UsePostJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<LoginResponse | null, Error, string, RegisterDoctorParams>(
+    '/api/v1/doctor/register',
+    async (url: string, { arg }: { arg: RegisterDoctorParams }) => {
+      return postJSON<LoginResponse>(url, arg);
+    }
+  );
+
+  const registerDoctor = async (params: RegisterDoctorParams): Promise<LoginDataResponse | null | undefined> => {
+    const res = await originalTrigger(params);
+
+    if (res?.data?.access_token) {
+      setLocalStorage(STORAGE_TOKEN, res.data.access_token);
+      setAccessToken(res.data.access_token);
+      setLocalStorage(STORAGE_REFRESH_TOKEN, res.data.refresh_token);
+      setLocalStorage(STORAGE_TOKEN_EXPIRY, (Date.now() + res.data.expires_in * 1000).toString());
+    }
+
+    return res?.data;
+  };
+
+  return {
+    registerDoctor,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
   };
 };
 

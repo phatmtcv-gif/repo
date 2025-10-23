@@ -1,5 +1,5 @@
 import { Checkbox, Form, Modal, Typography, message } from 'antd';
-import React, { useState } from 'react';
+import React from 'react';
 import { useIntl } from 'react-intl';
 
 import { useMeAtom } from '@/atoms';
@@ -18,26 +18,22 @@ export default function LoginModal(): React.ReactElement {
   const { formatMessage } = useIntl();
 
   const [form] = Form.useForm();
-  const [loading, setLoading] = useState(false);
 
   const { setMeInfo } = useMeAtom();
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisible = isVisibleModal === MODAL_TYPES.LOGIN_MODAL;
 
-  const login = useLogin();
+  const { login, isLoading } = useLogin();
   const getMeInfo = useGetMe();
 
   const handleLogin = async (values: { phone: string; password: string; rememberMe: boolean }) => {
-    setLoading(true);
-
     try {
       const res = await login({
         phone: values.phone,
         password: values.password,
         device_id: 'device 1'
       });
-
-      if (res?.data?.access_token) {
+      if (res?.access_token) {
         const meInfo = await getMeInfo();
 
         if (meInfo?.data) {
@@ -49,8 +45,7 @@ export default function LoginModal(): React.ReactElement {
       }
     } catch (error) {
       console.log('err', error);
-    } finally {
-      setLoading(false);
+      // Error handling is now done in the useLogin hook
     }
   };
 
@@ -132,7 +127,7 @@ export default function LoginModal(): React.ReactElement {
               buttonSize='large'
               block
               htmlType='submit'
-              loading={loading}
+              loading={isLoading}
               className={styles.loginButton}
             >
               {formatMessage({ id: 'login_button' })}

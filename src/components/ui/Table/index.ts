@@ -1,3 +1,3 @@
-import CommonTable from "./Table";
+import CommonTable from './Table';
 
 export default CommonTable;
