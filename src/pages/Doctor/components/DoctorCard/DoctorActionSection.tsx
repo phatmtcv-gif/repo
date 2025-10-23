@@ -3,7 +3,7 @@ import { useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 
 import { IconCalendarCheck01, IconSearch } from '@/assets/Icons';
-import { useGetModalAtom } from '@/atoms';
+import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Button } from '@/components/ui';
 import { MODAL_TYPES, ROUTES } from '@/utils';
 
@@ -23,10 +23,15 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
   const navigate = useNavigate();
 
   const { openModal } = useGetModalAtom();
+  const { meInfo } = useMeAtom();
 
   const handleChoseDoctor = (doctorId: number) => {
-    const path = ROUTES.DOCTOR_PROFILE.replace(':id', doctorId.toString());
-    navigate(path);
+    if (meInfo?.account_id) {
+      const path = ROUTES.DOCTOR_PROFILE.replace(':id', doctorId.toString());
+      navigate(path);
+    } else {
+      openModal(MODAL_TYPES.LOGIN_MODAL);
+    }
   };
 
   return (

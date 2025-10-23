@@ -20,31 +20,6 @@
   gap: 32px;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.logoImage {
-  width: 74px;
-  height: 74px;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-}
-
-.logoText {
-  font-size: 24px;
-  font-weight: 600;
-  color: #1a1a1a;
-  letter-spacing: -0.5px;
-}
-
 .nav {
   display: flex;
   align-items: center;
@@ -84,17 +59,28 @@
 @media (max-width: $screen-lg) {
   .container {
     gap: 16px;
+    padding: 0 24px;
+    max-width: 100%;
   }
 
   .nav {
     margin-left: 24px;
     gap: 20px;
   }
+
+  .navLink {
+    font-size: 13px;
+  }
+
+  .pharmacyBtn {
+    width: 130px;
+  }
 }
 
 @media (max-width: $screen-md) {
   .header {
     padding: 0 16px;
+    height: 70px;
   }
 
   .nav {
@@ -102,8 +88,35 @@
   }
 
   .pharmacyBtn {
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+
     span:not(.anticon) {
       display: none;
     }
+
+    :global(.ant-btn-icon) {
+      margin-right: 0;
+    }
+  }
+
+  .auth {
+    gap: 8px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .header {
+    height: 64px;
+  }
+
+  .container {
+    padding: 0 12px;
+    gap: 12px;
+  }
+
+  .auth {
+    gap: 6px;
   }
 }

@@ -103,3 +103,208 @@
   letter-spacing: 0%;
   color: $text-primary;
 }
+
+@media (max-width: $screen-lg) {
+  .reviewsSection {
+    padding: 20px;
+
+    .sectionTitle {
+      font-size: 22px;
+      line-height: 30px;
+      margin-bottom: 28px;
+    }
+  }
+
+  .overallRating {
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .ratingScore {
+    gap: 6px;
+
+    .score {
+      font-size: 32px;
+      line-height: 40px;
+    }
+
+    .reviewRating {
+      svg {
+        width: 22px;
+        height: 22px;
+      }
+    }
+  }
+
+  .totalReviews {
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .reviewCard {
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+
+    :global(.ant-card-body) {
+      gap: 14px;
+    }
+  }
+
+  .reviewHeader {
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .reviewerName {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .reviewDate {
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .reviewComment {
+    font-size: 13px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .reviewsSection {
+    padding: 16px;
+    border-radius: 14px;
+
+    .sectionTitle {
+      font-size: 20px;
+      line-height: 28px;
+      margin-bottom: 24px;
+    }
+  }
+
+  .overallRating {
+    gap: 5px;
+    margin-bottom: 24px;
+  }
+
+  .ratingScore {
+    gap: 5px;
+
+    .score {
+      font-size: 28px;
+      line-height: 36px;
+    }
+
+    .reviewRating {
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .totalReviews {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .reviewCard {
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+
+    :global(.ant-card-body) {
+      gap: 12px;
+      flex-direction: column;
+    }
+  }
+
+  .reviewHeader {
+    max-width: 100%;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .reviewerName {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .reviewDate {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .reviewComment {
+    font-size: 12px;
+    line-height: 22px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .reviewsSection {
+    padding: 14px;
+    border-radius: 12px;
+
+    .sectionTitle {
+      font-size: 18px;
+      line-height: 26px;
+      margin-bottom: 20px;
+    }
+  }
+
+  .overallRating {
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  .ratingScore {
+    gap: 4px;
+
+    .score {
+      font-size: 24px;
+      line-height: 32px;
+    }
+
+    .reviewRating {
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+
+  .totalReviews {
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .reviewCard {
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+
+    :global(.ant-card-body) {
+      gap: 10px;
+    }
+  }
+
+  .reviewHeader {
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .reviewerName {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .reviewDate {
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .reviewComment {
+    font-size: 11px;
+    line-height: 20px;
+  }
+}

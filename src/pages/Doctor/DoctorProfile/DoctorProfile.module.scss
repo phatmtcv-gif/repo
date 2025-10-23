@@ -40,3 +40,82 @@
   flex-direction: column;
   gap: 24px;
 }
+
+@media (max-width: $screen-lg) {
+  .title {
+    max-width: 960px;
+    padding: 0 20px;
+    margin-top: 28px;
+    margin-bottom: 14px;
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .container {
+    max-width: 960px;
+    padding: 0 20px;
+    gap: 20px;
+  }
+
+  .leftSection {
+    max-width: 580px;
+    gap: 20px;
+  }
+
+  .rightSection {
+    max-width: 340px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .title {
+    max-width: 100%;
+    padding: 0 16px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0 16px;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .leftSection {
+    max-width: 100%;
+    gap: 16px;
+  }
+
+  .rightSection {
+    max-width: 100%;
+    gap: 16px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .title {
+    padding: 0 12px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 18px;
+    line-height: 24px;
+    height: auto;
+  }
+
+  .container {
+    padding: 0 12px;
+    gap: 14px;
+  }
+
+  .leftSection {
+    gap: 14px;
+  }
+
+  .rightSection {
+    gap: 14px;
+  }
+}

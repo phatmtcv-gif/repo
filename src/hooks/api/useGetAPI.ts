@@ -16,7 +16,7 @@ export default function useGetAPI() {
         if (error instanceof Error && 'response' in error) {
           const response = error.response as Response;
           const errorResponse = await response.json();
-          await errorHandler(errorResponse, response);
+          await errorHandler(errorResponse);
         }
         throw error;
       }

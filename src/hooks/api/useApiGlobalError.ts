@@ -1,5 +1,7 @@
 import { useCallback } from 'react';
 
+import { ResponseBacSiOi } from '@/types/utils';
+
 // import { useIntl } from 'react-intl';
 
 // import { useLogout, useRefreshToken } from '@/hooks/services';
@@ -12,11 +14,8 @@ export default function useApiGlobalError() {
   // const logout = useLogout();
 
   const handleAPIGlobalError = useCallback(
-    (
-      error: { status?: number; message?: string; code?: string; description?: string },
-      responseError: { status?: number; code?: string; description?: string }
-    ) => {
-      messageError(error.description || responseError.description || 'An error occurred');
+    (error: ResponseBacSiOi<null>) => {
+      messageError(error.message || 'An error occurred');
 
       // switch (error?.code ?? responseError?.code) {
       //   case ERROR_CODE_KEYS.AUTH_EXPIRED_TOKEN:

@@ -5,14 +5,14 @@ import { useIntl } from 'react-intl';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import { Button } from '@/components/ui';
-import { usePatientRegister } from '@/hooks/auth';
+import { useRegisterDoctor, useRegisterPatient } from '@/hooks/services';
+import { messageSuccess } from '@/hooks/utils/message';
 import FormName from '@/pages/Home/component/FormName/index';
 import FormPassword from '@/pages/Home/component/FormPassword/index';
 import FormPhone from '@/pages/Home/component/FormPhone/index';
 import RegisterTabs, { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
+import type { RegisterDoctorParams, RegisterParams } from '@/types/user';
 import { MODAL_TYPES } from '@/utils/constants';
-
-import type { IPatientRegisterRequest } from '@request';
 
 import styles from './RegisterCard.module.scss';
 
@@ -33,30 +33,43 @@ export interface RegisterCardProps {
 function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProps['onSuccess']) {
   const { openModal } = useGetModalAtom();
 
-  const { registerPatient, isLoading } = usePatientRegister();
+  const { registerPatient, isLoading: patientLoading } = useRegisterPatient();
+  const { registerDoctor, isLoading: doctorLoading } = useRegisterDoctor();
+
+  const isLoading = patientLoading || doctorLoading;
 
   const handleSubmit = useCallback(
     async (values: RegisterPayload) => {
       try {
         if (role === 'patient') {
-          const patientData: IPatientRegisterRequest = {
+          const registerData: RegisterParams = {
             phone: values.phone,
             password: values.password,
             full_name: values.fullName
           };
 
-          await registerPatient(patientData);
+          await registerPatient(registerData);
+          messageSuccess('Đăng ký thành công!', 'Tài khoản của bạn đã được tạo thành công');
           onSuccess?.({ ...values, role });
           openModal(MODAL_TYPES.REGISTER_SUCCESS_MODAL);
+        } else if (role === 'doctor') {
+          const registerData: RegisterDoctorParams = {
+            phone: values.phone,
+            password: values.password,
+            full_name: values.fullName
+          };
+
+          await registerDoctor(registerData);
+          messageSuccess('Đăng ký thành công!', 'Tài khoản bác sĩ của bạn đã được tạo thành công');
+          onSuccess?.({ ...values, role });
         } else {
           onSuccess?.({ ...values, role });
         }
       } catch (error) {
-        // Error handling is managed by the hook
         console.error('Registration failed:', error);
       }
     },
-    [role, registerPatient, onSuccess, openModal]
+    [role, registerPatient, registerDoctor, onSuccess, openModal]
   );
 
   return { handleSubmit, isLoading };

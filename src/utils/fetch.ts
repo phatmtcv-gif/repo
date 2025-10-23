@@ -1,4 +1,6 @@
+// import { handleRefreshToken } from '@/hooks';
 import { BASE_API_URL, STORAGE_TOKEN } from './constants';
+// import { ROUTES } from './pathRoutes';
 import { getLocalStorage } from './storage';
 
 export class HttpError extends Error {
@@ -34,10 +36,30 @@ function getJSONHeaders(headerOptions?: HeadersInit): Headers {
 interface RequestOptions extends RequestInit {
   host?: string;
   responseType?: 'json' | 'text' | 'blob';
+  skipTokenRefresh?: boolean;
 }
 
+// function isTokenExpired(): boolean {
+//   const expiryTime = parseInt(getLocalStorage(STORAGE_TOKEN_EXPIRY, '0'), 10);
+//   return Date.now() > expiryTime - 30000;
+// }
+
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { headers, method = 'GET', host = BASE_API_URL, responseType = 'json', ...restOptions } = options;
+  const {
+    headers,
+    method = 'GET',
+    host = BASE_API_URL,
+    responseType = 'json',
+    // skipTokenRefresh = false,
+    ...restOptions
+  } = options;
+
+  // if (!skipTokenRefresh && getLocalStorage(STORAGE_TOKEN, '') && isTokenExpired()) {
+  //   const refreshSuccessful = await handleRefreshToken();
+  //   if (!refreshSuccessful) {
+  //     window.location.href = ROUTES.HOME;
+  //   }
+  // }
 
   const apiURL = `${host}${path}`;
   const requestOptions: RequestInit = {
@@ -47,6 +69,18 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   };
 
   const response = await fetch(apiURL, requestOptions);
+
+  // if (response.status === 401 && !skipTokenRefresh) {
+  //   const refreshSuccessful = await handleRefreshToken();
+
+  //   if (refreshSuccessful) {
+  //     return request<T>(path, {
+  //       ...options,
+  //       headers: getHeaders(options.headers),
+  //       skipTokenRefresh: true
+  //     });
+  //   }
+  // }
 
   if (response.ok) {
     return (await response[responseType]()) as T;

@@ -1,6 +1,7 @@
 //Auth
 export const STORAGE_TOKEN = 'access_token';
 export const STORAGE_REFRESH_TOKEN = 'refresh_token';
+export const STORAGE_TOKEN_EXPIRY = 'access_token_expiry';
 
 //API
 export const BASE_API_URL = import.meta.env.VITE_BASE_API_URL || 'http://15.235.202.6:5010';

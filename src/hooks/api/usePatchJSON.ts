@@ -24,7 +24,7 @@ export default function usePatchJSON() {
           const response = error.response as Response;
           const errorResponse = await response?.json();
 
-          errorHandler(errorResponse, response);
+          errorHandler(errorResponse);
           throw errorResponse;
         }
         throw error;

@@ -17,7 +17,7 @@ export default function useDeleteAPI() {
           const response = error.response as Response;
           const errorResponse = await response?.json();
 
-          await errorHandler(errorResponse, response);
+          await errorHandler(errorResponse);
           throw errorResponse;
         }
         throw error;
