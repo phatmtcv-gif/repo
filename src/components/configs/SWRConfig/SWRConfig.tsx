@@ -16,7 +16,7 @@ function Swr({ children }: { children: React.ReactNode }) {
         fetcher: getAPI,
         onError: async (error) => {
           const errorResponse = await error.response?.json();
-          errorHandler(errorResponse?.error, error.response);
+          errorHandler(errorResponse?.error);
         },
         onErrorRetry: (error, _, __, revalidate, { retryCount }) => {
           if (retryCount > 1) return;
