@@ -1,4 +1,5 @@
 import { Form } from 'antd';
+import { useState } from 'react';
 import { useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 
@@ -6,7 +7,7 @@ import { Ellipse, IconBacSiOiTextLarge, IconDoctor } from '@/assets/Icons';
 import { doctorHoldingStethoscopeImg } from '@/assets/images';
 import { Button, Select } from '@/components/ui';
 import useWindowResize from '@/hooks/utils/useWindowResize';
-import { ROUTES } from '@/utils';
+import { ROUTES, departmentsDataJson } from '@/utils';
 
 import styles from './Home.module.scss';
 
@@ -20,6 +21,20 @@ export default function Home() {
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
   const navigate = useNavigate();
+
+  const [selectedDept, setSelectedDept] = useState<string>();
+
+  const handleDeptChange = (value: string) => {
+    setSelectedDept(value);
+  };
+
+  const currentDept = departmentsDataJson.find((d) => d.value === selectedDept);
+
+  const symptomOptions =
+    currentDept?.symptoms?.split('/').map((symptom) => ({
+      label: symptom.trim(),
+      value: symptom.trim()
+    })) || [];
 
   const onFinish = async (values: FindDoctorValuesForm) => {
     console.log('Form values:', values);
@@ -69,12 +84,11 @@ export default function Home() {
                 className={styles.select}
                 placeholder={formatMessage({ id: 'select_pain_location' })}
                 size='large'
-                options={[
-                  { value: 'head', label: 'Đầu' },
-                  { value: 'chest', label: 'Ngực' },
-                  { value: 'stomach', label: 'Bung' },
-                  { value: 'back', label: 'Lưng' }
-                ]}
+                onChange={handleDeptChange}
+                options={departmentsDataJson.map((dept) => ({
+                  value: dept.value,
+                  label: dept.label
+                }))}
               />
             </Form.Item>
             <Form.Item name='painDescription' rules={[{ required: true }]}>
@@ -82,11 +96,8 @@ export default function Home() {
                 className={styles.select}
                 placeholder={formatMessage({ id: 'select_pain_description' })}
                 size='large'
-                options={[
-                  { value: 'mild', label: 'Đau nhẹ' },
-                  { value: 'moderate', label: 'Đau vừa' },
-                  { value: 'severe', label: 'Đau nhiều' }
-                ]}
+                disabled={!selectedDept}
+                options={symptomOptions}
               />
             </Form.Item>
             <Form.Item>

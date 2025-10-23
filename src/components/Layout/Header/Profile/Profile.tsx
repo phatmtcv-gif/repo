@@ -11,6 +11,7 @@ import {
   IconUserCircle
 } from '@/assets/Icons';
 import { Tag } from '@/components/ui';
+import { handleLogout } from '@/hooks';
 
 import styles from './Profile.module.scss';
 
@@ -44,7 +45,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
               <IconMedicine />
               <span>Đơn thuốc</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={handleLogout}>
               <IconLogout01 />
               <span>Đăng xuất</span>
             </div>
@@ -67,7 +68,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
               <IconFileCheck02 />
               <span>Kê đơn và điều trị</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={handleLogout}>
               <IconLogout01 />
               <span>Đăng xuất</span>
             </div>
@@ -86,7 +87,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
               <IconFileSearch02 />
               <span>Quản lý đơn thuốc</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={handleLogout}>
               <IconLogout01 />
               <span>Đăng xuất</span>
             </div>

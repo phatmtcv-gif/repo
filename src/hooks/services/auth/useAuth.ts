@@ -1,6 +1,6 @@
 import useSWRMutation from 'swr/mutation';
 
-import { accessTokenAtom, store, useMeAtom } from '@/atoms';
+import { accessTokenAtom, meAtom, store, useMeAtom } from '@/atoms';
 import { UseGetAPI, UsePostJSON } from '@/hooks/api';
 import {
   LoginDataResponse,
@@ -11,6 +11,7 @@ import {
   UserResponse
 } from '@/types/user';
 import {
+  ROUTES,
   STORAGE_REFRESH_TOKEN,
   STORAGE_TOKEN,
   STORAGE_TOKEN_EXPIRY,
@@ -154,4 +155,13 @@ export async function handleRefreshToken() {
     console.log(error);
     return false;
   }
+}
+
+export function handleLogout() {
+  store.set(accessTokenAtom, '');
+  store.set(meAtom, undefined);
+  window.localStorage.removeItem(STORAGE_TOKEN);
+  window.localStorage.removeItem(STORAGE_REFRESH_TOKEN);
+  window.localStorage.removeItem(STORAGE_TOKEN_EXPIRY);
+  window.location.href = ROUTES.HOME;
 }

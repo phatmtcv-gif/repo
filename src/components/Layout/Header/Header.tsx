@@ -1,10 +1,12 @@
 import { Layout } from 'antd';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useIntl } from 'react-intl';
+import { Link } from 'react-router-dom';
 
 import { IconMarkerPin01 } from '@/assets/Icons';
 import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Badge, Button } from '@/components/ui';
+import { useGetMe } from '@/hooks';
 import { LoginModal, RegisterModal } from '@/pages/Home/component';
 import RegisterSuccessModal from '@/pages/Home/component/RegisterSuccessModal';
 import { MODAL_TYPES } from '@/utils';
@@ -16,9 +18,29 @@ import { Profile } from './Profile/Profile';
 const { Header: AntHeader } = Layout;
 
 const Header: React.FC = () => {
-  const { meInfo } = useMeAtom();
-  const { openModal } = useGetModalAtom();
   const { formatMessage } = useIntl();
+
+  const { meInfo, setMeInfo, accessToken } = useMeAtom();
+  const { openModal } = useGetModalAtom();
+
+  const getMe = useGetMe();
+
+  const fetchMe = async () => {
+    try {
+      const res = await getMe();
+      if (res.data) {
+        setMeInfo(res.data);
+      }
+    } catch (error) {
+      console.error('Failed to fetch user data:', error);
+    }
+  };
+
+  useEffect(() => {
+    if (accessToken) {
+      fetchMe();
+    }
+  }, [accessToken]);
 
   return (
     <AntHeader className={styles.header}>
@@ -26,9 +48,9 @@ const Header: React.FC = () => {
         <Logo />
 
         <nav className={styles.nav}>
-          <a href='#' className={styles.navLink}>
+          <Link to='/' className={styles.navLink}>
             {formatMessage({ id: 'nav_home' })}
-          </a>
+          </Link>
           <a href='#' className={styles.navLink}>
             {formatMessage({ id: 'nav_health_info' })}
             <Badge className={styles.badge}>{formatMessage({ id: 'badge_new' })}</Badge>
