@@ -1,10 +1,12 @@
 import { Layout } from 'antd';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useIntl } from 'react-intl';
 
 import { IconMarkerPin01 } from '@/assets/Icons';
-import { useGetModalAtom } from '@/atoms';
+import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Badge, Button } from '@/components/ui';
+import { LoginModal, RegisterModal } from '@/pages/Home/component';
+import RegisterSuccessModal from '@/pages/Home/component/RegisterSuccessModal';
 import { MODAL_TYPES } from '@/utils';
 
 import styles from './Header.module.scss';
@@ -14,17 +16,9 @@ import { Profile } from './Profile/Profile';
 const { Header: AntHeader } = Layout;
 
 const Header: React.FC = () => {
-  const [isLogin, setIsLogin] = useState(false);
+  const { meInfo } = useMeAtom();
   const { openModal } = useGetModalAtom();
   const { formatMessage } = useIntl();
-
-  useEffect(() => {
-    const checkLoginStatus = () => {
-      setIsLogin(false);
-    };
-
-    checkLoginStatus();
-  }, []);
 
   return (
     <AntHeader className={styles.header}>
@@ -44,7 +38,7 @@ const Header: React.FC = () => {
           </Button>
         </nav>
 
-        {isLogin ? (
+        {meInfo?.account_id ? (
           <div className={styles.profile}>
             <Profile name='John Doe' role='nhathuoc' />
           </div>
@@ -58,6 +52,9 @@ const Header: React.FC = () => {
             </Button>
           </div>
         )}
+        <RegisterModal />
+        <RegisterSuccessModal />
+        <LoginModal />
       </div>
     </AntHeader>
   );
