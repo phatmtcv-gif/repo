@@ -11,6 +11,7 @@
 
 .pill {
   display: inline-flex;
+  width: 100%;
   flex-direction: column; /* icon above label */
   // align-items: center;
   // row-gap: 8px;
@@ -22,7 +23,7 @@
   background: #fff;
   // // transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
   // white-space: nowrap;
-  width: 134px;
+  max-width: 134px;
   height: 84px;
   justify-content: center;
   align-items: center;
