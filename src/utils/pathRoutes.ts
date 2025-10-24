@@ -6,5 +6,6 @@ export const ROUTES = {
   SUCCESS_BOOKING: '/success-booking',
   SIGN_IN: '/sign-in',
   SIGN_UP: '/sign-up',
-  ACCESS_DENIED: '/access-denied'
+  ACCESS_DENIED: '/access-denied',
+  TEST_PRESIGNED_UPLOAD: '/test-presigned-upload'
 };
