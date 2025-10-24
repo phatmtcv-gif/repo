@@ -1,7 +1,7 @@
 import { handleRefreshToken } from '@/hooks';
 
-import { BASE_API_URL, STORAGE_TOKEN, STORAGE_TOKEN_EXPIRY } from './constants';
-import { ROUTES } from './pathRoutes';
+import { BASE_API_URL, STORAGE_TOKEN } from './constants';
+// import { ROUTES } from './pathRoutes';
 import { getLocalStorage } from './storage';
 
 export class HttpError extends Error {
@@ -40,10 +40,10 @@ interface RequestOptions extends RequestInit {
   skipTokenRefresh?: boolean;
 }
 
-function isTokenExpired(): boolean {
-  const expiryTime = parseInt(getLocalStorage(STORAGE_TOKEN_EXPIRY, '0'), 10);
-  return Date.now() > expiryTime - 3000;
-}
+// function isTokenExpired(): boolean {
+//   const expiryTime = parseInt(getLocalStorage(STORAGE_TOKEN_EXPIRY, '0'), 10);
+//   return Date.now() > expiryTime - 3000;
+// }
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const {
@@ -55,12 +55,12 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     ...restOptions
   } = options;
 
-  if (!skipTokenRefresh && getLocalStorage(STORAGE_TOKEN, '') && isTokenExpired()) {
-    const refreshSuccessful = await handleRefreshToken();
-    if (!refreshSuccessful) {
-      window.location.href = ROUTES.HOME;
-    }
-  }
+  // if (!skipTokenRefresh && getLocalStorage(STORAGE_TOKEN, '') && isTokenExpired()) {
+  //   const refreshSuccessful = await handleRefreshToken();
+  //   if (!refreshSuccessful) {
+  //     window.location.href = ROUTES.HOME;
+  //   }
+  // }
 
   const apiURL = `${host}${path}`;
   const requestOptions: RequestInit = {

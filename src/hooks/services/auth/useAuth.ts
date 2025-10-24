@@ -141,7 +141,7 @@ export const useGetMe = () => {
 export async function handleRefreshToken() {
   try {
     const res = await postJSON<LoginResponse>('/api/v1/auth/refresh', {
-      body: JSON.stringify({ refresh_token: getLocalStorage(STORAGE_REFRESH_TOKEN, '') })
+      body: JSON.stringify({ refresh_token: getLocalStorage(STORAGE_REFRESH_TOKEN, ''), device_id: '' })
     });
 
     if (res?.data?.access_token) {
