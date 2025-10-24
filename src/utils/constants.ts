@@ -1,3 +1,5 @@
+import { Role } from '@/types/user';
+
 //Auth
 export const STORAGE_TOKEN = 'access_token';
 export const STORAGE_REFRESH_TOKEN = 'refresh_token';
@@ -34,3 +36,16 @@ export const MODAL_TYPES = {
   MAKE_APPOINTMENT_MODAL: 'MAKE_APPOINTMENT_MODAL',
   PHARMACY_ONBOARDING_MODAL: 'PHARMACY_ONBOARDING_MODAL'
 } as const;
+
+// Roles
+export const ROLES = {
+  PATIENT: 'patient',
+  DOCTOR: 'doctor',
+  PHARMACY: 'pharmacy'
+} as const;
+
+export const ROLE_LABELS: Record<Role, string> = {
+  patient: 'Người khám bệnh',
+  doctor: 'Bác sĩ',
+  pharmacy: 'Nhà thuốc'
+};

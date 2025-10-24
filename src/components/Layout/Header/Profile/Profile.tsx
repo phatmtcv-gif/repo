@@ -1,5 +1,6 @@
 import { Avatar, Badge, Dropdown } from 'antd';
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 import {
   IconBell02,
@@ -12,39 +13,35 @@ import {
 } from '@/assets/Icons';
 import { Tag } from '@/components/ui';
 import { handleLogout } from '@/hooks';
+import { Role } from '@/types/user';
+import { ROLES, ROLE_LABELS, ROUTES } from '@/utils';
 
 import styles from './Profile.module.scss';
 
 interface ProfileProps {
   name: string;
-  role: 'benhnhan' | 'bacsi' | 'nhathuoc';
+  role: Role;
 }
-
-const ROLE_LABELS: Record<ProfileProps['role'], string> = {
-  benhnhan: 'Người khám bệnh',
-  bacsi: 'Bác sĩ',
-  nhathuoc: 'Nhà thuốc'
-};
 
 export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
   const renderMenu = () => {
     switch (role) {
-      case 'benhnhan':
+      case ROLES.PATIENT:
         return (
           <>
             <div className={styles.menuTile}>Thông tin bệnh nhân</div>
-            <div className={styles.menuItem}>
+            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
               <IconUserCircle />
               <span>Thông tin tài khoản</span>
-            </div>
-            <div className={styles.menuItem}>
+            </Link>
+            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
               <IconCalendar />
               <span>Thông tin đặt lịch</span>
-            </div>
-            <div className={styles.menuItem}>
+            </Link>
+            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
               <IconMedicine />
               <span>Đơn thuốc</span>
-            </div>
+            </Link>
             <div className={styles.menuItem} onClick={handleLogout}>
               <IconLogout01 />
               <span>Đăng xuất</span>
@@ -52,22 +49,22 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
           </>
         );
 
-      case 'bacsi':
+      case ROLES.DOCTOR:
         return (
           <>
             <div className={styles.menuTile}>Thông tin Bác sĩ</div>
-            <div className={styles.menuItem}>
+            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
               <IconUserCircle />
               <span>Thông tin tài khoản</span>
-            </div>
-            <div className={styles.menuItem}>
+            </Link>
+            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
               <IconCalendar />
               <span>Quản lý lịch hẹn</span>
-            </div>
-            <div className={styles.menuItem}>
+            </Link>
+            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
               <IconFileCheck02 />
               <span>Kê đơn và điều trị</span>
-            </div>
+            </Link>
             <div className={styles.menuItem} onClick={handleLogout}>
               <IconLogout01 />
               <span>Đăng xuất</span>
@@ -75,18 +72,18 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
           </>
         );
 
-      case 'nhathuoc':
+      case ROLES.PHARMACY:
         return (
           <>
             <div className={styles.menuTile}>Thông tin nhà thuốc</div>
-            <div className={styles.menuItem}>
+            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
               <IconUserCircle />
               <span>Thông tin tài khoản</span>
-            </div>
-            <div className={styles.menuItem}>
+            </Link>
+            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
               <IconFileSearch02 />
               <span>Quản lý đơn thuốc</span>
-            </div>
+            </Link>
             <div className={styles.menuItem} onClick={handleLogout}>
               <IconLogout01 />
               <span>Đăng xuất</span>

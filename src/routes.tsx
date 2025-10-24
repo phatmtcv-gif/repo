@@ -8,6 +8,7 @@ const SearchResults = lazy(() => import('pages/SearchResults'));
 const ListDoctors = lazy(() => import('@/pages/Doctor/ListDoctors'));
 const DoctorProfile = lazy(() => import('pages/Doctor/DoctorProfile'));
 const SuccessBooking = lazy(() => import('pages/SuccessBooking'));
+const Management = lazy(() => import('pages/Management'));
 const Login = lazy(() => import('pages/Login'));
 const NotFoundPage = lazy(() => import('pages/NotFoundPage'));
 const SignUp = lazy(() => import('pages/SignUp'));
@@ -36,6 +37,14 @@ const routes = [
         element: (
           <ProtectedRoute>
             <DoctorProfile />
+          </ProtectedRoute>
+        )
+      },
+      {
+        path: ROUTES.MANAGEMENT,
+        element: (
+          <ProtectedRoute>
+            <Management />
           </ProtectedRoute>
         )
       },

@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  height: 84px;
+  height: $header-height-lg;
   display: flex;
   align-items: center;
   background: $primary-contrast-text;
@@ -80,7 +80,7 @@
 @media (max-width: $screen-md) {
   .header {
     padding: 0 16px;
-    height: 70px;
+    height: $header-height-md;
   }
 
   .nav {
@@ -108,7 +108,7 @@
 
 @media (max-width: $screen-sm) {
   .header {
-    height: 64px;
+    height: $header-height-sm;
   }
 
   .container {

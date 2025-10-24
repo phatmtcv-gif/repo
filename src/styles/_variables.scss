@@ -5,6 +5,11 @@ $screen-lg: 1023px;
 $screen-xl: 1199px;
 $screen-xxl: 1400px;
 
+// headers
+$header-height-lg: 84px;
+$header-height-md: 70px;
+$header-height-sm: 64px;
+
 // font
 $body2-weight: 400;
 $body2-size: 14px;
@@ -29,6 +34,7 @@ $warning-main: #ffab00;
 $third-main: #df5a53;
 $success-12: #22c55e1f;
 $error-main: #ff3324;
+$text-disabled: #919eab;
 
 // Size
 $button-min-width: 64px;

@@ -12,7 +12,7 @@ import FormPassword from '@/pages/Home/component/FormPassword/index';
 import FormPhone from '@/pages/Home/component/FormPhone/index';
 import RegisterTabs, { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
 import type { RegisterDoctorParams, RegisterParams } from '@/types/user';
-import { MODAL_TYPES } from '@/utils/constants';
+import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
 import styles from './RegisterCard.module.scss';
 
@@ -41,7 +41,7 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
   const handleSubmit = useCallback(
     async (values: RegisterPayload) => {
       try {
-        if (role === 'patient') {
+        if (role === ROLES.PATIENT) {
           const registerData: RegisterParams = {
             phone: values.phone,
             password: values.password,
@@ -52,7 +52,7 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
           messageSuccess('Đăng ký thành công!', 'Tài khoản của bạn đã được tạo thành công');
           onSuccess?.({ ...values, role });
           openModal(MODAL_TYPES.REGISTER_SUCCESS_MODAL);
-        } else if (role === 'doctor') {
+        } else if (role === ROLES.DOCTOR) {
           const registerData: RegisterDoctorParams = {
             phone: values.phone,
             password: values.password,
@@ -99,7 +99,7 @@ function RoleSpecificFields({ role }: { role: RegisterRole }) {
   return <FormName />;
 }
 
-export function RegisterCard({ initialRole = 'patient', onSuccess }: RegisterCardProps): React.ReactElement {
+export function RegisterCard({ initialRole = ROLES.PATIENT, onSuccess }: RegisterCardProps): React.ReactElement {
   const [form] = Form.useForm<RegisterPayload>();
   const [role, setRole] = useState<RegisterRole>(initialRole);
   const { formatMessage } = useIntl();

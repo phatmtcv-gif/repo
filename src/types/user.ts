@@ -1,6 +1,8 @@
+import { ROLES } from '@/utils/constants';
+
 import { ResponseBacSiOi } from './utils';
 
-export type Role = 'patient' | 'doctor' | 'pharmacist';
+export type Role = (typeof ROLES)[keyof typeof ROLES];
 
 export interface LoginParams {
   phone: string;
