@@ -1,3 +1,5 @@
+import { Role } from '@/types/user';
+
 //Auth
 export const STORAGE_TOKEN = 'access_token';
 export const STORAGE_REFRESH_TOKEN = 'refresh_token';
@@ -41,3 +43,9 @@ export const ROLES = {
   DOCTOR: 'doctor',
   PHARMACY: 'pharmacy'
 } as const;
+
+export const ROLE_LABELS: Record<Role, string> = {
+  patient: 'Người khám bệnh',
+  doctor: 'Bác sĩ',
+  pharmacy: 'Nhà thuốc'
+};

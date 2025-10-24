@@ -3,65 +3,83 @@
   top: $header-height-lg;
   left: 0;
   bottom: 0;
-  width: 240px;
-  background-color: #f5f5f5;
-  border-right: 1px solid #e8e8e8;
-  padding: 0;
+  background-color: $primary-contrast-text;
+  padding: 40px 16px;
 
   .header {
-    padding: 20px 16px;
-    border-bottom: 1px solid #e8e8e8;
+    padding: 0 8px;
+    margin-bottom: 32px;
 
-    .badge {
-      display: inline-block;
-      background-color: #1890ff;
-      color: white;
-      padding: 4px 12px;
-      border-radius: 4px;
-      font-size: 12px;
+    .tag {
+      height: 16px;
       font-weight: 600;
-      margin-bottom: 8px;
+      font-size: 10px;
+      line-height: 16px;
+      letter-spacing: 0px;
+      text-align: center;
+    }
+
+    .patient {
+      background-color: #47ebe4;
+      color: $text-primary;
+    }
+
+    .doctor {
+      background-color: $primary-main;
+      color: $primary-contrast-text;
+    }
+
+    .pharmacy {
+      background-color: $third-main;
+      color: $primary-contrast-text;
     }
 
     .doctorName {
-      font-size: 14px;
       font-weight: 600;
-      color: #000;
+      font-size: 17px;
+      line-height: 22px;
+      letter-spacing: -0.43px;
+      margin-top: 8px;
+      color: $black;
     }
   }
 
   .overview {
-    padding: 12px 16px;
-    font-size: 12px;
-    color: #999;
-    text-transform: uppercase;
     font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: $text-disabled;
+    margin-bottom: 8px;
   }
 
   .menu {
-    border: none;
     background: transparent;
 
-    :global(.ant-menu-item) {
-      margin: 0;
-      padding-left: 16px !important;
-      height: 40px;
-      line-height: 40px;
-      font-size: 14px;
-
-      &:hover {
-        background-color: #f0f0f0;
+    :global {
+      .ant-menu-title-content {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 22px;
+        letter-spacing: 0px;
+        color: $text-secondary;
       }
-    }
 
-    :global(.ant-menu-submenu-title) {
-      padding-left: 16px !important;
-      height: 40px;
-      line-height: 40px;
-      font-size: 14px;
+      .ant-menu-light.ant-menu-root.ant-menu-inline {
+        border: none;
+      }
 
-      &:hover {
-        background-color: #f0f0f0;
+      .ant-menu-item {
+        display: flex;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .ant-menu-submenu-title {
+        display: flex;
+        gap: 12px;
+        padding: 0;
       }
     }
   }
