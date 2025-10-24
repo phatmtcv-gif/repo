@@ -6,7 +6,7 @@ import { DoctorOnboardingModal } from '@/pages/Home/component/DoctorOnboardingMo
 import { PharmacyOnboardingModal } from '@/pages/Home/component/PharmacyOnboardingModal/index';
 import RegisterCard from '@/pages/Home/component/RegisterCard/index';
 import type { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
-import { MODAL_TYPES } from '@/utils/constants';
+import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
 import styles from './RegisterModal.module.scss';
 
@@ -14,7 +14,7 @@ export interface RegisterModalProps {
   initialRole?: RegisterRole;
 }
 
-export function RegisterModal({ initialRole = 'patient' }: RegisterModalProps): React.ReactElement {
+export function RegisterModal({ initialRole = ROLES.PATIENT }: RegisterModalProps): React.ReactElement {
   const [showDoctorStep, setShowDoctorStep] = React.useState(false);
   const [showPharmacyStep, setShowPharmacyStep] = React.useState(false);
   const { isVisibleModal, closeModal } = useGetModalAtom();
@@ -41,7 +41,7 @@ export function RegisterModal({ initialRole = 'patient' }: RegisterModalProps): 
               // Close the register modal, then show the pharmacy onboarding step
               closeModal();
               setShowPharmacyStep(true);
-            } else if (payload.role === 'patient') {
+            } else if (payload.role === ROLES.PATIENT) {
               // Close the register modal to allow RegisterSuccessModal to show
               closeModal();
             } else {

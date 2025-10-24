@@ -62,7 +62,7 @@ const Header: React.FC = () => {
 
         {meInfo?.account_id ? (
           <div className={styles.profile}>
-            <Profile name='John Doe' role='nhathuoc' />
+            <Profile name='John Doe' role={meInfo.role} />
           </div>
         ) : (
           <div className={styles.auth}>

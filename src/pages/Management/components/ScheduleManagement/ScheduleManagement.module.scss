@@ -1,0 +1,89 @@
+.content {
+  padding: 32px;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+  }
+
+  .createBtn {
+    background-color: #1890ff;
+    border-color: #1890ff;
+    height: 36px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+.tabs {
+  margin-bottom: 24px;
+
+  :global(.ant-tabs-nav) {
+    border-bottom: 1px solid #e8e8e8;
+    margin-bottom: 0;
+  }
+
+  :global(.ant-tabs-tab) {
+    padding: 12px 0;
+    margin-right: 32px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    border-bottom: 2px solid transparent;
+
+    &:hover {
+      color: #000;
+    }
+  }
+
+  :global(.ant-tabs-tab-active) {
+    color: #000;
+    border-bottom-color: #000;
+
+    .badge,
+    .badgeRed {
+      background-color: #000;
+      color: white;
+    }
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: #e8e8e8;
+    color: #666;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+
+  .badgeRed {
+    display: inline-block;
+    background-color: #ffebee;
+    color: #d32f2f;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+}
+
+.appointmentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

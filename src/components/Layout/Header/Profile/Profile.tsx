@@ -12,24 +12,26 @@ import {
 } from '@/assets/Icons';
 import { Tag } from '@/components/ui';
 import { handleLogout } from '@/hooks';
+import { Role } from '@/types/user';
+import { ROLES } from '@/utils';
 
 import styles from './Profile.module.scss';
 
 interface ProfileProps {
   name: string;
-  role: 'benhnhan' | 'bacsi' | 'nhathuoc';
+  role: Role;
 }
 
 const ROLE_LABELS: Record<ProfileProps['role'], string> = {
-  benhnhan: 'Người khám bệnh',
-  bacsi: 'Bác sĩ',
-  nhathuoc: 'Nhà thuốc'
+  patient: 'Người khám bệnh',
+  doctor: 'Bác sĩ',
+  pharmacy: 'Nhà thuốc'
 };
 
 export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
   const renderMenu = () => {
     switch (role) {
-      case 'benhnhan':
+      case ROLES.PATIENT:
         return (
           <>
             <div className={styles.menuTile}>Thông tin bệnh nhân</div>
@@ -52,7 +54,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
           </>
         );
 
-      case 'bacsi':
+      case ROLES.DOCTOR:
         return (
           <>
             <div className={styles.menuTile}>Thông tin Bác sĩ</div>
@@ -75,7 +77,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
           </>
         );
 
-      case 'nhathuoc':
+      case ROLES.PHARMACY:
         return (
           <>
             <div className={styles.menuTile}>Thông tin nhà thuốc</div>

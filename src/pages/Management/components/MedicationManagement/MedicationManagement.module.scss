@@ -1,0 +1,196 @@
+.content {
+  padding: 24px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  color: #000;
+}
+
+.createBtn {
+  background-color: #1890ff;
+  border-color: #1890ff;
+  height: 40px;
+  padding: 0 16px;
+  font-weight: 500;
+}
+
+.statsContainer {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  flex: 1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.statIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statContent {
+  flex: 1;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.statValue {
+  font-size: 24px;
+  font-weight: 600;
+  color: #000;
+}
+
+.filterContainer {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  background-color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.searchInput {
+  flex: 1;
+  max-width: 300px;
+  height: 36px;
+  border-radius: 4px;
+
+  &::placeholder {
+    color: #999;
+  }
+}
+
+.filterSelect {
+  width: 200px;
+  height: 36px;
+}
+
+.tableContainer {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  margin-bottom: 24px;
+}
+
+.table {
+  :global {
+    .ant-table {
+      font-size: 14px;
+    }
+
+    .ant-table-thead > tr > th {
+      background-color: #fafafa;
+      font-weight: 600;
+      color: #000;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .ant-table-tbody > tr > td {
+      border-bottom: 1px solid #f0f0f0;
+      padding: 12px 16px;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background-color: #fafafa;
+    }
+  }
+}
+
+.prescriptionCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prescriptionId {
+  font-weight: 600;
+  color: #000;
+}
+
+.patientName {
+  font-size: 12px;
+  color: #666;
+}
+
+.diseaseCell {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.doctorCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.doctorName {
+  font-size: 13px;
+  font-weight: 500;
+  color: #000;
+}
+
+.doctorDate {
+  font-size: 12px;
+  color: #999;
+}
+
+.actionLink {
+  color: #1890ff;
+  text-decoration: none;
+  font-size: 13px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.paginationContainer {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background-color: #fff;
+  border-radius: 8px;
+
+  :global {
+    .ant-pagination {
+      margin: 0;
+    }
+  }
+}

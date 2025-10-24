@@ -34,3 +34,10 @@ export const MODAL_TYPES = {
   MAKE_APPOINTMENT_MODAL: 'MAKE_APPOINTMENT_MODAL',
   PHARMACY_ONBOARDING_MODAL: 'PHARMACY_ONBOARDING_MODAL'
 } as const;
+
+// Roles
+export const ROLES = {
+  PATIENT: 'patient',
+  DOCTOR: 'doctor',
+  PHARMACY: 'pharmacy'
+} as const;

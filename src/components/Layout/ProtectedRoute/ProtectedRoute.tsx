@@ -13,7 +13,7 @@ interface ProtectedRouteProps {
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   const getMe = useGetMe();
-  const { accessToken, setMeInfo, meInfo } = useMeAtom();
+  const { accessToken, setMeInfo } = useMeAtom();
   const { openModal } = useGetModalAtom();
 
   const fetchMe = async () => {
@@ -34,11 +34,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
     } else {
       openModal(MODAL_TYPES.LOGIN_MODAL);
     }
-
-    console.log('accessToken', accessToken);
   }, [accessToken]);
 
-  if (meInfo) {
+  if (accessToken) {
     return <>{children}</>;
   }
 
