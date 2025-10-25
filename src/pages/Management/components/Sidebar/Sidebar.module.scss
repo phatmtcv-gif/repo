@@ -1,8 +1,7 @@
 .sidebar {
-  position: fixed;
+  position: sticky;
   top: $header-height-lg;
-  left: 0;
-  bottom: 0;
+  height: calc(100vh - $header-height-lg);
   background-color: $primary-contrast-text;
   padding: 40px 16px;
 

@@ -1,0 +1,162 @@
+.card {
+  background-color: $primary-contrast-text;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.cardContent {
+  display: flex;
+  justify-content: space-between;
+}
+
+.patientInfo {
+  display: flex;
+  gap: 22px;
+  flex: 1;
+  padding: 0 22px 14px 0;
+
+  .avatar {
+    border: 1px solid #e6e6e6;
+  }
+
+  .patientDetails {
+    flex: 1;
+  }
+}
+
+.patientName {
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 23px;
+  letter-spacing: -0.45px;
+  color: $text-primary;
+  margin-bottom: 32px;
+}
+
+.condition {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  .conditionLabel {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: $text-primary;
+  }
+
+  .conditionLink {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: $primary-main;
+  }
+}
+
+.description {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+  color: $text-primary;
+  text-align: justify;
+}
+
+.appointmentDetails {
+  display: flex;
+  max-width: 504px;
+  padding: 24px;
+  flex-direction: column;
+  gap: 16px;
+  background-color: $grey-200;
+  flex: 1;
+  border-radius: 8px;
+
+  .detailsInfo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+
+  .timeSection,
+  .statusSection {
+    .label {
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0px;
+      color: #212b36;
+      margin-bottom: 4px;
+    }
+  }
+
+  .timeDateContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+
+    .time {
+      background-color: #212b36;
+      width: 90;
+      height: 24;
+      padding: 2px 6px;
+      border-radius: 6px;
+
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 20px;
+      letter-spacing: 0px;
+      text-align: center;
+      color: $primary-contrast-text;
+    }
+
+    .date {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 19px;
+      letter-spacing: -0.15px;
+      color: #212b36;
+    }
+  }
+}
+
+.statusSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  span {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: #212b36;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 18px;
+}
+
+.enterBtn {
+  background-color: #0050ff;
+}
+
+.cancelBtn {
+  color: $text-primary;
+  border: $border-textfield-outline;
+}
+
+@media (max-width: 1024px) {
+  .cardContent {
+    flex-direction: column;
+  }
+
+  .appointmentDetails {
+    min-width: auto;
+  }
+}

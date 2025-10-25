@@ -1,12 +1,11 @@
-'use client';
-
-import { Button, Layout, Tabs } from 'antd';
+import { Layout, Tabs } from 'antd';
 import { useState } from 'react';
 
-import { PlusOutlined } from '@ant-design/icons';
+import IconPlus from '@/assets/Icons/icon_plus';
+import { Button } from '@/components/ui';
 
+import AppointmentCard from './AppointmentCard/appointment-card';
 import styles from './ScheduleManagement.module.scss';
-import AppointmentCard from './appointment-card';
 
 interface Appointment {
   id: string;
@@ -17,28 +16,30 @@ interface Appointment {
   description: string;
   time: string;
   date: string;
-  status: 'online' | 'offline';
+  status: 'approved' | 'online' | 'clinic' | 'rejected';
   platform?: string;
+  form: 'online' | 'clinic';
 }
 
 const mockAppointments: Appointment[] = [
   {
     id: '1',
     patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/7.x/avataaars/svg?seed=1',
+    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
     condition: 'Bệnh lý',
     conditionLink: 'Có - đau rát sau khi ăn',
     description:
       'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
     time: '17:00 - 18:00',
     date: '22 tháng 08, 2025',
-    status: 'online',
-    platform: 'Google Meet'
+    status: 'approved',
+    platform: 'Online - Google Meet',
+    form: 'online'
   },
   {
     id: '2',
     patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/7.x/avataaars/svg?seed=2',
+    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
     condition: 'Bệnh lý',
     conditionLink: 'Có - đau rát sau khi ăn',
     description:
@@ -46,20 +47,36 @@ const mockAppointments: Appointment[] = [
     time: '17:00 - 18:00',
     date: '22 tháng 08, 2025',
     status: 'online',
-    platform: 'Google Meet'
+    platform: 'Tại phòng khám',
+    form: 'clinic'
   },
   {
     id: '3',
     patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/7.x/avataaars/svg?seed=3',
+    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
     condition: 'Bệnh lý',
     conditionLink: 'Có - đau rát sau khi ăn',
     description:
       'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
     time: '17:00 - 18:00',
     date: '22 tháng 08, 2025',
-    status: 'online',
-    platform: 'Google Meet'
+    status: 'rejected',
+    platform: 'Tại phòng khám',
+    form: 'clinic'
+  },
+  {
+    id: '3',
+    patientName: 'Nguyễn Thành Nam',
+    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
+    condition: 'Bệnh lý',
+    conditionLink: 'Có - đau rát sau khi ăn',
+    description:
+      'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
+    time: '17:00 - 18:00',
+    date: '22 tháng 08, 2025',
+    status: 'clinic',
+    platform: 'Online - Google Meet',
+    form: 'online'
   }
 ];
 
@@ -71,7 +88,10 @@ export default function AppointmentManager() {
       key: 'approved',
       label: (
         <span>
-          Đã duyệt <span className={styles.badge}>02</span>
+          Đã duyệt{' '}
+          <span className={`${styles.badge} ${styles.approved}`}>
+            {mockAppointments.filter((appointment) => appointment.status === 'approved').length}
+          </span>
         </span>
       )
     },
@@ -79,7 +99,10 @@ export default function AppointmentManager() {
       key: 'online',
       label: (
         <span>
-          Khám Online <span className={styles.badge}>02</span>
+          Khám Online{' '}
+          <span className={`${styles.badge} ${styles.online}`}>
+            {mockAppointments.filter((appointment) => appointment.status === 'online').length}
+          </span>
         </span>
       )
     },
@@ -87,7 +110,10 @@ export default function AppointmentManager() {
       key: 'clinic',
       label: (
         <span>
-          Tại phòng khám <span className={styles.badge}>02</span>
+          Tại phòng khám{' '}
+          <span className={`${styles.badge} ${styles.clinic}`}>
+            {mockAppointments.filter((appointment) => appointment.status === 'clinic').length}
+          </span>
         </span>
       )
     },
@@ -95,7 +121,10 @@ export default function AppointmentManager() {
       key: 'rejected',
       label: (
         <span>
-          Từ chối <span className={styles.badgeRed}>00</span>
+          Từ chối{' '}
+          <span className={`${styles.badge} ${styles.rejected}`}>
+            {mockAppointments.filter((appointment) => appointment.status === 'rejected').length}
+          </span>
         </span>
       )
     }
@@ -105,7 +134,7 @@ export default function AppointmentManager() {
     <Layout.Content className={styles.content}>
       <div className={styles.header}>
         <h1 className={styles.title}>Quản lý lịch hẹn</h1>
-        <Button type='primary' icon={<PlusOutlined />} className={styles.createBtn}>
+        <Button variant='outlined' icon={<IconPlus />} className={styles.createBtn}>
           Tạo lịch hẹn
         </Button>
       </div>
@@ -113,9 +142,11 @@ export default function AppointmentManager() {
       <Tabs activeKey={activeTab} onChange={setActiveTab} items={tabItems} className={styles.tabs} />
 
       <div className={styles.appointmentsList}>
-        {mockAppointments.map((appointment) => (
-          <AppointmentCard key={appointment.id} appointment={appointment} />
-        ))}
+        {mockAppointments
+          .filter((appointment) => appointment.status === activeTab)
+          .map((appointment) => (
+            <AppointmentCard key={appointment.id} appointment={appointment} />
+          ))}
       </div>
     </Layout.Content>
   );
