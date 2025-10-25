@@ -7,7 +7,7 @@ import { ROLES, ROLE_LABELS } from '@/utils';
 
 import { CalendarOutlined } from '@ant-design/icons';
 
-import styles from './sidebar.module.scss';
+import styles from './Sidebar.module.scss';
 
 interface SidebarProps {
   className?: string;
