@@ -42,14 +42,17 @@ export default function Home() {
   };
 
   return (
-    <section
-      className={styles.hero}
-      style={{
-        backgroundImage: `url(${doctorHoldingStethoscopeImg})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}
-    >
+    <section className={styles.hero}>
+      <div className={styles.heroOverlay}>
+        <img
+          src={doctorHoldingStethoscopeImg}
+          alt='doctorHoldingStethoscopeImg'
+          fetchPriority='high'
+          width={1152}
+          height={435}
+        />
+      </div>
+
       <div className={styles.heroContent}>
         <div className={styles.heroText}>
           <div className={styles.heroTitle}>

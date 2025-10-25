@@ -8,6 +8,7 @@ export interface LoginParams {
   phone: string;
   password: string;
   device_id?: string;
+  role: Role;
 }
 
 export interface RegisterParams {

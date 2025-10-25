@@ -1,89 +1,106 @@
 .content {
-  padding: 32px;
-  background-color: #f9f9f9;
-  min-height: 100vh;
+  background-color: $grey-200;
+  padding: 32px 40px;
+  overflow-y: auto;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
+  // max-width: 1080px;
   align-items: center;
   margin-bottom: 24px;
 
   .title {
-    font-size: 24px;
     font-weight: 600;
-    color: #000;
-    margin: 0;
+    font-size: 24px;
+    line-height: 31px;
+    letter-spacing: 0.15px;
   }
 
   .createBtn {
-    background-color: #1890ff;
-    border-color: #1890ff;
-    height: 36px;
-    padding: 0 16px;
-    font-size: 14px;
-    font-weight: 500;
+    width: 134px;
+
+    :global {
+      .ant-btn-icon {
+        display: flex;
+      }
+    }
   }
 }
 
 .tabs {
-  margin-bottom: 24px;
-
-  :global(.ant-tabs-nav) {
-    border-bottom: 1px solid #e8e8e8;
-    margin-bottom: 0;
-  }
-
-  :global(.ant-tabs-tab) {
-    padding: 12px 0;
-    margin-right: 32px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #666;
-    border-bottom: 2px solid transparent;
-
-    &:hover {
-      color: #000;
+  :global {
+    .ant-tabs-nav {
+      border: none;
+      margin-bottom: 24px;
     }
-  }
 
-  :global(.ant-tabs-tab-active) {
-    color: #000;
-    border-bottom-color: #000;
+    .ant-tabs-nav::before {
+      border-bottom: none;
+    }
 
-    .badge,
-    .badgeRed {
-      background-color: #000;
-      color: white;
+    .ant-tabs-tab + .ant-tabs-tab {
+      margin-left: 24px;
+    }
+
+    .ant-tabs-tab {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0px;
+      color: $text-secondary;
+    }
+
+    .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+      color: #1c252e;
+      text-shadow: none;
+    }
+
+    .ant-tabs-ink-bar {
+      background-color: #1c252e;
     }
   }
 
   .badge {
-    display: inline-block;
-    background-color: #e8e8e8;
-    color: #666;
-    padding: 2px 8px;
-    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 24px;
+    border-radius: 6px;
+    padding: 0 6px;
+    font-weight: 700;
     font-size: 12px;
-    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0px;
+    text-align: center;
     margin-left: 8px;
   }
 
-  .badgeRed {
-    display: inline-block;
-    background-color: #ffebee;
-    color: #d32f2f;
-    padding: 2px 8px;
-    border-radius: 3px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-left: 8px;
+  .approved {
+    background-color: $success-16;
+    color: $success-dark;
+  }
+
+  .online {
+    background-color: $primary-16;
+    color: $primary-dark;
+  }
+
+  .clinic {
+    background-color: $grey-16;
+    color: $text-secondary;
+  }
+
+  .rejected {
+    background-color: $error-16;
+    color: $error-dark;
   }
 }
 
 .appointmentsList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }

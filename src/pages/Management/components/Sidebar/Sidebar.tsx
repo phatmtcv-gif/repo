@@ -15,6 +15,7 @@ interface SidebarProps {
 
 export default function Sidebar({ className }: SidebarProps) {
   const { meInfo } = useMeAtom();
+  // const [collapsed, setCollapsed] = useState(false);
 
   const renderMenuItems = () => {
     switch (meInfo?.role) {
@@ -79,7 +80,13 @@ export default function Sidebar({ className }: SidebarProps) {
   };
 
   return (
-    <Layout.Sider className={`${styles.sidebar} ${className}`} width={280}>
+    <Layout.Sider
+      // collapsible
+      // collapsed={collapsed}
+      // onCollapse={(value) => setCollapsed(value)}
+      className={`${styles.sidebar} ${className}`}
+      width={280}
+    >
       <div className={styles.header}>
         <Tag className={meInfo?.role ? `${styles?.[meInfo.role]} ${styles.tag}` : styles.tag}>
           {meInfo?.role && ROLE_LABELS[meInfo?.role]}
