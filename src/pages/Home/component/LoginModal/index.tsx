@@ -1,5 +1,5 @@
 import { Checkbox, Form, Modal, Typography, message } from 'antd';
-import React from 'react';
+import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { useGetModalAtom } from '@/atoms/ModalAtom';
@@ -7,8 +7,10 @@ import AppLogo from '@/components/AppLogo/AppLogo';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/button/button';
 import { useLogin } from '@/hooks';
-import { MODAL_TYPES } from '@/utils/constants';
+import { Role } from '@/types/user';
+import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
+import RegisterTabs from '../RegisterTabs';
 import styles from './LoginModal.module.scss';
 
 const { Title, Text } = Typography;
@@ -20,15 +22,20 @@ export default function LoginModal(): React.ReactElement {
 
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisible = isVisibleModal === MODAL_TYPES.LOGIN_MODAL;
-
+  const [role, setRole] = useState<Role>(ROLES.PATIENT);
   const { login, isLoading } = useLogin();
+
+  const handleChangeRole = (newRole: Role) => {
+    setRole(newRole);
+  };
 
   const handleLogin = async (values: { phone: string; password: string; rememberMe: boolean }) => {
     try {
       await login({
         phone: values.phone,
         password: values.password,
-        device_id: 'device 1'
+        device_id: 'device 1',
+        role
       });
 
       message.success('Đăng nhập thành công');
@@ -76,6 +83,7 @@ export default function LoginModal(): React.ReactElement {
           className={styles.form}
           initialValues={{ rememberMe: false }}
         >
+          <RegisterTabs value={role} onChange={handleChangeRole} />
           <Form.Item
             name='phone'
             label={<Text className={styles.label}>{formatMessage({ id: 'phone_number_label' })}</Text>}
