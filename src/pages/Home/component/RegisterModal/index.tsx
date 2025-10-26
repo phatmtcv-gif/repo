@@ -1,9 +1,7 @@
 import { Modal } from 'antd';
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 import { useGetModalAtom } from '@/atoms/ModalAtom';
-import { DoctorOnboardingModal } from '@/pages/Home/component/DoctorOnboardingModal/index';
-import { PharmacyOnboardingModal } from '@/pages/Home/component/PharmacyOnboardingModal/index';
 import RegisterCard from '@/pages/Home/component/RegisterCard/index';
 import type { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
 import { MODAL_TYPES, ROLES } from '@/utils/constants';
@@ -15,10 +13,40 @@ export interface RegisterModalProps {
 }
 
 export function RegisterModal({ initialRole = ROLES.PATIENT }: RegisterModalProps): React.ReactElement {
-  const [showDoctorStep, setShowDoctorStep] = React.useState(false);
-  const [showPharmacyStep, setShowPharmacyStep] = React.useState(false);
-  const { isVisibleModal, closeModal } = useGetModalAtom();
+  const [resetForm, setResetForm] = useState(false);
+  const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisibleRegisterModal = isVisibleModal === MODAL_TYPES.REGISTER_MODAL;
+
+  // Reset form when modal opens
+  useEffect(() => {
+    if (isVisibleRegisterModal) {
+      setResetForm(true);
+      // Reset the reset flag after a short delay to allow the component to process it
+      const timer = setTimeout(() => setResetForm(false), 100);
+      return () => clearTimeout(timer);
+    }
+  }, [isVisibleRegisterModal]);
+
+  const handleSuccess = useCallback(
+    (payload: { role: RegisterRole }) => {
+      if (payload.role === 'doctor') {
+        // Close the register modal, then show the doctor onboarding step
+        closeModal();
+        openModal(MODAL_TYPES.DOCTOR_ONBOARDING_MODAL);
+      } else if (payload.role === 'pharmacy') {
+        // Close the register modal, then show the pharmacy onboarding step
+        closeModal();
+        openModal(MODAL_TYPES.PHARMACY_ONBOARDING_MODAL);
+      } else if (payload.role === 'patient') {
+        // Close the register modal to allow RegisterSuccessModal to show
+        closeModal();
+      } else {
+        // For other roles, just close the modal
+        closeModal();
+      }
+    },
+    [closeModal, openModal]
+  );
 
   return (
     <>
@@ -30,39 +58,8 @@ export function RegisterModal({ initialRole = ROLES.PATIENT }: RegisterModalProp
         centered
         closable={true}
       >
-        <RegisterCard
-          initialRole={initialRole}
-          onSuccess={(payload) => {
-            if (payload.role === 'doctor') {
-              // Close the register modal, then show the next step
-              closeModal();
-              setShowDoctorStep(true);
-            } else if (payload.role === 'pharmacy') {
-              // Close the register modal, then show the pharmacy onboarding step
-              closeModal();
-              setShowPharmacyStep(true);
-            } else if (payload.role === ROLES.PATIENT) {
-              // Close the register modal to allow RegisterSuccessModal to show
-              closeModal();
-            } else {
-              // For other roles, just close the modal
-              closeModal();
-            }
-          }}
-        />
+        <RegisterCard initialRole={initialRole} reset={resetForm} onSuccess={handleSuccess} />
       </Modal>
-      <DoctorOnboardingModal
-        open={showDoctorStep}
-        onClose={() => {
-          setShowDoctorStep(false);
-        }}
-      />
-      <PharmacyOnboardingModal
-        open={showPharmacyStep}
-        onClose={() => {
-          setShowPharmacyStep(false);
-        }}
-      />
     </>
   );
 }

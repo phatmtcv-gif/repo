@@ -1,5 +1,6 @@
 import { Avatar, Badge, Dropdown } from 'antd';
 import React, { useState } from 'react';
+import { useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 
 import {
@@ -9,23 +10,30 @@ import {
   IconFileSearch02,
   IconLogout01,
   IconMedicine,
-  IconUserCircle
+  IconUserCircle,
+  IconWarning
 } from '@/assets/Icons';
+import { useGetModalAtom } from '@/atoms/ModalAtom';
 import { Tag } from '@/components/ui';
-import { handleLogout } from '@/hooks';
+import { useLogout } from '@/hooks';
 import { Role } from '@/types/user';
-import { ListMenuKeys, ROLES, ROLE_LABELS, ROUTES } from '@/utils';
+import { ListMenuKeys, MODAL_TYPES, ROLES, ROLE_LABELS, ROUTES } from '@/utils';
 
 import styles from './Profile.module.scss';
 
 interface ProfileProps {
   name: string;
   role: Role;
+  isVerified?: boolean;
 }
 
-export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
+export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const navigate = useNavigate();
+
+  const { formatMessage } = useIntl();
+  const { logout } = useLogout();
+  const { openModal } = useGetModalAtom();
 
   const handleMenuItemClick = (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => {
     setDropdownOpen(false);
@@ -34,7 +42,16 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
 
   const handleLogoutClick = () => {
     setDropdownOpen(false);
-    handleLogout();
+    logout();
+  };
+
+  const handleUpdateCertificate = () => {
+    setDropdownOpen(false);
+    if (role === ROLES.DOCTOR) {
+      openModal(MODAL_TYPES.DOCTOR_ONBOARDING_MODAL);
+    } else if (role === ROLES.PHARMACY) {
+      openModal(MODAL_TYPES.PHARMACY_ONBOARDING_MODAL);
+    }
   };
   const renderMenu = () => {
     switch (role) {
@@ -44,19 +61,23 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
             <div className={styles.menuTile}>Thông tin bệnh nhân</div>
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
               <IconUserCircle />
-              <span>Thông tin tài khoản</span>
+              <span>{formatMessage({ id: 'account_info_menu' })}</span>
             </div>
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.BOOKING_INFO)}>
               <IconCalendar />
-              <span>Thông tin đặt lịch</span>
+              <span>{formatMessage({ id: 'appointment_info_menu' })}</span>
+            </div>
+            <div className={styles.menuItem}>
+              <IconCalendar />
+              <span>{formatMessage({ id: 'medical_history_menu' })}</span>
             </div>
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.PRESCRIPTIONS)}>
               <IconMedicine />
-              <span>Đơn thuốc</span>
+              <span>{formatMessage({ id: 'prescription_menu' })}</span>
             </div>
             <div className={styles.menuItem} onClick={handleLogoutClick}>
               <IconLogout01 />
-              <span>Đăng xuất</span>
+              <span>{formatMessage({ id: 'logout_menu' })}</span>
             </div>
           </>
         );
@@ -65,21 +86,27 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
         return (
           <>
             <div className={styles.menuTile}>Thông tin Bác sĩ</div>
+            {!isVerified && (
+              <div className={styles.menuItem} onClick={handleUpdateCertificate}>
+                <IconWarning />
+                <span>{formatMessage({ id: 'update_certificate_menu' })}</span>
+              </div>
+            )}
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
               <IconUserCircle />
-              <span>Thông tin tài khoản</span>
+              <span>{formatMessage({ id: 'account_info_menu' })}</span>
             </div>
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.SCHEDULE_MANAGEMENT)}>
               <IconCalendar />
-              <span>Quản lý lịch hẹn</span>
+              <span>{formatMessage({ id: 'manage_appointments_menu' })}</span>
             </div>
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.TREATMENT)}>
               <IconFileCheck02 />
-              <span>Kê đơn và điều trị</span>
+              <span>{formatMessage({ id: 'prescribe_treat_menu' })}</span>
             </div>
             <div className={styles.menuItem} onClick={handleLogoutClick}>
               <IconLogout01 />
-              <span>Đăng xuất</span>
+              <span>{formatMessage({ id: 'logout_menu' })}</span>
             </div>
           </>
         );
@@ -88,17 +115,23 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
         return (
           <>
             <div className={styles.menuTile}>Thông tin nhà thuốc</div>
+            {!isVerified && (
+              <div className={styles.menuItem} onClick={handleUpdateCertificate}>
+                <IconWarning />
+                <span>{formatMessage({ id: 'update_certificate_menu' })}</span>
+              </div>
+            )}
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
               <IconUserCircle />
-              <span>Thông tin tài khoản</span>
+              <span>{formatMessage({ id: 'account_info_menu' })}</span>
             </div>
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.DRUG_MANAGEMENT)}>
               <IconFileSearch02 />
-              <span>Quản lý đơn thuốc</span>
+              <span>{formatMessage({ id: 'manage_prescriptions_menu' })}</span>
             </div>
             <div className={styles.menuItem} onClick={handleLogoutClick}>
               <IconLogout01 />
-              <span>Đăng xuất</span>
+              <span>{formatMessage({ id: 'logout_menu' })}</span>
             </div>
           </>
         );
@@ -111,7 +144,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
   const menuContent = (
     <div className={styles.userMenu}>
       <div className={styles.header}>
-        <Avatar className={styles.avatar}>{name.charAt(0).toUpperCase()}</Avatar>
+        <Avatar className={styles.avatar}>{name?.charAt?.(0)?.toUpperCase?.()}</Avatar>
         <div>
           <div className={styles.name}>{name}</div>
           <Tag className={`${styles.role} ${styles[role]}`}>{ROLE_LABELS[role]}</Tag>
@@ -136,7 +169,14 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
         open={dropdownOpen}
         onOpenChange={setDropdownOpen}
       >
-        <Avatar className={styles.avatar}>{name.charAt(0).toUpperCase()}</Avatar>
+        <div className={styles.avatarWrapper}>
+          <Avatar className={styles.avatar}>{name?.charAt?.(0)?.toUpperCase?.()}</Avatar>
+          {!isVerified && (role === ROLES.DOCTOR || role === ROLES.PHARMACY) && (
+            <div className={styles.warningBadge}>
+              <IconWarning width={20} height={20} />
+            </div>
+          )}
+        </div>
       </Dropdown>
     </div>
   );

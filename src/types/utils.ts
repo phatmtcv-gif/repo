@@ -15,3 +15,6 @@ export interface Pagination {
 }
 
 export type ModalType = keyof typeof MODAL_TYPES | null;
+
+// Re-export upload types
+export * from './upload';

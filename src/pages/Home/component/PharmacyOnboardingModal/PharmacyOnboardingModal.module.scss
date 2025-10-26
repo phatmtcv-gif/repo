@@ -50,7 +50,32 @@
 }
 
 
+@media (max-width: $screen-lg) {
+  .bgUploadFile {
+    width: 160px;
+    height: 155px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .bgUploadFile {
+    width: 140px;
+    height: 136px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .bgUploadFile {
+    width: 120px;
+    height: 116px;
+  }
+}
+
 @media (max-width: 360px) {
   .modal :global(.ant-modal-content) { padding: 16px; }
   .confetti { width: 120px; height: 120px; }
+  .bgUploadFile {
+    width: 100px;
+    height: 97px;
+  }
 }

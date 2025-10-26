@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px; // spacing-0,5 equivalent
-  width: 201px; // Fixed width as specified
+  max-width: 201px; // Maximum width as specified
   
   :global(.ant-upload-drag) {
     background-color: rgba(145, 158, 171, 0.08); // grey/8% equivalent
@@ -86,6 +86,143 @@
     margin-left: 6px;
     &:hover {
       color: #ef4444;
+    }
+  }
+}
+
+// Responsive styles
+@media (max-width: $screen-lg) {
+  .uploadDragger {
+    // max-width: 180px;
+    
+    :global(.ant-upload-drag) {
+      height: 85px;
+      padding: 8px;
+    }
+    
+    :global(.ant-upload-drag-icon) {
+      .anticon {
+        font-size: 22px;
+      }
+    }
+    
+    :global(.ant-upload-hint) {
+      font-size: 11px;
+    }
+  }
+  
+  .label {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  
+  .item {
+    .name {
+      font-size: 12px;
+    }
+    
+    .delete {
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .uploadDragger {
+    // max-width: 160px;
+    
+    :global(.ant-upload-drag) {
+      height: 80px;
+      padding: 6px;
+      border-radius: 12px;
+    }
+    
+    :global(.ant-upload-drag-icon) {
+      margin-bottom: 3px;
+      
+      .anticon {
+        font-size: 20px;
+      }
+    }
+    
+    :global(.ant-upload-hint) {
+      font-size: 10px;
+    }
+  }
+  
+  .label {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  
+  .list {
+    margin-top: 6px;
+    gap: 3px;
+  }
+  
+  .item {
+    .icon {
+      font-size: 14px;
+      margin-right: 4px;
+    }
+    
+    .name {
+      font-size: 11px;
+    }
+    
+    .delete {
+      font-size: 12px;
+      margin-left: 4px;
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .uploadDragger {
+    // max-width: 140px;
+    
+    :global(.ant-upload-drag) {
+      height: 75px;
+      padding: 5px;
+      border-radius: 10px;
+    }
+    
+    :global(.ant-upload-drag-icon) {
+      margin-bottom: 2px;
+      
+      .anticon {
+        font-size: 18px;
+      }
+    }
+    
+    :global(.ant-upload-hint) {
+      font-size: 9px;
+    }
+  }
+  
+  .label {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  
+  .list {
+    margin-top: 4px;
+    gap: 2px;
+  }
+  
+  .item {
+    .icon {
+      font-size: 12px;
+      margin-right: 3px;
+    }
+    
+    .name {
+      font-size: 10px;
+    }
+    
+    .delete {
+      font-size: 11px;
+      margin-left: 3px;
     }
   }
 }

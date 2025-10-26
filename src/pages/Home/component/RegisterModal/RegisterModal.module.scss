@@ -3,7 +3,6 @@
   max-width: 474px !important;
 
   /* Keep it nicely centered even if the viewport is narrower */
-  max-width: calc(100vw - 32px);
   gap:0;
   padding:0;
 }
@@ -28,10 +27,49 @@
 
 }
 
-/* Mobile safety net (≤ 575px) */
-@media (max-width: 575.98px) {
+// Responsive Design - Step by Step Approach
+
+// Step 1: Large screens (tablets in landscape and smaller desktops)
+@media (max-width: $screen-lg) {
   .modal {
-    width: calc(100vw - 32px) !important;
-    margin: 16px auto; /* helps if the wrap allows margins */
+    max-width: 420px !important;
+    max-width: calc(100vw - 24px);
+  }
+  
+  .modal :global(.ant-modal-content) {
+    padding: 20px;
+  }
+}
+
+// Step 2: Medium screens (tablets in portrait)
+@media (max-width: $screen-md) {
+  .modal {
+    max-width: 380px !important;
+  }
+  
+  .modal :global(.ant-modal-content) {
+    padding: 18px;
+    border-radius: 14px;
+  }
+  
+  .body {
+    padding: 0;
+  }
+}
+
+// Step 3: Small screens (mobile phones)
+@media (max-width: $screen-sm) {
+  .modal {
+    max-width: 340px !important;
+    margin: 16px auto;
+  }
+  
+  .modal :global(.ant-modal-content) {
+    padding: 16px;
+    border-radius: 12px;
+  }
+  
+  .body {
+    padding: 0;
   }
 }

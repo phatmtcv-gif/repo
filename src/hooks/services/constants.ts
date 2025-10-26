@@ -1,0 +1,18 @@
+// API Endpoints
+export const API_ENDPOINTS = {
+  // Auth
+  LOGIN: '/api/v1/auth/login',
+  REFRESH_TOKEN: '/api/v1/auth/refresh',
+  // Profile
+  PROFILE: '/api/v1/profile',
+  // Upload
+  UPLOAD_SIGN: '/api/v1/upload/sign',
+  // Registration
+  REGISTER_PATIENT: '/api/v1/patient/register',
+  REGISTER_DOCTOR: '/api/v1/doctor/register',
+  REGISTER_PHARMACY: '/api/v1/pharmacy/register',
+  // Profile Update
+  DOCTOR_PROFILE: '/api/v1/doctor/profile',
+  PHARMACY_PROFILE: '/api/v1/pharmacy/profile'
+} as const;
+

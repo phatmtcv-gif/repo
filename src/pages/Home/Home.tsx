@@ -37,7 +37,6 @@ export default function Home() {
     })) || [];
 
   const onFinish = async (values: FindDoctorValuesForm) => {
-    console.log('Form values:', values);
     navigate(ROUTES.SEARCH_RESULTS);
   };
 

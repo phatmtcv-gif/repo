@@ -1,5 +1,5 @@
 import { Layout } from 'antd';
-import React, { useEffect } from 'react';
+import React, { useMemo } from 'react';
 import { useIntl } from 'react-intl';
 import { Link } from 'react-router-dom';
 
@@ -7,7 +7,7 @@ import { IconMarkerPin01 } from '@/assets/Icons';
 import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Badge, Button } from '@/components/ui';
 import { useGetMe } from '@/hooks';
-import { LoginModal, RegisterModal } from '@/pages/Home/component';
+import { DoctorOnboardingModal, LoginModal, PharmacyOnboardingModal, RegisterModal } from '@/pages/Home/component';
 import RegisterSuccessModal from '@/pages/Home/component/RegisterSuccessModal';
 import { MODAL_TYPES } from '@/utils';
 
@@ -20,27 +20,27 @@ const { Header: AntHeader } = Layout;
 const Header: React.FC = () => {
   const { formatMessage } = useIntl();
 
-  const { meInfo, setMeInfo, accessToken } = useMeAtom();
-  const { openModal } = useGetModalAtom();
+  // Auto-fetch profile when accessToken is present
+  const { meInfo } = useMeAtom();
+  const { openModal, isVisibleModal, closeModal } = useGetModalAtom();
 
-  const getMe = useGetMe();
+  useGetMe();
 
-  const fetchMe = async () => {
-    try {
-      const res = await getMe();
-      if (res.data) {
-        setMeInfo(res.data);
-      }
-    } catch (error) {
-      console.error('Failed to fetch user data:', error);
+  const isVisibleDoctorModal = isVisibleModal === MODAL_TYPES.DOCTOR_ONBOARDING_MODAL;
+  const isVisiblePharmacyModal = isVisibleModal === MODAL_TYPES.PHARMACY_ONBOARDING_MODAL;
+
+  const name = useMemo(() => {
+    switch (meInfo?.role) {
+      case 'doctor':
+        return meInfo?.full_name;
+      case 'pharmacy':
+        return meInfo?.pharmacy_name;
+      case 'patient':
+        return meInfo?.full_name;
+      default:
+        return '';
     }
-  };
-
-  useEffect(() => {
-    if (accessToken) {
-      fetchMe();
-    }
-  }, [accessToken]);
+  }, [meInfo]);
 
   return (
     <AntHeader className={styles.header}>
@@ -60,9 +60,9 @@ const Header: React.FC = () => {
           </Button>
         </nav>
 
-        {meInfo?.account_id ? (
+        {meInfo?.id ? (
           <div className={styles.profile}>
-            <Profile name='John Doe' role={meInfo.role} />
+            <Profile role={meInfo?.role} name={name} isVerified={meInfo?.is_verified} />
           </div>
         ) : (
           <div className={styles.auth}>
@@ -77,6 +77,8 @@ const Header: React.FC = () => {
         <RegisterModal />
         <RegisterSuccessModal />
         <LoginModal />
+        <DoctorOnboardingModal open={isVisibleDoctorModal} onClose={closeModal} />
+        <PharmacyOnboardingModal open={isVisiblePharmacyModal} onClose={closeModal} />
       </div>
     </AntHeader>
   );

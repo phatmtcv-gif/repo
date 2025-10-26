@@ -1,17 +1,17 @@
 import { Form } from 'antd';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import { Button } from '@/components/ui';
-import { useRegisterDoctor, useRegisterPatient } from '@/hooks/services';
+import { useRegisterDoctor, useRegisterPatient, useRegisterPharmacy } from '@/hooks/services';
 import { messageSuccess } from '@/hooks/utils/message';
 import FormName from '@/pages/Home/component/FormName/index';
 import FormPassword from '@/pages/Home/component/FormPassword/index';
 import FormPhone from '@/pages/Home/component/FormPhone/index';
 import RegisterTabs, { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
-import type { RegisterDoctorParams, RegisterParams } from '@/types/user';
+import type { RegisterDoctorParams, RegisterParams, RegisterPharmacyParams } from '@/types/user';
 import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
 import styles from './RegisterCard.module.scss';
@@ -22,11 +22,14 @@ export interface RegisterPayload {
   fullName: string;
   password: string;
   confirmPassword: string;
+  pharmacyName?: string;
+  representative?: string;
 }
 
 export interface RegisterCardProps {
   initialRole?: RegisterRole;
   onSuccess?: (payload: RegisterPayload & { role: RegisterRole }) => void;
+  reset?: boolean; // Add reset prop to trigger form reset
 }
 
 // Custom hook for handling registration logic
@@ -35,8 +38,9 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
 
   const { registerPatient, isLoading: patientLoading } = useRegisterPatient();
   const { registerDoctor, isLoading: doctorLoading } = useRegisterDoctor();
+  const { registerPharmacy, isLoading: pharmacyLoading } = useRegisterPharmacy();
 
-  const isLoading = patientLoading || doctorLoading;
+  const isLoading = patientLoading || doctorLoading || pharmacyLoading;
 
   const handleSubmit = useCallback(
     async (values: RegisterPayload) => {
@@ -62,14 +66,23 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
           await registerDoctor(registerData);
           messageSuccess('Đăng ký thành công!', 'Tài khoản bác sĩ của bạn đã được tạo thành công');
           onSuccess?.({ ...values, role });
-        } else {
+        } else if (role === 'pharmacy') {
+          const registerData: RegisterPharmacyParams = {
+            phone: values.phone,
+            password: values.password,
+            pharmacy_name: values.pharmacyName || '',
+            pharmacy_representative: values.representative || ''
+          };
+
+          await registerPharmacy(registerData);
+          messageSuccess('Đăng ký thành công!', 'Tài khoản nhà thuốc của bạn đã được tạo thành công');
           onSuccess?.({ ...values, role });
         }
-      } catch (error) {
-        console.error('Registration failed:', error);
+      } catch {
+        // Error handled by hooks
       }
     },
-    [role, registerPatient, registerDoctor, onSuccess, openModal]
+    [role, registerPatient, registerDoctor, registerPharmacy, onSuccess, openModal]
   );
 
   return { handleSubmit, isLoading };
@@ -99,11 +112,23 @@ function RoleSpecificFields({ role }: { role: RegisterRole }) {
   return <FormName />;
 }
 
-export function RegisterCard({ initialRole = ROLES.PATIENT, onSuccess }: RegisterCardProps): React.ReactElement {
+export function RegisterCard({
+  initialRole = ROLES.PATIENT,
+  onSuccess,
+  reset = false
+}: RegisterCardProps): React.ReactElement {
   const [form] = Form.useForm<RegisterPayload>();
   const [role, setRole] = useState<RegisterRole>(initialRole);
   const { formatMessage } = useIntl();
   const { handleSubmit, isLoading } = useRegistrationHandler(role, onSuccess);
+
+  // Reset form when reset prop changes to true
+  useEffect(() => {
+    if (reset) {
+      form.resetFields();
+      setRole(initialRole); // Reset to initial role
+    }
+  }, [reset, form, initialRole]);
 
   const handleRoleChange = useCallback(
     (nextRole: RegisterRole) => {

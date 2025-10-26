@@ -31,3 +31,27 @@
   .input {
     height: 54px;
   }
+
+// Responsive Design - Step by Step Approach for Phone Input Heights
+// Added without modifying existing styles
+
+// Step 1: Large screens (tablets in landscape and smaller desktops)
+@media (max-width: $screen-lg) {
+  .input {
+    height: 50px;
+  }
+}
+
+// Step 2: Medium screens (tablets in portrait)
+@media (max-width: $screen-md) {
+  .input {
+    height: 46px;
+  }
+}
+
+// Step 3: Small screens (mobile phones)
+@media (max-width: $screen-sm) {
+  .input {
+    height: 42px;
+  }
+}

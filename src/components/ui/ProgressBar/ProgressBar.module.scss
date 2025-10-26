@@ -1,0 +1,15 @@
+.progressBar {
+  width: 100%;
+  margin: 16px 0;
+
+  .progress {
+    .ant-progress-text {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .ant-progress-bg {
+      background: linear-gradient(90deg, #1890ff 0%, #40a9ff 100%);
+    }
+  }
+}

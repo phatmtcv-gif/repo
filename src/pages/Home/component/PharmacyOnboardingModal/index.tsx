@@ -1,5 +1,5 @@
 import { Modal, Typography, message } from 'antd';
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { BgUploadFile } from '@/assets/images';
@@ -16,13 +16,31 @@ export interface PharmacyOnboardingModalProps {
 
 export function PharmacyOnboardingModal({ open, onClose }: PharmacyOnboardingModalProps): React.ReactElement {
   const { formatMessage } = useIntl();
+  const [resetStep, setResetStep] = useState(false);
+
+  // Reset the step when modal opens
+  useEffect(() => {
+    if (open) {
+      setResetStep(true);
+      // Reset the reset flag after a short delay to allow the component to process it
+      const timer = setTimeout(() => setResetStep(false), 100);
+      return () => clearTimeout(timer);
+    }
+  }, [open]);
 
   const handleClose = useCallback(() => {
     onClose();
   }, [onClose]);
 
   return (
-    <Modal className={styles.modal} open={open} onCancel={handleClose} footer={null} centered>
+    <Modal
+      className={styles.modal}
+      open={open}
+      bodyStyle={{ overflowY: 'auto', background: 'transparent' }}
+      onCancel={handleClose}
+      footer={null}
+      centered
+    >
       <div className={styles.header}>
         <img src={BgUploadFile} alt={formatMessage({ id: 'congratulations_alt' })} className={styles.bgUploadFile} />
       </div>
@@ -37,6 +55,7 @@ export function PharmacyOnboardingModal({ open, onClose }: PharmacyOnboardingMod
       </div>
 
       <PharmacyOnboardingCard
+        reset={resetStep}
         onComplete={async () => {
           await new Promise((r) => setTimeout(r, 800));
           message.success(formatMessage({ id: 'submit_profile_success' }));

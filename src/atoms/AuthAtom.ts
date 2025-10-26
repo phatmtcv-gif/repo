@@ -2,10 +2,10 @@ import { atom, useAtom } from 'jotai';
 
 import { useCallback } from 'react';
 
-import { User } from '@/types/user';
+import { Profile } from '@/types/user';
 import { STORAGE_TOKEN, getLocalStorage } from '@/utils';
 
-export const meAtom = atom<User>();
+export const meAtom = atom<Profile>();
 export const accessTokenAtom = atom(getLocalStorage(STORAGE_TOKEN, ''));
 
 export const useMeAtom = () => {
@@ -13,7 +13,7 @@ export const useMeAtom = () => {
   const [accessToken, setAccessToken] = useAtom(accessTokenAtom);
 
   const setMeInfo = useCallback(
-    (info?: User) => {
+    (info?: Profile) => {
       setMe(info);
     },
     [setMe]

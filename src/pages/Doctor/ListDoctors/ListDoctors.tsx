@@ -108,7 +108,6 @@ export default function DoctorList() {
     key: option.key,
     label: option.label,
     onClick: () => {
-      console.log(form.getFieldValue('address'));
       setSelectedDistance(option.label);
     }
   }));

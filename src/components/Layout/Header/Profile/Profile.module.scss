@@ -31,10 +31,38 @@
   }
 }
 
+.avatarContainer {
+  position: relative;
+  display: inline-block;
+}
+
 .avatar {
   width: 32px;
   height: 32px;
   border-radius: 50%;
+}
+
+.warningBadge {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  z-index: 10;
+  .svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  :global(.ant-badge-count) {
+    min-width: 20px;
+    height: 20px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 .dropdown {
@@ -78,17 +106,17 @@
       text-align: center;
     }
 
-    .patient {
+    .benhnhan {
       background-color: #47ebe4;
       color: $text-primary;
     }
 
-    .doctor {
+    .bacsi {
       background-color: $primary-main;
       color: $primary-contrast-text;
     }
 
-    .pharmacy {
+    .nhathuoc {
       background-color: $third-main;
       color: $primary-contrast-text;
     }

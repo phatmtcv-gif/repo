@@ -2,12 +2,11 @@ import { Checkbox, Form, Modal, Typography, message } from 'antd';
 import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 
-import { useMeAtom } from '@/atoms';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/button/button';
-import { useGetMe, useLogin } from '@/hooks';
+import { useLogin } from '@/hooks';
 import { Role } from '@/types/user';
 import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
@@ -18,16 +17,13 @@ const { Title, Text } = Typography;
 
 export default function LoginModal(): React.ReactElement {
   const { formatMessage } = useIntl();
-  const [role, setRole] = useState<Role>(ROLES.PATIENT);
 
   const [form] = Form.useForm();
 
-  const { setMeInfo } = useMeAtom();
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisible = isVisibleModal === MODAL_TYPES.LOGIN_MODAL;
-
+  const [role, setRole] = useState<Role>(ROLES.PATIENT);
   const { login, isLoading } = useLogin();
-  const getMeInfo = useGetMe();
 
   const handleChangeRole = (newRole: Role) => {
     setRole(newRole);
@@ -35,24 +31,16 @@ export default function LoginModal(): React.ReactElement {
 
   const handleLogin = async (values: { phone: string; password: string; rememberMe: boolean }) => {
     try {
-      const res = await login({
+      await login({
         phone: values.phone,
         password: values.password,
         device_id: 'device 1',
         role
       });
-      if (res?.access_token) {
-        const meInfo = await getMeInfo();
 
-        if (meInfo?.data) {
-          setMeInfo(meInfo.data);
-        }
-
-        message.success('Đăng nhập thành công');
-        closeModal();
-      }
-    } catch (error) {
-      console.log('err', error);
+      message.success('Đăng nhập thành công');
+      closeModal();
+    } catch {
       // Error handling is now done in the useLogin hook
     }
   };
@@ -63,7 +51,7 @@ export default function LoginModal(): React.ReactElement {
   };
 
   const handleForgotPassword = () => {
-    console.log('Forgot password clicked');
+    // Forgot password functionality
   };
 
   return (

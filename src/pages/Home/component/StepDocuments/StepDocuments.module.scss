@@ -11,7 +11,8 @@
 
 .tile :global(.ant-upload-drag) {
   border: 1px dashed #d1d5db !important;
-  background: #fff;
+  background: rgba(145, 158, 171, 0.08);
+  
 }
 .tile :global(.ant-upload-drag:hover) {
   border-color: #1677ff !important;
@@ -19,4 +20,161 @@
 
 .footer {
   margin-top: 24px; // Vertical space from upload sections to checkbox
+}
+
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  font-size: 14px;
+  color: #495057;
+}
+
+.loadingSpinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e9ecef;
+  border-top: 2px solid #1677ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Enhanced Progress Display Styles
+.progressContainer {
+  margin: 24px 0;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #495057;
+    flex: 1;
+  }
+
+  .progressInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .progressText {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1677ff;
+  }
+
+  .progressSum {
+    font-size: 11px;
+    font-weight: 500;
+    color: #6c757d;
+    text-align: center;
+  }
+}
+
+.overallProgress {
+  margin-bottom: 20px;
+}
+
+.individualProgress {
+  h5 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6c757d;
+  }
+}
+
+.fileProgressItem {
+  margin-bottom: 12px;
+  padding: 12px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.fileInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+
+  .fileName {
+    font-size: 13px;
+    font-weight: 500;
+    color: #495057;
+    flex: 1;
+    margin-right: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fileStatus {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    &.pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    &.uploading {
+      background: #cce5ff;
+      color: #004085;
+    }
+
+    &.completed {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    &.error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  }
+}
+
+.fileProgressBar {
+  margin-bottom: 8px;
+}
+
+.errorMessage {
+  font-size: 12px;
+  color: #dc3545;
+  background: #f8d7da;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border-left: 3px solid #dc3545;
 }
