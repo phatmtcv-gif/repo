@@ -2,8 +2,6 @@ import { Modal } from 'antd';
 import React, { useCallback, useEffect, useState } from 'react';
 
 import { useGetModalAtom } from '@/atoms/ModalAtom';
-import { DoctorOnboardingModal } from '@/pages/Home/component/DoctorOnboardingModal/index';
-import { PharmacyOnboardingModal } from '@/pages/Home/component/PharmacyOnboardingModal/index';
 import RegisterCard from '@/pages/Home/component/RegisterCard/index';
 import type { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
 import { MODAL_TYPES, ROLES } from '@/utils/constants';
@@ -18,8 +16,6 @@ export function RegisterModal({ initialRole = ROLES.PATIENT }: RegisterModalProp
   const [resetForm, setResetForm] = useState(false);
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisibleRegisterModal = isVisibleModal === MODAL_TYPES.REGISTER_MODAL;
-  const isVisibleDoctorModal = isVisibleModal === MODAL_TYPES.DOCTOR_ONBOARDING_MODAL;
-  const isVisiblePharmacyModal = isVisibleModal === MODAL_TYPES.PHARMACY_ONBOARDING_MODAL;
 
   // Reset form when modal opens
   useEffect(() => {
@@ -64,8 +60,6 @@ export function RegisterModal({ initialRole = ROLES.PATIENT }: RegisterModalProp
       >
         <RegisterCard initialRole={initialRole} reset={resetForm} onSuccess={handleSuccess} />
       </Modal>
-      <DoctorOnboardingModal open={isVisibleDoctorModal} onClose={closeModal} />
-      <PharmacyOnboardingModal open={isVisiblePharmacyModal} onClose={closeModal} />
     </>
   );
 }
