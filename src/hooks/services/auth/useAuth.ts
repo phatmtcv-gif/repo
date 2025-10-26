@@ -153,6 +153,7 @@ export async function handleRefreshToken() {
     return true;
   } catch (error) {
     console.log(error);
+    handleLogout();
     return false;
   }
 }
