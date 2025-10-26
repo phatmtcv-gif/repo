@@ -5,6 +5,7 @@ import { useIntl } from 'react-intl';
 import { IconMarkerPin01 } from '@/assets/Icons';
 import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Badge, Button } from '@/components/ui';
+import { useGetMe } from '@/hooks';
 import { LoginModal, RegisterModal } from '@/pages/Home/component';
 import RegisterSuccessModal from '@/pages/Home/component/RegisterSuccessModal';
 import { MODAL_TYPES } from '@/utils';
@@ -19,6 +20,9 @@ const Header: React.FC = () => {
   const { meInfo } = useMeAtom();
   const { openModal } = useGetModalAtom();
   const { formatMessage } = useIntl();
+
+  // Auto-fetch profile when accessToken is present
+  useGetMe();
 
   return (
     <AntHeader className={styles.header}>
@@ -38,9 +42,9 @@ const Header: React.FC = () => {
           </Button>
         </nav>
 
-        {meInfo?.account_id ? (
+        {meInfo?.id ? (
           <div className={styles.profile}>
-            <Profile name='John Doe' role='nhathuoc' />
+            <Profile />
           </div>
         ) : (
           <div className={styles.auth}>

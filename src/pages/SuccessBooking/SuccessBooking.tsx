@@ -45,7 +45,6 @@ const SuccessBooking = () => {
   const [activeModal, setActiveModal] = useState<number | null>(null);
   const navigate = useNavigate();
 
-  console.log('activeModal', activeModal);
 
   return (
     <div className={styles.successBooking}>
@@ -55,7 +54,6 @@ const SuccessBooking = () => {
         onReturnHome={() => {
           setActiveModal(null);
           navigate(ROUTES.HOME);
-          console.log('Return to home');
         }}
       />
     </div>

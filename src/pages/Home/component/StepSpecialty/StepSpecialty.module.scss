@@ -1,3 +1,21 @@
 .select {
     height: 54px;
 }
+
+@media (max-width: $screen-lg) {
+    .select {
+        height: 50px;
+    }
+}
+
+@media (max-width: $screen-md) {
+    .select {
+        height: 48px;
+    }
+}
+
+@media (max-width: $screen-sm) {
+    .select {
+        height: 44px;
+    }
+}

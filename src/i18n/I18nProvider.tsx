@@ -15,7 +15,6 @@ async function loadLangData(lang: keyof typeof LANG_CODES) {
       messages = (await import(`./compiled-lang/${DEFAULT_LANG}.json`)).default;
     }
   } catch (error) {
-    console.log(`Cannot load lang file for ${lang}, fallback to ${DEFAULT_LANG}`, error);
     messages = {};
   }
   return messages;

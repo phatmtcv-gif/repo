@@ -51,9 +51,69 @@
   margin-bottom: 8px;
 }
 
-// Responsive design
-@media (max-width: 360px) {
-  .card {
-    padding: $space-lg;
+// Responsive Design - Step by Step Approach
+
+// Step 1: Large screens (tablets in landscape and smaller desktops)
+@media (max-width: $screen-lg) {
+  .title {
+    font-size: 22px;
+    line-height: 28px;
+    margin-top: 14px;
+  }
+  
+  .helper {
+    font-size: 13px;
+    line-height: 18px;
+    margin-top: 14px;
+  }
+  
+  .header {
+    margin-bottom: 14px;
+  }
+}
+
+// Step 2: Medium screens (tablets in portrait)
+@media (max-width: $screen-md) {
+  .title {
+    font-size: 20px;
+    line-height: 26px;
+    margin-top: 12px;
+  }
+  
+  .helper {
+    font-size: 12px;
+    line-height: 16px;
+    margin-top: 12px;
+  }
+  
+  .header {
+    margin-bottom: 12px;
+  }
+  
+  .footer {
+    margin-top: 10px;
+  }
+}
+
+// Step 3: Small screens (mobile phones)
+@media (max-width: $screen-sm) {
+  .title {
+    font-size: 18px;
+    line-height: 24px;
+    margin-top: 10px;
+  }
+  
+  .helper {
+    font-size: 11px;
+    line-height: 14px;
+    margin-top: 10px;
+  }
+  
+  .header {
+    margin-bottom: 10px;
+  }
+  
+  .footer {
+    margin-top: 8px;
   }
 }

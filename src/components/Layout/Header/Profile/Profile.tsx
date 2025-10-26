@@ -1,5 +1,6 @@
 import { Avatar, Badge, Dropdown } from 'antd';
 import React from 'react';
+import { useIntl } from 'react-intl';
 
 import {
   IconBell02,
@@ -8,45 +9,90 @@ import {
   IconFileSearch02,
   IconLogout01,
   IconMedicine,
-  IconUserCircle
+  IconUserCircle,
+  IconWarning
 } from '@/assets/Icons';
+import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Tag } from '@/components/ui';
+import { useLogout } from '@/hooks/services';
+import { DoctorProfile, PatientProfile, PharmacyProfile, ROLES } from '@/types/user';
+import { MODAL_TYPES } from '@/utils';
 
 import styles from './Profile.module.scss';
 
-interface ProfileProps {
-  name: string;
-  role: 'benhnhan' | 'bacsi' | 'nhathuoc';
-}
-
-const ROLE_LABELS: Record<ProfileProps['role'], string> = {
-  benhnhan: 'Người khám bệnh',
-  bacsi: 'Bác sĩ',
-  nhathuoc: 'Nhà thuốc'
+const ROLE_LABELS = {
+  [ROLES.PATIENT]: 'role_patient',
+  [ROLES.DOCTOR]: 'role_doctor',
+  [ROLES.PHARMACY]: 'role_pharmacy'
 };
 
-export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
+export const Profile: React.FC = () => {
+  const { logout } = useLogout();
+  const { meInfo } = useMeAtom();
+  const { formatMessage } = useIntl();
+  const { openModal } = useGetModalAtom();
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+
+  // Get display name and role from profile
+  const getName = () => {
+    if (!meInfo) return 'User';
+    if (meInfo.role === 'pharmacy') {
+      const pharmacyProfile = meInfo as PharmacyProfile;
+      return pharmacyProfile.pharmacy_name || 'Pharmacy';
+    }
+    if (meInfo.role === 'doctor') {
+      const doctorProfile = meInfo as DoctorProfile;
+      return doctorProfile.full_name || 'Doctor';
+    }
+    if (meInfo.role === 'patient') {
+      const patientProfile = meInfo as PatientProfile;
+      return patientProfile.full_name || 'Patient';
+    }
+    return 'User';
+  };
+
+  const getDisplayRole = () => {
+    if (!meInfo) return ROLES.PATIENT;
+    return meInfo.role;
+  };
+
+  const mapRoleToMenuRole = () => {
+    if (!meInfo) return 'benhnhan';
+    if (meInfo.role === 'patient') return 'benhnhan';
+    if (meInfo.role === 'doctor') return 'bacsi';
+    if (meInfo.role === 'pharmacy') return 'nhathuoc';
+    return 'benhnhan';
+  };
+
+  const name = getName();
+  const role = getDisplayRole();
+  const menuRole = mapRoleToMenuRole();
+
   const renderMenu = () => {
-    switch (role) {
+    switch (menuRole) {
       case 'benhnhan':
         return (
           <>
-            <div className={styles.menuTile}>Thông tin bệnh nhân</div>
+            <div className={styles.menuTile}>{formatMessage({ id: 'patient_information_title' })}</div>
             <div className={styles.menuItem}>
               <IconUserCircle />
-              <span>Thông tin tài khoản</span>
+              <span>{formatMessage({ id: 'account_info_menu' })}</span>
             </div>
             <div className={styles.menuItem}>
               <IconCalendar />
-              <span>Thông tin đặt lịch</span>
+              <span>{formatMessage({ id: 'appointment_info_menu' })}</span>
+            </div>
+            <div className={styles.menuItem}>
+              <IconCalendar />
+              <span>{formatMessage({ id: 'medical_history_menu' })}</span>
             </div>
             <div className={styles.menuItem}>
               <IconMedicine />
-              <span>Đơn thuốc</span>
+              <span>{formatMessage({ id: 'prescription_menu' })}</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={logout} style={{ cursor: 'pointer' }}>
               <IconLogout01 />
-              <span>Đăng xuất</span>
+              <span>{formatMessage({ id: 'logout_menu' })}</span>
             </div>
           </>
         );
@@ -54,22 +100,35 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
       case 'bacsi':
         return (
           <>
-            <div className={styles.menuTile}>Thông tin Bác sĩ</div>
+            <div className={styles.menuTile}>{formatMessage({ id: 'doctor_information_title' })}</div>
+            {!meInfo?.is_verified && (
+              <div
+                className={`${styles.menuItem} ${styles.warningItem}`}
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  openModal(MODAL_TYPES.DOCTOR_ONBOARDING_MODAL);
+                }}
+                style={{ cursor: 'pointer', color: '#FF6B35' }}
+              >
+                <IconFileCheck02 />
+                <span>{'Cần xác minh - Vui lòng tải lên chứng chỉ để được xác minh'}</span>
+              </div>
+            )}
             <div className={styles.menuItem}>
               <IconUserCircle />
-              <span>Thông tin tài khoản</span>
+              <span>{formatMessage({ id: 'account_info_menu' })}</span>
             </div>
             <div className={styles.menuItem}>
               <IconCalendar />
-              <span>Quản lý lịch hẹn</span>
+              <span>{formatMessage({ id: 'manage_appointments_menu' })}</span>
             </div>
             <div className={styles.menuItem}>
               <IconFileCheck02 />
-              <span>Kê đơn và điều trị</span>
+              <span>{formatMessage({ id: 'prescribe_treat_menu' })}</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={logout} style={{ cursor: 'pointer' }}>
               <IconLogout01 />
-              <span>Đăng xuất</span>
+              <span>{formatMessage({ id: 'logout_menu' })}</span>
             </div>
           </>
         );
@@ -77,18 +136,31 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
       case 'nhathuoc':
         return (
           <>
-            <div className={styles.menuTile}>Thông tin nhà thuốc</div>
+            <div className={styles.menuTile}>{formatMessage({ id: 'pharmacy_information_title' })}</div>
+            {!meInfo?.is_verified && (
+              <div
+                className={`${styles.menuItem} ${styles.warningItem}`}
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  openModal(MODAL_TYPES.PHARMACY_ONBOARDING_MODAL);
+                }}
+                style={{ cursor: 'pointer', color: '#FF6B35' }}
+              >
+                <IconFileSearch02 />
+                <span>{'Cần xác minh - Vui lòng tải lên chứng chỉ để được xác minh'}</span>
+              </div>
+            )}
             <div className={styles.menuItem}>
               <IconUserCircle />
-              <span>Thông tin tài khoản</span>
+              <span>{formatMessage({ id: 'account_info_menu' })}</span>
             </div>
             <div className={styles.menuItem}>
               <IconFileSearch02 />
-              <span>Quản lý đơn thuốc</span>
+              <span>{formatMessage({ id: 'manage_prescriptions_menu' })}</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={logout} style={{ cursor: 'pointer' }}>
               <IconLogout01 />
-              <span>Đăng xuất</span>
+              <span>{formatMessage({ id: 'logout_menu' })}</span>
             </div>
           </>
         );
@@ -101,10 +173,12 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
   const menuContent = (
     <div className={styles.userMenu}>
       <div className={styles.header}>
-        <Avatar className={styles.avatar}>{name.charAt(0).toUpperCase()}</Avatar>
+        <Avatar className={styles.avatar}>{name?.charAt(0)?.toUpperCase() || 'U'}</Avatar>
         <div>
           <div className={styles.name}>{name}</div>
-          <Tag className={`${styles.role} ${styles[role]}`}>{ROLE_LABELS[role]}</Tag>
+          <Tag className={`${styles.role} ${styles[menuRole]}`}>
+            {formatMessage({ id: ROLE_LABELS[role] as 'role_patient' | 'role_doctor' | 'role_pharmacy' })}
+          </Tag>
         </div>
       </div>
       {renderMenu()}
@@ -123,8 +197,15 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
         placement='bottomRight'
         trigger={['click']}
         arrow={false}
+        open={isMenuOpen}
+        onOpenChange={setIsMenuOpen}
       >
-        <Avatar className={styles.avatar}>{name.charAt(0).toUpperCase()}</Avatar>
+        <div className={styles.avatarContainer}>
+          <Avatar className={styles.avatar}>{name?.charAt(0)?.toUpperCase() || 'U'}</Avatar>
+          {!meInfo?.is_verified && (meInfo?.role === 'doctor' || meInfo?.role === 'pharmacy') && (
+            <Badge className={styles.warningBadge} count={<IconWarning />} />
+          )}
+        </div>
       </Dropdown>
     </div>
   );

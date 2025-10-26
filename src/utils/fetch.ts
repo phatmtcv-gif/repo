@@ -33,16 +33,16 @@ function getJSONHeaders(headerOptions?: HeadersInit): Headers {
   return headers;
 }
 
+// function isTokenExpired(): boolean {
+//   const expiryTime = parseInt(getLocalStorage(STORAGE_TOKEN_EXPIRY, '0'), 10);
+//   return Date.now() > expiryTime - 30000;
+// }
+
 interface RequestOptions extends RequestInit {
   host?: string;
   responseType?: 'json' | 'text' | 'blob';
   skipTokenRefresh?: boolean;
 }
-
-// function isTokenExpired(): boolean {
-//   const expiryTime = parseInt(getLocalStorage(STORAGE_TOKEN_EXPIRY, '0'), 10);
-//   return Date.now() > expiryTime - 30000;
-// }
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const {

@@ -9,6 +9,7 @@ import styles from './StepSpecialty.module.scss';
 
 export interface StepSpecialtyProps {
   onValidChange?: (valid: boolean) => void;
+  onFormDataChange?: (data: { specialty: string; years_of_exp: number } | null) => void;
 }
 
 const OPTIONS = [
@@ -22,7 +23,7 @@ const OPTIONS = [
   'Tim mạch'
 ].map((v) => ({ value: v, label: v }));
 
-export function StepSpecialty({ onValidChange }: StepSpecialtyProps): React.ReactElement {
+export function StepSpecialty({ onValidChange, onFormDataChange }: StepSpecialtyProps): React.ReactElement {
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
   const specialty = Form.useWatch('specialty', form);
@@ -32,7 +33,14 @@ export function StepSpecialty({ onValidChange }: StepSpecialtyProps): React.Reac
     const n = normalizeInteger(experience);
     const valid = Boolean(specialty) && n !== null && n <= 60;
     onValidChange?.(valid);
-  }, [specialty, experience, onValidChange]);
+    
+    // Notify parent of form data changes
+    if (specialty && n !== null && n <= 60) {
+      onFormDataChange?.({ specialty, years_of_exp: n });
+    } else {
+      onFormDataChange?.(null);
+    }
+  }, [specialty, experience, onValidChange, onFormDataChange]);
 
   return (
     <Form form={form} layout='vertical'>
@@ -51,11 +59,19 @@ export function StepSpecialty({ onValidChange }: StepSpecialtyProps): React.Reac
         label={formatMessage({ id: 'experience_years_label' })}
         name='experience'
         rules={[
-          { required: true, message: formatMessage({ id: 'experience_required' }) },
           {
             validator: (_, v) => {
+              // Handle required validation
+              if (!v || v === '' || v === null || v === undefined) {
+                return Promise.reject(new Error(formatMessage({ id: 'experience_required' })));
+              }
+
+              // Handle invalid value validation
               const n = normalizeInteger(v);
-              if (n === null || n > 60) return Promise.reject(new Error(formatMessage({ id: 'experience_invalid' })));
+              if (n === null || n > 60) {
+                return Promise.reject(new Error(formatMessage({ id: 'experience_invalid' })));
+              }
+
               return Promise.resolve();
             }
           }

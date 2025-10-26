@@ -12,37 +12,26 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const getMe = useGetMe();
-  const { accessToken, setMeInfo, meInfo } = useMeAtom();
+  const { data, isLoading } = useGetMe();
+  const { accessToken, meInfo } = useMeAtom();
   const { openModal } = useGetModalAtom();
 
-  const fetchMe = async () => {
-    try {
-      const res = await getMe();
-      if (res.data) {
-        setMeInfo(res.data);
-      }
-    } catch (error) {
-      console.error('Failed to fetch user data:', error);
-      openModal(MODAL_TYPES.LOGIN_MODAL);
-    }
-  };
-
   useEffect(() => {
-    if (accessToken) {
-      fetchMe();
-    } else {
+    if (!accessToken) {
       openModal(MODAL_TYPES.LOGIN_MODAL);
     }
+  }, [accessToken, openModal]);
 
-    console.log('accessToken', accessToken);
-  }, [accessToken]);
-
-  if (meInfo) {
-    return <>{children}</>;
+  // While loading or if no access token
+  if (!accessToken) {
+    return <Navigate to={ROUTES.HOME} replace />;
   }
 
-  return <Navigate to={ROUTES.HOME} replace />;
+  if (isLoading || !meInfo) {
+    return null; // Or a loading spinner
+  }
+
+  return <>{children}</>;
 };
 
 export default ProtectedRoute;

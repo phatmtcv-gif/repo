@@ -27,3 +27,4 @@ export { default as IconCalendar } from './icon_calendar';
 export { default as IconLogout01 } from './icon_logout_01';
 export { default as IconFileCheck02 } from './icon_file_check_02';
 export { default as IconFileSearch02 } from './icon_file_search_02';
+export { default as IconWarning } from './icon_warning';

@@ -38,6 +38,49 @@
   height: 54px;
 }
 
+// Responsive Design - Step by Step Approach for Input Heights
+
+// Step 1: Large screens (tablets in landscape and smaller desktops)
+@media (max-width: $screen-lg) {
+  .input {
+    height: 50px;
+  }
+  
+  .helperText {
+    font-size: 11px;
+  }
+}
+
+// Step 2: Medium screens (tablets in portrait)
+@media (max-width: $screen-md) {
+  .input {
+    height: 46px;
+  }
+  
+  .helperText {
+    font-size: 10px;
+  }
+  
+  .inputWrapper {
+    gap: 3px;
+  }
+}
+
+// Step 3: Small screens (mobile phones)
+@media (max-width: $screen-sm) {
+  .input {
+    height: 42px;
+  }
+  
+  .helperText {
+    font-size: 9px;
+  }
+  
+  .inputWrapper {
+    gap: 2px;
+  }
+}
+
 .helperText {
   font-size: 12px;
   color: #666;

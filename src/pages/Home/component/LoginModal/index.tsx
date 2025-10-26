@@ -1,13 +1,12 @@
-import { Checkbox, Form, Modal, Typography, message } from 'antd';
+import { Checkbox, Form, Modal, Typography } from 'antd';
 import React from 'react';
 import { useIntl } from 'react-intl';
 
-import { useMeAtom } from '@/atoms';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/button/button';
-import { useGetMe, useLogin } from '@/hooks';
+import { messageSuccess, useLogin } from '@/hooks';
 import { MODAL_TYPES } from '@/utils/constants';
 
 import styles from './LoginModal.module.scss';
@@ -19,32 +18,22 @@ export default function LoginModal(): React.ReactElement {
 
   const [form] = Form.useForm();
 
-  const { setMeInfo } = useMeAtom();
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisible = isVisibleModal === MODAL_TYPES.LOGIN_MODAL;
 
   const { login, isLoading } = useLogin();
-  const getMeInfo = useGetMe();
 
   const handleLogin = async (values: { phone: string; password: string; rememberMe: boolean }) => {
     try {
-      const res = await login({
+      await login({
         phone: values.phone,
         password: values.password,
         device_id: 'device 1'
       });
-      if (res?.access_token) {
-        const meInfo = await getMeInfo();
 
-        if (meInfo?.data) {
-          setMeInfo(meInfo.data);
-        }
-
-        message.success('Đăng nhập thành công');
-        closeModal();
-      }
-    } catch (error) {
-      console.log('err', error);
+      messageSuccess('Đăng nhập thành công');
+      closeModal();
+    } catch {
       // Error handling is now done in the useLogin hook
     }
   };
@@ -55,7 +44,7 @@ export default function LoginModal(): React.ReactElement {
   };
 
   const handleForgotPassword = () => {
-    console.log('Forgot password clicked');
+    // Forgot password functionality
   };
 
   return (

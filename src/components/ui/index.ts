@@ -9,3 +9,4 @@ export { default as Input } from './Input';
 export { default as Rate } from './Rate/Rate';
 export { default as Calendar } from './Calendar/Calendar';
 export { default as Modal } from './Modal/Modal';
+export { ProgressBar } from './ProgressBar';

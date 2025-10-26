@@ -39,7 +39,7 @@
 
   /* Custom button styling for this modal */
   .actions :global(.ant-btn) {
-    width: 415px;
+    width: 100% !important;
     height: 48px;
     min-width: 64px;
     border-radius: 8px;
@@ -61,15 +61,72 @@
     letter-spacing: 0px;
   }
   
-  @media (max-width: 360px) {
-    .modal :global(.ant-modal-content) {
-      gap: 16px;
-      padding: 16px;
-    }
-  
-    .bgUploadFile {
-      width: 148px;
-      height: 144px;
-    }
+// Responsive Design - Step by Step Approach
+// Added without modifying existing styles
+
+@media (max-width: $screen-lg) {
+  .modal :global(.ant-modal-content) {
+    gap: 20px;
+    padding: 20px;
   }
+  
+  .successTitle {
+    font-size: 18px !important;
+    line-height: 22px !important;
+  }
+  
+  .bgUploadFile {
+    width: 160px;
+    height: 156px;
+  }
+  
+  .actions :global(.ant-btn) {
+    width: 100% !important;
+    height: 46px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .modal :global(.ant-modal-content) {
+    gap: 18px;
+    padding: 18px;
+  }
+  
+  .successTitle {
+    font-size: 17px !important;
+    line-height: 21px !important;
+  }
+  
+  .bgUploadFile {
+    width: 140px;
+    height: 136px;
+  }
+  
+  .actions :global(.ant-btn) {
+    width: 100% !important;
+    height: 44px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .modal :global(.ant-modal-content) {
+    gap: 16px;
+    padding: 16px;
+  }
+  
+  .successTitle {
+    font-size: 16px !important;
+    line-height: 20px !important;
+  }
+  
+  .bgUploadFile {
+    width: 120px;
+    height: 116px;
+  }
+  
+  .actions :global(.ant-btn) {
+    width: 100% !important;
+    height: 42px;
+  }
+}
   
