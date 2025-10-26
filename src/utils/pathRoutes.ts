@@ -4,7 +4,9 @@ export const ROUTES = {
   LIST_DOCTORS: '/doctors',
   DOCTOR_PROFILE: '/doctors/:id',
   SUCCESS_BOOKING: '/success-booking',
+  MANAGEMENT: '/management',
   SIGN_IN: '/sign-in',
   SIGN_UP: '/sign-up',
-  ACCESS_DENIED: '/access-denied'
+  ACCESS_DENIED: '/access-denied',
+  TEST_PRESIGNED_UPLOAD: '/test-presigned-upload'
 };

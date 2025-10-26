@@ -5,6 +5,11 @@ $screen-lg: 1023px;
 $screen-xl: 1199px;
 $screen-xxl: 1400px;
 
+// headers
+$header-height-lg: 84px;
+$header-height-md: 70px;
+$header-height-sm: 64px;
+
 // font
 $body2-weight: 400;
 $body2-size: 14px;
@@ -19,6 +24,7 @@ $primary-08: #2331f214;
 $primary-dark: #0038b2;
 $primary-contrast-text: #ffffff;
 $text-primary: #212b36;
+$grey-16: #919eab29;
 $grey-200: #f4f6f8;
 $grey-50: #f2f5f7;
 $black: #000000;
@@ -28,7 +34,12 @@ $text-neutral-default: #303030;
 $warning-main: #ffab00;
 $third-main: #df5a53;
 $success-12: #22c55e1f;
+$success-16: #22c55e29;
+$success-dark: #118d57;
 $error-main: #ff3324;
+$error-16: #ff332429;
+$error-dark: #b71d18;
+$text-disabled: #919eab;
 
 // Size
 $button-min-width: 64px;

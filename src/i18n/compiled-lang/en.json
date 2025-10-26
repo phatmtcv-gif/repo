@@ -105,6 +105,7 @@
   "prescribe_treat_menu": "Prescribe and Treat",
   "manage_prescriptions_menu": "Manage Prescriptions",
   "logout_menu": "Logout",
+  "update_certificate_menu": "Update Certificate",
   "role_patient": "Patient",
   "role_doctor": "Doctor",
   "role_pharmacy": "Pharmacy",

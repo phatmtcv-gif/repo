@@ -1,0 +1,161 @@
+.appointmentModal {
+  :global {
+    .ant-modal-header {
+      border-bottom: $border-textfield-outline;
+      margin-bottom: 0;
+      padding-bottom: 16px;
+    }
+
+    .ant-modal-body {
+      max-height: 680px;
+      overflow-y: auto;
+    }
+  }
+}
+
+.appointmentModalContent {
+  .section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+
+    .sectionLabelWrapper,
+    .sectionLabel {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0px;
+      color: #000000;
+    }
+
+    .inputField {
+      max-width: 408px;
+      padding: 12px 14px;
+      :global(.ant-input) {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 22px;
+        letter-spacing: 0px;
+        color: $text-primary;
+
+        border-radius: 8px;
+        border: $border-textfield-outline;
+      }
+    }
+  }
+
+  .radioGroup {
+    display: flex;
+    gap: 24px;
+
+    :global {
+      .ant-radio-label {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 19px;
+        letter-spacing: -0.15px;
+        color: $text-primary;
+      }
+    }
+  }
+
+  .scheduleSection .daySchedule {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    .dayHeader {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      :global {
+        .ant-switch {
+          min-width: 40px;
+          height: 24px;
+        }
+        .ant-switch.ant-switch-checked {
+          background-color: $primary-main;
+        }
+      }
+
+      .dayLabel {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 19px;
+        letter-spacing: -0.15px;
+        color: $text-primary;
+      }
+    }
+
+    .timeSlots {
+      display: flex;
+      gap: 8px;
+
+      .timeSlotsContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .timeSlotRow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .timeInput {
+          width: 80px;
+          padding: 6px 8px;
+          border: 1px solid #d9d9d9;
+          border-radius: 4px;
+          font-size: 14px;
+
+          &:hover {
+            border-color: #40a9ff;
+          }
+
+          &:focus {
+            border-color: #1890ff;
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+          }
+        }
+
+        .timeSeparator {
+          color: #bfbfbf;
+          font-size: 14px;
+          margin: 0 4px;
+        }
+
+        .removeSlotBtn {
+          background: none;
+          border: none;
+          color: #ff4d4f;
+          cursor: pointer;
+          padding: 4px 8px;
+          font-size: 14px;
+          margin-left: auto;
+
+          &:hover {
+            color: #ff7875;
+          }
+        }
+      }
+    }
+
+    .addSlotBtn {
+      background: none;
+      border: none;
+      color: #1890ff;
+      cursor: pointer;
+      padding: 4px 8px;
+      font-size: 16px;
+      margin-left: 56px;
+      margin-top: 8px;
+
+      &:hover {
+        color: #40a9ff;
+      }
+    }
+  }
+}

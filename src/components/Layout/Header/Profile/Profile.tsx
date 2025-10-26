@@ -1,6 +1,7 @@
 import { Avatar, Badge, Dropdown } from 'antd';
-import React from 'react';
+import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
+import { useNavigate } from 'react-router-dom';
 
 import {
   IconBell02,
@@ -12,73 +13,57 @@ import {
   IconUserCircle,
   IconWarning
 } from '@/assets/Icons';
-import { useGetModalAtom, useMeAtom } from '@/atoms';
+import { useGetModalAtom } from '@/atoms/ModalAtom';
 import { Tag } from '@/components/ui';
-import { useLogout } from '@/hooks/services';
-import { DoctorProfile, PatientProfile, PharmacyProfile, ROLES } from '@/types/user';
-import { MODAL_TYPES } from '@/utils';
+import { useLogout } from '@/hooks';
+import { Role } from '@/types/user';
+import { ListMenuKeys, MODAL_TYPES, ROLES, ROLE_LABELS, ROUTES } from '@/utils';
 
 import styles from './Profile.module.scss';
 
-const ROLE_LABELS = {
-  [ROLES.PATIENT]: 'role_patient',
-  [ROLES.DOCTOR]: 'role_doctor',
-  [ROLES.PHARMACY]: 'role_pharmacy'
-};
+interface ProfileProps {
+  name: string;
+  role: Role;
+  isVerified?: boolean;
+}
 
-export const Profile: React.FC = () => {
-  const { logout } = useLogout();
-  const { meInfo } = useMeAtom();
+export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true }) => {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const navigate = useNavigate();
+
   const { formatMessage } = useIntl();
+  const { logout } = useLogout();
   const { openModal } = useGetModalAtom();
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
-  // Get display name and role from profile
-  const getName = () => {
-    if (!meInfo) return 'User';
-    if (meInfo.role === 'pharmacy') {
-      const pharmacyProfile = meInfo as PharmacyProfile;
-      return pharmacyProfile.pharmacy_name || 'Pharmacy';
-    }
-    if (meInfo.role === 'doctor') {
-      const doctorProfile = meInfo as DoctorProfile;
-      return doctorProfile.full_name || 'Doctor';
-    }
-    if (meInfo.role === 'patient') {
-      const patientProfile = meInfo as PatientProfile;
-      return patientProfile.full_name || 'Patient';
-    }
-    return 'User';
+  const handleMenuItemClick = (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => {
+    setDropdownOpen(false);
+    navigate(`${ROUTES.MANAGEMENT}?selected_key=${key}`);
   };
 
-  const getDisplayRole = () => {
-    if (!meInfo) return ROLES.PATIENT;
-    return meInfo.role;
+  const handleLogoutClick = () => {
+    setDropdownOpen(false);
+    logout();
   };
 
-  const mapRoleToMenuRole = () => {
-    if (!meInfo) return 'benhnhan';
-    if (meInfo.role === 'patient') return 'benhnhan';
-    if (meInfo.role === 'doctor') return 'bacsi';
-    if (meInfo.role === 'pharmacy') return 'nhathuoc';
-    return 'benhnhan';
+  const handleUpdateCertificate = () => {
+    setDropdownOpen(false);
+    if (role === ROLES.DOCTOR) {
+      openModal(MODAL_TYPES.DOCTOR_ONBOARDING_MODAL);
+    } else if (role === ROLES.PHARMACY) {
+      openModal(MODAL_TYPES.PHARMACY_ONBOARDING_MODAL);
+    }
   };
-
-  const name = getName();
-  const role = getDisplayRole();
-  const menuRole = mapRoleToMenuRole();
-
   const renderMenu = () => {
-    switch (menuRole) {
-      case 'benhnhan':
+    switch (role) {
+      case ROLES.PATIENT:
         return (
           <>
-            <div className={styles.menuTile}>{formatMessage({ id: 'patient_information_title' })}</div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuTile}>Thông tin bệnh nhân</div>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
               <IconUserCircle />
               <span>{formatMessage({ id: 'account_info_menu' })}</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.BOOKING_INFO)}>
               <IconCalendar />
               <span>{formatMessage({ id: 'appointment_info_menu' })}</span>
             </div>
@@ -86,79 +71,65 @@ export const Profile: React.FC = () => {
               <IconCalendar />
               <span>{formatMessage({ id: 'medical_history_menu' })}</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.PRESCRIPTIONS)}>
               <IconMedicine />
               <span>{formatMessage({ id: 'prescription_menu' })}</span>
             </div>
-            <div className={styles.menuItem} onClick={logout} style={{ cursor: 'pointer' }}>
+            <div className={styles.menuItem} onClick={handleLogoutClick}>
               <IconLogout01 />
               <span>{formatMessage({ id: 'logout_menu' })}</span>
             </div>
           </>
         );
 
-      case 'bacsi':
+      case ROLES.DOCTOR:
         return (
           <>
-            <div className={styles.menuTile}>{formatMessage({ id: 'doctor_information_title' })}</div>
-            {!meInfo?.is_verified && (
-              <div
-                className={`${styles.menuItem} ${styles.warningItem}`}
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  openModal(MODAL_TYPES.DOCTOR_ONBOARDING_MODAL);
-                }}
-                style={{ cursor: 'pointer', color: '#FF6B35' }}
-              >
-                <IconFileCheck02 />
-                <span>{'Cần xác minh - Vui lòng tải lên chứng chỉ để được xác minh'}</span>
+            <div className={styles.menuTile}>Thông tin Bác sĩ</div>
+            {!isVerified && (
+              <div className={styles.menuItem} onClick={handleUpdateCertificate}>
+                <IconWarning />
+                <span>{formatMessage({ id: 'update_certificate_menu' })}</span>
               </div>
             )}
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
               <IconUserCircle />
               <span>{formatMessage({ id: 'account_info_menu' })}</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.SCHEDULE_MANAGEMENT)}>
               <IconCalendar />
               <span>{formatMessage({ id: 'manage_appointments_menu' })}</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.TREATMENT)}>
               <IconFileCheck02 />
               <span>{formatMessage({ id: 'prescribe_treat_menu' })}</span>
             </div>
-            <div className={styles.menuItem} onClick={logout} style={{ cursor: 'pointer' }}>
+            <div className={styles.menuItem} onClick={handleLogoutClick}>
               <IconLogout01 />
               <span>{formatMessage({ id: 'logout_menu' })}</span>
             </div>
           </>
         );
 
-      case 'nhathuoc':
+      case ROLES.PHARMACY:
         return (
           <>
-            <div className={styles.menuTile}>{formatMessage({ id: 'pharmacy_information_title' })}</div>
-            {!meInfo?.is_verified && (
-              <div
-                className={`${styles.menuItem} ${styles.warningItem}`}
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  openModal(MODAL_TYPES.PHARMACY_ONBOARDING_MODAL);
-                }}
-                style={{ cursor: 'pointer', color: '#FF6B35' }}
-              >
-                <IconFileSearch02 />
-                <span>{'Cần xác minh - Vui lòng tải lên chứng chỉ để được xác minh'}</span>
+            <div className={styles.menuTile}>Thông tin nhà thuốc</div>
+            {!isVerified && (
+              <div className={styles.menuItem} onClick={handleUpdateCertificate}>
+                <IconWarning />
+                <span>{formatMessage({ id: 'update_certificate_menu' })}</span>
               </div>
             )}
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
               <IconUserCircle />
               <span>{formatMessage({ id: 'account_info_menu' })}</span>
             </div>
-            <div className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.DRUG_MANAGEMENT)}>
               <IconFileSearch02 />
               <span>{formatMessage({ id: 'manage_prescriptions_menu' })}</span>
             </div>
-            <div className={styles.menuItem} onClick={logout} style={{ cursor: 'pointer' }}>
+            <div className={styles.menuItem} onClick={handleLogoutClick}>
               <IconLogout01 />
               <span>{formatMessage({ id: 'logout_menu' })}</span>
             </div>
@@ -173,12 +144,10 @@ export const Profile: React.FC = () => {
   const menuContent = (
     <div className={styles.userMenu}>
       <div className={styles.header}>
-        <Avatar className={styles.avatar}>{name?.charAt(0)?.toUpperCase() || 'U'}</Avatar>
+        <Avatar className={styles.avatar}>{name?.charAt?.(0)?.toUpperCase?.()}</Avatar>
         <div>
           <div className={styles.name}>{name}</div>
-          <Tag className={`${styles.role} ${styles[menuRole]}`}>
-            {formatMessage({ id: ROLE_LABELS[role] as 'role_patient' | 'role_doctor' | 'role_pharmacy' })}
-          </Tag>
+          <Tag className={`${styles.role} ${styles[role]}`}>{ROLE_LABELS[role]}</Tag>
         </div>
       </div>
       {renderMenu()}
@@ -197,13 +166,15 @@ export const Profile: React.FC = () => {
         placement='bottomRight'
         trigger={['click']}
         arrow={false}
-        open={isMenuOpen}
-        onOpenChange={setIsMenuOpen}
+        open={dropdownOpen}
+        onOpenChange={setDropdownOpen}
       >
-        <div className={styles.avatarContainer}>
-          <Avatar className={styles.avatar}>{name?.charAt(0)?.toUpperCase() || 'U'}</Avatar>
-          {!meInfo?.is_verified && (meInfo?.role === 'doctor' || meInfo?.role === 'pharmacy') && (
-            <Badge className={styles.warningBadge} count={<IconWarning />} />
+        <div className={styles.avatarWrapper}>
+          <Avatar className={styles.avatar}>{name?.charAt?.(0)?.toUpperCase?.()}</Avatar>
+          {!isVerified && (role === ROLES.DOCTOR || role === ROLES.PHARMACY) && (
+            <div className={styles.warningBadge}>
+              <IconWarning width={20} height={20} />
+            </div>
           )}
         </div>
       </Dropdown>

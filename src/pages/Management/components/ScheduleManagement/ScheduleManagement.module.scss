@@ -1,0 +1,106 @@
+.content {
+  background-color: $grey-200;
+  padding: 32px 40px;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  // max-width: 1080px;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .title {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 31px;
+    letter-spacing: 0.15px;
+  }
+
+  .createBtn {
+    width: 134px;
+
+    :global {
+      .ant-btn-icon {
+        display: flex;
+      }
+    }
+  }
+}
+
+.tabs {
+  :global {
+    .ant-tabs-nav {
+      border: none;
+      margin-bottom: 24px;
+    }
+
+    .ant-tabs-nav::before {
+      border-bottom: none;
+    }
+
+    .ant-tabs-tab + .ant-tabs-tab {
+      margin-left: 24px;
+    }
+
+    .ant-tabs-tab {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0px;
+      color: $text-secondary;
+    }
+
+    .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+      color: #1c252e;
+      text-shadow: none;
+    }
+
+    .ant-tabs-ink-bar {
+      background-color: #1c252e;
+    }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 24px;
+    border-radius: 6px;
+    padding: 0 6px;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    text-align: center;
+    margin-left: 8px;
+  }
+
+  .approved {
+    background-color: $success-16;
+    color: $success-dark;
+  }
+
+  .online {
+    background-color: $primary-16;
+    color: $primary-dark;
+  }
+
+  .clinic {
+    background-color: $grey-16;
+    color: $text-secondary;
+  }
+
+  .rejected {
+    background-color: $error-16;
+    color: $error-dark;
+  }
+}
+
+.appointmentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

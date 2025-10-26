@@ -6,7 +6,7 @@ import { DoctorOnboardingModal } from '@/pages/Home/component/DoctorOnboardingMo
 import { PharmacyOnboardingModal } from '@/pages/Home/component/PharmacyOnboardingModal/index';
 import RegisterCard from '@/pages/Home/component/RegisterCard/index';
 import type { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
-import { MODAL_TYPES } from '@/utils/constants';
+import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
 import styles from './RegisterModal.module.scss';
 
@@ -14,7 +14,7 @@ export interface RegisterModalProps {
   initialRole?: RegisterRole;
 }
 
-export function RegisterModal({ initialRole = 'patient' }: RegisterModalProps): React.ReactElement {
+export function RegisterModal({ initialRole = ROLES.PATIENT }: RegisterModalProps): React.ReactElement {
   const [resetForm, setResetForm] = useState(false);
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisibleRegisterModal = isVisibleModal === MODAL_TYPES.REGISTER_MODAL;

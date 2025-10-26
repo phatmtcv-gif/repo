@@ -1,3 +1,5 @@
+import { Role } from '@/types/user';
+
 //Auth
 export const STORAGE_TOKEN = 'access_token';
 export const STORAGE_REFRESH_TOKEN = 'refresh_token';
@@ -36,5 +38,30 @@ export const MODAL_TYPES = {
   LOGIN_MODAL: 'LOGIN_MODAL',
   MAKE_APPOINTMENT_MODAL: 'MAKE_APPOINTMENT_MODAL',
   PHARMACY_ONBOARDING_MODAL: 'PHARMACY_ONBOARDING_MODAL',
-  DOCTOR_ONBOARDING_MODAL: 'DOCTOR_ONBOARDING_MODAL'
+  DOCTOR_ONBOARDING_MODAL: 'DOCTOR_ONBOARDING_MODAL',
+  APPOINTMENT_MODAL: 'APPOINTMENT_MODAL'
+} as const;
+
+// Roles
+export const ROLES = {
+  PATIENT: 'patient',
+  DOCTOR: 'doctor',
+  PHARMACY: 'pharmacy'
+} as const;
+
+export const ROLE_LABELS: Record<Role, string> = {
+  patient: 'Người khám bệnh',
+  doctor: 'Bác sĩ',
+  pharmacy: 'Nhà thuốc'
+};
+
+export const ListMenuKeys = {
+  ACCOUNT_INFO: 'account_info',
+  BOOKING_INFO: 'booking_info',
+  HISTORY: 'history',
+  PRESCRIPTIONS: 'prescriptions',
+  SCHEDULE_MANAGEMENT: 'schedule_management',
+  TREATMENT: 'treatment',
+  DRUG_MANAGEMENT: 'drug_management',
+  LOGOUT: 'logout'
 } as const;

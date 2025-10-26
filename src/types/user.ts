@@ -1,17 +1,14 @@
+import { ROLES } from '@/utils/constants';
+
 import { ResponseBacSiOi } from './utils';
 
-export type Role = 'patient' | 'doctor' | 'pharmacy';
-
-export const ROLES = {
-  PATIENT: 'patient' as const,
-  DOCTOR: 'doctor' as const,
-  PHARMACY: 'pharmacy' as const
-} as const;
+export type Role = (typeof ROLES)[keyof typeof ROLES];
 
 export interface LoginParams {
   phone: string;
   password: string;
   device_id?: string;
+  role: Role;
 }
 
 export interface RegisterParams {

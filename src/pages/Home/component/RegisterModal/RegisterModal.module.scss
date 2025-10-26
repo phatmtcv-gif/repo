@@ -3,7 +3,6 @@
   max-width: 474px !important;
 
   /* Keep it nicely centered even if the viewport is narrower */
-  max-width: calc(100vw - 32px);
   gap:0;
   padding:0;
 }
@@ -46,7 +45,6 @@
 @media (max-width: $screen-md) {
   .modal {
     max-width: 380px !important;
-    max-width: calc(100vw - 20px);
   }
   
   .modal :global(.ant-modal-content) {
@@ -63,7 +61,6 @@
 @media (max-width: $screen-sm) {
   .modal {
     max-width: 340px !important;
-    max-width: calc(100vw - 16px);
     margin: 16px auto;
   }
   

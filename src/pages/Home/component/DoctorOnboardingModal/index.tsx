@@ -8,7 +8,7 @@ import DoctorOnboardingCard from '@/pages/Home/component/DoctorOnboardingCard/in
 
 import styles from './DoctorOnboardingModal.module.scss';
 
-const { Title, Text } = Typography;
+const { Title } = Typography;
 
 export interface DoctorOnboardingModalProps {
   open: boolean;
@@ -40,7 +40,14 @@ export function DoctorOnboardingModal({ open, onClose }: DoctorOnboardingModalPr
   }, [onClose]);
 
   return (
-    <Modal className={styles.modal} open={open} onCancel={handleClose} footer={null} centered>
+    <Modal
+      className={styles.modal}
+      bodyStyle={{ overflowY: 'auto' }}
+      open={open}
+      onCancel={handleClose}
+      footer={null}
+      centered
+    >
       <div className={styles.header}>
         <img src={BgUploadFile} alt={formatMessage({ id: 'congratulations_alt' })} className={styles.bgUploadFile} />
       </div>

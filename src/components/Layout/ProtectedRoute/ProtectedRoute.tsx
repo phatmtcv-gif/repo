@@ -12,7 +12,7 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const { data, isLoading } = useGetMe();
+  const { isLoading } = useGetMe();
   const { accessToken, meInfo } = useMeAtom();
   const { openModal } = useGetModalAtom();
 

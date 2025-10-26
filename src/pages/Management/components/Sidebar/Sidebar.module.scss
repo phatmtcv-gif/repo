@@ -1,0 +1,85 @@
+.sidebar {
+  position: sticky;
+  top: $header-height-lg;
+  height: calc(100vh - $header-height-lg);
+  background-color: $primary-contrast-text;
+  padding: 40px 16px;
+
+  .header {
+    padding: 0 8px;
+    margin-bottom: 32px;
+
+    .tag {
+      height: 16px;
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 16px;
+      letter-spacing: 0px;
+      text-align: center;
+    }
+
+    .patient {
+      background-color: #47ebe4;
+      color: $text-primary;
+    }
+
+    .doctor {
+      background-color: $primary-main;
+      color: $primary-contrast-text;
+    }
+
+    .pharmacy {
+      background-color: $third-main;
+      color: $primary-contrast-text;
+    }
+
+    .doctorName {
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 22px;
+      letter-spacing: -0.43px;
+      margin-top: 8px;
+      color: $black;
+    }
+  }
+
+  .overview {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: $text-disabled;
+    margin-bottom: 8px;
+  }
+
+  .menu {
+    background: transparent;
+
+    :global {
+      .ant-menu-title-content {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 22px;
+        letter-spacing: 0px;
+        color: $text-secondary;
+      }
+
+      .ant-menu-light.ant-menu-root.ant-menu-inline {
+        border: none;
+      }
+
+      .ant-menu-item {
+        display: flex;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .ant-menu-submenu-title {
+        display: flex;
+        gap: 12px;
+        padding: 0;
+      }
+    }
+  }
+}

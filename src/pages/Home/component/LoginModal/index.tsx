@@ -1,4 +1,4 @@
-import { Checkbox, Form, Modal, Typography } from 'antd';
+import { Checkbox, Form, Modal, Typography, message } from 'antd';
 import React from 'react';
 import { useIntl } from 'react-intl';
 
@@ -6,7 +6,7 @@ import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/button/button';
-import { messageSuccess, useLogin } from '@/hooks';
+import { useLogin } from '@/hooks';
 import { MODAL_TYPES } from '@/utils/constants';
 
 import styles from './LoginModal.module.scss';
@@ -31,7 +31,7 @@ export default function LoginModal(): React.ReactElement {
         device_id: 'device 1'
       });
 
-      messageSuccess('Đăng nhập thành công');
+      message.success('Đăng nhập thành công');
       closeModal();
     } catch {
       // Error handling is now done in the useLogin hook

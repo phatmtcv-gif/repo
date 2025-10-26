@@ -8,6 +8,25 @@
   height: 435px;
   border-bottom-left-radius: 24px;
   border-bottom-right-radius: 24px;
+
+  .heroOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
 }
 
 .Ellipse {
@@ -20,7 +39,9 @@
 }
 
 .heroText {
+  position: absolute;
   margin-left: 54px;
+  top: 38%;
 
   h2 {
     font-weight: 700;

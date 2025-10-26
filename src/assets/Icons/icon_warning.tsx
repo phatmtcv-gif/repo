@@ -1,8 +1,13 @@
 import React from 'react';
 
-const IconWarning = () => {
+interface IconWarningProps {
+  width?: number | string;
+  height?: number | string;
+}
+
+const IconWarning = ({ width = 16, height = 16 }: IconWarningProps) => {
   return (
-    <svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+    <svg width={width} height={height} viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
       <path
         d='M8 2L2 12H14L8 2Z'
         fill='#FF6B35'

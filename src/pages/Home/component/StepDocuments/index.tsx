@@ -1,9 +1,9 @@
-import { Checkbox, UploadFile } from 'antd';
+import { Checkbox, UploadFile, message } from 'antd';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { UploadGroup } from '@/components/ui';
-import { messageError, messageSuccess, useParallelFileUpload } from '@/hooks';
+import { useParallelFileUpload } from '@/hooks';
 import { UploadFileWithId, UploadProgress } from '@/types/utils';
 
 import styles from './StepDocuments.module.scss';
@@ -102,20 +102,28 @@ export function StepDocuments({
         }
 
         if (successCount > 0) {
-          messageSuccess(`${successCount} file(s) uploaded successfully`);
+          message.success(`${successCount} file(s) uploaded successfully`);
         }
         if (errorCount > 0) {
-          messageError(`${errorCount} file(s) failed to upload`);
+          message.error(`${errorCount} file(s) failed to upload`);
         }
       },
       onError: (error: string) => {
-        messageError(`Upload error: ${error}`);
+        message.error(`Upload error: ${error}`);
       }
     }),
     []
   );
 
   const { uploadFiles, isUploading } = useParallelFileUpload(uploadCallbacks);
+
+  // Trigger modal resize when content changes
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+    }, 10);
+    return () => clearTimeout(timer);
+  }, [license, others, isUploading]);
 
   // Memoize can submit calculation
   const canSubmit = useMemo(() => {

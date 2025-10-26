@@ -1,12 +1,13 @@
 import { Layout } from 'antd';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useIntl } from 'react-intl';
+import { Link } from 'react-router-dom';
 
 import { IconMarkerPin01 } from '@/assets/Icons';
 import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Badge, Button } from '@/components/ui';
 import { useGetMe } from '@/hooks';
-import { LoginModal, RegisterModal } from '@/pages/Home/component';
+import { DoctorOnboardingModal, LoginModal, PharmacyOnboardingModal, RegisterModal } from '@/pages/Home/component';
 import RegisterSuccessModal from '@/pages/Home/component/RegisterSuccessModal';
 import { MODAL_TYPES } from '@/utils';
 
@@ -17,12 +18,29 @@ import { Profile } from './Profile/Profile';
 const { Header: AntHeader } = Layout;
 
 const Header: React.FC = () => {
-  const { meInfo } = useMeAtom();
-  const { openModal } = useGetModalAtom();
   const { formatMessage } = useIntl();
 
   // Auto-fetch profile when accessToken is present
+  const { meInfo } = useMeAtom();
+  const { openModal, isVisibleModal, closeModal } = useGetModalAtom();
+
   useGetMe();
+
+  const isVisibleDoctorModal = isVisibleModal === MODAL_TYPES.DOCTOR_ONBOARDING_MODAL;
+  const isVisiblePharmacyModal = isVisibleModal === MODAL_TYPES.PHARMACY_ONBOARDING_MODAL;
+
+  const name = useMemo(() => {
+    switch (meInfo?.role) {
+      case 'doctor':
+        return meInfo?.full_name;
+      case 'pharmacy':
+        return meInfo?.pharmacy_name;
+      case 'patient':
+        return meInfo?.full_name;
+      default:
+        return '';
+    }
+  }, [meInfo]);
 
   return (
     <AntHeader className={styles.header}>
@@ -30,9 +48,9 @@ const Header: React.FC = () => {
         <Logo />
 
         <nav className={styles.nav}>
-          <a href='#' className={styles.navLink}>
+          <Link to='/' className={styles.navLink}>
             {formatMessage({ id: 'nav_home' })}
-          </a>
+          </Link>
           <a href='#' className={styles.navLink}>
             {formatMessage({ id: 'nav_health_info' })}
             <Badge className={styles.badge}>{formatMessage({ id: 'badge_new' })}</Badge>
@@ -44,7 +62,7 @@ const Header: React.FC = () => {
 
         {meInfo?.id ? (
           <div className={styles.profile}>
-            <Profile />
+            <Profile role={meInfo?.role} name={name} isVerified={meInfo?.is_verified} />
           </div>
         ) : (
           <div className={styles.auth}>
@@ -59,6 +77,8 @@ const Header: React.FC = () => {
         <RegisterModal />
         <RegisterSuccessModal />
         <LoginModal />
+        <DoctorOnboardingModal open={isVisibleDoctorModal} onClose={closeModal} />
+        <PharmacyOnboardingModal open={isVisiblePharmacyModal} onClose={closeModal} />
       </div>
     </AntHeader>
   );

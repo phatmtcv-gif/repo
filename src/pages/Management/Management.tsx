@@ -1,0 +1,38 @@
+import { Layout } from 'antd';
+import { useState } from 'react';
+
+import { ListMenuKeys } from '@/utils';
+
+import styles from './Management.module.scss';
+import MedicationManagement from './components/MedicationManagement/MedicationManagement';
+import PrescriptionTreatment from './components/PrescriptionTreatment/PrescriptionTreatment';
+import ProfileInfo from './components/ProfileInfo/ProfileInfo';
+import ScheduleManagement from './components/ScheduleManagement/ScheduleManagement';
+import Sidebar from './components/Sidebar/Sidebar';
+
+export default function Management() {
+  const [menuKey, setMenuKey] = useState<(typeof ListMenuKeys)[keyof typeof ListMenuKeys]>(ListMenuKeys.ACCOUNT_INFO);
+
+  const renderContent = () => {
+    switch (menuKey) {
+      case ListMenuKeys.SCHEDULE_MANAGEMENT:
+        return <ScheduleManagement />;
+
+      case ListMenuKeys.TREATMENT:
+        return <PrescriptionTreatment />;
+
+      case ListMenuKeys.DRUG_MANAGEMENT:
+        return <MedicationManagement />;
+
+      case ListMenuKeys.ACCOUNT_INFO:
+        return <ProfileInfo />;
+    }
+  };
+
+  return (
+    <Layout className={styles.container}>
+      <Sidebar className={styles.sidebar} menuKey={menuKey} setMenuKey={setMenuKey} />
+      <Layout className={styles.mainLayout}>{renderContent()}</Layout>
+    </Layout>
+  );
+}

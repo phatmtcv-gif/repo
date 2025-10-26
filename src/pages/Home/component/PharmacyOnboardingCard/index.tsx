@@ -55,6 +55,7 @@ export function PharmacyOnboardingCard({ onComplete, reset }: PharmacyOnboarding
       await new Promise((r) => setTimeout(r, 800));
       onComplete?.();
     } catch (error) {
+      console.error(error);
     }
   };
 
