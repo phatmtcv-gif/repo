@@ -1,6 +1,6 @@
 import { Avatar, Badge, Dropdown } from 'antd';
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import {
   IconBell02,
@@ -14,7 +14,7 @@ import {
 import { Tag } from '@/components/ui';
 import { handleLogout } from '@/hooks';
 import { Role } from '@/types/user';
-import { ROLES, ROLE_LABELS, ROUTES } from '@/utils';
+import { ListMenuKeys, ROLES, ROLE_LABELS, ROUTES } from '@/utils';
 
 import styles from './Profile.module.scss';
 
@@ -24,25 +24,37 @@ interface ProfileProps {
 }
 
 export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleMenuItemClick = (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => {
+    setDropdownOpen(false);
+    navigate(`${ROUTES.MANAGEMENT}?selected_key=${key}`);
+  };
+
+  const handleLogoutClick = () => {
+    setDropdownOpen(false);
+    handleLogout();
+  };
   const renderMenu = () => {
     switch (role) {
       case ROLES.PATIENT:
         return (
           <>
             <div className={styles.menuTile}>Thông tin bệnh nhân</div>
-            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
               <IconUserCircle />
               <span>Thông tin tài khoản</span>
-            </Link>
-            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
+            </div>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.BOOKING_INFO)}>
               <IconCalendar />
               <span>Thông tin đặt lịch</span>
-            </Link>
-            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
+            </div>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.PRESCRIPTIONS)}>
               <IconMedicine />
               <span>Đơn thuốc</span>
-            </Link>
-            <div className={styles.menuItem} onClick={handleLogout}>
+            </div>
+            <div className={styles.menuItem} onClick={handleLogoutClick}>
               <IconLogout01 />
               <span>Đăng xuất</span>
             </div>
@@ -53,19 +65,19 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
         return (
           <>
             <div className={styles.menuTile}>Thông tin Bác sĩ</div>
-            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
               <IconUserCircle />
               <span>Thông tin tài khoản</span>
-            </Link>
-            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
+            </div>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.SCHEDULE_MANAGEMENT)}>
               <IconCalendar />
               <span>Quản lý lịch hẹn</span>
-            </Link>
-            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
+            </div>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.TREATMENT)}>
               <IconFileCheck02 />
               <span>Kê đơn và điều trị</span>
-            </Link>
-            <div className={styles.menuItem} onClick={handleLogout}>
+            </div>
+            <div className={styles.menuItem} onClick={handleLogoutClick}>
               <IconLogout01 />
               <span>Đăng xuất</span>
             </div>
@@ -76,15 +88,15 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
         return (
           <>
             <div className={styles.menuTile}>Thông tin nhà thuốc</div>
-            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
               <IconUserCircle />
               <span>Thông tin tài khoản</span>
-            </Link>
-            <Link to={ROUTES.MANAGEMENT} className={styles.menuItem}>
+            </div>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.DRUG_MANAGEMENT)}>
               <IconFileSearch02 />
               <span>Quản lý đơn thuốc</span>
-            </Link>
-            <div className={styles.menuItem} onClick={handleLogout}>
+            </div>
+            <div className={styles.menuItem} onClick={handleLogoutClick}>
               <IconLogout01 />
               <span>Đăng xuất</span>
             </div>
@@ -121,6 +133,8 @@ export const Profile: React.FC<ProfileProps> = ({ name, role }) => {
         placement='bottomRight'
         trigger={['click']}
         arrow={false}
+        open={dropdownOpen}
+        onOpenChange={setDropdownOpen}
       >
         <Avatar className={styles.avatar}>{name.charAt(0).toUpperCase()}</Avatar>
       </Dropdown>

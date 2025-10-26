@@ -2,9 +2,12 @@ import { Layout, Tabs } from 'antd';
 import { useState } from 'react';
 
 import IconPlus from '@/assets/Icons/icon_plus';
+import { useGetModalAtom } from '@/atoms';
 import { Button } from '@/components/ui';
+import { MODAL_TYPES } from '@/utils';
 
 import AppointmentCard from './AppointmentCard/appointment-card';
+import AppointmentModal from './AppointmentModal/appointment-modal';
 import styles from './ScheduleManagement.module.scss';
 
 interface Appointment {
@@ -82,6 +85,7 @@ const mockAppointments: Appointment[] = [
 
 export default function AppointmentManager() {
   const [activeTab, setActiveTab] = useState('approved');
+  const { openModal, isVisibleModal } = useGetModalAtom();
 
   const tabItems = [
     {
@@ -134,7 +138,12 @@ export default function AppointmentManager() {
     <Layout.Content className={styles.content}>
       <div className={styles.header}>
         <h1 className={styles.title}>Quản lý lịch hẹn</h1>
-        <Button variant='outlined' icon={<IconPlus />} className={styles.createBtn}>
+        <Button
+          onClick={() => openModal(MODAL_TYPES.APPOINTMENT_MODAL)}
+          variant='outlined'
+          icon={<IconPlus />}
+          className={styles.createBtn}
+        >
           Tạo lịch hẹn
         </Button>
       </div>
@@ -148,6 +157,7 @@ export default function AppointmentManager() {
             <AppointmentCard key={appointment.id} appointment={appointment} />
           ))}
       </div>
+      <AppointmentModal open={isVisibleModal === MODAL_TYPES.APPOINTMENT_MODAL} onClose={() => openModal(null)} />
     </Layout.Content>
   );
 }

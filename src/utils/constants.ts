@@ -34,7 +34,8 @@ export const MODAL_TYPES = {
   REGISTER_SUCCESS_MODAL: 'REGISTER_SUCCESS_MODAL',
   LOGIN_MODAL: 'LOGIN_MODAL',
   MAKE_APPOINTMENT_MODAL: 'MAKE_APPOINTMENT_MODAL',
-  PHARMACY_ONBOARDING_MODAL: 'PHARMACY_ONBOARDING_MODAL'
+  PHARMACY_ONBOARDING_MODAL: 'PHARMACY_ONBOARDING_MODAL',
+  APPOINTMENT_MODAL: 'APPOINTMENT_MODAL'
 } as const;
 
 // Roles
@@ -49,3 +50,14 @@ export const ROLE_LABELS: Record<Role, string> = {
   doctor: 'Bác sĩ',
   pharmacy: 'Nhà thuốc'
 };
+
+export const ListMenuKeys = {
+  ACCOUNT_INFO: 'account_info',
+  BOOKING_INFO: 'booking_info',
+  HISTORY: 'history',
+  PRESCRIPTIONS: 'prescriptions',
+  SCHEDULE_MANAGEMENT: 'schedule_management',
+  TREATMENT: 'treatment',
+  DRUG_MANAGEMENT: 'drug_management',
+  LOGOUT: 'logout'
+} as const;

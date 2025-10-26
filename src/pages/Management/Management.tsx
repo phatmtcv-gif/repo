@@ -1,34 +1,37 @@
 import { Layout } from 'antd';
+import { useState } from 'react';
 
-import { useMeAtom } from '@/atoms';
-import { ROLES } from '@/utils';
+import { ListMenuKeys } from '@/utils';
 
 import styles from './Management.module.scss';
 import MedicationManagement from './components/MedicationManagement/MedicationManagement';
-// import PrescriptionTreatment from './components/PrescriptionTreatment/PrescriptionTreatment';
+import PrescriptionTreatment from './components/PrescriptionTreatment/PrescriptionTreatment';
+import ProfileInfo from './components/ProfileInfo/ProfileInfo';
 import ScheduleManagement from './components/ScheduleManagement/ScheduleManagement';
 import Sidebar from './components/Sidebar/Sidebar';
 
 export default function Management() {
-  const { meInfo } = useMeAtom();
+  const [menuKey, setMenuKey] = useState<(typeof ListMenuKeys)[keyof typeof ListMenuKeys]>(ListMenuKeys.ACCOUNT_INFO);
+
   const renderContent = () => {
-    switch (meInfo?.role) {
-      case ROLES.DOCTOR:
+    switch (menuKey) {
+      case ListMenuKeys.SCHEDULE_MANAGEMENT:
         return <ScheduleManagement />;
 
-      case ROLES.PHARMACY:
+      case ListMenuKeys.TREATMENT:
+        return <PrescriptionTreatment />;
+
+      case ListMenuKeys.DRUG_MANAGEMENT:
         return <MedicationManagement />;
 
-      // case ROLES.PATIENT:
-      //   return <PrescriptionTreatment />;
-
-      default:
-        return <ScheduleManagement />;
+      case ListMenuKeys.ACCOUNT_INFO:
+        return <ProfileInfo />;
     }
   };
+
   return (
     <Layout className={styles.container}>
-      <Sidebar className={styles.sidebar} />
+      <Sidebar className={styles.sidebar} menuKey={menuKey} setMenuKey={setMenuKey} />
       <Layout className={styles.mainLayout}>{renderContent()}</Layout>
     </Layout>
   );

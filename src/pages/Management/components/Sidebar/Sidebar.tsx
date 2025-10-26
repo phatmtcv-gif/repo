@@ -1,9 +1,11 @@
 import { Layout, Menu } from 'antd';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 import { IconCalendarCheck02, IconFileCheck02, IconUserCircle } from '@/assets/Icons';
 import { useMeAtom } from '@/atoms';
 import { Tag } from '@/components/ui';
-import { ROLES, ROLE_LABELS } from '@/utils';
+import { ListMenuKeys, ROLES, ROLE_LABELS } from '@/utils';
 
 import { CalendarOutlined } from '@ant-design/icons';
 
@@ -11,39 +13,49 @@ import styles from './Sidebar.module.scss';
 
 interface SidebarProps {
   className?: string;
+  menuKey: (typeof ListMenuKeys)[keyof typeof ListMenuKeys];
+  setMenuKey: (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => void;
 }
 
-export default function Sidebar({ className }: SidebarProps) {
+export default function Sidebar({ className, setMenuKey, menuKey }: SidebarProps) {
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const selectedKey = queryParams.get('selected_key') || ListMenuKeys.ACCOUNT_INFO;
   const { meInfo } = useMeAtom();
-  // const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    if (selectedKey) {
+      setMenuKey(selectedKey as (typeof ListMenuKeys)[keyof typeof ListMenuKeys]);
+    }
+  }, [selectedKey]);
 
   const renderMenuItems = () => {
     switch (meInfo?.role) {
       case ROLES.DOCTOR:
         return [
           {
-            key: '1',
+            key: ListMenuKeys.ACCOUNT_INFO,
             icon: <IconUserCircle type='secondary' width={24} height={24} />,
             label: 'Thông tin tài khoản'
           },
           {
-            key: '2',
+            key: ListMenuKeys.SCHEDULE_MANAGEMENT,
             icon: <IconCalendarCheck02 type='secondary' />,
             label: 'Quản lý lịch hẹn',
             children: [
               {
-                key: '2-1',
+                key: ListMenuKeys.SCHEDULE_MANAGEMENT,
                 label: 'Quản lý lịch hẹn'
               }
             ]
           },
           {
-            key: '3',
+            key: ListMenuKeys.TREATMENT,
             icon: <IconFileCheck02 type='secondary' width={24} height={24} />,
             label: 'Kế đơn điều trị',
             children: [
               {
-                key: '3-1',
+                key: ListMenuKeys.TREATMENT,
                 label: 'Quản lý đơn thuốc'
               }
             ]
@@ -52,17 +64,17 @@ export default function Sidebar({ className }: SidebarProps) {
       case ROLES.PHARMACY:
         return [
           {
-            key: '1',
+            key: ListMenuKeys.ACCOUNT_INFO,
             icon: <IconUserCircle type='secondary' width={24} height={24} />,
             label: 'Thông tin tài khoản'
           },
           {
-            key: '2',
+            key: ListMenuKeys.DRUG_MANAGEMENT,
             icon: <CalendarOutlined />,
             label: 'Đơn thuốc',
             children: [
               {
-                key: '2-1',
+                key: ListMenuKeys.DRUG_MANAGEMENT,
                 label: 'Quản lý đơn thuốc'
               }
             ]
@@ -71,22 +83,24 @@ export default function Sidebar({ className }: SidebarProps) {
       case ROLES.PATIENT:
         return [
           {
-            key: '1',
+            key: ListMenuKeys.ACCOUNT_INFO,
             icon: <IconUserCircle type='secondary' width={24} height={24} />,
             label: 'Thông tin tài khoản'
-          }
+          },
+          { key: ListMenuKeys.BOOKING_INFO, label: 'Thông tin đặt lịch' },
+          { key: ListMenuKeys.HISTORY, label: 'Lịch sử khám bệnh' },
+          { key: ListMenuKeys.PRESCRIPTIONS, label: 'Đơn thuốc' }
         ];
     }
   };
 
+  const handleSelectMenu = (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => {
+    console.log('Selected menu item:', key);
+    setMenuKey(key);
+  };
+
   return (
-    <Layout.Sider
-      // collapsible
-      // collapsed={collapsed}
-      // onCollapse={(value) => setCollapsed(value)}
-      className={`${styles.sidebar} ${className}`}
-      width={280}
-    >
+    <Layout.Sider className={`${styles.sidebar} ${className}`} width={280}>
       <div className={styles.header}>
         <Tag className={meInfo?.role ? `${styles?.[meInfo.role]} ${styles.tag}` : styles.tag}>
           {meInfo?.role && ROLE_LABELS[meInfo?.role]}
@@ -97,7 +111,15 @@ export default function Sidebar({ className }: SidebarProps) {
       <div className={styles.menuContainer}>
         <div className={styles.overview}>Tổng quan</div>
 
-        <Menu style={{ border: 'none' }} mode='inline' className={styles.menu} items={renderMenuItems()} />
+        <Menu
+          defaultSelectedKeys={[selectedKey]}
+          selectedKeys={[menuKey]}
+          onSelect={(info) => handleSelectMenu(info.key as (typeof ListMenuKeys)[keyof typeof ListMenuKeys])}
+          style={{ border: 'none' }}
+          mode='inline'
+          className={styles.menu}
+          items={renderMenuItems()}
+        />
       </div>
     </Layout.Sider>
   );
