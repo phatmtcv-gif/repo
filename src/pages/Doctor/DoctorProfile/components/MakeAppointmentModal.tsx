@@ -38,12 +38,14 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
     form
       .validateFields()
       .then((values) => {
+        console.log('[v0] Booking confirmed:', {
           ...values,
           selectedDate: values.selectedDate?.format('YYYY-MM-DD')
         });
         navigate(ROUTES.SUCCESS_BOOKING);
       })
       .catch((info) => {
+        console.log('Validate Failed:', info);
       });
   };
 
