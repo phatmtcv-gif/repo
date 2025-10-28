@@ -13,9 +13,13 @@ export const API_ENDPOINTS = {
   REGISTER_PHARMACY: '/api/v1/pharmacy/register',
   // Profile Update
   DOCTOR_PROFILE: '/api/v1/doctor/profile',
+  PHARMACY_PROFILE: '/api/v1/pharmacy/profile',
+  // Doctors List
+  DOCTORS: '/api/v1/doctors',
+  // Specialties
+  SPECIALTIES: '/api/v1/specialties',
   LIST_DOCTORS: '/api/v1/doctors',
   DOCTOR_AVAILABLE_SLOTS: '/api/v1/doctors/:id/available-slots',
   DOCTOR_BY_ID: '/api/v1/doctors/:id',
-  BOOK_APPOINTMENT: '/api/v1/appointments/book',
-  PHARMACY_PROFILE: '/api/v1/pharmacy/profile'
+  BOOK_APPOINTMENT: '/api/v1/appointments/book'
 } as const;

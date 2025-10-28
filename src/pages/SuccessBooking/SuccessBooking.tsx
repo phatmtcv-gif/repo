@@ -51,14 +51,17 @@ const SuccessBooking = () => {
   const { state } = useLocation();
 
   useEffect(() => {
-    setActiveModal(modals.findIndex((modal) => modal.type === state?.type || 3));
+    setActiveModal(modals.findIndex((modal) => modal.type === state?.type));
   }, [state]);
 
   return (
     <div className={styles.successBooking}>
       <SuccessModal
         {...modals[activeModal || 3]}
-        onExit={() => setActiveModal(null)}
+        onExit={() => {
+          setActiveModal(null);
+          navigate(ROUTES.HOME);
+        }}
         onReturnHome={() => {
           setActiveModal(null);
           navigate(ROUTES.HOME);
