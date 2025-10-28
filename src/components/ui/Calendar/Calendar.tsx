@@ -3,7 +3,7 @@ import dayjs from 'dayjs';
 import 'dayjs/locale/vi';
 import localeData from 'dayjs/plugin/localeData';
 
-import { Calendar } from 'antd';
+import { Calendar, CalendarProps } from 'antd';
 import locale from 'antd/es/date-picker/locale/vi_VN';
 import React, { useState } from 'react';
 
@@ -15,7 +15,8 @@ import styles from './Calendar.module.scss';
 dayjs.extend(localeData);
 dayjs.locale('en');
 
-const CalendarCustom: React.FC = () => {
+const CalendarCustom: React.FC = (props: CalendarProps<Dayjs>) => {
+  const { className, ...rest } = props;
   const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
   const [showDropdown, setShowDropdown] = useState(false);
 
@@ -102,15 +103,15 @@ const CalendarCustom: React.FC = () => {
   };
 
   return (
-    <div className={styles.calendarWrapper}>
-      <Calendar
-        fullscreen={false}
-        locale={locale}
-        headerRender={headerRender}
-        fullCellRender={dateCellRender}
-        onSelect={onSelect}
-      />
-    </div>
+    <Calendar
+      fullscreen={false}
+      locale={locale}
+      headerRender={headerRender}
+      fullCellRender={dateCellRender}
+      onSelect={onSelect}
+      className={`${styles.calendarWrapper} ${className}`}
+      {...rest}
+    />
   );
 };
 

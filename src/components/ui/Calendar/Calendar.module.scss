@@ -1,9 +1,17 @@
 .calendarWrapper {
-  width: 100%;
-}
+  :global {
+    .ant-picker-calendar-date-content {
+      display: none;
+    }
 
-.calendarWrapper :global(.ant-picker-calendar-date-content) {
-  display: none;
+    .ant-picker-cell {
+      padding: 0;
+    }
+
+    .ant-picker-panel {
+      border: none;
+    }
+  }
 }
 
 .header {
@@ -11,7 +19,6 @@
   justify-content: space-between;
   align-items: center;
   position: relative;
-  // margin-bottom: 12px;
 }
 
 .monthButton {
@@ -80,7 +87,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 4px auto;
   border-radius: 50%;
   transition: all 0.3s ease;
   font-size: 14px;

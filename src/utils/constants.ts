@@ -65,3 +65,10 @@ export const ListMenuKeys = {
   DRUG_MANAGEMENT: 'drug_management',
   LOGOUT: 'logout'
 } as const;
+
+export const SuccessPageTypes = {
+  DOCTOR_PROFILE: 'success-doctor-profile',
+  PHARMACY_PROFILE: 'success-pharmacy-profile',
+  PHARMACY_PRESCRIPTION: 'success-pharmacy-prescription',
+  BOOKING: 'success-booking'
+} as const;

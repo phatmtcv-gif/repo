@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { BgUploadFile } from '@/assets/images';
 import PharmacyOnboardingCard from '@/pages/Home/component/PharmacyOnboardingCard/index';
-import { ROLES, ROUTES } from '@/utils';
+import { ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './PharmacyOnboardingModal.module.scss';
 
@@ -39,7 +39,7 @@ export function PharmacyOnboardingModal({ open, onClose }: PharmacyOnboardingMod
     await new Promise((r) => setTimeout(r, 800));
     message.success(formatMessage({ id: 'submit_profile_success' }));
     handleClose();
-    navigate(ROUTES.SUCCESS_BOOKING, { state: { role: ROLES.PHARMACY } });
+    navigate(ROUTES.SUCCESS_BOOKING, { state: { type: SuccessPageTypes.PHARMACY_PROFILE } });
   }, [formatMessage, handleClose, navigate]);
 
   return (

@@ -6,12 +6,12 @@ import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import { Button } from '@/components/ui';
 import { useRegisterDoctor, useRegisterPatient, useRegisterPharmacy } from '@/hooks/services';
-import { messageSuccess } from '@/hooks/utils/message';
+import { messageError, messageSuccess } from '@/hooks/utils/message';
 import FormName from '@/pages/Home/component/FormName/index';
 import FormPassword from '@/pages/Home/component/FormPassword/index';
 import FormPhone from '@/pages/Home/component/FormPhone/index';
 import RegisterTabs, { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
-import type { RegisterDoctorParams, RegisterParams, RegisterPharmacyParams } from '@/types/user';
+import type { RegisterParams, RegisterPharmacyParams } from '@/types/user';
 import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
 import styles from './RegisterCard.module.scss';
@@ -57,7 +57,7 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
           onSuccess?.({ ...values, role });
           openModal(MODAL_TYPES.REGISTER_SUCCESS_MODAL);
         } else if (role === ROLES.DOCTOR) {
-          const registerData: RegisterDoctorParams = {
+          const registerData: RegisterParams = {
             phone: values.phone,
             password: values.password,
             full_name: values.fullName
@@ -79,6 +79,7 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
           onSuccess?.({ ...values, role });
         }
       } catch {
+        messageError('Đăng ký thành bại!', 'Tạo tài khoản không thành công');
         // Error handled by hooks
       }
     },
@@ -121,6 +122,8 @@ export function RegisterCard({
   const [role, setRole] = useState<RegisterRole>(initialRole);
   const { formatMessage } = useIntl();
   const { handleSubmit, isLoading } = useRegistrationHandler(role, onSuccess);
+
+  const { openModal } = useGetModalAtom();
 
   // Reset form when reset prop changes to true
   useEffect(() => {
@@ -166,7 +169,7 @@ export function RegisterCard({
       </Form>
       <div className={styles.footer}>
         {formatMessage({ id: 'already_have_account' })}{' '}
-        <a className={styles.loginLink} href='#'>
+        <a className={styles.loginLink} onClick={() => openModal(MODAL_TYPES.LOGIN_MODAL)}>
           {formatMessage({ id: 'auth_login' })}
         </a>
       </div>
