@@ -22,7 +22,7 @@ export function DoctorOnboardingCard({ onComplete, onNextStep, reset }: DoctorOn
 
   // Store form data
   const [formData, setFormData] = React.useState<{
-    specialty: string;
+    specialty_id: number;
     years_of_exp: number;
   } | null>(null);
   const [uploadedUrls, setUploadedUrls] = React.useState<{ license: string[]; others: string[] }>({
@@ -42,17 +42,20 @@ export function DoctorOnboardingCard({ onComplete, onNextStep, reset }: DoctorOn
       messageError('Please upload at least one document');
       return;
     }
+    try {
+      await updateProfile({
+        specialty_id: formData.specialty_id,
+        years_of_exp: formData.years_of_exp,
+        certificate: uploadedUrls.license,
+        other_certificate: uploadedUrls.others
+      });
 
-    await updateProfile({
-      specialty: formData.specialty,
-      years_of_exp: formData.years_of_exp,
-      certificate: uploadedUrls.license,
-      other_certificate: uploadedUrls.others
-    });
-
-    messageSuccess(formatMessage({ id: 'submit_profile_success' }));
-    await new Promise((r) => setTimeout(r, 800));
-    onComplete?.();
+      messageSuccess(formatMessage({ id: 'submit_profile_success' }));
+      await new Promise((r) => setTimeout(r, 800));
+      onComplete?.();
+    } catch {
+      messageError('Thành bại!', 'Cập nhật thông tin không thành công');
+    }
   };
 
   // Handle step 1 next button

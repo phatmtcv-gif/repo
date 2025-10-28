@@ -41,18 +41,15 @@ export function DoctorOnboardingModal({ open, onClose }: DoctorOnboardingModalPr
   const handleClose = useCallback(() => {
     setCurrent(0); // Reset to initial value when closing
     onClose();
+  }, [onClose]);
+
+  const handleComplete = useCallback(() => {
+    handleClose();
     navigate(ROUTES.SUCCESS_BOOKING, { state: { type: SuccessPageTypes.DOCTOR_PROFILE } });
-  }, [navigate, onClose]);
+  }, [handleClose, navigate]);
 
   return (
-    <Modal
-      className={styles.modal}
-      bodyStyle={{ overflowY: 'auto' }}
-      open={open}
-      onCancel={handleClose}
-      footer={null}
-      centered
-    >
+    <Modal className={styles.modal} open={open} onCancel={handleClose} footer={null} centered>
       <div className={styles.header}>
         <img src={BgUploadFile} alt={formatMessage({ id: 'congratulations_alt' })} className={styles.bgUploadFile} />
       </div>
@@ -90,7 +87,7 @@ export function DoctorOnboardingModal({ open, onClose }: DoctorOnboardingModalPr
         )}
       </div>
 
-      <DoctorOnboardingCard reset={resetStep} onNextStep={handleNextStep} onComplete={handleClose} />
+      <DoctorOnboardingCard reset={resetStep} onNextStep={handleNextStep} onComplete={handleComplete} />
     </Modal>
   );
 }

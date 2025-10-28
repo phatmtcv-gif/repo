@@ -54,8 +54,8 @@ export function PharmacyOnboardingCard({ onComplete, reset }: PharmacyOnboarding
       messageSuccess(formatMessage({ id: 'submit_profile_success' }));
       await new Promise((r) => setTimeout(r, 800));
       onComplete?.();
-    } catch (error) {
-      console.error(error);
+    } catch {
+      messageError('Thành bại!', 'Cập nhật thông tin không thành công');
     }
   };
 

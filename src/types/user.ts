@@ -46,7 +46,7 @@ export interface DoctorProfile {
   full_name: string;
   phone: string;
   address: string;
-  specialty: string;
+  specialty_id: number;
   years_of_exp: number;
   is_verified: boolean;
   certificate: string[];
@@ -85,7 +85,7 @@ export interface PatientProfile {
 export type Profile = DoctorProfile | PharmacyProfile | PatientProfile;
 
 export interface UpdateDoctorProfileParams {
-  specialty: string;
+  specialty_id: number;
   years_of_exp: number;
   certificate: string[];
   other_certificate: string[];

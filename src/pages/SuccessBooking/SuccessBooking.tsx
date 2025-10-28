@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { ROLES, ROUTES, SuccessPageTypes } from '@/utils';
+import { ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './SuccessBooking.module.scss';
 import SuccessModal from './components/SuccessModal';
@@ -51,14 +51,17 @@ const SuccessBooking = () => {
   const { state } = useLocation();
 
   useEffect(() => {
-    setActiveModal(modals.findIndex((modal) => modal.type === state?.type || 3));
+    setActiveModal(modals.findIndex((modal) => modal.type === state?.type));
   }, [state]);
 
   return (
     <div className={styles.successBooking}>
       <SuccessModal
         {...modals[activeModal || 3]}
-        onExit={() => setActiveModal(null)}
+        onExit={() => {
+          setActiveModal(null);
+          navigate(ROUTES.HOME);
+        }}
         onReturnHome={() => {
           setActiveModal(null);
           navigate(ROUTES.HOME);
