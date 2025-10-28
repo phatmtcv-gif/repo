@@ -1,48 +1,27 @@
 import { Card } from 'antd';
 import { useIntl } from 'react-intl';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconFile, IconPharmacy, IconSearch } from '@/assets/Icons';
 import { Button, Tag } from '@/components/ui';
-import { ROUTES } from '@/utils';
+import { ROUTES, departmentsDataJson } from '@/utils';
 
 import styles from './SearchResults.module.scss';
 
-const symptoms = [
-  {
-    label: 'Triệu chứng chính',
-    value: 'Ngạt mũi, hắt hơi liên tục, chảy nước mũi trong'
-  },
-  {
-    label: 'Vị trí xuất hiện vấn đề',
-    value: 'Mũi, vùng xoang'
-  },
-  {
-    label: 'Thời điểm khởi phát',
-    value: 'Xuất hiện sau khi tiếp xúc với bụi phấn hoa, lông thú; kéo dài đến hiện tại'
-  },
-  {
-    label: 'Triệu chứng đi kèm',
-    value: 'Ngứa mũi, mắt đỏ chảy nước mắt'
-  },
-  {
-    label: 'Lịch sử khám chữa bệnh',
-    value: 'Chưa có thông tin',
-    italic: true
-  },
-  {
-    label: 'Thuốc đang điều trị',
-    value: 'Chưa có thông tin',
-    italic: true
-  }
-];
-
 export default function SearchResults() {
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
   const { formatMessage } = useIntl();
   const navigate = useNavigate();
 
+  const dept = queryParams.get('dept');
+  const symptom = queryParams.get('symptom');
+
+  const currentDept = departmentsDataJson.find((d) => d.value === dept);
+  const currentSymptom = currentDept?.symptoms.find((s) => s.id === symptom);
+
   const handleFindDoctorAdvice = () => {
-    navigate(ROUTES.LIST_DOCTORS);
+    navigate(ROUTES.LIST_DOCTORS + location.search);
   };
 
   return (
@@ -50,18 +29,36 @@ export default function SearchResults() {
       <div className={styles.container}>
         <h1 className={styles.title}>{formatMessage({ id: 'search_results_title' })}</h1>
 
-        <Tag>{formatMessage({ id: 'search_results_tag' })}</Tag>
+        <Tag>{currentDept?.label}</Tag>
 
         <Card className={styles.card}>
           <h2 className={styles.cardTitle}>{formatMessage({ id: 'search_results_card_title' })}</h2>
 
           <div className={styles.symptoms}>
-            {symptoms.map((symptom, index) => (
-              <div key={index} className={styles.symptomRow}>
-                <div className={styles.symptomLabel}>{symptom.label}</div>
-                <div className={`${styles.symptomValue} ${symptom.italic ? styles.italic : ''}`}>{symptom.value}</div>
-              </div>
-            ))}
+            <div className={styles.symptomRow}>
+              <div className={styles.symptomLabel}>Triệu chứng chính</div>
+              <div className={styles.symptomValue}>{currentSymptom?.name}</div>
+            </div>
+            <div className={styles.symptomRow}>
+              <div className={styles.symptomLabel}>Vị trí xuất hiện vấn đề</div>
+              <div className={`${styles.symptomValue} ${styles.italic}`}>Chưa có thông tin</div>
+            </div>
+            <div className={styles.symptomRow}>
+              <div className={styles.symptomLabel}>Thời điểm khởi phát</div>
+              <div className={`${styles.symptomValue} ${styles.italic}`}>Chưa có thông tin</div>
+            </div>
+            <div className={styles.symptomRow}>
+              <div className={styles.symptomLabel}>Triệu chứng đi kèm</div>
+              <div className={styles.symptomValue}>{currentSymptom?.description}</div>
+            </div>
+            <div className={styles.symptomRow}>
+              <div className={styles.symptomLabel}>Lịch sử khám chữa bệnh</div>
+              <div className={`${styles.symptomValue} ${styles.italic}`}>Chưa có thông tin</div>
+            </div>
+            <div className={styles.symptomRow}>
+              <div className={styles.symptomLabel}>Thuốc đang điều trị</div>
+              <div className={`${styles.symptomValue} ${styles.italic}`}>Chưa có thông tin</div>
+            </div>
           </div>
 
           <p className={styles.disclaimer}>

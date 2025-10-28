@@ -25,8 +25,10 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
   const { openModal } = useGetModalAtom();
   const { meInfo } = useMeAtom();
 
+  console.log('meInfo', meInfo);
+
   const handleChoseDoctor = (doctorId: number) => {
-    if (meInfo?.account_id) {
+    if (meInfo?.id) {
       const path = ROUTES.DOCTOR_PROFILE.replace(':id', doctorId.toString());
       navigate(path);
     } else {

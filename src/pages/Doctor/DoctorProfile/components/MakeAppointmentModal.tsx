@@ -2,9 +2,11 @@ import dayjs, { Dayjs } from 'dayjs';
 
 import { Form, Radio } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { Button, Calendar, Modal } from '@/components/ui';
+import { useGetDoctorAvailableSlots } from '@/hooks';
 import { ROUTES } from '@/utils';
 
 import styles from './MakeAppointmentModal.module.scss';
@@ -25,14 +27,30 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
   const { open, onClose } = props;
   const navigate = useNavigate();
   const [form] = Form.useForm<AppointmentFormValues>();
-  const timeSlots = ['12:00 - 13:00', '15:00 - 16:00', '17:00 - 18:00'];
+  const [timeSlots, setTimeSlots] = useState<string[]>([]);
+
+  const appointmentType = Form.useWatch('appointmentType', form);
+  const selectedDate = Form.useWatch('selectedDate', form);
+  const selectedTimeSlot = Form.useWatch('selectedTimeSlot', form);
 
   const initialValues = {
     appointmentType: 'online',
-    selectedDate: dayjs().add(2, 'day'),
+    selectedDate: dayjs(),
     selectedTimeSlot: '',
     doctorNote: ''
   };
+
+  const { data } = useGetDoctorAvailableSlots({
+    doctorId: open ? 2037 : null,
+    date: selectedDate?.format('YYYY-MM-DDTHH:mm:ssZ'),
+    type: appointmentType
+  });
+
+  useEffect(() => {
+    if (data?.data?.slots) {
+      setTimeSlots(data.data.slots.filter((slot) => slot.available).map((slot) => slot.time_range));
+    }
+  }, [data?.data]);
 
   const handleConfirmBooking = () => {
     form
@@ -49,9 +67,9 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
       });
   };
 
-  // const appointmentType = Form.useWatch('appointmentType', form);
-  // const selectedDate = Form.useWatch('selectedDate', form);
-  const selectedTimeSlot = Form.useWatch('selectedTimeSlot', form);
+  const handleSelectedTimeSlot = (slot: string) => {
+    form.setFieldValue('selectedTimeSlot', slot);
+  };
 
   return (
     <Modal
@@ -63,6 +81,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
       width={700}
       className={styles.appointmentModal}
       title='Đặt lịch khám'
+      // loading={isLoading}
     >
       <Form form={form} className={styles.modalContent} initialValues={initialValues}>
         <Form.Item
@@ -77,7 +96,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
                 <div className={styles.radioSubtitle}>(qua điện thoại / video)</div>
               </div>
             </Radio>
-            <Radio value='in-person' className={styles.radioButton}>
+            <Radio value='offline' className={styles.radioButton}>
               <div className={styles.radioContent}>
                 <div className={styles.radioTitle}>Khám Tại Phòng Khám</div>
                 <div className={styles.radioSubtitle}>(trực tiếp)</div>
@@ -114,7 +133,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
                     block
                     key={slot}
                     className={`${styles.timeSlotButton} ${selectedTimeSlot === slot ? styles.selected : ''}`}
-                    onClick={() => form.setFieldValue('selectedTimeSlot', slot)}
+                    onClick={() => handleSelectedTimeSlot(slot)}
                   >
                     {slot}
                   </Button>

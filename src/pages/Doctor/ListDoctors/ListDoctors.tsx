@@ -2,10 +2,13 @@ import { Dropdown, Form, Input } from 'antd';
 import type { MenuProps } from 'antd';
 import { useState } from 'react';
 import { useIntl } from 'react-intl';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconChevronLeft, IconFilterOutlined } from '@/assets/Icons';
 import { Doctor as DoctorImg } from '@/assets/images';
 import { Button } from '@/components/ui';
+import { useGetListDoctors } from '@/hooks';
+import { ROUTES } from '@/utils';
 
 import { DoctorCard } from '../components';
 import styles from './ListDoctors.module.scss';
@@ -103,6 +106,12 @@ export default function DoctorList() {
   const { formatMessage } = useIntl();
   const [selectedDistance, setSelectedDistance] = useState('<0.5 km');
   const [form] = Form.useForm();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const { data } = useGetListDoctors();
+
+  console.log('data', data);
 
   const menuItems: MenuProps['items'] = distanceOptions.map((option) => ({
     key: option.key,
@@ -115,7 +124,12 @@ export default function DoctorList() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <Button variant='outlined' icon={<IconChevronLeft />} className={styles.backButton}>
+        <Button
+          variant='outlined'
+          onClick={() => navigate(ROUTES.SEARCH_RESULTS + location.search)}
+          icon={<IconChevronLeft />}
+          className={styles.backButton}
+        >
           {formatMessage({ id: 'list_doctors_back_button' })}
         </Button>
         <h1 className={styles.title}>{formatMessage({ id: 'list_doctors_title' })}</h1>

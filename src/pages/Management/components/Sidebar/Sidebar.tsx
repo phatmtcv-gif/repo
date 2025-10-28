@@ -95,7 +95,6 @@ export default function Sidebar({ className, setMenuKey, menuKey }: SidebarProps
   };
 
   const handleSelectMenu = (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => {
-    console.log('Selected menu item:', key);
     setMenuKey(key);
   };
 

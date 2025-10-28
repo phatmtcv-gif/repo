@@ -14,23 +14,13 @@ export interface LoginParams {
 export interface RegisterParams {
   phone: string;
   password: string;
-  full_name: string;
+  full_name?: string;
   device_id?: string;
 }
 
-export interface RegisterDoctorParams {
-  phone: string;
-  password: string;
-  full_name: string;
-  device_id?: string;
-}
-
-export interface RegisterPharmacyParams {
-  phone: string;
-  password: string;
+export interface RegisterPharmacyParams extends RegisterParams {
   pharmacy_name: string;
   pharmacy_representative: string;
-  device_id?: string;
 }
 
 export interface LoginDataResponse {
@@ -108,21 +98,25 @@ export interface UpdatePharmacyProfileParams {
   cert_good_medicine: string[];
 }
 
-export interface DoctorProfileResponse {
-  message?: string;
-  reason?: string;
-  data?: Record<string, unknown>;
-  metadata?: null;
+export interface Slot {
+  slot_id: number;
+  time_range: string; // e.g. "07:00-08:00"
+  booked_count: number;
+  total_capacity: number;
+  available: boolean;
 }
 
-export interface PharmacyProfileResponse {
-  message?: string;
-  reason?: string;
-  data?: Record<string, unknown>;
-  metadata?: null;
+export type ScheduleType = 'online' | 'offline' | string;
+
+export interface Schedule {
+  slots: Slot[];
+  date: string;
+  type: ScheduleType;
 }
 
 export type UserResponse = ResponseBacSiOi<Profile>;
 export type LoginResponse = ResponseBacSiOi<LoginDataResponse>;
-export type DoctorProfileUpdateResponse = ResponseBacSiOi<DoctorProfileResponse>;
-export type PharmacyProfileUpdateResponse = ResponseBacSiOi<PharmacyProfileResponse>;
+export type DoctorProfileUpdateResponse = ResponseBacSiOi<DoctorProfile>;
+export type PharmacyProfileUpdateResponse = ResponseBacSiOi<PharmacyProfile>;
+export type ListDoctorsResponse = ResponseBacSiOi<DoctorProfile[]>;
+export type DoctorAvailableSlotsResponse = ResponseBacSiOi<Schedule>;
