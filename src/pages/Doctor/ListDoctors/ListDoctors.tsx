@@ -5,92 +5,12 @@ import { useIntl } from 'react-intl';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconChevronLeft, IconFilterOutlined } from '@/assets/Icons';
-import { Doctor as DoctorImg } from '@/assets/images';
 import { Button } from '@/components/ui';
 import { useGetListDoctors } from '@/hooks';
 import { ROUTES } from '@/utils';
 
 import { DoctorCard } from '../components';
 import styles from './ListDoctors.module.scss';
-
-interface Doctor {
-  id: number;
-  name: string;
-  title: string;
-  hospital: string;
-  specialty: string;
-  degree: string;
-  location: string;
-  time: string;
-  fee: string;
-  rating: number;
-  reviews: number;
-  distance: string;
-  image: string;
-}
-
-const mockDoctors: Doctor[] = [
-  {
-    id: 1,
-    name: 'PGS.TS - Nguyễn Thanh Tuyên',
-    title: 'Tiêu hoá',
-    hospital: 'Làm việc tại Bệnh Viện Đại Học Y Dược TP.HCM',
-    specialty: 'Chuyên khoa',
-    degree: 'Tiêu hoá',
-    location: 'P.13, Q.Bình Thạnh',
-    time: '2 giờ',
-    fee: '500.000 đ/lần',
-    rating: 4,
-    reviews: 15,
-    distance: '<0.5 km',
-    image: DoctorImg
-  },
-  {
-    id: 2,
-    name: 'PGS.TS - Trần Thị Mỹ Linh',
-    title: 'Thần kinh',
-    hospital: 'Làm việc tại Bệnh Viện Đa khoa Thống Nhất',
-    specialty: 'Chuyên khoa',
-    degree: 'Thần kinh',
-    location: 'P.13, Q.Bình Thạnh',
-    time: '5 giờ',
-    fee: '500.000 đ/lần',
-    rating: 4,
-    reviews: 15,
-    distance: '1.5 km',
-    image: DoctorImg
-  },
-  {
-    id: 3,
-    name: 'PGS.TS - Nguyễn Thị Thanh Tuyên',
-    title: 'Nội tiết tố Nữ',
-    hospital: 'Làm việc tại Bệnh Viện Đại Học Y Dược TP.HCM',
-    specialty: 'Chuyên khoa',
-    degree: 'Nội tiết tố Nữ',
-    location: 'P.13, Q.Bình Thạnh',
-    time: '2 giờ',
-    fee: '500.000 đ/lần',
-    rating: 4,
-    reviews: 15,
-    distance: '2.5 km',
-    image: DoctorImg
-  },
-  {
-    id: 4,
-    name: 'PGS.TS - Trần Đức Trung',
-    title: 'Răng hàm mặt',
-    hospital: 'Làm việc tại Bệnh Viện Đại Học Y Dược TP.HCM',
-    specialty: 'Chuyên khoa',
-    degree: 'Răng hàm mặt',
-    location: 'P.13, Q.Bình Thạnh',
-    time: '2 giờ',
-    fee: '500.000 đ/lần',
-    rating: 4,
-    reviews: 15,
-    distance: '5 km',
-    image: DoctorImg
-  }
-];
 
 const distanceOptions = [
   { key: '0.5', label: '<0.5 km', value: 0.5 },
@@ -110,8 +30,6 @@ export default function DoctorList() {
   const location = useLocation();
 
   const { data } = useGetListDoctors();
-
-  console.log('data', data);
 
   const menuItems: MenuProps['items'] = distanceOptions.map((option) => ({
     key: option.key,
@@ -154,7 +72,7 @@ export default function DoctorList() {
       </div>
 
       <div className={styles.doctorList}>
-        {mockDoctors.map((doctor) => (
+        {data?.data?.result.map((doctor) => (
           <DoctorCard key={doctor.id} doctor={doctor} />
         ))}
       </div>

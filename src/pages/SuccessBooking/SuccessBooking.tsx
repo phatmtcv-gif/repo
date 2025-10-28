@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { ROLES, ROUTES, SuccessPageTypes } from '@/utils';
+import { ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './SuccessBooking.module.scss';
 import SuccessModal from './components/SuccessModal';

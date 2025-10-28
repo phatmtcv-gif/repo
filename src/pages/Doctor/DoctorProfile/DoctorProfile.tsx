@@ -1,7 +1,9 @@
 import { useIntl } from 'react-intl';
+import { useParams } from 'react-router-dom';
 
-import { Certificate, Doctor as DoctorImg } from '@/assets/images';
+import { Certificate } from '@/assets/images';
 import { useGetModalAtom } from '@/atoms';
+import { useGetDoctorById } from '@/hooks';
 import { MODAL_TYPES } from '@/utils';
 
 import { DoctorCard } from '../components';
@@ -10,22 +12,6 @@ import CertificatesSection from './components/CertificatesSection/CertificatesSe
 import EducationSection from './components/EducationSection/EducationSection';
 import MakeAppointmentModal from './components/MakeAppointmentModal';
 import ReviewsSection from './components/ReviewsSection/ReviewsSection';
-
-const doctorData = {
-  id: 4,
-  name: 'PGS.TS - Trần Đức Trung',
-  title: 'Răng hàm mặt',
-  hospital: 'Làm việc tại Bệnh Viện Đại Học Y Dược TP.HCM',
-  specialty: 'Chuyên khoa',
-  degree: 'Răng hàm mặt',
-  location: 'P.13, Q.Bình Thạnh',
-  time: '2 giờ',
-  fee: '500.000 đ/lần',
-  rating: 4,
-  reviews: 15,
-  distance: '5 km',
-  image: DoctorImg
-};
 
 const education = [
   {
@@ -94,13 +80,16 @@ const reviews = [
 const DoctorProfile = () => {
   const { formatMessage } = useIntl();
   const { isVisibleModal, closeModal } = useGetModalAtom();
+  const { id } = useParams<{ id: string }>();
+
+  const { data } = useGetDoctorById(Number(id) || null);
 
   return (
     <>
       <h1 className={styles.title}>{formatMessage({ id: 'doctor_profile_title' })}</h1>
       <div className={styles.container}>
         <div className={styles.leftSection}>
-          <DoctorCard doctor={doctorData} isDisplayFindAddressBtn={true} />
+          {data?.data && <DoctorCard doctor={data?.data} isDisplayFindAddressBtn={true} />}
 
           <ReviewsSection reviews={reviews} />
         </div>
@@ -110,7 +99,11 @@ const DoctorProfile = () => {
           <CertificatesSection certificates={certificates} />
         </div>
       </div>
-      <MakeAppointmentModal open={isVisibleModal === MODAL_TYPES.MAKE_APPOINTMENT_MODAL} onClose={closeModal} />
+      <MakeAppointmentModal
+        doctorId={Number(id)}
+        open={isVisibleModal === MODAL_TYPES.MAKE_APPOINTMENT_MODAL}
+        onClose={closeModal}
+      />
     </>
   );
 };

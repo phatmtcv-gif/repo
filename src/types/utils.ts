@@ -9,9 +9,8 @@ export interface ResponseBacSiOi<T> {
 
 export interface Pagination {
   page: number;
-  per_page: number;
-  total_pages: number;
-  total_items: number;
+  size: number;
+  total: number;
 }
 
 export type ModalType = keyof typeof MODAL_TYPES | null;
