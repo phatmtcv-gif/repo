@@ -1,10 +1,12 @@
 import { Col, Modal, Row, Typography } from 'antd';
 import React, { useCallback, useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
+import { useNavigate } from 'react-router-dom';
 
 import { BgUploadFile } from '@/assets/images';
 import ProgressStep from '@/components/ProgressStep/ProgressStep';
 import DoctorOnboardingCard from '@/pages/Home/component/DoctorOnboardingCard/index';
+import { ROLES, ROUTES } from '@/utils';
 
 import styles from './DoctorOnboardingModal.module.scss';
 
@@ -19,6 +21,8 @@ export function DoctorOnboardingModal({ open, onClose }: DoctorOnboardingModalPr
   const { formatMessage } = useIntl();
   const [percent, setCurrent] = useState(0);
   const [resetStep, setResetStep] = useState(false);
+
+  const navigate = useNavigate();
 
   // Reset the step when modal opens
   useEffect(() => {
@@ -37,7 +41,8 @@ export function DoctorOnboardingModal({ open, onClose }: DoctorOnboardingModalPr
   const handleClose = useCallback(() => {
     setCurrent(0); // Reset to initial value when closing
     onClose();
-  }, [onClose]);
+    navigate(ROUTES.SUCCESS_BOOKING, { state: { role: ROLES.DOCTOR } });
+  }, [navigate, onClose]);
 
   return (
     <Modal
