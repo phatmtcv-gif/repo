@@ -33,18 +33,17 @@ export function PharmacyOnboardingModal({ open, onClose }: PharmacyOnboardingMod
 
   const handleClose = useCallback(() => {
     onClose();
+  }, [onClose]);
+
+  const handleComplete = useCallback(async () => {
+    await new Promise((r) => setTimeout(r, 800));
+    message.success(formatMessage({ id: 'submit_profile_success' }));
+    handleClose();
     navigate(ROUTES.SUCCESS_BOOKING, { state: { role: ROLES.PHARMACY } });
-  }, [onClose, navigate]);
+  }, [formatMessage, handleClose, navigate]);
 
   return (
-    <Modal
-      className={styles.modal}
-      open={open}
-      bodyStyle={{ overflowY: 'auto', background: 'transparent' }}
-      onCancel={handleClose}
-      footer={null}
-      centered
-    >
+    <Modal className={styles.modal} open={open} onCancel={handleClose} footer={null} centered>
       <div className={styles.header}>
         <img src={BgUploadFile} alt={formatMessage({ id: 'congratulations_alt' })} className={styles.bgUploadFile} />
       </div>
@@ -58,14 +57,7 @@ export function PharmacyOnboardingModal({ open, onClose }: PharmacyOnboardingMod
         </Text>
       </div>
 
-      <PharmacyOnboardingCard
-        reset={resetStep}
-        onComplete={async () => {
-          await new Promise((r) => setTimeout(r, 800));
-          message.success(formatMessage({ id: 'submit_profile_success' }));
-          handleClose();
-        }}
-      />
+      <PharmacyOnboardingCard reset={resetStep} onComplete={handleComplete} />
     </Modal>
   );
 }

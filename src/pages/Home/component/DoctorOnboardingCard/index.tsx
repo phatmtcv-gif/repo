@@ -22,7 +22,7 @@ export function DoctorOnboardingCard({ onComplete, onNextStep, reset }: DoctorOn
 
   // Store form data
   const [formData, setFormData] = React.useState<{
-    specialty: string;
+    specialty_id: number;
     years_of_exp: number;
   } | null>(null);
   const [uploadedUrls, setUploadedUrls] = React.useState<{ license: string[]; others: string[] }>({
@@ -44,7 +44,7 @@ export function DoctorOnboardingCard({ onComplete, onNextStep, reset }: DoctorOn
     }
 
     await updateProfile({
-      specialty: formData.specialty,
+      specialty_id: formData.specialty_id,
       years_of_exp: formData.years_of_exp,
       certificate: uploadedUrls.license,
       other_certificate: uploadedUrls.others

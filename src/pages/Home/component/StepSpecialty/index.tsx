@@ -3,56 +3,57 @@ import React from 'react';
 import { useIntl } from 'react-intl';
 
 import { Input, Select } from '@/components/ui';
+import { useSpecialties } from '@/hooks';
 import { normalizeInteger } from '@/pages/Home/component/validation';
 
 import styles from './StepSpecialty.module.scss';
 
 export interface StepSpecialtyProps {
   onValidChange?: (valid: boolean) => void;
-  onFormDataChange?: (data: { specialty: string; years_of_exp: number } | null) => void;
+  onFormDataChange?: (data: { specialty_id: number; years_of_exp: number } | null) => void;
 }
-
-const OPTIONS = [
-  'Ngoại tổng quát',
-  'Nội tổng quát',
-  'Nhi khoa',
-  'Sản phụ khoa',
-  'Tai Mũi Họng',
-  'Răng Hàm Mặt',
-  'Da liễu',
-  'Tim mạch'
-].map((v) => ({ value: v, label: v }));
 
 export function StepSpecialty({ onValidChange, onFormDataChange }: StepSpecialtyProps): React.ReactElement {
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
-  const specialty = Form.useWatch('specialty', form);
+  const { specialties } = useSpecialties();
+  const specialty_id = Form.useWatch('specialty_id', form);
   const experience = Form.useWatch('experience', form);
+
+  // Map specialties to options format
+  const options = React.useMemo(
+    () =>
+      specialties.map((spec) => ({
+        value: spec.id,
+        label: spec.name
+      })),
+    [specialties]
+  );
 
   React.useEffect(() => {
     const n = normalizeInteger(experience);
-    const valid = Boolean(specialty) && n !== null && n <= 60;
+    const valid = Boolean(specialty_id) && n !== null && n <= 60;
     onValidChange?.(valid);
-    
+
     // Notify parent of form data changes
-    if (specialty && n !== null && n <= 60) {
-      onFormDataChange?.({ specialty, years_of_exp: n });
+    if (specialty_id && n !== null && n <= 60) {
+      onFormDataChange?.({ specialty_id: Number(specialty_id), years_of_exp: n });
     } else {
       onFormDataChange?.(null);
     }
-  }, [specialty, experience, onValidChange, onFormDataChange]);
+  }, [specialty_id, experience, onValidChange, onFormDataChange]);
 
   return (
     <Form form={form} layout='vertical'>
       <Form.Item
         label={formatMessage({ id: 'specialty_label' })}
-        name='specialty'
+        name='specialty_id'
         rules={[{ required: true, message: formatMessage({ id: 'specialty_required' }) }]}
       >
         <Select
           className={styles.select}
           placeholder={formatMessage({ id: 'specialty_placeholder' })}
-          options={OPTIONS}
+          options={options}
         />
       </Form.Item>
       <Form.Item

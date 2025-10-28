@@ -13,6 +13,9 @@ export const API_ENDPOINTS = {
   REGISTER_PHARMACY: '/api/v1/pharmacy/register',
   // Profile Update
   DOCTOR_PROFILE: '/api/v1/doctor/profile',
-  PHARMACY_PROFILE: '/api/v1/pharmacy/profile'
+  PHARMACY_PROFILE: '/api/v1/pharmacy/profile',
+  // Doctors List
+  DOCTORS: '/api/v1/doctors',
+  // Specialties
+  SPECIALTIES: '/api/v1/specialties'
 } as const;
-
