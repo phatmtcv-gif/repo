@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { Button, Calendar, Modal } from '@/components/ui';
 import { useGetDoctorAvailableSlots } from '@/hooks';
-import { ROUTES } from '@/utils';
+import { ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './MakeAppointmentModal.module.scss';
 
@@ -60,7 +60,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
           ...values,
           selectedDate: values.selectedDate?.format('YYYY-MM-DD')
         });
-        navigate(ROUTES.SUCCESS_BOOKING);
+        navigate(ROUTES.SUCCESS_BOOKING, { state: { type: SuccessPageTypes.BOOKING } });
       })
       .catch((info) => {
         console.log('Validate Failed:', info);

@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { BgUploadFile } from '@/assets/images';
 import ProgressStep from '@/components/ProgressStep/ProgressStep';
 import DoctorOnboardingCard from '@/pages/Home/component/DoctorOnboardingCard/index';
-import { ROLES, ROUTES } from '@/utils';
+import { ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './DoctorOnboardingModal.module.scss';
 
@@ -41,7 +41,7 @@ export function DoctorOnboardingModal({ open, onClose }: DoctorOnboardingModalPr
   const handleClose = useCallback(() => {
     setCurrent(0); // Reset to initial value when closing
     onClose();
-    navigate(ROUTES.SUCCESS_BOOKING, { state: { role: ROLES.DOCTOR } });
+    navigate(ROUTES.SUCCESS_BOOKING, { state: { type: SuccessPageTypes.DOCTOR_PROFILE } });
   }, [navigate, onClose]);
 
   return (
