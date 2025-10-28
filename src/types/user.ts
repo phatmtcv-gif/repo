@@ -1,6 +1,6 @@
 import { ROLES } from '@/utils/constants';
 
-import { ResponseBacSiOi } from './utils';
+import { Pagination, ResponseBacSiOi } from './utils';
 
 export type Role = (typeof ROLES)[keyof typeof ROLES];
 
@@ -42,6 +42,7 @@ export type User = {
 // Profile types for different roles
 export interface DoctorProfile {
   id: number;
+  avatar?: string;
   role: Extract<Role, 'doctor'>;
   full_name: string;
   phone: string;
@@ -53,6 +54,13 @@ export interface DoctorProfile {
   other_certificate: string[];
   created_at: string;
   updated_at: string;
+  hospital: string;
+  location: string;
+  time: number;
+  fee: number;
+  rating: number;
+  reviews: number;
+  distance: string;
 }
 
 export interface PharmacyProfile {
@@ -118,5 +126,5 @@ export type UserResponse = ResponseBacSiOi<Profile>;
 export type LoginResponse = ResponseBacSiOi<LoginDataResponse>;
 export type DoctorProfileUpdateResponse = ResponseBacSiOi<DoctorProfile>;
 export type PharmacyProfileUpdateResponse = ResponseBacSiOi<PharmacyProfile>;
-export type ListDoctorsResponse = ResponseBacSiOi<DoctorProfile[]>;
+export type ListDoctorsResponse = ResponseBacSiOi<{ pagination: Pagination; result: DoctorProfile[] }>;
 export type DoctorAvailableSlotsResponse = ResponseBacSiOi<Schedule>;

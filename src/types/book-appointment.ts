@@ -4,7 +4,7 @@ import { ResponseBacSiOi } from './utils';
 export interface BookAppointmentParams {
   doctor_id: number;
   appointment_date: string;
-  time_slot_id: number;
+  appointment_time_slot_id: number;
   consultation_type: ScheduleType;
   patient_message?: string;
 }

@@ -1,8 +1,8 @@
 import useSWR, { mutate } from 'swr';
 import useSWRMutation from 'swr/mutation';
 
-import { UseGetAPI, UsePostAPI, UsePutJSON } from '@/hooks/api';
-import { BookAppointmentResponse } from '@/types/book-appointment';
+import { UseGetAPI, UsePostJSON, UsePutJSON } from '@/hooks/api';
+import { BookAppointmentParams, BookAppointmentResponse } from '@/types/book-appointment';
 import {
   DoctorAvailableSlotsResponse,
   DoctorProfileUpdateResponse,
@@ -72,20 +72,46 @@ export const useGetListDoctors = () => {
   };
 };
 
+export const useGetDoctorById = (doctorId: number | null) => {
+  const {
+    data,
+    error,
+    isLoading,
+    mutate: mutateDoctorProfile
+  } = useSWR<DoctorProfileUpdateResponse>(
+    doctorId ? API_ENDPOINTS.DOCTOR_BY_ID.replace(':id', doctorId.toString()) : null,
+    UseGetAPI(),
+    {
+      revalidateOnFocus: false
+    }
+  );
+
+  const refetchDoctorProfile = async () => {
+    await mutateDoctorProfile();
+  };
+
+  return {
+    data,
+    error,
+    isLoading,
+    refetchDoctorProfile
+  };
+};
+
 export const useGetDoctorAvailableSlots = ({
   doctorId,
   date,
   type
 }: {
   doctorId: number | null;
-  date: string;
+  date: string | null;
   type: ScheduleType;
 }) => {
   const params = buildQuery({
     date,
     type
   });
-  const endpoint = doctorId ? API_ENDPOINTS.DOCTOR_AVAILABLE_SLOTS.replace(':id', doctorId.toString()) : null;
+  const endpoint = doctorId && date ? API_ENDPOINTS.DOCTOR_AVAILABLE_SLOTS.replace(':id', doctorId.toString()) : null;
 
   const {
     data,
@@ -109,27 +135,20 @@ export const useGetDoctorAvailableSlots = ({
 };
 
 export const useBookAppointment = () => {
-  const postJSON = UsePostAPI();
+  const postJSON = UsePostJSON();
 
   const {
     trigger: originalTrigger,
     isMutating,
     error
-  } = useSWRMutation<
-    BookAppointmentResponse,
-    Error,
-    string,
-    { doctorId: number; date: string; timeSlot: string; type: ScheduleType }
-  >(API_ENDPOINTS.BOOK_APPOINTMENT, async (url: string, { arg }) => {
-    return postJSON<BookAppointmentResponse>(url, arg);
-  });
+  } = useSWRMutation<BookAppointmentResponse, Error, string, BookAppointmentParams>(
+    API_ENDPOINTS.BOOK_APPOINTMENT,
+    async (url: string, { arg }) => {
+      return postJSON<BookAppointmentResponse>(url, arg);
+    }
+  );
 
-  const bookAppointment = async (params: {
-    doctorId: number;
-    date: string;
-    timeSlot: string;
-    type: ScheduleType;
-  }): Promise<BookAppointmentResponse> => {
+  const bookAppointment = async (params: BookAppointmentParams): Promise<BookAppointmentResponse> => {
     const res = await originalTrigger(params);
 
     return res;

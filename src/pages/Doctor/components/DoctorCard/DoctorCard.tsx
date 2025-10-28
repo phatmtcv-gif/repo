@@ -1,19 +1,21 @@
 import { Card } from 'antd';
 import React from 'react';
 
+import { Doctor as DoctorImage } from '@/assets/images';
+
 import DoctorActionSection from './DoctorActionSection';
 import styles from './DoctorCard.module.scss';
 import DoctorInfo from './DoctorInfo';
 
 interface Doctor {
   id: number;
-  name: string;
-  image: string;
+  full_name: string;
+  image?: string;
   hospital: string;
-  degree: string;
+  specialty: string;
   location: string;
-  time: string;
-  fee: string;
+  time: number;
+  fee: number;
   rating: number;
   reviews: number;
   distance: string;
@@ -22,7 +24,7 @@ interface Doctor {
 const DoctorImg = ({ doctor }: { doctor: Doctor }) => {
   return (
     <div className={styles.doctorImage}>
-      <img src={doctor.image} alt={doctor.name} />
+      <img src={doctor.image || DoctorImage} alt={doctor.full_name} />
     </div>
   );
 };
