@@ -6,7 +6,6 @@ import { useNavigate } from 'react-router-dom';
 import { Ellipse, IconBacSiOiTextLarge, IconDoctor } from '@/assets/Icons';
 import { doctorHoldingStethoscopeImg } from '@/assets/images';
 import { Button, Select } from '@/components/ui';
-import useWindowResize from '@/hooks/utils/useWindowResize';
 import { ROUTES, departmentsDataJson } from '@/utils';
 
 import styles from './Home.module.scss';
@@ -17,7 +16,6 @@ interface FindDoctorValuesForm {
 }
 
 export default function Home() {
-  const { width } = useWindowResize();
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
   const navigate = useNavigate();
@@ -31,13 +29,13 @@ export default function Home() {
   const currentDept = departmentsDataJson.find((d) => d.value === selectedDept);
 
   const symptomOptions =
-    currentDept?.symptoms?.split('/').map((symptom) => ({
-      label: symptom.trim(),
-      value: symptom.trim()
+    currentDept?.symptoms?.map((symptom) => ({
+      label: symptom.name,
+      value: symptom.id
     })) || [];
 
   const onFinish = async (values: FindDoctorValuesForm) => {
-    navigate(ROUTES.SEARCH_RESULTS);
+    navigate(`${ROUTES.SEARCH_RESULTS}?dept=${values.painLocation}&symptom=${values.painDescription}`);
   };
 
   return (
@@ -66,11 +64,7 @@ export default function Home() {
         <div className={styles.searchCard}>
           <div className={styles.searchHeader}>
             <IconDoctor />
-            <span className={styles.searchText}>
-              {width && width < 1024
-                ? formatMessage({ id: 'home_page_search_placeholder_mobile' })
-                : formatMessage({ id: 'home_page_search_placeholder' })}
-            </span>
+            <span className={styles.searchText}>{formatMessage({ id: 'home_page_search_placeholder_mobile' })}</span>
           </div>
 
           <Form
@@ -87,10 +81,7 @@ export default function Home() {
                 placeholder={formatMessage({ id: 'select_pain_location' })}
                 size='large'
                 onChange={handleDeptChange}
-                options={departmentsDataJson.map((dept) => ({
-                  value: dept.value,
-                  label: dept.label
-                }))}
+                options={departmentsDataJson}
               />
             </Form.Item>
             <Form.Item name='painDescription' rules={[{ required: true }]}>

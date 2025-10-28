@@ -8,7 +8,6 @@ import {
   LoginDataResponse,
   LoginParams,
   LoginResponse,
-  RegisterDoctorParams,
   RegisterParams,
   RegisterPharmacyParams,
   UserResponse
@@ -110,14 +109,14 @@ export const useRegisterDoctor = () => {
     trigger: originalTrigger,
     isMutating,
     error
-  } = useSWRMutation<LoginResponse | null, Error, string, RegisterDoctorParams>(
+  } = useSWRMutation<LoginResponse | null, Error, string, RegisterParams>(
     API_ENDPOINTS.REGISTER_DOCTOR,
-    async (url: string, { arg }: { arg: RegisterDoctorParams }) => {
+    async (url: string, { arg }: { arg: RegisterParams }) => {
       return postJSON<LoginResponse>(url, arg);
     }
   );
 
-  const registerDoctor = async (params: RegisterDoctorParams): Promise<LoginDataResponse | null | undefined> => {
+  const registerDoctor = async (params: RegisterParams): Promise<LoginDataResponse | null | undefined> => {
     const res = await originalTrigger(params);
 
     if (res?.data?.access_token) {
@@ -221,8 +220,14 @@ export async function handleRefreshToken() {
       store.set(accessTokenAtom, res.data.access_token);
       setLocalStorage(STORAGE_REFRESH_TOKEN, res.data.refresh_token);
       setLocalStorage(STORAGE_TOKEN_EXPIRY, (Date.now() + res.data.expires_in * 1000).toString());
+      return true;
+    } else {
+      localStorage.removeItem(STORAGE_TOKEN);
+      localStorage.removeItem(STORAGE_REFRESH_TOKEN);
+      localStorage.removeItem(STORAGE_TOKEN_EXPIRY);
+      store.set(accessTokenAtom, '');
+      return false;
     }
-    return true;
   } catch {
     return false;
   }

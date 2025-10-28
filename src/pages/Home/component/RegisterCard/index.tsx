@@ -11,7 +11,7 @@ import FormName from '@/pages/Home/component/FormName/index';
 import FormPassword from '@/pages/Home/component/FormPassword/index';
 import FormPhone from '@/pages/Home/component/FormPhone/index';
 import RegisterTabs, { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
-import type { RegisterDoctorParams, RegisterParams, RegisterPharmacyParams } from '@/types/user';
+import type { RegisterParams, RegisterPharmacyParams } from '@/types/user';
 import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
 import styles from './RegisterCard.module.scss';
@@ -57,7 +57,7 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
           onSuccess?.({ ...values, role });
           openModal(MODAL_TYPES.REGISTER_SUCCESS_MODAL);
         } else if (role === ROLES.DOCTOR) {
-          const registerData: RegisterDoctorParams = {
+          const registerData: RegisterParams = {
             phone: values.phone,
             password: values.password,
             full_name: values.fullName
