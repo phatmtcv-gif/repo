@@ -1,9 +1,11 @@
 import { Modal, Typography, message } from 'antd';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
+import { useNavigate } from 'react-router-dom';
 
 import { BgUploadFile } from '@/assets/images';
 import PharmacyOnboardingCard from '@/pages/Home/component/PharmacyOnboardingCard/index';
+import { ROLES, ROUTES } from '@/utils';
 
 import styles from './PharmacyOnboardingModal.module.scss';
 
@@ -17,6 +19,7 @@ export interface PharmacyOnboardingModalProps {
 export function PharmacyOnboardingModal({ open, onClose }: PharmacyOnboardingModalProps): React.ReactElement {
   const { formatMessage } = useIntl();
   const [resetStep, setResetStep] = useState(false);
+  const navigate = useNavigate();
 
   // Reset the step when modal opens
   useEffect(() => {
@@ -30,7 +33,8 @@ export function PharmacyOnboardingModal({ open, onClose }: PharmacyOnboardingMod
 
   const handleClose = useCallback(() => {
     onClose();
-  }, [onClose]);
+    navigate(ROUTES.SUCCESS_BOOKING, { state: { role: ROLES.PHARMACY } });
+  }, [onClose, navigate]);
 
   return (
     <Modal

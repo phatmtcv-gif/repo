@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-import { ROUTES } from '@/utils';
+import { ROLES, ROUTES } from '@/utils';
 
 import styles from './SuccessBooking.module.scss';
 import SuccessModal from './components/SuccessModal';
@@ -9,7 +9,7 @@ import SuccessModal from './components/SuccessModal';
 const modals = [
   {
     title: 'Hoàn tất hồ sơ',
-    titleHighlight: 'Bác ST',
+    titleHighlight: 'Bác Sĩ',
     subtitle: 'Bạn đã hoàn tất hồ sơ',
     subtitleBold: 'Cảm ơn bạn đã đăng ký cùng Bacsioi',
     infoBox:
@@ -44,12 +44,22 @@ const modals = [
 const SuccessBooking = () => {
   const [activeModal, setActiveModal] = useState<number | null>(null);
   const navigate = useNavigate();
-
-
+  const { state } = useLocation();
+  console.log(state);
+  const modalData = useMemo(() => {
+    switch (state?.role) {
+      case ROLES.DOCTOR:
+        return modals[0];
+      case ROLES.PHARMACY:
+        return modals[1];
+      default:
+        return modalData[3];
+    }
+  }, [state?.role]);
   return (
     <div className={styles.successBooking}>
       <SuccessModal
-        {...modals[3]}
+        {...modalData}
         onExit={() => setActiveModal(null)}
         onReturnHome={() => {
           setActiveModal(null);
