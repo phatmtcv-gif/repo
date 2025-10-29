@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { ROUTES, SuccessPageTypes } from '@/utils';
@@ -15,7 +15,7 @@ const modals = [
     subtitle: 'Bạn đã hoàn tất hồ sơ',
     subtitleBold: 'Cảm ơn bạn đã đăng ký cùng Bacsioi',
     infoBox:
-      'Hệ thống sẽ kiểm tra và xác minh hồ sơ của bạn trong vòng 48 giờ làm việc. Bạn sẽ nhận được thông báo khi quá trình duyệt hoàn tất.',
+      '<p>Hệ thống sẽ kiểm tra và xác minh hồ sơ của bạn <b>trong vòng 48 giờ làm việc</b>. <p>Bạn sẽ nhận được thông báo khi quá trình duyệt hoàn tất.</p></p>',
     type: SuccessPageTypes.DOCTOR_PROFILE
   },
   {
@@ -24,7 +24,7 @@ const modals = [
     subtitle: 'Bạn đã hoàn tất hồ sơ',
     subtitleBold: 'Cảm ơn bạn đã đăng ký cùng Bacsioi',
     infoBox:
-      'Hệ thống sẽ kiểm tra và xác minh hồ sơ của bạn trong vòng 48 giờ làm việc. Bạn sẽ nhận được thông báo khi quá trình duyệt hoàn tất.',
+      '<p>Hệ thống sẽ kiểm tra và xác minh hồ sơ của bạn <b>trong vòng 48 giờ làm việc</b>. <p>Bạn sẽ nhận được thông báo khi quá trình duyệt hoàn tất.</p></p>',
     type: SuccessPageTypes.PHARMACY_PROFILE
   },
   {
@@ -48,7 +48,6 @@ const modals = [
 ];
 
 const SuccessBooking = () => {
-  const [activeModal, setActiveModal] = useState<number | null>(3);
   const navigate = useNavigate();
   const { state } = useLocation();
 
@@ -65,21 +64,15 @@ const SuccessBooking = () => {
     }
   };
 
-  useEffect(() => {
-    setActiveModal(modals.findIndex((modal) => modal.type === state?.type));
-  }, [state]);
-
   return (
     <div className={styles.successBooking}>
       <SuccessModal
-        {...modals[activeModal || 3]}
+        {...modals[modals.findIndex((modal) => modal.type === state?.type)]}
         {...renderMoreInfo()}
         onExit={() => {
-          setActiveModal(null);
           navigate(ROUTES.HOME);
         }}
         onReturnHome={() => {
-          setActiveModal(null);
           navigate(ROUTES.HOME);
         }}
       />

@@ -1,0 +1,55 @@
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+  margin-left: 48px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+  color: $text-primary;
+}
+
+.pharmacyBtn {
+  width: 150px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+
+  :global(.ant-btn-icon) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .nav {
+    margin-left: 24px;
+    gap: 20px;
+  }
+
+  .navLink {
+    font-size: 13px;
+  }
+
+  .pharmacyBtn {
+    width: 130px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: $screen-sm) {
+}

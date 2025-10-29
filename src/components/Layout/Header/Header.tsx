@@ -1,11 +1,10 @@
 import { Layout } from 'antd';
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
-import { Link } from 'react-router-dom';
 
-import { IconMarkerPin01 } from '@/assets/Icons';
+import { IconMenu03 } from '@/assets/Icons';
 import { useGetModalAtom, useMeAtom } from '@/atoms';
-import { Badge, Button } from '@/components/ui';
+import { Button } from '@/components/ui';
 import { useGetMe } from '@/hooks';
 import { DoctorOnboardingModal, LoginModal, PharmacyOnboardingModal, RegisterModal } from '@/pages/Home/component';
 import RegisterSuccessModal from '@/pages/Home/component/RegisterSuccessModal';
@@ -13,14 +12,16 @@ import { MODAL_TYPES } from '@/utils';
 
 import styles from './Header.module.scss';
 import Logo from './Logo/Logo';
+import Navigation from './Navigation/Navigation';
 import { Profile } from './Profile/Profile';
+import SideMenu from './SiderMobile/SideMenu';
 
 const { Header: AntHeader } = Layout;
 
 const Header: React.FC = () => {
   const { formatMessage } = useIntl();
+  const [openSideMenu, setOpenSideMenu] = useState(false);
 
-  // Auto-fetch profile when accessToken is present
   const { meInfo } = useMeAtom();
   const { openModal, isVisibleModal, closeModal } = useGetModalAtom();
 
@@ -45,20 +46,14 @@ const Header: React.FC = () => {
   return (
     <AntHeader className={styles.header}>
       <div className={styles.container}>
-        <Logo />
+        <div className={styles.logoSection}>
+          <div className={styles.menuIcon} onClick={() => setOpenSideMenu(true)}>
+            <IconMenu03 />
+          </div>
+          <Logo />
+        </div>
 
-        <nav className={styles.nav}>
-          <Link to='/' className={styles.navLink}>
-            {formatMessage({ id: 'nav_home' })}
-          </Link>
-          <a href='#' className={styles.navLink}>
-            {formatMessage({ id: 'nav_health_info' })}
-            <Badge className={styles.badge}>{formatMessage({ id: 'badge_new' })}</Badge>
-          </a>
-          <Button className={styles.pharmacyBtn} variant='outlined' icon={<IconMarkerPin01 />}>
-            {formatMessage({ id: 'nav_pharmacy' })}
-          </Button>
-        </nav>
+        <Navigation className={styles.navigation} />
 
         {meInfo?.id ? (
           <div className={styles.profile}>
@@ -80,6 +75,7 @@ const Header: React.FC = () => {
         <DoctorOnboardingModal open={isVisibleDoctorModal} onClose={closeModal} />
         <PharmacyOnboardingModal open={isVisiblePharmacyModal} onClose={closeModal} />
       </div>
+      <SideMenu open={openSideMenu} onClose={() => setOpenSideMenu(false)} />
     </AntHeader>
   );
 };
