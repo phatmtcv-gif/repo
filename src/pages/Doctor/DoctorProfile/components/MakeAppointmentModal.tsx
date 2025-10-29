@@ -16,6 +16,7 @@ type MakeAppointmentModalProps = {
   open: boolean;
   onClose: () => void;
   doctorId: number;
+  doctorName?: string;
 };
 
 type AppointmentFormValues = {
@@ -26,7 +27,7 @@ type AppointmentFormValues = {
 };
 
 const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
-  const { open, onClose, doctorId } = props;
+  const { open, onClose, doctorId, doctorName } = props;
   const navigate = useNavigate();
   const [form] = Form.useForm<AppointmentFormValues>();
   const [timeSlots, setTimeSlots] = useState<Slot[]>([]);
@@ -73,7 +74,9 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
         });
 
         if (res.data?.appointment_id) {
-          navigate(ROUTES.SUCCESS_BOOKING, { state: { type: SuccessPageTypes.BOOKING } });
+          navigate(ROUTES.SUCCESS_BOOKING, {
+            state: { type: SuccessPageTypes.BOOKING, data: { ...res.data, doctorName } }
+          });
         }
       })
       .catch((info) => {

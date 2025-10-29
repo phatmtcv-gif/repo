@@ -103,6 +103,7 @@ const DoctorProfile = () => {
         doctorId={Number(id)}
         open={isVisibleModal === MODAL_TYPES.MAKE_APPOINTMENT_MODAL}
         onClose={closeModal}
+        doctorName={data?.data?.full_name}
       />
     </>
   );

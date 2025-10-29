@@ -12,4 +12,3 @@ export interface SpecialtiesResponse {
   reason: string;
   metadata: null;
 }
-

@@ -104,7 +104,9 @@ export default function Sidebar({ className, setMenuKey, menuKey }: SidebarProps
         <Tag className={meInfo?.role ? `${styles?.[meInfo.role]} ${styles.tag}` : styles.tag}>
           {meInfo?.role && ROLE_LABELS[meInfo?.role]}
         </Tag>
-        <div className={styles.doctorName}>PGS. TS Trần Minh Tín</div>
+        <div className={styles.doctorName}>
+          {meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : meInfo?.full_name}
+        </div>
       </div>
 
       <div className={styles.menuContainer}>

@@ -1,14 +1,14 @@
 .modal {
   :global(.ant-modal-content) {
-    border-radius: 16px !important; 
+    border-radius: 16px !important;
     padding: 24px !important;
     max-width: 474px !important;
   }
-  
+
   :global(.ant-modal) {
     border-radius: 16px !important;
   }
-  
+
   :global(.ant-modal-wrap) {
     .ant-modal-content {
       border-radius: 16px !important;
@@ -74,11 +74,11 @@
 .formItem {
   padding: 0;
   margin: 0;
-  
+
   :global(.ant-form-item-label > label::before) {
     display: none !important;
   }
-  
+
   :global(.ant-form-item-label > label.ant-form-item-required::before) {
     display: none !important;
   }
@@ -107,11 +107,11 @@
 
 .rememberMeItem {
   margin-bottom: 0 !important;
-  
+
   :global(.ant-form-item-control-input) {
     min-height: auto;
   }
-  
+
   :global(.ant-form-item-control-input-content) {
     display: flex;
     align-items: center;
@@ -123,17 +123,17 @@
   font-weight: 400;
   line-height: 20px;
   color: #1a1a1a;
-  
+
   :global(.ant-checkbox-inner) {
     border-radius: 4px !important;
     border-color: #d9d9d9 !important;
   }
-  
+
   :global(.ant-checkbox-checked .ant-checkbox-inner) {
     background-color: #1890ff !important;
     border-color: #1890ff !important;
   }
-  
+
   :global(.ant-checkbox-checked .ant-checkbox-inner::after) {
     border-color: #ffffff !important;
   }
@@ -146,11 +146,11 @@
   color: #1890ff;
   cursor: pointer;
   white-space: nowrap;
-  
+
   &:hover {
     color: #40a9ff;
   }
-  
+
   // Responsive: Ensure single line on smaller screens
   @media (max-width: 768px) {
     white-space: nowrap;
@@ -163,11 +163,11 @@
   font-size: 16px;
   font-weight: 600;
   border-radius: 8px;
-  
+
   :global(.ant-btn) {
     background-color: #1890ff;
     border-color: #1890ff;
-    
+
     &:hover {
       background-color: #40a9ff;
       border-color: #40a9ff;
@@ -180,12 +180,12 @@
   font-size: 16px;
   font-weight: 600;
   border-radius: 8px;
-  
+
   // :global(.ant-btn) {
   //   background-color: transparent;
   //   border-color: #1890ff;
   //   color: #1890ff;
-    
+
   //   &:hover {
   //     background-color: #f0f8ff;
   //     border-color: #40a9ff;

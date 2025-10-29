@@ -3,8 +3,8 @@
   max-width: 474px !important;
 
   /* Keep it nicely centered even if the viewport is narrower */
-  gap:0;
-  padding:0;
+  gap: 0;
+  padding: 0;
 }
 
 /* Optional: adjust inner content, padding, radius, etc. */
@@ -12,7 +12,6 @@
   border-radius: 16px;
   padding: 24px;
   // gap: 16px;
-  
 }
 
 /* Optional: fine-tune body spacing */
@@ -24,7 +23,6 @@
 .body {
   margin: 0 auto;
   padding: 0px;
-
 }
 
 // Responsive Design - Step by Step Approach
@@ -35,7 +33,7 @@
     max-width: 420px !important;
     max-width: calc(100vw - 24px);
   }
-  
+
   .modal :global(.ant-modal-content) {
     padding: 20px;
   }
@@ -46,12 +44,12 @@
   .modal {
     max-width: 380px !important;
   }
-  
+
   .modal :global(.ant-modal-content) {
     padding: 18px;
     border-radius: 14px;
   }
-  
+
   .body {
     padding: 0;
   }
@@ -63,12 +61,12 @@
     max-width: 340px !important;
     margin: 16px auto;
   }
-  
+
   .modal :global(.ant-modal-content) {
     padding: 16px;
     border-radius: 12px;
   }
-  
+
   .body {
     padding: 0;
   }
