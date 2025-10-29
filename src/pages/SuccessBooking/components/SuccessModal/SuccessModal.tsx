@@ -82,11 +82,7 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
         </div>
       )}
 
-      {infoBox && (
-        <div className={styles.infoBox}>
-          <p>{infoBox}</p>
-        </div>
-      )}
+      {infoBox && <div className={styles.infoBox} dangerouslySetInnerHTML={{ __html: infoBox }}></div>}
 
       <div className={styles.actions}>
         <Button block variant='outlined' size='large' className={styles.exitButton} onClick={onExit}>

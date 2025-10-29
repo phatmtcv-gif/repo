@@ -10,6 +10,16 @@
   padding: 5px 0;
 }
 
+.logoSection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menuIcon {
+  display: none;
+}
+
 .container {
   display: flex;
   align-items: center;
@@ -18,36 +28,6 @@
   max-width: 1328px;
   margin: 0 auto;
   gap: 32px;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex: 1;
-  margin-left: 48px;
-}
-
-.navLink {
-  display: inline-flex;
-  align-items: center;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  letter-spacing: -0.15px;
-  color: $text-primary;
-}
-
-.pharmacyBtn {
-  width: 150px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-
-  :global(.ant-btn-icon) {
-    display: flex;
-    align-items: center;
-  }
 }
 
 .auth {
@@ -62,19 +42,6 @@
     padding: 0 24px;
     max-width: 100%;
   }
-
-  .nav {
-    margin-left: 24px;
-    gap: 20px;
-  }
-
-  .navLink {
-    font-size: 13px;
-  }
-
-  .pharmacyBtn {
-    width: 130px;
-  }
 }
 
 @media (max-width: $screen-md) {
@@ -83,26 +50,18 @@
     height: $header-height-md;
   }
 
-  .nav {
-    display: none;
-  }
-
-  .pharmacyBtn {
-    width: 40px;
-    height: 40px;
-    justify-content: center;
-
-    span:not(.anticon) {
-      display: none;
-    }
-
-    :global(.ant-btn-icon) {
-      margin-right: 0;
-    }
+  .menuIcon {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
   }
 
   .auth {
     gap: 8px;
+  }
+
+  .navigation {
+    display: none !important;
   }
 }
 
