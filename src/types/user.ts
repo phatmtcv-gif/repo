@@ -48,6 +48,7 @@ export interface DoctorProfile {
   phone: string;
   address: string;
   specialty_id: number;
+  specialty: string;
   years_of_exp: number;
   is_verified: boolean;
   certificate: string[];

@@ -1,12 +1,13 @@
-import { Dropdown, Form, Input } from 'antd';
+import { Dropdown, Form, Input, Spin } from 'antd';
 import type { MenuProps } from 'antd';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconChevronLeft, IconFilterOutlined } from '@/assets/Icons';
 import { Button } from '@/components/ui';
 import { useGetListDoctors } from '@/hooks';
+import { DoctorProfile } from '@/types/user';
 import { ROUTES } from '@/utils';
 
 import { DoctorCard } from '../components';
@@ -29,13 +30,55 @@ export default function DoctorList() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { data } = useGetListDoctors();
+  const [page, setPage] = useState(1);
+  const [doctors, setDoctors] = useState<DoctorProfile[]>([]);
+  const [hasMore, setHasMore] = useState(true);
+  const [loading, setLoading] = useState(false);
+
+  const { data, isLoading } = useGetListDoctors({
+    page: page,
+    limit: 10
+  });
+
+  useEffect(() => {
+    if (data?.data?.result) {
+      if (page === 1) {
+        setDoctors(data.data.result);
+      } else {
+        setDoctors((prev) => [...prev, ...(data?.data?.result ?? [])]);
+      }
+
+      setHasMore(data.data.result.length === 10);
+      setLoading(false);
+    }
+  }, [data, page]);
+
+  const handleScroll = useCallback(() => {
+    if (loading || !hasMore) return;
+
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight;
+    const clientHeight = document.documentElement.clientHeight;
+
+    if (scrollTop + clientHeight >= scrollHeight - 100) {
+      setLoading(true);
+      setPage((prev) => prev + 1);
+    }
+  }, [loading, hasMore]);
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [handleScroll]);
 
   const menuItems: MenuProps['items'] = distanceOptions.map((option) => ({
     key: option.key,
     label: option.label,
     onClick: () => {
       setSelectedDistance(option.label);
+      setPage(1);
+      setDoctors([]);
+      setHasMore(true);
     }
   }));
 
@@ -72,9 +115,18 @@ export default function DoctorList() {
       </div>
 
       <div className={styles.doctorList}>
-        {data?.data?.result.map((doctor) => (
+        {doctors.map((doctor) => (
           <DoctorCard key={doctor.id} doctor={doctor} />
         ))}
+        {(loading || isLoading) && (
+          <div style={{ textAlign: 'center', padding: '20px' }}>
+            <Spin size='large' />
+          </div>
+        )}
+
+        {!hasMore && doctors.length > 0 && (
+          <div style={{ textAlign: 'center', padding: '20px', color: '#999' }}>No more doctors to load.</div>
+        )}
       </div>
     </div>
   );

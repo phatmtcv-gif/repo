@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -50,6 +52,19 @@ const SuccessBooking = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
 
+  const renderMoreInfo = () => {
+    if (state?.data && state.type === SuccessPageTypes.BOOKING) {
+      return {
+        subtitleBold: state.data.doctorName || 'PGS.TS - Nguyễn Thanh Tuyên',
+        timeSlot: {
+          label: 'Thời gian',
+          time: state.data.time_range || '12:00 - 13:00',
+          date: dayjs(state.data.appointment_date).format('DD/MM/YYYY') || '09 Tháng 10, 2025'
+        }
+      };
+    }
+  };
+
   useEffect(() => {
     setActiveModal(modals.findIndex((modal) => modal.type === state?.type));
   }, [state]);
@@ -58,6 +73,7 @@ const SuccessBooking = () => {
     <div className={styles.successBooking}>
       <SuccessModal
         {...modals[activeModal || 3]}
+        {...renderMoreInfo()}
         onExit={() => {
           setActiveModal(null);
           navigate(ROUTES.HOME);

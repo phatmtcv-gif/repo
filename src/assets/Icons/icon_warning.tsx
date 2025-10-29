@@ -23,4 +23,3 @@ const IconWarning = ({ width = 16, height = 16 }: IconWarningProps) => {
 };
 
 export default IconWarning;
-

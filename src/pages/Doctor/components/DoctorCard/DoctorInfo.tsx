@@ -69,7 +69,9 @@ const DoctorInfo = (props: DoctorInfoProps) => {
 
         <div className={styles.rating}>
           {isDisplayFindAddressBtn && (
-            <span className={styles.ratingLabel}>28 {formatMessage({ id: 'doctor_reviews' })}</span>
+            <span className={styles.ratingLabel}>
+              {doctor.reviews} {formatMessage({ id: 'doctor_reviews' })}
+            </span>
           )}
           <Rate disabled defaultValue={doctor.rating} />
           {!isDisplayFindAddressBtn && <span className={styles.reviewCount}>({doctor.reviews})</span>}

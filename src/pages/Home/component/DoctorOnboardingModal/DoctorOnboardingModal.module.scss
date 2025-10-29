@@ -17,12 +17,11 @@
 }
 
 .bgUploadFile {
-    width: 181px;
-    height: 176px;
+  width: 181px;
+  height: 176px;
 }
-  
 
-.title { 
+.title {
   font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 19px;
@@ -38,14 +37,15 @@
   letter-spacing: -0.15px !important;
 }
 
-.desc { color: #6b7280; font-size: 12px; }
-
+.desc {
+  color: #6b7280;
+  font-size: 12px;
+}
 
 .progress {
   width: 106px;
   height: 6px;
 }
-
 
 @media (max-width: $screen-lg) {
   .bgUploadFile {
@@ -69,9 +69,17 @@
 }
 
 @media (max-width: 360px) {
-  .modal :global(.ant-modal-content) { padding: 16px; }
-  .header { grid-template-columns: 48px 1fr; gap: 12px; }
-  .confetti { width: 48px; height: 48px; }
+  .modal :global(.ant-modal-content) {
+    padding: 16px;
+  }
+  .header {
+    grid-template-columns: 48px 1fr;
+    gap: 12px;
+  }
+  .confetti {
+    width: 48px;
+    height: 48px;
+  }
   .bgUploadFile {
     width: 100px;
     height: 97px;

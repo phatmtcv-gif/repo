@@ -47,13 +47,14 @@ export const useUpdateDoctorProfile = () => {
   };
 };
 
-export const useGetListDoctors = () => {
+export const useGetListDoctors = ({ page, limit }: { page: number; limit: number }) => {
+  const params = buildQuery({ page, limit });
   const {
     data,
     error,
     isLoading,
     mutate: mutateListDoctors
-  } = useSWR<ListDoctorsResponse>(API_ENDPOINTS.LIST_DOCTORS, UseGetAPI(), {
+  } = useSWR<ListDoctorsResponse>(`${API_ENDPOINTS.LIST_DOCTORS}${params}`, UseGetAPI(), {
     onSuccess: (data) => {
       console.log('data', data);
     },
