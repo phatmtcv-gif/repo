@@ -8,12 +8,12 @@ import styles from './DoctorInfo.module.scss';
 
 type DoctorInfoProps = {
   doctor: {
-    name: string;
+    full_name: string;
     hospital: string;
-    degree: string;
+    specialty: string;
     location: string;
-    time: string;
-    fee: string;
+    time: number;
+    fee: number;
     rating: number;
     reviews: number;
   };
@@ -27,11 +27,11 @@ const DoctorInfo = (props: DoctorInfoProps) => {
 
   return (
     <div className={`${styles.doctorInfo} ${className}`}>
-      <h3 className={styles.doctorName}>{doctor.name}</h3>
+      <h3 className={styles.doctorName}>{doctor.full_name}</h3>
 
       <Tag className={styles.hospitalBadge}>
         <IconHospital />
-        <span>{doctor.hospital}</span>
+        <span>{doctor.hospital || 'Làm việc tại Bệnh Viện Đại Học Y Dược TP.HCM'}</span>
       </Tag>
 
       <div className={styles.detailsGrid} style={{ paddingLeft: isDisplayFindAddressBtn ? '20px' : '' }}>
@@ -40,7 +40,7 @@ const DoctorInfo = (props: DoctorInfoProps) => {
             <IconBriefcase />
             <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_specialization' })}</span>
           </div>
-          <span className={styles.value}>{doctor.degree}</span>
+          <span className={styles.value}>{doctor.specialty}</span>
         </div>
 
         <div className={styles.detailRow}>
@@ -69,7 +69,9 @@ const DoctorInfo = (props: DoctorInfoProps) => {
 
         <div className={styles.rating}>
           {isDisplayFindAddressBtn && (
-            <span className={styles.ratingLabel}>28 {formatMessage({ id: 'doctor_reviews' })}</span>
+            <span className={styles.ratingLabel}>
+              {doctor.reviews} {formatMessage({ id: 'doctor_reviews' })}
+            </span>
           )}
           <Rate disabled defaultValue={doctor.rating} />
           {!isDisplayFindAddressBtn && <span className={styles.reviewCount}>({doctor.reviews})</span>}

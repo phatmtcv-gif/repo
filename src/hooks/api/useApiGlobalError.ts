@@ -6,7 +6,7 @@ import { ResponseBacSiOi } from '@/types/utils';
 
 // import { useLogout, useRefreshToken } from '@/hooks/services';
 
-// import { messageError } from '../utils/message';
+import { messageError } from '../utils/message';
 
 export default function useApiGlobalError() {
   // const { formatMessage } = useIntl();
@@ -15,7 +15,7 @@ export default function useApiGlobalError() {
 
   const handleAPIGlobalError = useCallback(
     (error: ResponseBacSiOi<null>) => {
-      // messageError(error.message || 'An error occurred');
+      messageError(error.message || 'An error occurred');
       console.log('error', error);
 
       // switch (error?.code ?? responseError?.code) {

@@ -12,7 +12,6 @@
 .tile :global(.ant-upload-drag) {
   border: 1px dashed #d1d5db !important;
   background: rgba(145, 158, 171, 0.08);
-  
 }
 .tile :global(.ant-upload-drag:hover) {
   border-color: #1677ff !important;
@@ -46,8 +45,12 @@
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 // Enhanced Progress Display Styles

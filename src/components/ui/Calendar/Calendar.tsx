@@ -4,7 +4,7 @@ import 'dayjs/locale/vi';
 import localeData from 'dayjs/plugin/localeData';
 
 import { Calendar, CalendarProps } from 'antd';
-import locale from 'antd/es/date-picker/locale/vi_VN';
+import locale from 'antd/es/date-picker/locale/en_US';
 import React, { useState } from 'react';
 
 import { IconArrowDown, IconArrowLeft, IconArrowRight } from '@/assets/Icons';

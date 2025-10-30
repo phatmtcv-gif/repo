@@ -6,7 +6,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { Button, Calendar, Modal } from '@/components/ui';
-import { useGetDoctorAvailableSlots } from '@/hooks';
+import { useBookAppointment, useGetDoctorAvailableSlots } from '@/hooks';
+import { Slot } from '@/types/user';
 import { ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './MakeAppointmentModal.module.scss';
@@ -14,20 +15,22 @@ import styles from './MakeAppointmentModal.module.scss';
 type MakeAppointmentModalProps = {
   open: boolean;
   onClose: () => void;
+  doctorId: number;
+  doctorName?: string;
 };
 
 type AppointmentFormValues = {
   appointmentType: 'online' | 'in-person';
   selectedDate: Dayjs;
   selectedTimeSlot: string;
-  doctorNote: string;
+  patient_message: string;
 };
 
 const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
-  const { open, onClose } = props;
+  const { open, onClose, doctorId, doctorName } = props;
   const navigate = useNavigate();
   const [form] = Form.useForm<AppointmentFormValues>();
-  const [timeSlots, setTimeSlots] = useState<string[]>([]);
+  const [timeSlots, setTimeSlots] = useState<Slot[]>([]);
 
   const appointmentType = Form.useWatch('appointmentType', form);
   const selectedDate = Form.useWatch('selectedDate', form);
@@ -41,26 +44,40 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
   };
 
   const { data } = useGetDoctorAvailableSlots({
-    doctorId: open ? 2037 : null,
-    date: selectedDate?.format('YYYY-MM-DDTHH:mm:ssZ'),
+    doctorId: doctorId || null,
+    date: selectedDate?.format('YYYY-MM-DDTHH:mm:ssZ') || null,
     type: appointmentType
   });
 
+  const { bookAppointment } = useBookAppointment();
+
   useEffect(() => {
     if (data?.data?.slots) {
-      setTimeSlots(data.data.slots.filter((slot) => slot.available).map((slot) => slot.time_range));
+      setTimeSlots(data.data.slots.filter((slot) => slot.available));
     }
   }, [data?.data]);
 
   const handleConfirmBooking = () => {
     form
       .validateFields()
-      .then((values) => {
+      .then(async (values) => {
         console.log('[v0] Booking confirmed:', {
           ...values,
           selectedDate: values.selectedDate?.format('YYYY-MM-DD')
         });
-        navigate(ROUTES.SUCCESS_BOOKING, { state: { type: SuccessPageTypes.BOOKING } });
+        const res = await bookAppointment({
+          doctor_id: doctorId,
+          appointment_date: values.selectedDate?.format('YYYY-MM-DDTHH:mm:ssZ') || '',
+          appointment_time_slot_id: Number(selectedTimeSlot),
+          consultation_type: values.appointmentType,
+          patient_message: values.patient_message
+        });
+
+        if (res.data?.appointment_id) {
+          navigate(ROUTES.SUCCESS_BOOKING, {
+            state: { type: SuccessPageTypes.BOOKING, data: { ...res.data, doctorName } }
+          });
+        }
       })
       .catch((info) => {
         console.log('Validate Failed:', info);
@@ -81,7 +98,6 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
       width={700}
       className={styles.appointmentModal}
       title='Đặt lịch khám'
-      // loading={isLoading}
     >
       <Form form={form} className={styles.modalContent} initialValues={initialValues}>
         <Form.Item
@@ -131,11 +147,11 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
                   <Button
                     variant='outlined'
                     block
-                    key={slot}
-                    className={`${styles.timeSlotButton} ${selectedTimeSlot === slot ? styles.selected : ''}`}
-                    onClick={() => handleSelectedTimeSlot(slot)}
+                    key={slot.slot_id}
+                    className={`${styles.timeSlotButton} ${selectedTimeSlot === String(slot.slot_id) ? styles.selected : ''}`}
+                    onClick={() => handleSelectedTimeSlot(String(slot.slot_id))}
                   >
-                    {slot}
+                    {slot.time_range}
                   </Button>
                 ))}
               </div>
@@ -143,7 +159,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
           </Form.Item>
         </div>
 
-        <Form.Item name='doctorNote' className={styles.noteSection}>
+        <Form.Item name='patient_message' className={styles.noteSection}>
           <div>
             <label className={styles.label}>Lời nhắn cho bác sĩ</label>
             <TextArea

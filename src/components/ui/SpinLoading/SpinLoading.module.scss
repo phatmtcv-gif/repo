@@ -18,19 +18,19 @@
     min-height: 350px;
     max-height: 350px;
   }
-  
+
   &.noOverlay {
     position: relative;
     min-height: unset;
     background: transparent;
     backdrop-filter: none;
   }
-  
+
   :global {
     .ant-spin {
       color: #fff;
     }
-    
+
     .ant-spin-text {
       color: #fff;
       font-size: 14px;

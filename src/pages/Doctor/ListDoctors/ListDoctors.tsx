@@ -1,96 +1,17 @@
-import { Dropdown, Form, Input } from 'antd';
+import { Dropdown, Form, Input, Spin } from 'antd';
 import type { MenuProps } from 'antd';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconChevronLeft, IconFilterOutlined } from '@/assets/Icons';
-import { Doctor as DoctorImg } from '@/assets/images';
 import { Button } from '@/components/ui';
 import { useGetListDoctors } from '@/hooks';
+import { DoctorProfile } from '@/types/user';
 import { ROUTES } from '@/utils';
 
 import { DoctorCard } from '../components';
 import styles from './ListDoctors.module.scss';
-
-interface Doctor {
-  id: number;
-  name: string;
-  title: string;
-  hospital: string;
-  specialty: string;
-  degree: string;
-  location: string;
-  time: string;
-  fee: string;
-  rating: number;
-  reviews: number;
-  distance: string;
-  image: string;
-}
-
-const mockDoctors: Doctor[] = [
-  {
-    id: 1,
-    name: 'PGS.TS - Nguyễn Thanh Tuyên',
-    title: 'Tiêu hoá',
-    hospital: 'Làm việc tại Bệnh Viện Đại Học Y Dược TP.HCM',
-    specialty: 'Chuyên khoa',
-    degree: 'Tiêu hoá',
-    location: 'P.13, Q.Bình Thạnh',
-    time: '2 giờ',
-    fee: '500.000 đ/lần',
-    rating: 4,
-    reviews: 15,
-    distance: '<0.5 km',
-    image: DoctorImg
-  },
-  {
-    id: 2,
-    name: 'PGS.TS - Trần Thị Mỹ Linh',
-    title: 'Thần kinh',
-    hospital: 'Làm việc tại Bệnh Viện Đa khoa Thống Nhất',
-    specialty: 'Chuyên khoa',
-    degree: 'Thần kinh',
-    location: 'P.13, Q.Bình Thạnh',
-    time: '5 giờ',
-    fee: '500.000 đ/lần',
-    rating: 4,
-    reviews: 15,
-    distance: '1.5 km',
-    image: DoctorImg
-  },
-  {
-    id: 3,
-    name: 'PGS.TS - Nguyễn Thị Thanh Tuyên',
-    title: 'Nội tiết tố Nữ',
-    hospital: 'Làm việc tại Bệnh Viện Đại Học Y Dược TP.HCM',
-    specialty: 'Chuyên khoa',
-    degree: 'Nội tiết tố Nữ',
-    location: 'P.13, Q.Bình Thạnh',
-    time: '2 giờ',
-    fee: '500.000 đ/lần',
-    rating: 4,
-    reviews: 15,
-    distance: '2.5 km',
-    image: DoctorImg
-  },
-  {
-    id: 4,
-    name: 'PGS.TS - Trần Đức Trung',
-    title: 'Răng hàm mặt',
-    hospital: 'Làm việc tại Bệnh Viện Đại Học Y Dược TP.HCM',
-    specialty: 'Chuyên khoa',
-    degree: 'Răng hàm mặt',
-    location: 'P.13, Q.Bình Thạnh',
-    time: '2 giờ',
-    fee: '500.000 đ/lần',
-    rating: 4,
-    reviews: 15,
-    distance: '5 km',
-    image: DoctorImg
-  }
-];
 
 const distanceOptions = [
   { key: '0.5', label: '<0.5 km', value: 0.5 },
@@ -109,15 +30,55 @@ export default function DoctorList() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { data } = useGetListDoctors();
+  const [page, setPage] = useState(1);
+  const [doctors, setDoctors] = useState<DoctorProfile[]>([]);
+  const [hasMore, setHasMore] = useState(true);
+  const [loading, setLoading] = useState(false);
 
-  console.log('data', data);
+  const { data, isLoading } = useGetListDoctors({
+    page: page,
+    limit: 10
+  });
+
+  useEffect(() => {
+    if (data?.data?.result) {
+      if (page === 1) {
+        setDoctors(data.data.result);
+      } else {
+        setDoctors((prev) => [...prev, ...(data?.data?.result ?? [])]);
+      }
+
+      setHasMore(data.data.result.length === 10);
+      setLoading(false);
+    }
+  }, [data, page]);
+
+  const handleScroll = useCallback(() => {
+    if (loading || !hasMore) return;
+
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight;
+    const clientHeight = document.documentElement.clientHeight;
+
+    if (scrollTop + clientHeight >= scrollHeight - 100) {
+      setLoading(true);
+      setPage((prev) => prev + 1);
+    }
+  }, [loading, hasMore]);
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [handleScroll]);
 
   const menuItems: MenuProps['items'] = distanceOptions.map((option) => ({
     key: option.key,
     label: option.label,
     onClick: () => {
       setSelectedDistance(option.label);
+      setPage(1);
+      setDoctors([]);
+      setHasMore(true);
     }
   }));
 
@@ -154,9 +115,18 @@ export default function DoctorList() {
       </div>
 
       <div className={styles.doctorList}>
-        {mockDoctors.map((doctor) => (
+        {doctors.map((doctor) => (
           <DoctorCard key={doctor.id} doctor={doctor} />
         ))}
+        {(loading || isLoading) && (
+          <div style={{ textAlign: 'center', padding: '20px' }}>
+            <Spin size='large' />
+          </div>
+        )}
+
+        {!hasMore && doctors.length > 0 && (
+          <div style={{ textAlign: 'center', padding: '20px', color: '#999' }}>No more doctors to load.</div>
+        )}
       </div>
     </div>
   );
