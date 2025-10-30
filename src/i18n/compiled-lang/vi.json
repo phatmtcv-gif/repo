@@ -108,6 +108,7 @@
   "role_patient": "Người khám bệnh",
   "role_doctor": "Bác sĩ",
   "role_pharmacy": "Nhà thuốc",
+  "pharmacy_name_required": "Vui lòng nhập tên nhà thuốc",
   "file_error_invalid_type_title": "Lỗi định dạng file",
   "file_error_invalid_type_message": "Chỉ chấp nhận tài liệu (.pdf, .doc, .docx) và hình ảnh (.jpg, .jpeg, .png, .gif, .webp)",
   "file_error_size_title": "Lỗi kích thước file",
