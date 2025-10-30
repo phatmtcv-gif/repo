@@ -100,6 +100,7 @@ function RoleSpecificFields({ role }: { role: RegisterRole }) {
           name='pharmacyName'
           label={formatMessage({ id: 'pharmacy_name' })}
           placeholder={formatMessage({ id: 'pharmacy_name_placeholder' })}
+          requiredMessageId='pharmacy_name_required'
         />
         <FormName
           name='representative'

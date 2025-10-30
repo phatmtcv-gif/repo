@@ -10,12 +10,21 @@ export interface FormNameProps {
   name?: string;
   label?: string;
   placeholder?: string;
+  requiredMessageId?: string;
 }
 
-export function FormName({ name = 'fullName', label, placeholder }: FormNameProps): React.ReactElement {
+export function FormName({
+  name = 'fullName',
+  label,
+  placeholder,
+  requiredMessageId
+}: FormNameProps): React.ReactElement {
   const { formatMessage } = useIntl();
   const defaultLabel = formatMessage({ id: 'full_name_label' });
   const defaultPlaceholder = formatMessage({ id: 'full_name_placeholder' });
+  const requiredMessage = requiredMessageId
+    ? formatMessage({ id: requiredMessageId as never })
+    : formatMessage({ id: 'full_name_required' });
   return (
     <Form.Item
       className={styles.field}
@@ -28,7 +37,7 @@ export function FormName({ name = 'fullName', label, placeholder }: FormNameProp
         </span>
       }
       rules={[
-        { required: true, message: formatMessage({ id: 'full_name_required' }) },
+        { required: true, message: requiredMessage },
         {
           validator: (_, value) => {
             if (!value) return Promise.resolve();
