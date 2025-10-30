@@ -104,3 +104,130 @@
   flex-direction: column;
   gap: 24px;
 }
+
+@media (max-width: $screen-lg) {
+  .content {
+    padding: 24px 32px;
+  }
+
+  .header {
+    .title {
+      font-size: 22px;
+    }
+
+    .createBtn {
+      width: 120px;
+    }
+  }
+
+  .tabs {
+    :global {
+      .ant-tabs-tab + .ant-tabs-tab {
+        margin-left: 20px;
+      }
+    }
+  }
+
+  .appointmentsList {
+    gap: 20px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .content {
+    padding: 20px 24px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+
+    .title {
+      font-size: 20px;
+    }
+
+    .createBtn {
+      width: 100%;
+      max-width: 200px;
+    }
+  }
+
+  .tabs {
+    :global {
+      .ant-tabs-nav {
+        margin-bottom: 20px;
+      }
+
+      .ant-tabs-tab + .ant-tabs-tab {
+        margin-left: 16px;
+      }
+
+      .ant-tabs-tab {
+        font-size: 13px;
+      }
+    }
+
+    .badge {
+      width: 24px;
+      height: 20px;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+  }
+
+  .appointmentsList {
+    gap: 16px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .content {
+    padding: 16px 16px;
+  }
+
+  .header {
+    gap: 12px;
+    margin-bottom: 16px;
+
+    .title {
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    .createBtn {
+      width: 100%;
+      max-width: none;
+    }
+  }
+
+  .tabs {
+    :global {
+      .ant-tabs-nav {
+        margin-bottom: 16px;
+      }
+
+      .ant-tabs-tab + .ant-tabs-tab {
+        margin-left: 12px;
+      }
+
+      .ant-tabs-tab {
+        font-size: 12px;
+        padding: 8px 4px;
+      }
+    }
+
+    .badge {
+      width: 20px;
+      height: 18px;
+      font-size: 10px;
+      margin-left: 4px;
+      border-radius: 4px;
+    }
+  }
+
+  .appointmentsList {
+    gap: 12px;
+  }
+}

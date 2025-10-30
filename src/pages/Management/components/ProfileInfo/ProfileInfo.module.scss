@@ -163,7 +163,49 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: $screen-lg) {
+  .container {
+    padding: 20px;
+  }
+
+  .header {
+    h1 {
+      font-size: 26px;
+    }
+  }
+
+  .profileCard {
+    :global(.ant-card-body) {
+      padding: 24px;
+    }
+  }
+
+  .name {
+    font-size: 22px;
+  }
+
+  .contactInfo {
+    gap: 12px;
+  }
+
+  .actionButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    button {
+      width: 100%;
+    }
+
+    :global {
+      .ant-space-item {
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
   .container {
     padding: 16px;
   }
@@ -171,7 +213,7 @@
   .header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 12px;
 
     h1 {
       font-size: 24px;
@@ -180,12 +222,111 @@
 
   .profileCard {
     :global(.ant-card-body) {
-      padding: 16px;
+      padding: 20px;
     }
+  }
+
+  .avatarSection {
+    gap: 12px;
+  }
+
+  .name {
+    font-size: 20px;
+  }
+
+  .specialty {
+    font-size: 15px;
   }
 
   .contactInfo {
     flex-direction: column;
+    gap: 10px;
+  }
+
+  .infoRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .label {
+    min-width: auto;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .container {
+    padding: 12px;
+    min-height: auto;
+  }
+
+  .header {
+    margin-bottom: 16px;
+
+    h1 {
+      font-size: 20px;
+    }
+  }
+
+  .profileCard {
+    margin-bottom: 16px;
+
+    :global(.ant-card-body) {
+      padding: 16px;
+    }
+  }
+
+  .avatarSection {
     gap: 8px;
+  }
+
+  .avatar {
+    border-width: 2px;
+  }
+
+  .name {
+    font-size: 18px;
+  }
+
+  .specialty {
+    font-size: 14px;
+  }
+
+  .bio {
+    font-size: 13px;
+  }
+
+  .contactInfo {
+    gap: 8px;
+
+    span {
+      font-size: 13px;
+    }
+  }
+
+  .detailCard {
+    :global(.ant-card-head) {
+      padding: 12px;
+    }
+
+    :global(.ant-card-body) {
+      padding: 12px;
+    }
+  }
+
+  .actionCard {
+    margin-top: 16px;
+
+    :global(.ant-card-body) {
+      padding: 16px;
+    }
+  }
+
+  .icon {
+    font-size: 14px;
+  }
+
+  .value {
+    font-size: 13px;
   }
 }

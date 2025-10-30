@@ -6,7 +6,7 @@ import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import { Button } from '@/components/ui';
 import { useRegisterDoctor, useRegisterPatient, useRegisterPharmacy } from '@/hooks/services';
-import { messageError, messageSuccess } from '@/hooks/utils/message';
+import { messageSuccess } from '@/hooks/utils/message';
 import FormName from '@/pages/Home/component/FormName/index';
 import FormPassword from '@/pages/Home/component/FormPassword/index';
 import FormPhone from '@/pages/Home/component/FormPhone/index';
@@ -79,7 +79,7 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
           onSuccess?.({ ...values, role });
         }
       } catch {
-        messageError('Đăng ký thành bại!', 'Tạo tài khoản không thành công');
+        // messageError('Đăng ký thành bại!', 'Tạo tài khoản không thành công');
         // Error handled by hooks
       }
     },
