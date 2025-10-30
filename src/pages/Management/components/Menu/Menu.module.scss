@@ -1,0 +1,119 @@
+.header {
+  padding: 0 8px;
+  margin-bottom: 32px;
+
+  .tag {
+    height: 16px;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    text-align: center;
+  }
+
+  .patient {
+    background-color: #47ebe4;
+    color: $text-primary;
+  }
+
+  .doctor {
+    background-color: $primary-main;
+    color: $primary-contrast-text;
+  }
+
+  .pharmacy {
+    background-color: $third-main;
+    color: $primary-contrast-text;
+  }
+
+  .doctorName {
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: -0.43px;
+    margin-top: 8px;
+    color: $black;
+  }
+}
+
+.overview {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  color: $text-disabled;
+  margin-bottom: 8px;
+}
+
+.menu {
+  background: transparent;
+
+  :global {
+    .ant-menu-title-content {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0px;
+      color: $text-secondary;
+    }
+
+    .ant-menu-light.ant-menu-root.ant-menu-inline {
+      border: none;
+    }
+
+    .ant-menu-item {
+      width: 100%;
+      display: flex;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      padding-left: 12px !important;
+    }
+
+    .ant-menu-submenu-title {
+      width: 100%;
+      display: flex;
+      gap: 12px;
+      padding: 0;
+    }
+
+    .ant-menu-item-selected {
+      background-color: #2331f214;
+
+      .ant-menu-title-content {
+        color: $primary-main;
+      }
+    }
+
+    .ant-menu-submenu-title {
+      margin-inline: 0;
+      padding-left: 12px !important;
+    }
+
+    .ant-menu-submenu-selected .ant-menu-submenu-title {
+      background-color: #2331f214;
+
+      .ant-menu-title-content {
+        color: $primary-main;
+      }
+    }
+
+    .ant-menu-submenu-selected .ant-menu-item-selected {
+      background-color: #919eab14;
+
+      .ant-menu-title-content {
+        color: $text-primary;
+      }
+    }
+
+    .ant-menu-submenu .ant-menu-sub {
+      width: 85%;
+      float: right;
+      border-radius: 8px;
+
+      .ant-menu-item {
+        padding-left: 12px !important;
+      }
+    }
+  }
+}
