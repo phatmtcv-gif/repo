@@ -4,6 +4,7 @@ import { useIntl } from 'react-intl';
 
 import { UploadGroup } from '@/components/ui';
 import { useParallelFileUpload } from '@/hooks';
+import { messageError } from '@/hooks/utils/message';
 import { UploadFileWithId, UploadProgress } from '@/types/utils';
 
 import styles from './StepDocuments.module.scss';
@@ -105,11 +106,11 @@ export function StepDocuments({
           message.success(`${successCount} file(s) uploaded successfully`);
         }
         if (errorCount > 0) {
-          message.error(`${errorCount} file(s) failed to upload`);
+          messageError('Tải lên thất bại', `${errorCount} file(s) failed to upload`);
         }
       },
       onError: (error: string) => {
-        message.error(`Upload error: ${error}`);
+        messageError('Lỗi tải lên', error);
       }
     }),
     []
