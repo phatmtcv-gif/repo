@@ -1,0 +1,62 @@
+.heroSection {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+  padding: 60px 20px;
+  margin-bottom: 40px;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .heroContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .heroIllustration {
+    flex: 0 0 auto;
+
+    img {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+    }
+  }
+
+  .heroText {
+    text-align: center;
+    flex: 0 0 auto;
+  }
+
+  .heroTitle {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+  }
+
+  .heroDescription {
+    font-size: 16px;
+    color: #666;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    padding: 40px 20px;
+
+    .heroContent {
+      gap: 20px;
+    }
+
+    .heroTitle {
+      font-size: 24px;
+    }
+
+    .heroDescription {
+      font-size: 14px;
+    }
+  }
+}

@@ -1,9 +1,10 @@
-'use client';
-
-import { Avatar, Button, Input, Pagination, Select, Space, Tag } from 'antd';
+import { Avatar, Input, Pagination, Select, Space, Tag } from 'antd';
 import { useState } from 'react';
 
-import { DeleteOutlined, EditOutlined, EnvironmentOutlined, PlusOutlined, SearchOutlined } from '@ant-design/icons';
+import { IconChevronDown, IconSearch } from '@/assets/Icons';
+import { Button } from '@/components/ui';
+
+import { EnvironmentOutlined } from '@ant-design/icons';
 
 import styles from './PrescriptionTreatment.module.scss';
 
@@ -126,31 +127,33 @@ export default function PrescriptionTreatment() {
     <div className={styles.container}>
       <div className={styles.header}>
         <h1 className={styles.title}>Kê đơn và điều trị</h1>
-        <div className={styles.controls}>
-          <Input
-            placeholder='Tìm kiếm bệnh nhân'
-            prefix={<SearchOutlined />}
-            className={styles.searchInput}
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              setCurrentPage(1);
-            }}
-          />
-          <Select
-            defaultValue='all'
-            className={styles.filterSelect}
-            options={[
-              { label: 'Khu vực: Tất cả', value: 'all' },
-              { label: 'Hà Nội', value: 'hanoi' },
-              { label: 'Hồ Chí Minh', value: 'hcm' },
-              { label: 'Đà Nẵng', value: 'danang' }
-            ]}
-          />
-          <Button type='primary' icon={<PlusOutlined />} className={styles.createBtn}>
-            Tạo đơn thuốc
-          </Button>
-        </div>
+        <Button variant='filled' className={styles.createBtn}>
+          Tạo đơn thuốc
+        </Button>
+      </div>
+
+      <div className={styles.controls}>
+        <Input
+          placeholder='Tìm kiếm bệnh nhân'
+          prefix={<IconSearch color='text/secondary' />}
+          className={styles.searchInput}
+          value={searchText}
+          onChange={(e) => {
+            setSearchText(e.target.value);
+            setCurrentPage(1);
+          }}
+        />
+        <Select
+          defaultValue='all'
+          className={styles.filterSelect}
+          suffixIcon={<IconChevronDown />}
+          options={[
+            { label: 'Khu vực: Tất cả', value: 'all' },
+            { label: 'Hà Nội', value: 'hanoi' },
+            { label: 'Hồ Chí Minh', value: 'hcm' },
+            { label: 'Đà Nẵng', value: 'danang' }
+          ]}
+        />
       </div>
 
       <div className={styles.cardsGrid}>
@@ -178,11 +181,6 @@ export default function PrescriptionTreatment() {
                 <EnvironmentOutlined />
                 <span>{patient.location}</span>
               </Space>
-            </div>
-
-            <div className={styles.actions}>
-              <Button type='text' icon={<EditOutlined />} size='small' />
-              <Button type='text' icon={<DeleteOutlined />} size='small' danger />
             </div>
           </div>
         ))}

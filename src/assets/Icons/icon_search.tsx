@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface IconSearchProps {
-  color?: 'primary' | 'secondary';
+  color?: 'primary' | 'secondary' | 'text/secondary';
 }
 
 const IconSearch = ({ color = 'primary' }: IconSearchProps) => {
@@ -11,6 +11,8 @@ const IconSearch = ({ color = 'primary' }: IconSearchProps) => {
         return '#F5F5F5';
       case 'secondary':
         return '#1E1E1E';
+      case 'text/secondary':
+        return '#637381';
       default:
         return '#F5F5F5';
     }
