@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 
 import { IconMarkerPin01 } from '@/assets/Icons';
 import { Badge, Button } from '@/components/ui';
+import { ROUTES } from '@/utils';
 
 import styles from './Navigation.module.scss';
 
@@ -22,9 +23,11 @@ const Navigation: React.FC<NavigationProps> = ({ className }) => {
         {formatMessage({ id: 'nav_health_info' })}
         <Badge className={styles.badge}>{formatMessage({ id: 'badge_new' })}</Badge>
       </a>
-      <Button className={styles.pharmacyBtn} variant='outlined' icon={<IconMarkerPin01 />}>
-        {formatMessage({ id: 'nav_pharmacy' })}
-      </Button>
+      <Link to={ROUTES.FIND_PHARMACIES}>
+        <Button className={styles.pharmacyBtn} variant='outlined' icon={<IconMarkerPin01 />}>
+          {formatMessage({ id: 'nav_pharmacy' })}
+        </Button>
+      </Link>
     </nav>
   );
 };

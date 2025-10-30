@@ -7,6 +7,7 @@ export const STORAGE_TOKEN_EXPIRY = 'access_token_expiry';
 
 //API
 export const BASE_API_URL = import.meta.env.VITE_BASE_API_URL;
+export const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 export const FIREBASE_CONFIG = import.meta.env.VITE_FIREBASE_CONFIG;
 export const FIREBASE_APP_VAPID_KEY = import.meta.env.VITE_FIREBASE_APP_VAPID_KEY;
 

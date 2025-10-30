@@ -14,6 +14,7 @@ const NotFoundPage = lazy(() => import('pages/NotFoundPage'));
 const SignUp = lazy(() => import('pages/SignUp'));
 const AccessDenied = lazy(() => import('@/pages/AccessDenied'));
 const TestPresignedUpload = lazy(() => import('@/pages/TestPresignedUpload'));
+const FindPharmacies = lazy(() => import('@/pages/FindPharmacies'));
 
 const routes = [
   {
@@ -47,6 +48,10 @@ const routes = [
             <Management />
           </ProtectedRoute>
         )
+      },
+      {
+        path: ROUTES.FIND_PHARMACIES,
+        element: <FindPharmacies />
       },
       {
         path: ROUTES.SUCCESS_BOOKING,

@@ -1,0 +1,119 @@
+.searchSection {
+  padding: 40px 20px;
+  background: #fff;
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .searchContainer {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+    min-height: 600px;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .searchBox {
+    background: #f5f7fa;
+    padding: 16px;
+    border-radius: 8px;
+  }
+
+  .label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+
+  .inputGroup {
+    display: flex;
+    gap: 8px;
+
+    .input {
+      flex: 1;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 14px;
+
+      &:focus {
+        border-color: #1890ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+      }
+    }
+
+    .searchButton {
+      background: #1890ff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+
+      &:hover {
+        background: #0050b3;
+      }
+    }
+  }
+
+  .distanceBox {
+    background: #f5f7fa;
+    padding: 16px;
+    border-radius: 8px;
+
+    .select {
+      width: 100%;
+    }
+  }
+
+  .shopCount {
+    background: #1890ff;
+    color: white;
+    padding: 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .mapArea {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    :global(.ant-tabs) {
+      height: 100%;
+
+      :global(.ant-tabs-content) {
+        height: 100%;
+      }
+    }
+  }
+
+  .aboutContent {
+    padding: 20px;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+  }
+}

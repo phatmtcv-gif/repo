@@ -1,0 +1,65 @@
+import { useEffect } from 'react';
+
+import { AdvancedMarker, Map, useMap } from '@vis.gl/react-google-maps';
+
+import styles from './MapComponent.module.scss';
+
+interface Location {
+  id: number;
+  name: string;
+  address: string;
+  phone: string;
+  coordinates: { lat: number; lng: number };
+}
+
+interface MapComponentProps {
+  locations: Location[];
+}
+
+function Markers({ locations }: { locations: Location[] }) {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!map || locations.length === 0) return;
+
+    const bounds = new window.google.maps.LatLngBounds();
+    locations.forEach((loc) => bounds.extend(loc.coordinates));
+    map.fitBounds(bounds);
+  }, [map, locations]);
+
+  return (
+    <>
+      {locations.map((loc, index) => (
+        <AdvancedMarker key={loc.id} position={loc.coordinates} title={loc.name}>
+          <img
+            src={
+              index === 0
+                ? 'http://maps.google.com/mapfiles/ms/icons/blue-dot.png'
+                : 'http://maps.google.com/mapfiles/ms/icons/yellow-dot.png'
+            }
+            alt={loc.name}
+          />
+        </AdvancedMarker>
+      ))}
+    </>
+  );
+}
+
+export default function MapComponent({ locations }: MapComponentProps) {
+  const defaultCenter = { lat: 10.7769, lng: 106.7009 };
+
+  return (
+    <div className={styles.mapContainer}>
+      <Map
+        mapId='my-map'
+        defaultCenter={defaultCenter}
+        defaultZoom={10}
+        gestureHandling='greedy'
+        disableDefaultUI={false}
+        style={{ width: '100%', height: '100%' }}
+      >
+        <Markers locations={locations} />
+      </Map>
+    </div>
+  );
+}
