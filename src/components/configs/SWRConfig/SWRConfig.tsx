@@ -12,7 +12,7 @@ function Swr({ children }: { children: React.ReactNode }) {
         // errorRetryCount: 1,
         // shouldRetryOnError: true,
         revalidateOnFocus: false,
-        revalidateIfStale: true,
+        // revalidateIfStale: true,
         fetcher: getAPI,
         onError: async (error) => {
           const errorResponse = await error.response?.json();
