@@ -89,3 +89,13 @@
     }
   }
 }
+
+.menu {
+  display: none;
+}
+
+@media (max-width: $screen-md) {
+  .menu {
+    display: block;
+  }
+}

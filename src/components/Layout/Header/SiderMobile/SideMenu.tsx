@@ -1,5 +1,10 @@
-import { Drawer } from 'antd';
-import React from 'react';
+import { Divider, Drawer } from 'antd';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import { useMeAtom } from '@/atoms';
+import Menu from '@/pages/Management/components/Menu/Menu';
+import { ListMenuKeys, ROUTES } from '@/utils';
 
 import Logo from '../Logo/Logo';
 import Navigation from '../Navigation/Navigation';
@@ -11,6 +16,16 @@ interface SideMenuProps {
 }
 
 const SideMenu: React.FC<SideMenuProps> = ({ open, onClose }) => {
+  const navigate = useNavigate();
+  const { meInfo } = useMeAtom();
+  const [menuKey, setMenuKey] = useState<(typeof ListMenuKeys)[keyof typeof ListMenuKeys] | null>(null);
+
+  useEffect(() => {
+    if (!open) {
+      setMenuKey(null);
+    }
+  }, [open]);
+
   return (
     <Drawer placement='left' closable={false} onClose={onClose} open={open} width={321} className={styles.sideMenu}>
       <div className={styles.header}>
@@ -18,6 +33,22 @@ const SideMenu: React.FC<SideMenuProps> = ({ open, onClose }) => {
       </div>
 
       <Navigation />
+
+      {meInfo?.id && (
+        <>
+          <Divider style={{ borderColor: '#919EAB33', borderWidth: '2px' }}></Divider>
+
+          <Menu
+            className={styles.menu}
+            menuKey={menuKey}
+            setMenuKey={(key) => {
+              setMenuKey(key);
+              onClose();
+              navigate(`${ROUTES.MANAGEMENT}?selected_key=${key}`);
+            }}
+          />
+        </>
+      )}
     </Drawer>
   );
 };

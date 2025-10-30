@@ -1,0 +1,129 @@
+import { Menu as MenuAntd } from 'antd';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+
+import { IconCalendarCheck02, IconFileCheck02, IconUserCircle } from '@/assets/Icons';
+import { useMeAtom } from '@/atoms';
+import { Tag } from '@/components/ui';
+import { ListMenuKeys, ROLES, ROLE_LABELS } from '@/utils';
+
+import { CalendarOutlined } from '@ant-design/icons';
+
+import styles from './Menu.module.scss';
+
+interface MenuProps {
+  className?: string;
+  menuKey: (typeof ListMenuKeys)[keyof typeof ListMenuKeys] | null;
+  setMenuKey: (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => void;
+}
+
+const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const selectedKey = queryParams.get('selected_key') || '';
+  const { meInfo } = useMeAtom();
+
+  useEffect(() => {
+    if (selectedKey) {
+      setMenuKey(selectedKey as (typeof ListMenuKeys)[keyof typeof ListMenuKeys]);
+    }
+  }, [selectedKey]);
+
+  const renderMenuItems = () => {
+    switch (meInfo?.role) {
+      case ROLES.DOCTOR:
+        return [
+          {
+            key: ListMenuKeys.ACCOUNT_INFO,
+            icon: <IconUserCircle type='secondary' width={24} height={24} />,
+            label: 'Thông tin tài khoản'
+          },
+          {
+            key: ListMenuKeys.SCHEDULE_MANAGEMENT,
+            icon: <IconCalendarCheck02 type='secondary' />,
+            label: 'Quản lý lịch hẹn',
+            children: [
+              {
+                key: ListMenuKeys.SCHEDULE_MANAGEMENT,
+                label: 'Quản lý lịch hẹn'
+              }
+            ]
+          },
+          {
+            key: ListMenuKeys.TREATMENT,
+            icon: <IconFileCheck02 type='secondary' width={24} height={24} />,
+            label: 'Kế đơn điều trị',
+            children: [
+              {
+                key: ListMenuKeys.TREATMENT,
+                label: 'Quản lý đơn thuốc'
+              }
+            ]
+          }
+        ];
+      case ROLES.PHARMACY:
+        return [
+          {
+            key: ListMenuKeys.ACCOUNT_INFO,
+            icon: <IconUserCircle type='secondary' width={24} height={24} />,
+            label: 'Thông tin tài khoản'
+          },
+          {
+            key: ListMenuKeys.DRUG_MANAGEMENT,
+            icon: <CalendarOutlined />,
+            label: 'Đơn thuốc',
+            children: [
+              {
+                key: ListMenuKeys.DRUG_MANAGEMENT,
+                label: 'Quản lý đơn thuốc'
+              }
+            ]
+          }
+        ];
+      case ROLES.PATIENT:
+        return [
+          {
+            key: ListMenuKeys.ACCOUNT_INFO,
+            icon: <IconUserCircle type='secondary' width={24} height={24} />,
+            label: 'Thông tin tài khoản'
+          },
+          { key: ListMenuKeys.BOOKING_INFO, label: 'Thông tin đặt lịch' },
+          { key: ListMenuKeys.HISTORY, label: 'Lịch sử khám bệnh' },
+          { key: ListMenuKeys.PRESCRIPTIONS, label: 'Đơn thuốc' }
+        ];
+    }
+  };
+
+  const handleSelectMenu = (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => {
+    setMenuKey(key);
+  };
+
+  return (
+    <div className={className}>
+      <div className={styles.header}>
+        <Tag className={meInfo?.role ? `${styles?.[meInfo.role]} ${styles.tag}` : styles.tag}>
+          {meInfo?.role && ROLE_LABELS[meInfo?.role]}
+        </Tag>
+        <div className={styles.doctorName}>
+          {meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : meInfo?.full_name}
+        </div>
+      </div>
+
+      <div className={styles.menuContainer}>
+        <div className={styles.overview}>Tổng quan</div>
+
+        <MenuAntd
+          defaultSelectedKeys={[selectedKey]}
+          selectedKeys={[menuKey || '']}
+          onSelect={(info) => handleSelectMenu(info.key as (typeof ListMenuKeys)[keyof typeof ListMenuKeys])}
+          style={{ border: 'none' }}
+          mode='inline'
+          className={styles.menu}
+          items={renderMenuItems()}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default Menu;
