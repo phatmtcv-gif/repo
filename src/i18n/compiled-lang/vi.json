@@ -105,9 +105,15 @@
   "prescribe_treat_menu": "Kê đơn và điều trị",
   "manage_prescriptions_menu": "Quản lý đơn thuốc",
   "logout_menu": "Đăng xuất",
-  "update_certificate_menu": "Cập nhật chứng chỉ",
   "role_patient": "Người khám bệnh",
   "role_doctor": "Bác sĩ",
   "role_pharmacy": "Nhà thuốc",
-  "verification_required_warning": "Cần xác minh - Vui lòng tải lên chứng chỉ để được xác minh"
+  "file_error_invalid_type_title": "Lỗi định dạng file",
+  "file_error_invalid_type_message": "Chỉ chấp nhận tài liệu (.pdf, .doc, .docx) và hình ảnh (.jpg, .jpeg, .png, .gif, .webp)",
+  "file_error_size_title": "Lỗi kích thước file",
+  "file_error_image_too_large": "Hình ảnh không được vượt quá 10MB",
+  "file_error_document_too_large": "Tài liệu không được vượt quá 20MB",
+  "upload_in_progress": "Đang tải ...",
+  "upload_failed_title": "Tải lên thất bại",
+  "upload_error_title": "Lỗi tải lên"
 }

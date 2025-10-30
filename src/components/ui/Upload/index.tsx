@@ -61,16 +61,16 @@ export interface UploadProps {
 }
 
 const DEFAULT_ERROR_MESSAGES = {
-  invalidType: 'Chỉ chấp nhận file PDF, Excel (.xls, .xlsx), và hình ảnh (.jpg, .png, .gif, .webp)',
+  invalidType: 'Chỉ chấp nhận tài liệu (.pdf, .doc, .docx) và hình ảnh (.jpg, .jpeg, .png, .gif, .webp)',
   tooLarge: 'Dung lượng tệp vượt quá giới hạn cho phép',
   imageTooLarge: 'Hình ảnh không được vượt quá 10MB',
-  fileTooLarge: 'File không được vượt quá 100MB'
+  fileTooLarge: 'Tài liệu không được vượt quá 20MB'
 };
 
 const DEFAULT_ACCEPTED_TYPES = [
   'application/pdf',
-  'application/vnd.ms-excel',
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   'image/jpeg',
   'image/jpg',
   'image/png',
@@ -83,7 +83,7 @@ export const UploadComponent = memo(function UploadComponent({
   onChange,
   onRemove,
   multiple = false,
-  accept = '.pdf,.xls,.xlsx,.jpg,.jpeg,.png,.gif,.webp',
+  accept = '.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp',
   label,
   hint = 'Tải lên',
   required = false,
@@ -106,7 +106,7 @@ export const UploadComponent = memo(function UploadComponent({
 
       // Check file size based on file type
       const isImage = file.type.startsWith('image/');
-      const maxSizeForFile = isImage ? 10 * 1024 * 1024 : 100 * 1024 * 1024; // 10MB for images, 100MB for others
+      const maxSizeForFile = isImage ? 10 * 1024 * 1024 : 20 * 1024 * 1024; // 10MB for images, 20MB for documents
 
       if (file.size > maxSizeForFile) {
         const errorMessage = isImage ? errorMessages.imageTooLarge : errorMessages.fileTooLarge;
@@ -139,13 +139,8 @@ export const UploadComponent = memo(function UploadComponent({
     if (file.type?.includes('pdf')) {
       return <FileTextOutlined style={{ color: '#ef4444', fontSize: '16px' }} />;
     }
-    if (
-      file.type?.includes('excel') ||
-      file.type?.includes('spreadsheet') ||
-      file.name?.endsWith('.xls') ||
-      file.name?.endsWith('.xlsx')
-    ) {
-      return <FileTextOutlined style={{ color: '#059669', fontSize: '16px' }} />;
+    if (file.type?.includes('msword') || file.name?.endsWith('.doc') || file.name?.endsWith('.docx')) {
+      return <FileTextOutlined style={{ color: '#2563eb', fontSize: '16px' }} />; // blue for Word docs
     }
     if (file.type?.includes('image')) {
       return <FileTextOutlined style={{ color: '#10b981', fontSize: '16px' }} />;
