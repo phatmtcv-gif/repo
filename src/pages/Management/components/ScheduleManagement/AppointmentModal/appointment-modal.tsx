@@ -1,9 +1,8 @@
 import { Input, Radio, Switch, TimePicker } from 'antd';
 import { useState } from 'react';
 
+import { IconPlus, IconTrash02 } from '@/assets/Icons';
 import { Modal } from '@/components/ui';
-
-import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
 
 import styles from './appointment-modal.module.scss';
 
@@ -158,14 +157,14 @@ export default function AppointmentModal({ open, onClose }: AppointmentModalProp
                           className={styles.removeSlotBtn}
                           onClick={() => handleRemoveTimeSlot(scheduleIndex, slotIndex)}
                         >
-                          <MinusOutlined />
+                          <IconTrash02 />
                         </button>
                       )}
                     </div>
                   ))}
                 </div>
                 <button className={styles.addSlotBtn} onClick={() => handleAddTimeSlot(scheduleIndex)}>
-                  <PlusOutlined />
+                  <IconPlus type='secondary' />
                 </button>
               </div>
             </div>

@@ -151,12 +151,181 @@
   border: $border-textfield-outline;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: $screen-lg) {
+  .card {
+    padding: 20px;
+  }
+
   .cardContent {
     flex-direction: column;
+    gap: 16px;
+  }
+
+  .patientInfo {
+    gap: 18px;
+    padding: 0 0 12px 0;
+  }
+
+  .patientName {
+    font-size: 18px;
+    margin-bottom: 24px;
   }
 
   .appointmentDetails {
-    min-width: auto;
+    max-width: none;
+    padding: 20px;
+  }
+
+  .actions {
+    gap: 14px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .patientInfo {
+    gap: 16px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .patientName {
+    font-size: 17px;
+    margin-bottom: 20px;
+  }
+
+  .condition {
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+
+    .conditionLabel {
+      font-size: 11px;
+    }
+
+    .conditionLink {
+      font-size: 13px;
+    }
+  }
+
+  .description {
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .appointmentDetails {
+    padding: 16px;
+    gap: 12px;
+
+    .detailsInfo {
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+  }
+
+  .timeDateContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    .time {
+      width: auto;
+      padding: 4px 8px;
+    }
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 12px;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .card {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .patientInfo {
+    gap: 12px;
+
+    .avatar {
+      align-self: center;
+    }
+  }
+
+  .patientName {
+    font-size: 16px;
+    margin-bottom: 16px;
+    line-height: 20px;
+  }
+
+  .condition {
+    margin-bottom: 8px;
+
+    .conditionLabel {
+      font-size: 10px;
+    }
+
+    .conditionLink {
+      font-size: 12px;
+    }
+  }
+
+  .description {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .appointmentDetails {
+    padding: 12px;
+    gap: 8px;
+
+    .detailsInfo {
+      margin-bottom: 16px;
+    }
+
+    .label {
+      font-size: 11px;
+    }
+  }
+
+  .timeDateContainer {
+    gap: 4px;
+
+    .time {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+
+    .date {
+      font-size: 13px;
+    }
+  }
+
+  .statusSection {
+    gap: 8px;
+
+    span {
+      font-size: 13px;
+    }
+  }
+
+  .actions {
+    gap: 8px;
+
+    button {
+      font-size: 13px;
+      height: 36px;
+    }
   }
 }

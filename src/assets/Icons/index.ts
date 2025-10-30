@@ -32,3 +32,5 @@ export { default as IconCalendarCheck02 } from './icon_calendar_check_02';
 export { default as IconGoogleMeet } from './icon_google_meet';
 export { default as IconMarkerPin02 } from './icon_marker_pin_02';
 export { default as IconMenu03 } from './icon_menu_03';
+export { default as IconPlus } from './icon_plus';
+export { default as IconTrash02 } from './icon_trash_02';

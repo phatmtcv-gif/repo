@@ -159,3 +159,196 @@
     }
   }
 }
+
+@media (max-width: $screen-lg) {
+  .appointmentModal {
+    :global {
+      .ant-modal-body {
+        max-height: 600px;
+      }
+    }
+  }
+
+  .appointmentModalContent {
+    .section {
+      .inputField {
+        max-width: 350px;
+      }
+    }
+
+    .radioGroup {
+      gap: 20px;
+    }
+
+    .scheduleSection .daySchedule {
+      .timeSlots {
+        gap: 6px;
+      }
+
+      .addSlotBtn {
+        margin-left: 48px;
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .appointmentModal {
+    :global {
+      .ant-modal-body {
+        max-height: 500px;
+      }
+    }
+  }
+
+  .appointmentModalContent {
+    .section {
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+
+      .inputField {
+        max-width: none;
+        width: 100%;
+      }
+    }
+
+    .radioGroup {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scheduleSection .daySchedule {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+
+      .dayHeader {
+        gap: 12px;
+      }
+
+      .timeSlots {
+        width: 100%;
+        flex-direction: column;
+        gap: 4px;
+
+        .timeSlotsContainer {
+          gap: 16px;
+        }
+
+        .timeSlotRow {
+          .timeInput {
+            width: 70px;
+          }
+        }
+      }
+
+      .addSlotBtn {
+        margin-left: 0;
+        align-self: flex-start;
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .appointmentModal {
+    :global {
+      .ant-modal-header {
+        padding-bottom: 12px;
+      }
+
+      .ant-modal-body {
+        max-height: 400px;
+        padding: 16px;
+      }
+    }
+  }
+
+  .appointmentModalContent {
+    .section {
+      gap: 8px;
+      margin-bottom: 16px;
+
+      .sectionLabelWrapper,
+      .sectionLabel {
+        font-size: 13px;
+        line-height: 18px;
+      }
+
+      .inputField {
+        padding: 10px 12px;
+
+        :global(.ant-input) {
+          font-size: 13px;
+          line-height: 18px;
+        }
+      }
+    }
+
+    .radioGroup {
+      gap: 8px;
+
+      :global {
+        .ant-radio-label {
+          font-size: 13px;
+          line-height: 16px;
+        }
+      }
+    }
+
+    .scheduleSection .daySchedule {
+      gap: 12px;
+      margin-bottom: 16px;
+
+      .dayHeader {
+        gap: 8px;
+
+        :global {
+          .ant-switch {
+            min-width: 36px;
+            height: 20px;
+          }
+        }
+
+        .dayLabel {
+          font-size: 13px;
+          line-height: 16px;
+        }
+      }
+
+      .timeSlots {
+        .timeSlotsContainer {
+          gap: 12px;
+        }
+
+        .timeSlotRow {
+          gap: 6px;
+
+          .timeInput {
+            width: 60px;
+            padding: 4px 6px;
+            font-size: 12px;
+          }
+
+          .timeSeparator {
+            font-size: 12px;
+            margin: 0 2px;
+          }
+
+          .removeSlotBtn {
+            padding: 2px 6px;
+            font-size: 12px;
+          }
+        }
+      }
+
+      .addSlotBtn {
+        font-size: 14px;
+        padding: 2px 6px;
+        margin-top: 4px;
+      }
+    }
+  }
+}

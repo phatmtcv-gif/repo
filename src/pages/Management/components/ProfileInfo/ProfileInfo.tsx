@@ -279,7 +279,7 @@ export default function ProfileInfo() {
 
       {/* Action Buttons */}
       <Card className={styles.actionCard}>
-        <Space>
+        <Space className={styles.actionButtons}>
           <Button type='primary' size='large'>
             Cập nhật thông tin
           </Button>

@@ -9,7 +9,7 @@ const messageDestroy = (): void => {
 type MessageFunction = (title?: string, desc?: string) => void;
 
 const messageSuccess: MessageFunction = (title = '', desc = '') => {
-  messageDestroy();
+  // messageDestroy();
   return toast.success(
     <div className='toast-content'>
       <p className='toast-content-title'>{title}</p>
@@ -29,7 +29,7 @@ const messageSuccess: MessageFunction = (title = '', desc = '') => {
 };
 
 const messageWarning: MessageFunction = (title = '', desc = '') => {
-  messageDestroy();
+  // messageDestroy();
   toast.warning(
     <div className='toast-content'>
       <p className='toast-content-title'>{title}</p>
@@ -49,7 +49,7 @@ const messageWarning: MessageFunction = (title = '', desc = '') => {
 };
 
 const messageError: MessageFunction = (title = '', desc = '') => {
-  messageDestroy();
+  // messageDestroy();
   toast.error(
     <div className='toast-content'>
       <p className='toast-content-title'>{title}</p>
@@ -63,7 +63,8 @@ const messageError: MessageFunction = (title = '', desc = '') => {
       progress: undefined,
       theme: 'light',
       icon: <BugOutlined />,
-      position: 'bottom-right'
+      position: 'bottom-right',
+      toastId: 'error-message'
     }
   );
 };
