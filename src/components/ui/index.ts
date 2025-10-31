@@ -11,3 +11,4 @@ export { default as Calendar } from './Calendar/Calendar';
 export { default as Modal } from './Modal/Modal';
 export { ProgressBar } from './ProgressBar';
 export { default as SpinLoading } from './SpinLoading';
+export { default as Pagination } from './Pagination/Pagination';

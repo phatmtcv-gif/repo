@@ -8,6 +8,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
+  max-width: 1080px;
 
   .title {
     font-weight: 600;
@@ -27,6 +28,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
+  max-width: 1080px;
 
   .searchInput {
     max-width: 289px;
@@ -72,85 +74,108 @@
 }
 
 .cardsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.card {
-  background-color: white;
-  border-radius: 8px;
-  padding: 16px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-  border: 1px solid #f0f0f0;
-  transition: box-shadow 0.3s ease;
-}
-
-.card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.cardHeader {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
+  gap: 24px;
+  flex-wrap: wrap;
 
-.avatar {
-  flex-shrink: 0;
-}
+  .card {
+    max-width: 344px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+  }
 
-.badge {
-  font-size: 12px;
-  padding: 4px 8px;
-}
+  .cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
 
-.patientName {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 8px 0;
-  color: #000;
-}
+  .avatar {
+    border-radius: 12px;
+    border: $border-textfield-outline;
+  }
 
-.condition {
-  margin-bottom: 8px;
-}
+  .patientInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 
-.conditionLabel {
-  color: #1890ff;
-  font-size: 14px;
-  cursor: pointer;
-}
+  .tag {
+    background-color: #47ebe4;
+    color: #212b36;
+    border-radius: 12px;
+    padding: 0 6px;
+    border: none;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    text-align: center;
+  }
 
-.conditionLabel:hover {
-  text-decoration: underline;
-}
+  .patientName {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0px;
+    color: #1c252e;
+  }
+  .condition {
+    display: flex;
+    gap: 16px;
+    align-items: center;
 
-.description {
-  font-size: 13px;
-  color: #666;
-  line-height: 1.5;
-  margin-bottom: 8px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
+    p {
+      max-width: 263px;
+    }
+  }
 
-.date {
-  font-size: 12px;
-  color: #999;
-  margin-bottom: 8px;
-}
+  .description {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: #212b36;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 
-.locationInfo {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-  font-size: 13px;
-  color: #666;
+  .dateContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8px 0 16px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0px;
+  }
+  .dateLabel {
+    color: #919eab;
+  }
+  .dateValue {
+    color: #212b36;
+  }
+
+  .footer {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .footerItem {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 136px;
+  }
 }
 
 .actions {
@@ -164,33 +189,4 @@
   display: flex;
   justify-content: center;
   padding: 16px 0;
-}
-
-@media (max-width: 1200px) {
-  .cardsGrid {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .cardsGrid {
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  }
-
-  .controls {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .searchInput {
-    max-width: 100%;
-  }
-
-  .filterSelect {
-    width: 100%;
-  }
-
-  .createBtn {
-    width: 100%;
-  }
 }

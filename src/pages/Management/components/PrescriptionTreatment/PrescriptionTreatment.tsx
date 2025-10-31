@@ -1,10 +1,15 @@
-import { Avatar, Input, Pagination, Select, Space, Tag } from 'antd';
+import { Avatar, Divider, Input, Select, Tag } from 'antd';
 import { useState } from 'react';
 
-import { IconChevronDown, IconSearch } from '@/assets/Icons';
-import { Button } from '@/components/ui';
-
-import { EnvironmentOutlined } from '@ant-design/icons';
+import {
+  IconChevronDown,
+  IconFileCheck02,
+  IconMarkerPin01,
+  IconMedicine,
+  IconSearch,
+  IconUser01
+} from '@/assets/Icons';
+import { Button, Pagination } from '@/components/ui';
 
 import styles from './PrescriptionTreatment.module.scss';
 
@@ -25,7 +30,8 @@ const mockPatients: PatientCard[] = [
     name: 'Nguyễn Minh Toàn',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Nguyễn',
     condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
+    description:
+      'Ho lâu ngày - Miễn kháng sinh nếu có dấu hiệu ho lâu thì tìm tới bác sĩ ngay nếu có biến chứng - Hiển thị 3 dòng ...',
     date: '22/08/2025',
     location: 'Hà Nội',
     doctor: 'Nơi'
@@ -65,7 +71,8 @@ const mockPatients: PatientCard[] = [
     name: 'Trần Thị Chung',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Chung',
     condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
+    description:
+      'Ho lâu ngày - Miễn kháng sinh nếu có dấu hiệu ho lâu thì tìm tới bác sĩ ngay nếu có biến chứng - Hiển thị 3 dòng ...',
     date: '22/08/2025',
     location: 'Hồ Chí Minh',
     doctor: 'Nơi'
@@ -75,7 +82,8 @@ const mockPatients: PatientCard[] = [
     name: 'Hoàng Minh Tuấn',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Hoàng',
     condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
+    description:
+      'Ho lâu ngày - Miễn kháng sinh nếu có dấu hiệu ho lâu thì tìm tới bác sĩ ngay nếu có biến chứng - Hiển thị 3 dòng ...',
     date: '22/08/2025',
     location: 'Hồ Chí Minh',
     doctor: 'Nơi'
@@ -161,26 +169,37 @@ export default function PrescriptionTreatment() {
           <div key={patient.id} className={styles.card}>
             <div className={styles.cardHeader}>
               <Avatar src={patient.avatar} size={48} className={styles.avatar} />
-              <Tag color='cyan' className={styles.badge}>
-                Nguyễn bệnh nhân
-              </Tag>
+              <div className={styles.patientInfo}>
+                <Tag className={styles.tag}>Người khám bệnh</Tag>
+                <h3 className={styles.patientName}>{patient.name}</h3>
+              </div>
             </div>
-
-            <h3 className={styles.patientName}>{patient.name}</h3>
 
             <div className={styles.condition}>
-              <span className={styles.conditionLabel}>Ho lâu ngày - Mắc khăng ưm niêu</span>
+              <IconFileCheck02 />
+              <p className={styles.description}>{patient.description}</p>
             </div>
 
-            <p className={styles.description}>{patient.description}</p>
+            <div className={styles.dateContainer}>
+              <div className={styles.dateLabel}>Ngày tạo đơn</div>
+              <div className={styles.dateValue}>{patient.date}</div>
+            </div>
 
-            <div className={styles.date}>{patient.date}</div>
+            <Divider variant='dashed' />
 
-            <div className={styles.locationInfo}>
-              <Space size='small'>
-                <EnvironmentOutlined />
-                <span>{patient.location}</span>
-              </Space>
+            <div className={styles.footer}>
+              <div className={styles.footerItem}>
+                <IconUser01 />
+                <div>Nam</div>
+              </div>
+              <div className={styles.footerItem}>
+                <IconMarkerPin01 color='secondary' />
+                <div>{patient.location}</div>
+              </div>
+              <div className={styles.footerItem}>
+                <IconMedicine />
+                <div>3</div>
+              </div>
             </div>
           </div>
         ))}
