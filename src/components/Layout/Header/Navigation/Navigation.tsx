@@ -1,6 +1,7 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
 import { Link } from 'react-router-dom';
+import { ROUTES } from '@/utils';
 
 import { IconMarkerPin01 } from '@/assets/Icons';
 import { Badge, Button } from '@/components/ui';
@@ -18,10 +19,10 @@ const Navigation: React.FC<NavigationProps> = ({ className }) => {
       <Link to='/' className={styles.navLink}>
         {formatMessage({ id: 'nav_home' })}
       </Link>
-      <a href='#' className={styles.navLink}>
+      <Link to={ROUTES.MEDICAL_INFO} className={styles.navLink}>
         {formatMessage({ id: 'nav_health_info' })}
         <Badge className={styles.badge}>{formatMessage({ id: 'badge_new' })}</Badge>
-      </a>
+      </Link>
       <Button className={styles.pharmacyBtn} variant='outlined' icon={<IconMarkerPin01 />}>
         {formatMessage({ id: 'nav_pharmacy' })}
       </Button>

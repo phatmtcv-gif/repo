@@ -14,6 +14,7 @@ const NotFoundPage = lazy(() => import('pages/NotFoundPage'));
 const SignUp = lazy(() => import('pages/SignUp'));
 const AccessDenied = lazy(() => import('@/pages/AccessDenied'));
 const TestPresignedUpload = lazy(() => import('@/pages/TestPresignedUpload'));
+const MedicalInfo = lazy(() => import('pages/MedicalInfo'));
 
 const routes = [
   {
@@ -55,6 +56,10 @@ const routes = [
       {
         path: ROUTES.TEST_PRESIGNED_UPLOAD,
         element: <TestPresignedUpload />
+      },
+      {
+        path: ROUTES.MEDICAL_INFO,
+        element: <MedicalInfo />
       }
     ]
   },
