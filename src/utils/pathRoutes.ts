@@ -9,5 +9,6 @@ export const ROUTES = {
   SIGN_UP: '/sign-up',
   ACCESS_DENIED: '/access-denied',
   TEST_PRESIGNED_UPLOAD: '/test-presigned-upload',
-  FIND_PHARMACIES: '/find-pharmacies'
+  FIND_PHARMACIES: '/find-pharmacies',
+  MEDICAL_INFO: '/medical-info'
 };

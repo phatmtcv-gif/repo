@@ -19,10 +19,10 @@ const Navigation: React.FC<NavigationProps> = ({ className }) => {
       <Link to='/' className={styles.navLink}>
         {formatMessage({ id: 'nav_home' })}
       </Link>
-      <a href='#' className={styles.navLink}>
+      <Link to={ROUTES.MEDICAL_INFO} className={styles.navLink}>
         {formatMessage({ id: 'nav_health_info' })}
         <Badge className={styles.badge}>{formatMessage({ id: 'badge_new' })}</Badge>
-      </a>
+      </Link>
       <Link to={ROUTES.FIND_PHARMACIES}>
         <Button className={styles.pharmacyBtn} variant='outlined' icon={<IconMarkerPin01 />}>
           {formatMessage({ id: 'nav_pharmacy' })}
