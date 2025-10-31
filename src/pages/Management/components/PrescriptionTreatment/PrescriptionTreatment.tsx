@@ -1,4 +1,4 @@
-import { Avatar, Divider, Input, Pagination, Select, Tag } from 'antd';
+import { Avatar, Divider, Input, Select, Tag } from 'antd';
 import { useState } from 'react';
 
 import {
@@ -9,7 +9,7 @@ import {
   IconSearch,
   IconUser01
 } from '@/assets/Icons';
-import { Button } from '@/components/ui';
+import { Button, Pagination } from '@/components/ui';
 
 import styles from './PrescriptionTreatment.module.scss';
 
@@ -212,7 +212,6 @@ export default function PrescriptionTreatment() {
           pageSize={itemsPerPage}
           onChange={setCurrentPage}
           showSizeChanger={false}
-          className={styles.paginationComponent}
         />
       </div>
     </div>
