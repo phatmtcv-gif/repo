@@ -1,0 +1,78 @@
+.layout {
+  min-height: 100vh;
+  background: #fff;
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $space-xl $space-lg;
+}
+
+.breadcrumbWrap {
+  margin-bottom: $space-md;
+}
+
+.heading {
+  margin: 0 0 $space-md 0;
+}
+
+.searchWrap {
+  margin-bottom: $space-xl;
+}
+
+.search {
+  max-width: 560px;
+}
+
+/* Grid spacing handled via padding and negative margin */
+.gridRow {
+  margin-left: calc($space-lg * -1);
+}
+
+.gridCol {
+  display: flex;
+  padding-left: $space-lg;
+  margin-bottom: $space-lg;
+}
+
+.paginationWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: $space-lg;
+}
+
+@media (max-width: $screen-lg) {
+  .content {
+    padding: $space-xl $space-md;
+  }
+  .gridRow {
+    margin-left: calc($space-md * -1);
+  }
+  .gridCol {
+    padding-left: $space-md;
+    margin-bottom: $space-md;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .searchWrap {
+    margin-bottom: $space-lg;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .content {
+    padding: $space-lg $space-sm;
+  }
+  .gridRow {
+    margin-left: calc($space-sm * -1);
+  }
+  .gridCol {
+    padding-left: $space-sm;
+    margin-bottom: $space-sm;
+  }
+}
+
+
+
