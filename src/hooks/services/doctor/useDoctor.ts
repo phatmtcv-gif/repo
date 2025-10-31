@@ -7,7 +7,6 @@ import {
   DoctorAvailableSlotsResponse,
   DoctorProfileUpdateResponse,
   ListDoctorsResponse,
-  ScheduleType,
   UpdateDoctorProfileParams
 } from '@/types/user';
 import { buildQuery } from '@/utils';
@@ -99,18 +98,9 @@ export const useGetDoctorById = (doctorId: number | null) => {
   };
 };
 
-export const useGetDoctorAvailableSlots = ({
-  doctorId,
-  date,
-  type
-}: {
-  doctorId: number | null;
-  date: string | null;
-  type: ScheduleType;
-}) => {
+export const useGetDoctorAvailableSlots = ({ doctorId, date }: { doctorId: number | null; date: string | null }) => {
   const params = buildQuery({
-    date,
-    type
+    booking_day: date
   });
   const endpoint = doctorId && date ? API_ENDPOINTS.DOCTOR_AVAILABLE_SLOTS.replace(':id', doctorId.toString()) : null;
 

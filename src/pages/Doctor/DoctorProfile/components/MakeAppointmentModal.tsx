@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { Button, Calendar, Modal } from '@/components/ui';
 import { useBookAppointment, useGetDoctorAvailableSlots } from '@/hooks';
-import { Slot } from '@/types/user';
+import { ScheduleType, Slot } from '@/types/user';
 import { ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './MakeAppointmentModal.module.scss';
@@ -20,7 +20,7 @@ type MakeAppointmentModalProps = {
 };
 
 type AppointmentFormValues = {
-  appointmentType: 'online' | 'in-person';
+  appointmentType: ScheduleType;
   selectedDate: Dayjs;
   selectedTimeSlot: string;
   patient_message: string;
@@ -32,9 +32,9 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
   const [form] = Form.useForm<AppointmentFormValues>();
   const [timeSlots, setTimeSlots] = useState<Slot[]>([]);
 
-  const appointmentType = Form.useWatch('appointmentType', form);
   const selectedDate = Form.useWatch('selectedDate', form);
   const selectedTimeSlot = Form.useWatch('selectedTimeSlot', form);
+  const appointmentType = Form.useWatch('appointmentType', form);
 
   const initialValues = {
     appointmentType: 'online',
@@ -44,16 +44,17 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
   };
 
   const { data } = useGetDoctorAvailableSlots({
-    doctorId: doctorId || null,
-    date: selectedDate?.format('YYYY-MM-DDTHH:mm:ssZ') || null,
-    type: appointmentType
+    doctorId: 2032,
+    date: selectedDate?.format('DD-MM-YYYY') || null //03-11-2025
   });
 
   const { bookAppointment } = useBookAppointment();
 
   useEffect(() => {
-    if (data?.data?.slots) {
-      setTimeSlots(data.data.slots.filter((slot) => slot.available));
+    if (data?.data?.length) {
+      setTimeSlots(data.data.filter((slot) => slot.is_available));
+    } else {
+      setTimeSlots([]);
     }
   }, [data?.data]);
 
@@ -61,16 +62,14 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
     form
       .validateFields()
       .then(async (values) => {
-        console.log('[v0] Booking confirmed:', {
-          ...values,
-          selectedDate: values.selectedDate?.format('YYYY-MM-DD')
-        });
         const res = await bookAppointment({
           doctor_id: doctorId,
-          appointment_date: values.selectedDate?.format('YYYY-MM-DDTHH:mm:ssZ') || '',
-          appointment_time_slot_id: Number(selectedTimeSlot),
-          consultation_type: values.appointmentType,
-          patient_message: values.patient_message
+          booking_day: values.selectedDate?.format('DD-MM-YYYY') || '',
+          start_time: Number(selectedTimeSlot.split('-')[0]),
+          end_time: Number(selectedTimeSlot.split('-')[1]),
+          clinic_id: 1,
+          notes: values.patient_message,
+          appointment_type: values.appointmentType
         });
 
         if (res.data?.appointment_id) {
@@ -86,6 +85,12 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
 
   const handleSelectedTimeSlot = (slot: string) => {
     form.setFieldValue('selectedTimeSlot', slot);
+  };
+
+  const handleRenderTime = (min: number) => {
+    const hours = Math.floor(min / 60);
+    const minutes = min % 60;
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
   };
 
   return (
@@ -106,13 +111,21 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
           rules={[{ required: true, message: 'Vui lòng chọn loại khám bệnh!' }]}
         >
           <Radio.Group className={styles.radioGroup}>
-            <Radio value='online' className={styles.radioButton}>
+            <Radio
+              value='online'
+              className={styles.radioButton}
+              style={{ borderColor: appointmentType === 'online' ? '#007BFF' : '' }}
+            >
               <div className={styles.radioContent}>
                 <div className={styles.radioTitle}>Khám Online</div>
                 <div className={styles.radioSubtitle}>(qua điện thoại / video)</div>
               </div>
             </Radio>
-            <Radio value='offline' className={styles.radioButton}>
+            <Radio
+              value='onsite'
+              className={styles.radioButton}
+              style={{ borderColor: appointmentType === 'onsite' ? '#007BFF' : '' }}
+            >
               <div className={styles.radioContent}>
                 <div className={styles.radioTitle}>Khám Tại Phòng Khám</div>
                 <div className={styles.radioSubtitle}>(trực tiếp)</div>
@@ -143,17 +156,21 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
             <div>
               <div className={styles.timeSlotsLabel}>Khung giờ khám bệnh</div>
               <div className={styles.timeSlots}>
-                {timeSlots.map((slot) => (
-                  <Button
-                    variant='outlined'
-                    block
-                    key={slot.slot_id}
-                    className={`${styles.timeSlotButton} ${selectedTimeSlot === String(slot.slot_id) ? styles.selected : ''}`}
-                    onClick={() => handleSelectedTimeSlot(String(slot.slot_id))}
-                  >
-                    {slot.time_range}
-                  </Button>
-                ))}
+                {timeSlots.length > 0 ? (
+                  timeSlots.map((slot) => (
+                    <Button
+                      variant='outlined'
+                      block
+                      key={slot.start_min}
+                      className={`${styles.timeSlotButton} ${selectedTimeSlot === `${slot.start_min}-${slot.end_min}` ? styles.selected : ''}`}
+                      onClick={() => handleSelectedTimeSlot(`${slot.start_min}-${slot.end_min}`)}
+                    >
+                      {handleRenderTime(slot.start_min)} - {handleRenderTime(slot.end_min)}
+                    </Button>
+                  ))
+                ) : (
+                  <div className={styles.noTimeSlots}>Không có khung giờ khám nào khả dụng</div>
+                )}
               </div>
             </div>
           </Form.Item>

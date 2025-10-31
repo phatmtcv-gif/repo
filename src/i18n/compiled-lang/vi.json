@@ -116,5 +116,6 @@
   "file_error_document_too_large": "Tài liệu không được vượt quá 20MB",
   "upload_in_progress": "Đang tải ...",
   "upload_failed_title": "Tải lên thất bại",
-  "upload_error_title": "Lỗi tải lên"
+  "upload_error_title": "Lỗi tải lên",
+  "update_certificate_menu": "Cập nhật chứng chỉ"
 }

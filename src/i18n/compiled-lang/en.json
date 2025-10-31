@@ -116,5 +116,6 @@
   "file_error_document_too_large": "Document must not exceed 20MB",
   "upload_in_progress": "Uploading ...",
   "upload_failed_title": "Upload failed",
-  "upload_error_title": "Upload error"
+  "upload_error_title": "Upload error",
+  "update_certificate_menu": "Update Certificates"
 }

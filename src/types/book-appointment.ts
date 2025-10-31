@@ -2,11 +2,13 @@ import { ScheduleType } from './user';
 import { ResponseBacSiOi } from './utils';
 
 export interface BookAppointmentParams {
+  appointment_type: ScheduleType;
+  booking_day: string;
+  clinic_id: number;
   doctor_id: number;
-  appointment_date: string;
-  appointment_time_slot_id: number;
-  consultation_type: ScheduleType;
-  patient_message?: string;
+  end_time: number;
+  notes: string;
+  start_time: number;
 }
 
 export interface AppointmentResponse {

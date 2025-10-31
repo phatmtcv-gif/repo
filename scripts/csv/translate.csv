@@ -117,3 +117,4 @@ file_error_document_too_large,"Document must not exceed 20MB","Tài liệu khôn
 upload_in_progress,"Uploading ...","Đang tải ..."
 upload_failed_title,"Upload failed","Tải lên thất bại"
 upload_error_title,"Upload error","Lỗi tải lên"
+update_certificate_menu,"Update Certificates","Cập nhật chứng chỉ"

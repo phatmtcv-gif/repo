@@ -108,24 +108,16 @@ export interface UpdatePharmacyProfileParams {
 }
 
 export interface Slot {
-  slot_id: number;
-  time_range: string; // e.g. "07:00-08:00"
-  booked_count: number;
-  total_capacity: number;
-  available: boolean;
+  end_min: number;
+  is_available: boolean;
+  start_min: number;
 }
 
-export type ScheduleType = 'online' | 'offline' | string;
-
-export interface Schedule {
-  slots: Slot[];
-  date: string;
-  type: ScheduleType;
-}
+export type ScheduleType = 'online' | 'onsite' | string;
 
 export type UserResponse = ResponseBacSiOi<Profile>;
 export type LoginResponse = ResponseBacSiOi<LoginDataResponse>;
 export type DoctorProfileUpdateResponse = ResponseBacSiOi<DoctorProfile>;
 export type PharmacyProfileUpdateResponse = ResponseBacSiOi<PharmacyProfile>;
 export type ListDoctorsResponse = ResponseBacSiOi<{ pagination: Pagination; result: DoctorProfile[] }>;
-export type DoctorAvailableSlotsResponse = ResponseBacSiOi<Schedule>;
+export type DoctorAvailableSlotsResponse = ResponseBacSiOi<Slot[]>;
