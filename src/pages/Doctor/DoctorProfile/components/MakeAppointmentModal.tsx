@@ -135,7 +135,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
         </Form.Item>
 
         <div className={styles.priceSection}>
-          <span className={styles.priceLabel}>Giá khám</span>
+          <span className={styles.priceLabel}>Chi phí thăm khám</span>
           <span className={styles.priceValue}>500.000 đ/giờ</span>
         </div>
 
