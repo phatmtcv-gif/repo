@@ -15,6 +15,21 @@ export class HttpError extends Error {
   }
 }
 
+// Paths that should skip token refresh on 401 errors
+const PATHS_TO_SKIP_REFRESH = [
+  '/api/v1/auth/refresh',
+  '/api/v1/auth/login',
+  '/api/v1/auth/register'
+  // Add more paths here as needed
+] as const;
+
+/**
+ * Checks if a path should be ignored when handling 401 errors
+ */
+function shouldSkipRefresh(path: string): boolean {
+  return PATHS_TO_SKIP_REFRESH.some((skipPath) => path.startsWith(skipPath));
+}
+
 function newHeaders(headerOptions?: HeadersInit): Headers {
   return new Headers(headerOptions);
 }
@@ -76,7 +91,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
   const response = await fetch(apiURL, requestOptions);
 
-  if (response.status === 401 && !skipTokenRefresh && path !== '/api/v1/auth/refresh') {
+  if (response.status === 401 && !skipTokenRefresh && !shouldSkipRefresh(path)) {
     const refreshSuccessful = await handleRefreshToken();
 
     if (refreshSuccessful) {
