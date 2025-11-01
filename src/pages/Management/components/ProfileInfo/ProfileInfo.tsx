@@ -112,7 +112,6 @@ export default function ProfileInfo() {
         </Button>
       </div>
 
-      {/* Profile Header Card */}
       <Card className={styles.profileCard}>
         <Row gutter={[32, 32]} align='middle'>
           <Col xs={24} sm={6} className={styles.avatarSection}>
@@ -155,7 +154,6 @@ export default function ProfileInfo() {
         </Row>
       </Card>
 
-      {/* Details Section */}
       <Row gutter={[24, 24]}>
         <Col xs={24} md={12}>
           <Card title='Thông tin cơ bản' className={styles.detailCard}>
@@ -193,7 +191,7 @@ export default function ProfileInfo() {
               <div className={styles.tagSection}>
                 <p className={styles.sectionTitle}>Chứng chỉ chính:</p>
                 <Space wrap>
-                  {currentUser.certificate.map((cert, idx) => (
+                  {currentUser?.certificate?.map((cert, idx) => (
                     <Tag key={idx} color='cyan'>
                       <SafetyCertificateOutlined /> Chứng chỉ {idx + 1}
                     </Tag>
@@ -204,7 +202,7 @@ export default function ProfileInfo() {
               <div className={styles.tagSection}>
                 <p className={styles.sectionTitle}>Chứng chỉ khác:</p>
                 <Space wrap>
-                  {currentUser.other_certificate.map((cert, idx) => (
+                  {currentUser?.other_certificate?.map((cert, idx) => (
                     <Tag key={idx} color='green'>
                       <SafetyCertificateOutlined /> Khác {idx + 1}
                     </Tag>
@@ -277,7 +275,6 @@ export default function ProfileInfo() {
         </Col>
       </Row>
 
-      {/* Action Buttons */}
       <Card className={styles.actionCard}>
         <Space className={styles.actionButtons}>
           <Button type='primary' size='large'>
