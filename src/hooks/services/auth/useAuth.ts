@@ -243,6 +243,10 @@ export const useLogout = () => {
     localStorage.removeItem(STORAGE_REFRESH_TOKEN);
     localStorage.removeItem(STORAGE_TOKEN_EXPIRY);
 
+    // Note: We do NOT clear remember me data here
+    // The whole point of "remember me" is to persist across logout/login cycles
+    // Users can clear it by unchecking the checkbox during login
+
     // Clear from atom state
     setAccessToken('');
     setMeInfo(undefined);

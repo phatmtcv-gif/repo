@@ -1,5 +1,5 @@
 import { Checkbox, Form, Modal, Typography, message } from 'antd';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { useGetModalAtom } from '@/atoms/ModalAtom';
@@ -8,7 +8,8 @@ import Input from '@/components/ui/Input';
 import Button from '@/components/ui/button/button';
 import { useLogin } from '@/hooks';
 import { Role } from '@/types/user';
-import { MODAL_TYPES, ROLES } from '@/utils/constants';
+import { MODAL_TYPES, ROLES, STORAGE_REMEMBER_ME, getLocalStorage, removeLocalStorage, setLocalStorage } from '@/utils';
+import type { RememberMeData } from '@/utils/storage';
 
 import RegisterTabs from '../RegisterTabs';
 import styles from './LoginModal.module.scss';
@@ -25,6 +26,25 @@ export default function LoginModal(): React.ReactElement {
   const [role, setRole] = useState<Role>(ROLES.PATIENT);
   const { login, isLoading } = useLogin();
 
+  // Load saved remember me data when modal opens
+  useEffect(() => {
+    if (isVisible) {
+      const rememberedData = getLocalStorage<RememberMeData | null>(STORAGE_REMEMBER_ME, null);
+      if (rememberedData) {
+        form.setFieldsValue({
+          phone: rememberedData.phone,
+          rememberMe: true
+        });
+        setRole(rememberedData.role as Role);
+      } else {
+        form.setFieldsValue({
+          phone: '',
+          rememberMe: false
+        });
+      }
+    }
+  }, [isVisible, form]);
+
   const handleChangeRole = (newRole: Role) => {
     setRole(newRole);
   };
@@ -37,6 +57,16 @@ export default function LoginModal(): React.ReactElement {
         device_id: 'device 1',
         role
       });
+
+      // Handle remember me: save phone and role if checked, remove if unchecked
+      if (values.rememberMe) {
+        setLocalStorage<RememberMeData>(STORAGE_REMEMBER_ME, {
+          phone: values.phone,
+          role
+        });
+      } else {
+        removeLocalStorage(STORAGE_REMEMBER_ME);
+      }
 
       message.success('Đăng nhập thành công');
       closeModal();
@@ -81,7 +111,8 @@ export default function LoginModal(): React.ReactElement {
           onFinish={handleLogin}
           layout='vertical'
           className={styles.form}
-          initialValues={{ rememberMe: false }}
+          name='loginForm'
+          id='loginForm'
         >
           <RegisterTabs value={role} onChange={handleChangeRole} />
           <Form.Item
@@ -94,7 +125,14 @@ export default function LoginModal(): React.ReactElement {
             ]}
             className={styles.formItem}
           >
-            <Input type='tel' placeholder={formatMessage({ id: 'phone_number_placeholder' })} inputSize='large' />
+            <Input
+              type='tel'
+              placeholder={formatMessage({ id: 'phone_number_placeholder' })}
+              inputSize='large'
+              autoComplete='username'
+              id='login-phone'
+              name='phone'
+            />
           </Form.Item>
 
           <Form.Item
@@ -106,7 +144,13 @@ export default function LoginModal(): React.ReactElement {
             ]}
             className={styles.formItem}
           >
-            <Input.Password placeholder={formatMessage({ id: 'password_placeholder' })} inputSize='large' />
+            <Input.Password
+              placeholder={formatMessage({ id: 'password_placeholder' })}
+              inputSize='large'
+              autoComplete='current-password'
+              id='login-password'
+              name='password'
+            />
           </Form.Item>
 
           <div className={styles.optionsRow}>

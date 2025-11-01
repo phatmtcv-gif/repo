@@ -193,7 +193,7 @@ export default function ProfileInfo() {
               <div className={styles.tagSection}>
                 <p className={styles.sectionTitle}>Chứng chỉ chính:</p>
                 <Space wrap>
-                  {currentUser.certificate.map((cert, idx) => (
+                  {currentUser?.certificate?.map((cert, idx) => (
                     <Tag key={idx} color='cyan'>
                       <SafetyCertificateOutlined /> Chứng chỉ {idx + 1}
                     </Tag>
@@ -204,7 +204,7 @@ export default function ProfileInfo() {
               <div className={styles.tagSection}>
                 <p className={styles.sectionTitle}>Chứng chỉ khác:</p>
                 <Space wrap>
-                  {currentUser.other_certificate.map((cert, idx) => (
+                  {currentUser?.other_certificate?.map((cert, idx) => (
                     <Tag key={idx} color='green'>
                       <SafetyCertificateOutlined /> Khác {idx + 1}
                     </Tag>
@@ -219,7 +219,7 @@ export default function ProfileInfo() {
               <div className={styles.tagSection}>
                 <p className={styles.sectionTitle}>Giấy phép kinh doanh:</p>
                 <Space wrap>
-                  {currentUser.business_license.map((license, idx) => (
+                  {currentUser?.business_license?.map((license, idx) => (
                     <Tag key={idx} color='blue'>
                       <SafetyCertificateOutlined /> Giấy phép {idx + 1}
                     </Tag>
@@ -241,7 +241,7 @@ export default function ProfileInfo() {
               <div className={styles.tagSection}>
                 <p className={styles.sectionTitle}>Chứng chỉ phân phối thuốc:</p>
                 <Space wrap>
-                  {currentUser.cert_drug_distribution.map((cert, idx) => (
+                  {currentUser?.cert_drug_distribution?.map((cert, idx) => (
                     <Tag key={idx} color='orange'>
                       <SafetyCertificateOutlined /> Phân phối {idx + 1}
                     </Tag>
@@ -252,7 +252,7 @@ export default function ProfileInfo() {
               <div className={styles.tagSection}>
                 <p className={styles.sectionTitle}>Chứng chỉ thuốc tốt:</p>
                 <Space wrap>
-                  {currentUser.cert_good_medicine.map((cert, idx) => (
+                  {currentUser?.cert_good_medicine?.map((cert, idx) => (
                     <Tag key={idx} color='cyan'>
                       <SafetyCertificateOutlined /> Thuốc tốt {idx + 1}
                     </Tag>
