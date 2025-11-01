@@ -22,7 +22,6 @@ interface AppointmentCardProps {
 }
 
 export default function AppointmentCard({ appointment }: AppointmentCardProps) {
-  console.log('appointment.form', appointment);
   return (
     <div className={styles.card}>
       <div className={styles.cardContent}>

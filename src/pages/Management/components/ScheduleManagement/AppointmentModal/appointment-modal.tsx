@@ -1,23 +1,14 @@
-import { Input, Radio, Switch, TimePicker } from 'antd';
-import { useState } from 'react';
+import dayjs from 'dayjs';
+
+import { Form, Input, Radio, Switch, TimePicker } from 'antd';
+import { useForm } from 'antd/es/form/Form';
 
 import { IconPlus, IconTrash02 } from '@/assets/Icons';
+import { useMeAtom } from '@/atoms';
 import { Modal } from '@/components/ui';
+import { useGetDoctorSchedule } from '@/hooks';
 
 import styles from './appointment-modal.module.scss';
-
-interface TimeSlot {
-  id: string;
-  startTime: string;
-  endTime: string;
-}
-
-interface DaySchedule {
-  day: string;
-  label: string;
-  enabled: boolean;
-  timeSlots: TimeSlot[];
-}
 
 interface AppointmentModalProps {
   open: boolean;
@@ -35,49 +26,41 @@ const DAYS = [
 ];
 
 export default function AppointmentModal({ open, onClose }: AppointmentModalProps) {
-  const [appointmentType, setAppointmentType] = useState('both');
-  const [consultationFee, setConsultationFee] = useState('500.000');
-  const [clinicAddress, setClinicAddress] = useState('22 Lý Thái Tổ, P.16, Q.10, TP.HCM');
-  const [schedules, setSchedules] = useState<DaySchedule[]>(
-    DAYS.map((d) => ({
+  const [form] = useForm();
+  const { meInfo } = useMeAtom();
+
+  const initialValues = {
+    appointmentType: 'both',
+    consultationFee: '500.000',
+    clinicAddress: '22 Lý Thái Tổ, P.16, Q.10, TP.HCM',
+    schedules: DAYS.map((d) => ({
       day: d.day,
       label: d.label,
       enabled: true,
-      timeSlots: [{ id: '1', startTime: '09:00', endTime: '10:00' }]
+      timeSlots: [{ startTime: dayjs('09:00', 'HH:mm'), endTime: dayjs('10:00', 'HH:mm') }]
     }))
-  );
-
-  const handleScheduleToggle = (index: number) => {
-    const newSchedules = [...schedules];
-    newSchedules[index].enabled = !newSchedules[index].enabled;
-    setSchedules(newSchedules);
   };
 
-  const handleAddTimeSlot = (scheduleIndex: number) => {
-    const newSchedules = [...schedules];
-    const newId = String(Math.max(...newSchedules[scheduleIndex].timeSlots.map((s) => Number.parseInt(s.id))) + 1);
-    newSchedules[scheduleIndex].timeSlots.push({
-      id: newId,
-      startTime: '09:00',
-      endTime: '10:00'
-    });
-    setSchedules(newSchedules);
-  };
+  const { data } = useGetDoctorSchedule({ doctorId: meInfo?.id || 0 });
 
-  const handleRemoveTimeSlot = (scheduleIndex: number, slotIndex: number) => {
-    const newSchedules = [...schedules];
-    newSchedules[scheduleIndex].timeSlots.splice(slotIndex, 1);
-    setSchedules(newSchedules);
-  };
+  console.log('data', data);
 
   const handleCreate = () => {
-    console.log({
-      appointmentType,
-      consultationFee,
-      clinicAddress,
-      schedules
+    form.validateFields().then((values) => {
+      const formatted = {
+        ...values,
+        schedules: values.schedules.map((s) => ({
+          ...s,
+          timeSlots: s.timeSlots.map((t) => ({
+            startTime: t.startTime?.format('HH:mm'),
+            endTime: t.endTime?.format('HH:mm')
+          }))
+        }))
+      };
+      console.log('Form Values:', formatted);
+      onClose();
     });
-    onClose();
+    form.resetFields();
   };
 
   return (
@@ -91,13 +74,9 @@ export default function AppointmentModal({ open, onClose }: AppointmentModalProp
       cancelText='Huỷ'
       onOk={handleCreate}
     >
-      <div className={styles.appointmentModalContent}>
-        <div className={styles.section}>
-          <Radio.Group
-            value={appointmentType}
-            onChange={(e) => setAppointmentType(e.target.value)}
-            className={styles.radioGroup}
-          >
+      <Form form={form} layout='vertical' initialValues={initialValues} className={styles.appointmentModalContent}>
+        <Form.Item name='appointmentType' className={styles.section}>
+          <Radio.Group className={styles.radioGroup}>
             <Radio value='both' className={styles.radioOption}>
               Cả hai
             </Radio>
@@ -108,69 +87,105 @@ export default function AppointmentModal({ open, onClose }: AppointmentModalProp
               Khám tại phòng khám
             </Radio>
           </Radio.Group>
-        </div>
+        </Form.Item>
 
-        <div className={styles.section}>
-          <div className={styles.sectionLabelWrapper}>
-            <div className={styles.sectionLabel}>Phí Khám tham Khảo</div>
-            <div>(VNĐ)</div>
-          </div>
-          <Input
-            placeholder='VD: 500.000'
-            value={consultationFee}
-            onChange={(e) => setConsultationFee(e.target.value)}
-            className={styles.inputField}
-          />
-        </div>
-
-        <div className={styles.section}>
-          <label className={styles.sectionLabel}>Địa chỉ phòng khám</label>
-          <Input
-            placeholder='VD: 22 Lý Thái Tổ, P.16, Q.10, TP.HCM'
-            value={clinicAddress}
-            onChange={(e) => setClinicAddress(e.target.value)}
-            className={styles.inputField}
-          />
-        </div>
-
-        <div className={styles.scheduleSection}>
-          {schedules.map((schedule, scheduleIndex) => (
-            <div key={schedule.day} className={styles.daySchedule}>
-              <div className={styles.dayHeader}>
-                <Switch
-                  checked={schedule.enabled}
-                  onChange={() => handleScheduleToggle(scheduleIndex)}
-                  className={styles.dayToggle}
-                />
-                <span className={styles.dayLabel}>{schedule.label}</span>
-              </div>
-
-              <div className={styles.timeSlots}>
-                <div className={styles.timeSlotsContainer}>
-                  {schedule.timeSlots.map((slot, slotIndex) => (
-                    <div key={slot.id} className={styles.timeSlotRow}>
-                      <TimePicker suffixIcon={null} format={'HH:mm'} />
-                      <span className={styles.timeSeparator}>—</span>
-                      <TimePicker suffixIcon={null} format={'HH:mm'} />
-                      {schedule.timeSlots.length > 1 && (
-                        <button
-                          className={styles.removeSlotBtn}
-                          onClick={() => handleRemoveTimeSlot(scheduleIndex, slotIndex)}
-                        >
-                          <IconTrash02 />
-                        </button>
-                      )}
-                    </div>
-                  ))}
-                </div>
-                <button className={styles.addSlotBtn} onClick={() => handleAddTimeSlot(scheduleIndex)}>
-                  <IconPlus type='secondary' />
-                </button>
-              </div>
+        <Form.Item
+          name='consultationFee'
+          className={styles.section}
+          label={
+            <div className={styles.sectionLabelWrapper}>
+              <span className={styles.sectionLabel}>Phí khám tham khảo</span> (VNĐ)
             </div>
-          ))}
-        </div>
-      </div>
+          }
+        >
+          <Input placeholder='VD: 500.000' className={styles.inputField} />
+        </Form.Item>
+
+        <Form.Item name='clinicAddress' className={styles.section} label='Địa chỉ phòng khám'>
+          <Input placeholder='VD: 22 Lý Thái Tổ, P.16, Q.10, TP.HCM' className={styles.inputField} />
+        </Form.Item>
+
+        <Form.List name='schedules'>
+          {(fields) => (
+            <div className={styles.scheduleSection}>
+              {fields.map((field, scheduleIndex) => (
+                <div key={field.key} className={styles.daySchedule}>
+                  <div className={styles.dayHeader}>
+                    <Form.Item name={[field.name, 'enabled']} valuePropName='checked'>
+                      <Switch className={styles.dayToggle} />
+                    </Form.Item>
+                    <div className={styles.dayLabel}>{DAYS[scheduleIndex].label}</div>
+                  </div>
+
+                  <Form.Item shouldUpdate={(prev, cur) => prev !== cur}>
+                    {() => (
+                      <Form.List name={[field.name, 'timeSlots']}>
+                        {(slotFields, { add, remove }) => (
+                          <div className={styles.timeSlots}>
+                            <div className={styles.timeSlotsContainer}>
+                              {slotFields.map((slot) => (
+                                <div key={slot.key} className={styles.timeSlotRow}>
+                                  <Form.Item
+                                    name={[slot.name, 'startTime']}
+                                    rules={[{ required: true, message: 'Chọn giờ bắt đầu' }]}
+                                  >
+                                    <TimePicker
+                                      suffixIcon={null}
+                                      format='HH:mm'
+                                      minuteStep={15}
+                                      className={styles.timePicker}
+                                    />
+                                  </Form.Item>
+                                  <span className={styles.timeSeparator}>—</span>
+                                  <Form.Item
+                                    name={[slot.name, 'endTime']}
+                                    rules={[{ required: true, message: 'Chọn giờ kết thúc' }]}
+                                  >
+                                    <TimePicker
+                                      suffixIcon={null}
+                                      format='HH:mm'
+                                      minuteStep={15}
+                                      className={styles.timePicker}
+                                    />
+                                  </Form.Item>
+
+                                  {slotFields.length > 1 && (
+                                    <button
+                                      type='button'
+                                      className={styles.removeSlotBtn}
+                                      onClick={() => remove(slot.name)}
+                                    >
+                                      <IconTrash02 />
+                                    </button>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+
+                            <button
+                              type='button'
+                              className={styles.addSlotBtn}
+                              onClick={() => {
+                                if (slotFields.length >= 6) return;
+                                add({
+                                  startTime: dayjs('09:00', 'HH:mm'),
+                                  endTime: dayjs('10:00', 'HH:mm')
+                                });
+                              }}
+                            >
+                              <IconPlus type='secondary' />
+                            </button>
+                          </div>
+                        )}
+                      </Form.List>
+                    )}
+                  </Form.Item>
+                </div>
+              ))}
+            </div>
+          )}
+        </Form.List>
+      </Form>
     </Modal>
   );
 }

@@ -1,12 +1,12 @@
 import dayjs, { Dayjs } from 'dayjs';
 
-import { Form, Radio } from 'antd';
+import { Form } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { useGetModalAtom } from '@/atoms';
-import { Button, Calendar, Modal } from '@/components/ui';
+import { Button, Calendar, Modal, Radio } from '@/components/ui';
 import { useBookAppointment, useGetDoctorAvailableSlots } from '@/hooks';
 import { ScheduleType, Slot } from '@/types/user';
 import { ROUTES, SuccessPageTypes } from '@/utils';

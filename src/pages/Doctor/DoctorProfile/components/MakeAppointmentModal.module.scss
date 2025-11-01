@@ -38,28 +38,6 @@
     line-height: 20px;
     letter-spacing: 0px;
   }
-
-  :global {
-    .ant-radio-wrapper .ant-radio-inner {
-      width: 20px;
-      height: 20px;
-    }
-
-    .ant-radio-wrapper .ant-radio-checked .ant-radio-inner {
-      border-color: $primary-main;
-      background-color: unset;
-      width: 20px;
-      height: 20px;
-    }
-
-    .ant-radio-wrapper .ant-radio-inner::after {
-      background-color: $primary-main;
-      width: 20px;
-      height: 20px;
-      margin-block-start: -10px;
-      margin-inline-start: -10px;
-    }
-  }
 }
 
 .priceSection {
