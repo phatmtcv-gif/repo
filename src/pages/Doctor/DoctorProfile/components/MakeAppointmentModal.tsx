@@ -5,6 +5,7 @@ import TextArea from 'antd/es/input/TextArea';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { useGetModalAtom } from '@/atoms';
 import { Button, Calendar, Modal } from '@/components/ui';
 import { useBookAppointment, useGetDoctorAvailableSlots } from '@/hooks';
 import { ScheduleType, Slot } from '@/types/user';
@@ -17,6 +18,8 @@ type MakeAppointmentModalProps = {
   onClose: () => void;
   doctorId: number;
   doctorName?: string;
+  fee?: number;
+  clinic_id?: number;
 };
 
 type AppointmentFormValues = {
@@ -27,10 +30,12 @@ type AppointmentFormValues = {
 };
 
 const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
-  const { open, onClose, doctorId, doctorName } = props;
+  const { open, onClose, doctorId, doctorName, fee, clinic_id } = props;
   const navigate = useNavigate();
   const [form] = Form.useForm<AppointmentFormValues>();
   const [timeSlots, setTimeSlots] = useState<Slot[]>([]);
+
+  const { closeModal } = useGetModalAtom();
 
   const selectedDate = Form.useWatch('selectedDate', form);
   const selectedTimeSlot = Form.useWatch('selectedTimeSlot', form);
@@ -44,7 +49,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
   };
 
   const { data } = useGetDoctorAvailableSlots({
-    doctorId: 2032,
+    doctorId: doctorId,
     date: selectedDate?.format('DD-MM-YYYY') || null //03-11-2025
   });
 
@@ -67,14 +72,23 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
           booking_day: values.selectedDate?.format('DD-MM-YYYY') || '',
           start_time: Number(selectedTimeSlot.split('-')[0]),
           end_time: Number(selectedTimeSlot.split('-')[1]),
-          clinic_id: 1,
+          clinic_id: clinic_id || 0,
           notes: values.patient_message,
-          appointment_type: values.appointmentType
+          appointment_type: values.appointmentType,
+          fee: fee || 0
         });
 
-        if (res.data?.appointment_id) {
+        if (res.data?.id) {
+          closeModal();
           navigate(ROUTES.SUCCESS_BOOKING, {
-            state: { type: SuccessPageTypes.BOOKING, data: { ...res.data, doctorName } }
+            state: {
+              type: SuccessPageTypes.BOOKING,
+              data: {
+                time_range: `${handleRenderTime(res.data.start_time)} - ${handleRenderTime(res.data.end_time)}`,
+                appointment_date: res.data.booking_day,
+                doctorName
+              }
+            }
           });
         }
       })
@@ -136,7 +150,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
 
         <div className={styles.priceSection}>
           <span className={styles.priceLabel}>Chi phí thăm khám</span>
-          <span className={styles.priceValue}>500.000 đ/giờ</span>
+          <span className={styles.priceValue}>{fee} đ/giờ</span>
         </div>
 
         <div className={styles.dateTimeSection}>

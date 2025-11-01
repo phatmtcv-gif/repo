@@ -9,17 +9,23 @@ export interface BookAppointmentParams {
   end_time: number;
   notes: string;
   start_time: number;
+  fee: number;
 }
 
 export interface AppointmentResponse {
-  appointment_id: string;
+  appointment_type: ScheduleType;
+  booking_day: string;
+  clinic_id: number;
+  created_at: string;
   doctor_id: number;
-  appointment_date: string;
-  time_slot_id: number;
-  time_range: string;
-  consultation_type: ScheduleType;
-  status: 'booked' | 'completed' | 'canceled' | 'confirmed';
-  patient_message: string;
+  end_time: number;
+  id: number;
+  link_online: string;
+  notes: string;
+  price: number;
+  start_time: number;
+  status: string;
+  updated_at: string;
 }
 
 export type BookAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;

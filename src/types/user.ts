@@ -62,6 +62,7 @@ export interface DoctorProfile {
   rating: number;
   reviews: number;
   distance: string;
+  clinic_id: number;
 }
 
 export interface PharmacyProfile {
