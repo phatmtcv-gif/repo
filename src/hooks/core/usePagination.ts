@@ -1,17 +1,44 @@
+import queryString from 'query-string';
+
 import { useCallback, useMemo, useState } from 'react';
 
 import useSWRInfinite from 'swr/infinite';
 
-export interface PaginationResponse<T> {
+import { ResponseBacSiOi } from '@/types/utils';
+
+/**
+ * Structure for each page of paginated data
+ */
+export interface PaginatedPage<T> {
   data: T[];
   total: number;
 }
 
-export interface UsePaginationOptions<T> {
+/**
+ * API response structure with pagination
+ */
+export interface PaginatedData<T> {
+  pagination: {
+    page: number;
+    size: number;
+    total: number;
+  };
+  result: T[];
+}
+
+export interface UsePaginationOptions<T, R = ResponseBacSiOi<PaginatedData<T>>> {
   endpoint: string;
   limit?: number;
   enabled?: boolean;
-  fetcher: (key: string) => Promise<PaginationResponse<T>>;
+  /**
+   * Additional query parameters to include in the URL (filters, etc.)
+   */
+  queryParams?: Record<string, unknown>;
+  /**
+   * Fetcher function that receives the complete URL and returns the raw API response
+   * API format: { data: { pagination: {...}, result: [...] }, message, ... }
+   */
+  fetcher: (url: string) => Promise<R>;
 }
 
 export interface UsePaginationResult<T> {
@@ -27,6 +54,7 @@ export interface UsePaginationResult<T> {
   goToPage: (page: number) => void;
   setLimit: (limit: number) => void;
   refetch: () => void;
+  reset: () => void;
 }
 
 /**
@@ -37,59 +65,150 @@ export interface UsePaginationResult<T> {
  * @returns Pagination state and controls
  *
  * @example
- * // Using the hook with a fetcher
+ * // Using the hook with a fetcher that returns raw API response
+ * // usePagination will automatically transform it
  * import { UseGetAPI } from '@/hooks/api';
  *
  * const getApi = UseGetAPI();
- * const { data, isLoading, loadMore, hasNextPage } = usePagination<Doctor>({
- *   endpoint: '/api/v1/doctors',
+ * const { data, isLoading, loadMore, hasNextPage } = usePagination<Appointment, AppointmentsListResponse>({
+ *   endpoint: '/api/v1/appointments',
  *   limit: 10,
- *   fetcher: getApi
+ *   fetcher: getApi  // Returns { data: { pagination: {...}, result: [...] }, ... }
  * });
  */
-export function usePagination<T>({
+export function usePagination<T, R = ResponseBacSiOi<PaginatedData<T>>>({
   endpoint,
   limit: initialLimit = 10,
   enabled = true,
+  queryParams = {},
   fetcher
-}: UsePaginationOptions<T>): UsePaginationResult<T> {
+}: UsePaginationOptions<T, R>): UsePaginationResult<T> {
   const [limit, setLimitState] = useState(initialLimit);
 
   const getApiKey = useCallback(
-    (pageIndex: number, previousPageData: PaginationResponse<T> | null) => {
+    (pageIndex: number, previousPageData: R | null) => {
       // If enabled is false, don't fetch
-      if (!enabled) return null;
-
-      // If reached the end (no more data on previous page), don't fetch anymore
-      if (previousPageData && previousPageData.data.length === 0) return null;
-
-      // Check if we've loaded all available items
-      if (previousPageData) {
-        const totalLoaded = pageIndex * limit;
-        if (totalLoaded >= previousPageData.total) return null;
+      if (!enabled) {
+        return null;
       }
 
-      // SWR Infinite uses 0-indexed pages, API uses 1-indexed
-      return `${endpoint}?page=${pageIndex + 1}&limit=${limit}`;
+      // Build complete URL with page, limit, and all query params
+      const baseEndpoint = endpoint.split('#')[0]; // Remove hash fragment if present
+      const page = pageIndex + 1; // Convert 0-indexed to 1-indexed
+
+      // Merge all params: queryParams (filters) + page + limit
+      const allParams = {
+        ...queryParams,
+        page,
+        limit
+      };
+
+      // Build query string using query-string library for proper encoding
+      const queryStr = queryString.stringify(allParams, {
+        arrayFormat: 'comma',
+        skipNull: true,
+        skipEmptyString: true
+      });
+
+      const key = queryStr ? `${baseEndpoint}?${queryStr}` : baseEndpoint;
+
+      // First page always fetches
+      if (pageIndex === 0) {
+        return key;
+      }
+
+      // For subsequent pages, check if we've reached the end
+      if (!previousPageData) {
+        return null;
+      }
+
+      // Extract total from previous page to check if we've loaded all items
+      let total = 0;
+      if (typeof previousPageData === 'object' && previousPageData !== null) {
+        // Check if it's already in PaginatedPage format
+        if ('total' in previousPageData && typeof (previousPageData as { total: unknown }).total === 'number') {
+          total = (previousPageData as unknown as PaginatedPage<T>).total;
+        } else {
+          // Extract from ResponseBacSiOi format
+          const apiResponse = previousPageData as ResponseBacSiOi<PaginatedData<T>> | null | undefined;
+          total = apiResponse?.data?.pagination?.total ?? 0;
+        }
+      }
+
+      // Check if we've loaded all available items
+      const totalLoaded = pageIndex * limit;
+      if (total > 0 && totalLoaded >= total) {
+        return null;
+      }
+
+      return key;
     },
-    [endpoint, limit, enabled]
+    [endpoint, limit, enabled, queryParams]
   );
 
-  const { data, error, isLoading, isValidating, size, setSize, mutate } = useSWRInfinite<PaginationResponse<T>>(
-    getApiKey,
-    fetcher,
-    {
-      revalidateOnFocus: false
-    }
+  // Wrap fetcher to ensure it's called
+  // SWR Infinite will call this with the key returned by getApiKey
+  const stableFetcher = useCallback(
+    async (key: string | null): Promise<R> => {
+      if (!key) {
+        throw new Error('Cannot fetch with null key');
+      }
+      return fetcher(key);
+    },
+    [fetcher]
   );
 
-  // Flatten all pages into a single array
+  const swrResult = useSWRInfinite<R>(getApiKey, stableFetcher as (key: string) => Promise<R>, {
+    revalidateOnFocus: false,
+    revalidateOnMount: true,
+    revalidateFirstPage: true
+  });
+
+  const { data, error, isLoading, isValidating, size, setSize, mutate } = swrResult;
+
+  // Transform and flatten all pages into a single array
+  // Transform from API format { data: { pagination: {...}, result: [...] }, ... } to { data: T[], total: number }
   const flattenedData = useMemo(() => {
-    return data ? data.flatMap((page) => page?.data || []) : [];
+    if (!data || !Array.isArray(data) || data.length === 0) {
+      return [];
+    }
+
+    return data.flatMap((rawPage) => {
+      if (!rawPage || typeof rawPage !== 'object') {
+        return [];
+      }
+
+      // Check if it's already in PaginatedPage format (e.g., mock data)
+      if ('data' in rawPage && 'total' in rawPage && Array.isArray((rawPage as { data: unknown[] }).data)) {
+        return (rawPage as PaginatedPage<T>).data;
+      }
+
+      // Transform from ResponseBacSiOi format
+      const apiResponse = rawPage as ResponseBacSiOi<PaginatedData<T>> | null | undefined;
+      const resultData = apiResponse?.data?.result;
+      return Array.isArray(resultData) ? resultData : [];
+    });
   }, [data]);
 
   // Calculate derived states from the first page (which has total count)
-  const totalItems = data?.[0]?.total || 0;
+  const totalItems = useMemo(() => {
+    if (!data || !Array.isArray(data) || data.length === 0) {
+      return 0;
+    }
+    const firstPage = data[0];
+    if (!firstPage || typeof firstPage !== 'object') {
+      return 0;
+    }
+
+    // Check if it's already in PaginatedPage format
+    if ('total' in firstPage && typeof (firstPage as { total: unknown }).total === 'number') {
+      return (firstPage as unknown as PaginatedPage<T>).total;
+    }
+
+    // Extract from ResponseBacSiOi format
+    const apiResponse = firstPage as ResponseBacSiOi<PaginatedData<T>> | null | undefined;
+    return apiResponse?.data?.pagination?.total ?? 0;
+  }, [data]);
   const totalPages = Math.ceil(totalItems / limit);
   const currentPage = size;
   const hasNextPage = currentPage < totalPages;
@@ -133,6 +252,12 @@ export function usePagination<T>({
     mutate();
   }, [mutate]);
 
+  // Reset pagination to page 1 and clear cache
+  const reset = useCallback(() => {
+    setSize(1);
+    mutate(undefined, { revalidate: false });
+  }, [setSize, mutate]);
+
   return {
     data: flattenedData,
     isLoading: isLoadingInitial,
@@ -145,7 +270,7 @@ export function usePagination<T>({
     loadMore,
     goToPage,
     setLimit,
-    refetch
+    refetch,
+    reset
   };
 }
-

@@ -1,13 +1,17 @@
+export interface SpecialtySub {
+  id: number;
+  name: string;
+  description: string;
+}
+
 export interface Specialty {
   id: number;
   name: string;
-  symptoms: string[];
+  subs: SpecialtySub[];
 }
 
 export interface SpecialtiesResponse {
-  data: {
-    specialties: Specialty[];
-  };
+  data: Specialty[];
   message: string;
   reason: string;
   metadata: null;

@@ -1,30 +1,47 @@
 import { Form } from 'antd';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 
 import { Ellipse, IconBacSiOiTextLarge, IconDoctor } from '@/assets/Icons';
 import { doctorHoldingStethoscopeImg } from '@/assets/images';
 import { Button, Select } from '@/components/ui';
-import { ROUTES, departmentsDataJson } from '@/utils';
+import { useSpecialties } from '@/hooks/services';
+import { ROUTES } from '@/utils';
 
 import styles from './Home.module.scss';
 
 interface FindDoctorValuesForm {
-  painLocation: string;
-  painDescription: string;
+  painLocation: number;
+  painDescription: number;
 }
 
 export default function Home() {
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
   const navigate = useNavigate();
+  const { specialties, isLoading: isLoadingSpecialties } = useSpecialties();
 
-  const [selectedDept, setSelectedDept] = useState<string>();
+  const [selectedDept, setSelectedDept] = useState<number>();
 
-  const handleDeptChange = (value: string) => {
+  const handleDeptChange = (value: number) => {
     setSelectedDept(value);
+    // Reset symptom selection when department changes
+    form.setFieldValue('painDescription', undefined);
   };
+
+  // Transform specialties to match the form format
+  const departmentsDataJson = useMemo(() => {
+    return specialties.map((specialty) => ({
+      label: specialty.name,
+      value: specialty.id,
+      symptoms: specialty.subs.map((sub) => ({
+        id: sub.id,
+        name: sub.name,
+        description: sub.description
+      }))
+    }));
+  }, [specialties]);
 
   const currentDept = departmentsDataJson.find((d) => d.value === selectedDept);
 
@@ -82,6 +99,7 @@ export default function Home() {
                 size='large'
                 onChange={handleDeptChange}
                 options={departmentsDataJson}
+                loading={isLoadingSpecialties}
               />
             </Form.Item>
             <Form.Item name='painDescription' rules={[{ required: true }]}>

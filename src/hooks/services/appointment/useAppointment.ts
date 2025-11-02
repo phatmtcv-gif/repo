@@ -1,0 +1,265 @@
+import { useCallback, useEffect, useMemo } from 'react';
+
+import useSWRInfinite, { SWRInfiniteKeyLoader } from 'swr/infinite';
+import useSWRMutation from 'swr/mutation';
+import { mutate } from 'swr';
+
+import { UseGetAPI, UsePutJSON } from '@/hooks/api';
+import {
+  AppointmentModeType,
+  AppointmentResponse,
+  AppointmentStatusType,
+  AppointmentsListResponse,
+  UpdateAppointmentParams,
+  UpdateAppointmentResponse
+} from '@/types/book-appointment';
+
+import { API_ENDPOINTS } from '../constants';
+
+export interface UseAppointmentsOptions {
+  /**
+   * Page size (limit)
+   * @default 10
+   */
+  limit?: number;
+  /**
+   * Filter by booking day (dd-MM-yyyy format)
+   */
+  booking_day?: string;
+  /**
+   * Filter by appointment status. Can be a single status, array of statuses, or comma-separated string.
+   * Example: 'approved' or ['approved', 'rejected'] or 'approved,rejected,new'
+   */
+  status?: AppointmentStatusType | AppointmentStatusType[];
+  /**
+   * Filter by visit mode. Can be a single mode, array of modes, or comma-separated string.
+   * Example: 'online' or ['online', 'offline'] or 'online,offline'
+   */
+  mode?: AppointmentModeType | AppointmentModeType[];
+  /**
+   * Filter by doctor ID
+   */
+  doctor_id?: number;
+  /**
+   * Filter by patient ID
+   */
+  patient_id?: number;
+  /**
+   * SWR config overrides
+   */
+  swr?: {
+    revalidateOnFocus?: boolean;
+    revalidateIfStale?: boolean;
+    revalidateOnReconnect?: boolean;
+  };
+}
+
+/**
+ * Hook to fetch paginated list of appointments with infinite scroll support
+ *
+ * @example
+ * // Using enum values
+ * import { AppointmentStatus, AppointmentMode } from '@/types/book-appointment';
+ *
+ * const { items, isLoading, loadMore, isReachingEnd } = useAppointments({
+ *   limit: 10,
+ *   status: AppointmentStatus.APPROVED,
+ *   mode: AppointmentMode.ONLINE
+ * });
+ *
+ * @example
+ * // Using multiple values (array or comma-separated string)
+ * const { items, isLoading, refreshAll } = useAppointments({
+ *   limit: 10,
+ *   status: [AppointmentStatus.APPROVED, AppointmentStatus.REJECTED],
+ *   mode: 'online,offline',
+ *   booking_day: '22-08-2025'
+ * });
+ */
+export const useAppointments = ({
+  limit = 10,
+  booking_day,
+  status,
+  mode,
+  doctor_id,
+  patient_id,
+  swr
+}: UseAppointmentsOptions = {}) => {
+  const getApi = UseGetAPI();
+
+  // Build a stable, memoized query string for filters (without page)
+  const filterQS = useMemo(() => {
+    const params: Record<string, unknown> = {
+      limit
+    };
+
+    if (booking_day) params.booking_day = booking_day;
+    if (status !== undefined) params.status = status;
+    if (mode !== undefined) params.mode = mode;
+    if (doctor_id !== undefined) params.doctor_id = doctor_id;
+    if (patient_id !== undefined) params.patient_id = patient_id;
+
+    const queryString = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        if (Array.isArray(value)) {
+          queryString.append(key, value.join(','));
+        } else {
+          queryString.append(key, String(value));
+        }
+      }
+    });
+
+    return queryString.toString();
+  }, [limit, booking_day, status, mode, doctor_id, patient_id]);
+
+  // SWR getKey: returns null when we should stop loading
+  const getKey: SWRInfiniteKeyLoader = useCallback(
+    (pageIndex, previousPageData: AppointmentsListResponse | null) => {
+      // If we've reached the end (server returned 0 results), stop
+      if (previousPageData && previousPageData.data?.result?.length === 0) {
+        return null;
+      }
+      const qs = new URLSearchParams(filterQS);
+      qs.set('page', String(pageIndex + 1)); // 1-based pages on the API
+      // console.log('getKey', qs.toString());
+      return `${API_ENDPOINTS.LIST_APPOINTMENTS}?${qs.toString()}`;
+    },
+    [filterQS]
+  );
+
+  const { data, error, isLoading, size, setSize, mutate, isValidating } = useSWRInfinite<AppointmentsListResponse>(
+    getKey,
+    (url: string) => getApi<AppointmentsListResponse>(url),
+    {
+      revalidateOnFocus: swr?.revalidateOnFocus ?? false,
+      revalidateIfStale: swr?.revalidateIfStale ?? false,
+      revalidateOnReconnect: swr?.revalidateOnReconnect ?? true
+    }
+  );
+
+  // Flatten items from all pages
+  const items: AppointmentResponse[] = useMemo(
+    () => (data ? data.flatMap((page) => page?.data?.result ?? []) : []),
+    [data]
+  );
+
+  // Derived paging flags
+  const isEmpty = data?.[0]?.data?.result?.length === 0;
+  const isLoadingInitial = isLoading && !data;
+  const isLoadingMore = isLoadingInitial || (size > 0 && data && typeof data[size - 1] === 'undefined');
+  const isReachingEnd = isEmpty || (data?.[data.length - 1]?.data?.result?.length ?? 0) < limit;
+
+  // Reset pages to 1 when filters change
+  useEffect(() => {
+    setSize(1);
+    // console.log('aaaaa');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterQS]);
+
+  // Helpers
+  const loadMore = () => {
+    if (!isReachingEnd && !isValidating) {
+      // console.log('loadMore', size);
+      setSize(size + 1);
+    }
+  };
+
+  const refreshAll = () => mutate(); // revalidate all pages
+
+  // Optional: optimistic single-item updater by id
+  const mutateItem = <K extends keyof AppointmentResponse>(
+    id: number,
+    patch: Pick<AppointmentResponse, K> | Partial<AppointmentResponse>
+  ) => {
+    mutate(
+      (current) => {
+        if (!current) return current;
+        return current.map((page) => {
+          if (!page?.data?.result) return page;
+          return {
+            ...page,
+            data: {
+              ...page.data,
+              result: page.data.result.map((it) => (it.id === id ? { ...it, ...patch } : it))
+            }
+          };
+        });
+      },
+      { revalidate: false }
+    );
+  };
+
+  return {
+    items,
+    pages: data,
+    error,
+    isLoading: isLoadingInitial,
+    isValidating,
+    isLoadingMore,
+    isReachingEnd,
+    pageCount: size,
+    setPageCount: setSize,
+    loadMore,
+    refreshAll,
+    mutateItem
+  };
+};
+
+/**
+ * Hook to update appointment status (accept/reject)
+ *
+ * @example
+ * const { updateAppointment, isLoading, error } = useUpdateAppointment();
+ *
+ * // Accept appointment
+ * await updateAppointment(appointmentId, 'approved');
+ *
+ * // Reject appointment
+ * await updateAppointment(appointmentId, 'rejected');
+ */
+export const useUpdateAppointment = () => {
+  const putJSON = UsePutJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<UpdateAppointmentResponse, Error, string, { id: number; params: UpdateAppointmentParams }>(
+    API_ENDPOINTS.UPDATE_APPOINTMENT,
+    async (url: string, { arg }: { arg: { id: number; params: UpdateAppointmentParams } }) => {
+      const endpoint = url.replace(':id', arg.id.toString());
+      return putJSON<UpdateAppointmentResponse>(endpoint, arg.params);
+    }
+  );
+
+  const updateAppointment = async (
+    id: number,
+    status: string
+  ): Promise<UpdateAppointmentResponse | null | undefined> => {
+    const params: UpdateAppointmentParams = {
+      id: 0, // API expects id in body (may be ignored in favor of URL param)
+      status
+    };
+
+    const res = await originalTrigger({ id, params });
+
+    // Invalidate all appointment list caches to refresh the data
+    // This will trigger revalidation of all useAppointments hooks
+    mutate((key) => {
+      if (typeof key === 'string') {
+        return key.includes(API_ENDPOINTS.LIST_APPOINTMENTS);
+      }
+      return false;
+    });
+
+    return res;
+  };
+
+  return {
+    updateAppointment,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
+  };
+};

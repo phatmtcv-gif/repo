@@ -51,8 +51,16 @@ export const useUpdateDoctorProfile = () => {
   };
 };
 
-export const useGetListDoctors = ({ page, limit }: { page: number; limit: number }) => {
-  const params = buildQuery({ page, limit });
+export const useGetListDoctors = ({
+  page,
+  limit,
+  specialty_id
+}: {
+  page: number;
+  limit: number;
+  specialty_id?: number;
+}) => {
+  const params = buildQuery({ page, limit, specialty_id });
   const {
     data,
     error,
