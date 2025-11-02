@@ -1,0 +1,50 @@
+.section {
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.formContainer {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 16px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formItem {
+  margin-bottom: 0;
+
+  :global(.ant-form-item-label) {
+    margin-bottom: 8px;
+
+    :global(label) {
+      font-weight: 500;
+      color: #333;
+    }
+
+    :global(label::after) {
+      content: '';
+    }
+  }
+}
+
+.genderGroup {
+  :global(.ant-radio-wrapper) {
+    margin-right: 24px;
+  }
+}
