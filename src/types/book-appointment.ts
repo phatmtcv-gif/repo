@@ -33,6 +33,8 @@ export interface BookAppointmentParams {
   notes: string;
   start_time: number;
   fee: number;
+  specialty_id?: number;
+  specialty_sub_id?: number;
 }
 
 export interface AppointmentResponse {
@@ -66,7 +68,7 @@ type SlotsByDay = {
   sunday: Slot[];
 };
 
-type ScheduleSetting = {
+export type ScheduleSetting = {
   clinic_id: number;
   doctor_id: number;
   name: string;

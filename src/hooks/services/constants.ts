@@ -19,7 +19,7 @@ export const API_ENDPOINTS = {
   DOCTORS_SCHEDULE: '/api/v1/doctors/:id/schedule',
   UPDATE_DOCTOR_SCHEDULE: '/api/v1/doctor/schedule',
   // Specialties
-  SPECIALTIES: '/api/v1/specialties',
+  SPECIALTIES: '/api/v1/config/specialties',
   LIST_DOCTORS: '/api/v1/doctors',
   DOCTOR_AVAILABLE_SLOTS: '/api/v1/doctors/:id/slots',
   DOCTOR_BY_ID: '/api/v1/doctors/:id',

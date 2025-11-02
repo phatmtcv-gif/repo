@@ -1,4 +1,4 @@
-import { ROLES } from '@/utils/constants';
+import { AppointmentTypes, ROLES } from '@/utils/constants';
 
 import { Pagination, ResponseBacSiOi } from './utils';
 
@@ -114,7 +114,7 @@ export interface Slot {
   start_min: number;
 }
 
-export type ScheduleType = 'online' | 'onsite' | string;
+export type ScheduleType = (typeof AppointmentTypes)[keyof typeof AppointmentTypes];
 
 export type UserResponse = ResponseBacSiOi<Profile>;
 export type LoginResponse = ResponseBacSiOi<LoginDataResponse>;
