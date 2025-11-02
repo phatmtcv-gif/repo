@@ -1,101 +1,118 @@
-import { Layout, Tabs } from 'antd';
-import { useState } from 'react';
+import { Layout, Spin, Tabs } from 'antd';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import IconPlus from '@/assets/Icons/icon_plus';
 import { useGetModalAtom } from '@/atoms';
 import { Button } from '@/components/ui';
+import { messageError, messageSuccess, useAppointments, useUpdateAppointment } from '@/hooks';
+import { AppointmentStatus } from '@/types/book-appointment';
 import { MODAL_TYPES } from '@/utils';
 
 import AppointmentCard from './AppointmentCard/appointment-card';
 import AppointmentModal from './AppointmentModal/appointment-modal';
 import styles from './ScheduleManagement.module.scss';
 
-interface Appointment {
-  id: string;
-  patientName: string;
-  patientImage: string;
-  condition: string;
-  conditionLink: string;
-  description: string;
-  time: string;
-  date: string;
-  status: 'approved' | 'online' | 'clinic' | 'rejected';
-  platform?: string;
-  form: 'online' | 'clinic';
-}
-
-const mockAppointments: Appointment[] = [
-  {
-    id: '1',
-    patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
-    condition: 'Bệnh lý',
-    conditionLink: 'Có - đau rát sau khi ăn',
-    description:
-      'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
-    time: '17:00 - 18:00',
-    date: '22 tháng 08, 2025',
-    status: 'approved',
-    platform: 'Online - Google Meet',
-    form: 'online'
-  },
-  {
-    id: '2',
-    patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
-    condition: 'Bệnh lý',
-    conditionLink: 'Có - đau rát sau khi ăn',
-    description:
-      'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
-    time: '17:00 - 18:00',
-    date: '22 tháng 08, 2025',
-    status: 'online',
-    platform: 'Tại phòng khám',
-    form: 'clinic'
-  },
-  {
-    id: '3',
-    patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
-    condition: 'Bệnh lý',
-    conditionLink: 'Có - đau rát sau khi ăn',
-    description:
-      'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
-    time: '17:00 - 18:00',
-    date: '22 tháng 08, 2025',
-    status: 'rejected',
-    platform: 'Tại phòng khám',
-    form: 'clinic'
-  },
-  {
-    id: '3',
-    patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
-    condition: 'Bệnh lý',
-    conditionLink: 'Có - đau rát sau khi ăn',
-    description:
-      'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
-    time: '17:00 - 18:00',
-    date: '22 tháng 08, 2025',
-    status: 'clinic',
-    platform: 'Online - Google Meet',
-    form: 'online'
-  }
-];
-
 export default function AppointmentManager() {
   const [activeTab, setActiveTab] = useState('approved');
+  const [updatingId, setUpdatingId] = useState<number | null>(null);
   const { openModal, isVisibleModal } = useGetModalAtom();
+  const { updateAppointment, isLoading: isUpdating } = useUpdateAppointment();
+
+  // Map tab keys to API filter parameters
+  const getTabFilters = useCallback((tab: string) => {
+    switch (tab) {
+      case 'offline':
+        // "Tại phòng khám" tab filters by mode='onsite' (not status)
+        return { mode: 'onsite' };
+      case 'approved':
+      case 'online':
+      case 'rejected':
+        // Other tabs filter by status
+        return { status: tab };
+      default:
+        return {};
+    }
+  }, []);
+
+  const tabFilters = useMemo(() => getTabFilters(activeTab), [activeTab, getTabFilters]);
+
+  // Fetch appointments filtered by active tab with infinite scroll
+  const { items, isLoading, isLoadingMore, loadMore, refreshAll } = useAppointments({
+    limit: 10,
+    ...tabFilters
+  });
+
+  // Handle accept appointment
+  const handleAccept = useCallback(
+    async (id: number) => {
+      try {
+        setUpdatingId(id);
+        await updateAppointment(id, AppointmentStatus.APPROVED);
+        // Refresh the appointments list after successful update
+        refreshAll();
+        messageSuccess('Chấp nhận thành công', 'Lịch hẹn đã được chấp nhận');
+      } catch (error) {
+        console.error('Failed to accept appointment:', error);
+        messageError('Chấp nhận thất bại', 'Không thể chấp nhận lịch hẹn. Vui lòng thử lại.');
+      } finally {
+        setUpdatingId(null);
+      }
+    },
+    [updateAppointment, refreshAll]
+  );
+
+  // Handle reject appointment
+  const handleReject = useCallback(
+    async (id: number) => {
+      try {
+        setUpdatingId(id);
+        await updateAppointment(id, AppointmentStatus.REJECTED);
+        // Refresh the appointments list after successful update
+        refreshAll();
+        messageSuccess('Từ chối thành công', 'Lịch hẹn đã được từ chối');
+      } catch (error) {
+        console.error('Failed to reject appointment:', error);
+        messageError('Từ chối thất bại', 'Không thể từ chối lịch hẹn. Vui lòng thử lại.');
+      } finally {
+        setUpdatingId(null);
+      }
+    },
+    [updateAppointment, refreshAll]
+  );
+
+  // TODO: Replace with real API call to get tab counts
+  // Fake tab counts for now - will implement API call later
+  const tabCounts = useMemo(() => {
+    return {
+      approved: 12,
+      online: 8,
+      offline: 5,
+      rejected: 3
+    };
+  }, []);
+
+  // Infinite scroll: Load more when scrolling near the bottom
+  const handleScroll = useCallback(() => {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight;
+    const clientHeight = document.documentElement.clientHeight;
+
+    if (scrollTop + clientHeight >= scrollHeight - 100) {
+      loadMore();
+    }
+  }, [loadMore]);
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [handleScroll]);
 
   const tabItems = [
     {
       key: 'approved',
       label: (
         <span>
-          Đã duyệt{' '}
-          <span className={`${styles.badge} ${styles.approved}`}>
-            {mockAppointments.filter((appointment) => appointment.status === 'approved').length}
-          </span>
+          Đã duyệt <span className={`${styles.badge} ${styles.approved}`}>{tabCounts.approved}</span>
         </span>
       )
     },
@@ -103,21 +120,15 @@ export default function AppointmentManager() {
       key: 'online',
       label: (
         <span>
-          Khám Online{' '}
-          <span className={`${styles.badge} ${styles.online}`}>
-            {mockAppointments.filter((appointment) => appointment.status === 'online').length}
-          </span>
+          Khám Online <span className={`${styles.badge} ${styles.online}`}>{tabCounts.online}</span>
         </span>
       )
     },
     {
-      key: 'clinic',
+      key: 'offline',
       label: (
         <span>
-          Tại phòng khám{' '}
-          <span className={`${styles.badge} ${styles.clinic}`}>
-            {mockAppointments.filter((appointment) => appointment.status === 'clinic').length}
-          </span>
+          Tại phòng khám <span className={`${styles.badge} ${styles.clinic}`}>{tabCounts.offline}</span>
         </span>
       )
     },
@@ -125,10 +136,7 @@ export default function AppointmentManager() {
       key: 'rejected',
       label: (
         <span>
-          Từ chối{' '}
-          <span className={`${styles.badge} ${styles.rejected}`}>
-            {mockAppointments.filter((appointment) => appointment.status === 'rejected').length}
-          </span>
+          Từ chối <span className={`${styles.badge} ${styles.rejected}`}>{tabCounts.rejected}</span>
         </span>
       )
     }
@@ -151,11 +159,28 @@ export default function AppointmentManager() {
       <Tabs activeKey={activeTab} onChange={setActiveTab} items={tabItems} className={styles.tabs} />
 
       <div className={styles.appointmentsList}>
-        {mockAppointments
-          .filter((appointment) => appointment.status === activeTab)
-          .map((appointment) => (
-            <AppointmentCard key={appointment.id} appointment={appointment} />
-          ))}
+        {isLoading ? (
+          <Spin size='large' />
+        ) : !items || items.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Không có lịch hẹn nào</div>
+        ) : (
+          <>
+            {items.map((appointment) => (
+              <AppointmentCard
+                key={`${activeTab}-${appointment?.id ?? 'unknown'}`}
+                appointment={appointment}
+                onAccept={handleAccept}
+                onReject={handleReject}
+                isLoading={isUpdating && updatingId === appointment.id}
+              />
+            ))}
+            {isLoadingMore && (
+              <div style={{ textAlign: 'center', padding: '20px' }}>
+                <Spin size='large' />
+              </div>
+            )}
+          </>
+        )}
       </div>
       <AppointmentModal open={isVisibleModal === MODAL_TYPES.APPOINTMENT_MODAL} onClose={() => openModal(null)} />
     </Layout.Content>

@@ -1,6 +1,29 @@
 import { ScheduleType } from './user';
 import { ResponseBacSiOi } from './utils';
 
+/**
+ * Appointment status values
+ */
+export enum AppointmentStatus {
+  NEW = 'new',
+  APPROVED = 'approved',
+  REJECTED = 'rejected',
+  DONE = 'done',
+  ONLINE = 'online',
+  CLINIC = 'clinic'
+}
+
+/**
+ * Appointment mode/visit type values
+ */
+export enum AppointmentMode {
+  ONLINE = 'online',
+  OFFLINE = 'offline'
+}
+
+export type AppointmentStatusType = AppointmentStatus | string;
+export type AppointmentModeType = AppointmentMode | string;
+
 export interface BookAppointmentParams {
   appointment_type: ScheduleType;
   booking_day: string;
@@ -54,5 +77,21 @@ type ScheduleSetting = {
   price: number;
 };
 
+export interface AppointmentsListData {
+  pagination: {
+    page: number;
+    size: number;
+    total: number;
+  };
+  result: AppointmentResponse[];
+}
+
+export interface UpdateAppointmentParams {
+  id: number;
+  status: string;
+}
+
 export type BookAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;
 export type BookAppointmentScheduleResponse = ResponseBacSiOi<ScheduleSetting>;
+export type AppointmentsListResponse = ResponseBacSiOi<AppointmentsListData>;
+export type UpdateAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;

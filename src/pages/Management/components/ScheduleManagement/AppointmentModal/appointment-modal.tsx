@@ -43,8 +43,6 @@ export default function AppointmentModal({ open, onClose }: AppointmentModalProp
 
   const { data } = useGetDoctorSchedule({ doctorId: meInfo?.id || 0 });
 
-  console.log('data', data);
-
   const handleCreate = () => {
     form.validateFields().then((values) => {
       const formatted = {
