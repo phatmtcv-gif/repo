@@ -24,6 +24,7 @@ export default function Home() {
 
   const handleDeptChange = (value: string) => {
     setSelectedDept(value);
+    form.setFieldsValue({ painDescription: undefined });
   };
 
   const currentDept = departmentsDataJson.find((d) => d.value === selectedDept);

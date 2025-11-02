@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 import { IconPlus, IconTrash02 } from '@/assets/Icons';
 import { useMeAtom } from '@/atoms';
 import { Modal } from '@/components/ui';
-import { useGetDoctorSchedule, useUpdateDoctorSchedule } from '@/hooks';
+import { messageSuccess, useGetDoctorSchedule, useUpdateDoctorSchedule } from '@/hooks';
 import { ScheduleSetting } from '@/types/book-appointment';
 import { AppointmentTypes } from '@/utils';
 
@@ -111,10 +111,14 @@ export default function AppointmentModal({ open, onClose }: AppointmentModalProp
   }, [data, form]);
 
   const handleCreate = () => {
-    form.validateFields().then((values) => {
+    form.validateFields().then(async (values) => {
       const apiData = transformFormToApi(values);
-      updateSchedule(apiData as unknown as ScheduleSetting);
-      onClose();
+      const res = await updateSchedule(apiData as unknown as ScheduleSetting);
+
+      if (res.data) {
+        messageSuccess(res.message);
+        onClose();
+      }
     });
   };
 
