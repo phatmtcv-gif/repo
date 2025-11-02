@@ -122,7 +122,7 @@ export const useAppointments = ({
       }
       const qs = new URLSearchParams(filterQS);
       qs.set('page', String(pageIndex + 1)); // 1-based pages on the API
-      console.log('getKey', qs.toString());
+      // console.log('getKey', qs.toString());
       return `${API_ENDPOINTS.LIST_APPOINTMENTS}?${qs.toString()}`;
     },
     [filterQS]
@@ -153,14 +153,14 @@ export const useAppointments = ({
   // Reset pages to 1 when filters change
   useEffect(() => {
     setSize(1);
-    console.log('aaaaa');
+    // console.log('aaaaa');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterQS]);
 
   // Helpers
   const loadMore = () => {
     if (!isReachingEnd && !isValidating) {
-      console.log('loadMore', size);
+      // console.log('loadMore', size);
       setSize(size + 1);
     }
   };
