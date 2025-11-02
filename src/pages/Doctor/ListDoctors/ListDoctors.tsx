@@ -35,10 +35,24 @@ export default function DoctorList() {
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
 
+  // Get specialty_id from URL query params
+  const queryParams = new URLSearchParams(location.search);
+  const specialtyIdParam = queryParams.get('dept');
+  const specialtyId = specialtyIdParam ? Number(specialtyIdParam) : undefined;
+
   const { data, isLoading } = useGetListDoctors({
     page: page,
-    limit: 10
+    limit: 10,
+    specialty_id: specialtyId
   });
+
+  // Reset pagination when specialty_id changes
+  useEffect(() => {
+    setPage(1);
+    setDoctors([]);
+    setHasMore(true);
+    setLoading(false);
+  }, [specialtyId]);
 
   useEffect(() => {
     if (data?.data?.result) {

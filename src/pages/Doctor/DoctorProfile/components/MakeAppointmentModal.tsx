@@ -3,7 +3,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import { Form } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { useGetModalAtom } from '@/atoms';
 import { Button, Calendar, Modal, Radio } from '@/components/ui';
@@ -32,10 +32,18 @@ type AppointmentFormValues = {
 const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
   const { open, onClose, doctorId, doctorName, fee, clinic_id } = props;
   const navigate = useNavigate();
+  const location = useLocation();
   const [form] = Form.useForm<AppointmentFormValues>();
   const [timeSlots, setTimeSlots] = useState<Slot[]>([]);
 
   const { closeModal } = useGetModalAtom();
+
+  // Get specialty info from URL query params if available
+  const queryParams = new URLSearchParams(location.search);
+  const specialtyIdParam = queryParams.get('dept');
+  const specialtySubIdParam = queryParams.get('symptom');
+  const specialtyId = specialtyIdParam ? Number(specialtyIdParam) : undefined;
+  const specialtySubId = specialtySubIdParam ? Number(specialtySubIdParam) : undefined;
 
   const selectedDate = Form.useWatch('selectedDate', form);
   const selectedTimeSlot = Form.useWatch('selectedTimeSlot', form);
@@ -75,7 +83,9 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
           clinic_id: clinic_id || 0,
           notes: values.patient_message,
           appointment_type: values.appointmentType,
-          fee: fee || 0
+          fee: fee || 0,
+          specialty_id: specialtyId,
+          specialty_sub_id: specialtySubId
         });
 
         if (res.data?.id) {

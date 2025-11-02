@@ -14,7 +14,7 @@ export const useSpecialties = () => {
   });
 
   return {
-    specialties: data?.data?.specialties || [],
+    specialties: data?.data || [],
     isLoading,
     error: error || null,
     refetch: mutate

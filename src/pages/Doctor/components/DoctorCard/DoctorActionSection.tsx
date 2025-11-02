@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconCalendarCheck01, IconSearch } from '@/assets/Icons';
 import { useGetModalAtom, useMeAtom } from '@/atoms';
@@ -21,6 +21,7 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
   const { doctor, isDisplayFindAddressBtn } = props;
   const { formatMessage } = useIntl();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { openModal } = useGetModalAtom();
   const { meInfo } = useMeAtom();
@@ -28,7 +29,8 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
   const handleChoseDoctor = (doctorId: number) => {
     if (meInfo?.id) {
       const path = ROUTES.DOCTOR_PROFILE.replace(':id', doctorId.toString());
-      navigate(path);
+      // Preserve query params (specialty info) when navigating to doctor profile
+      navigate(path + location.search);
     } else {
       openModal(MODAL_TYPES.LOGIN_MODAL);
     }

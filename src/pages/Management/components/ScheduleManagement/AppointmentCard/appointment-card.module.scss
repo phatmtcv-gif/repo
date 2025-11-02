@@ -2,6 +2,36 @@
   background-color: $primary-contrast-text;
   border-radius: 16px;
   padding: 24px;
+
+  &.rejected {
+    .patientName {
+      color: $text-disabled;
+    }
+
+    .conditionLabel {
+      color: $text-disabled;
+    }
+
+    .conditionLink {
+      color: $text-disabled;
+    }
+
+    .description {
+      color: $text-disabled;
+    }
+
+    .label {
+      color: $text-disabled;
+    }
+
+    .date {
+      color: $text-disabled;
+    }
+
+    span {
+      color: $text-disabled;
+    }
+  }
 }
 
 .cardContent {
@@ -147,8 +177,20 @@
 }
 
 .cancelBtn {
-  color: $text-primary;
+  color: $text-disabled;
   border: $border-textfield-outline;
+  background-color: transparent;
+
+  // Maintain same styling when disabled (for rejected status)
+  &:disabled,
+  &.ant-btn-disabled {
+    color: $text-disabled !important;
+    border-color: #919eab33 !important;
+    background-color: transparent !important;
+    cursor: not-allowed;
+    opacity: 1 !important;
+    pointer-events: none;
+  }
 }
 
 @media (max-width: $screen-lg) {
@@ -240,11 +282,11 @@
   }
 
   .actions {
-    flex-direction: column;
+    flex-direction: row;
     gap: 12px;
 
     button {
-      width: 100%;
+      flex: 1;
     }
   }
 }
@@ -321,9 +363,11 @@
   }
 
   .actions {
+    flex-direction: row;
     gap: 8px;
 
     button {
+      flex: 1;
       font-size: 13px;
       height: 36px;
     }

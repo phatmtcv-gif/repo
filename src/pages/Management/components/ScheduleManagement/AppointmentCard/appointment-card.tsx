@@ -1,41 +1,139 @@
+import dayjs from 'dayjs';
+
 import { Avatar } from 'antd';
+import { useCallback, useMemo } from 'react';
 
 import { IconGoogleMeet, IconMarkerPin02 } from '@/assets/Icons';
 import { Button } from '@/components/ui';
+import { AppointmentResponse } from '@/types/book-appointment';
 
 import styles from './appointment-card.module.scss';
 
 interface AppointmentCardProps {
-  appointment: {
-    id: string;
-    patientName: string;
-    patientImage: string;
-    condition: string;
-    conditionLink: string;
-    description: string;
-    time: string;
-    date: string;
-    status: 'approved' | 'online' | 'clinic' | 'rejected';
-    platform?: string;
-    form: 'online' | 'clinic';
-  };
+  appointment: AppointmentResponse;
+  onAccept?: (id: number) => void;
+  onReject?: (id: number) => void;
+  isLoading?: boolean;
 }
 
-export default function AppointmentCard({ appointment }: AppointmentCardProps) {
+/**
+ * Convert minutes from midnight to HH:mm format
+ */
+const formatTimeFromMinutes = (minutes: number | null | undefined): string => {
+  if (minutes == null || typeof minutes !== 'number' || isNaN(minutes)) {
+    return '--:--';
+  }
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return `${hours.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}`;
+};
+
+/**
+ * Format booking day from DD-MM-YYYY to display format
+ */
+const formatBookingDate = (bookingDay: string | null | undefined): string => {
+  if (!bookingDay || typeof bookingDay !== 'string') {
+    return 'Ngày không hợp lệ';
+  }
+  const date = dayjs(bookingDay, 'DD-MM-YYYY');
+  if (!date.isValid()) return bookingDay;
+  return date.format('DD [tháng] MM, YYYY');
+};
+
+/**
+ * Get display status for UI
+ * Returns the actual appointment status: 'new', 'approved', 'rejected', or 'done'
+ */
+const getAppointmentStatus = (appointment: AppointmentResponse | null | undefined): string => {
+  if (!appointment) return 'new';
+  return appointment.status || 'new';
+};
+
+/**
+ * Safely get notes string
+ */
+const getNotes = (notes: string | null | undefined): string => {
+  if (!notes || typeof notes !== 'string') {
+    return 'Không có mô tả';
+  }
+  return notes;
+};
+
+/**
+ * Safely get notes substring for condition link
+ */
+const getNotesPreview = (notes: string | null | undefined, maxLength = 50): string => {
+  if (!notes || typeof notes !== 'string') {
+    return 'Không có';
+  }
+  return notes.length > maxLength ? notes.substring(0, maxLength) : notes;
+};
+
+export default function AppointmentCard({ appointment, onAccept, onReject, isLoading = false }: AppointmentCardProps) {
+  // Memoized computed values - must be before early return
+  const appointmentStatus = useMemo(() => getAppointmentStatus(appointment), [appointment]);
+  const isOnline = useMemo(
+    () => appointment?.appointment_type === 'online' || appointment?.appointment_type === 'both',
+    [appointment?.appointment_type]
+  );
+  const linkOnline = useMemo(() => appointment?.link_online?.trim() || '', [appointment?.link_online]);
+  const hasMeetLink = useMemo(() => isOnline || linkOnline !== '', [isOnline, linkOnline]);
+
+  const timeStr = useMemo(
+    () => `${formatTimeFromMinutes(appointment?.start_time)} - ${formatTimeFromMinutes(appointment?.end_time)}`,
+    [appointment?.start_time, appointment?.end_time]
+  );
+  const dateStr = useMemo(() => formatBookingDate(appointment?.booking_day), [appointment?.booking_day]);
+  const platform = useMemo(() => {
+    if (isOnline && appointmentStatus === 'approved' && linkOnline) {
+      return linkOnline;
+    }
+    return isOnline ? 'Online - Google Meet' : 'Tại phòng khám';
+  }, [isOnline, appointmentStatus, linkOnline]);
+
+  const appointmentId = appointment?.id ?? 'N/A';
+  const notesPreview = useMemo(() => getNotesPreview(appointment?.notes), [appointment?.notes]);
+  const notes = useMemo(() => getNotes(appointment?.notes), [appointment?.notes]);
+  const isRejected = appointmentStatus === 'rejected';
+
+  // Memoized handlers
+  const handleAccept = useCallback(() => {
+    if (appointment?.id && onAccept) {
+      onAccept(appointment.id);
+    }
+  }, [appointment?.id, onAccept]);
+
+  const handleReject = useCallback(() => {
+    if (appointment?.id && onReject) {
+      onReject(appointment.id);
+    }
+  }, [appointment?.id, onReject]);
+
+  const handleEnterAppointment = useCallback(() => {
+    if (linkOnline) {
+      window.open(linkOnline, '_blank', 'noopener,noreferrer');
+    }
+  }, [linkOnline]);
+
+  // Safety check for appointment
+  if (!appointment) {
+    return null;
+  }
+
   return (
-    <div className={styles.card}>
+    <div className={`${styles.card} ${isRejected ? styles.rejected : ''}`}>
       <div className={styles.cardContent}>
         <div className={styles.patientInfo}>
-          <Avatar src={appointment.patientImage} size={48} className={styles.avatar} />
+          <Avatar size={48} className={styles.avatar} />
           <div className={styles.patientDetails}>
-            <h3 className={styles.patientName}>{appointment.patientName}</h3>
+            <h3 className={styles.patientName}>ID: {appointmentId}</h3>
             <div className={styles.condition}>
-              <span className={styles.conditionLabel}>{appointment.condition}</span>
+              <span className={styles.conditionLabel}>Bệnh lý</span>
               <a href='#' className={styles.conditionLink}>
-                {appointment.conditionLink}
+                {notesPreview}
               </a>
             </div>
-            <p className={styles.description}>{appointment.description}</p>
+            <p className={styles.description}>{notes}</p>
           </div>
         </div>
 
@@ -44,35 +142,51 @@ export default function AppointmentCard({ appointment }: AppointmentCardProps) {
             <div className={styles.timeSection}>
               <div className={styles.label}>Thời gian đặt lịch khám</div>
               <div className={styles.timeDateContainer}>
-                <div className={styles.time}>{appointment.time}</div>
-                <div className={styles.date}>{appointment.date}</div>
+                <div className={styles.time}>{timeStr}</div>
+                <div className={styles.date}>{dateStr}</div>
               </div>
             </div>
 
             <div className={styles.statusSection}>
-              {appointment.form === 'online' ? <IconGoogleMeet /> : <IconMarkerPin02 />}
+              {isOnline ? <IconGoogleMeet /> : <IconMarkerPin02 />}
               <div className={styles.status}>
                 <div className={styles.label}>Hình thức</div>
-                <span>{appointment.platform}</span>
+                <span>{platform}</span>
               </div>
             </div>
           </div>
 
           <div className={styles.actions}>
-            {appointment.status === 'approved' ? (
-              <Button variant='filled' block className={styles.enterBtn}>
-                Vào buổi khám
-              </Button>
-            ) : (
+            {appointmentStatus === 'new' ? (
+              // New appointments: Show Accept/Reject buttons
               <>
-                <Button variant='outlined' block className={styles.cancelBtn}>
+                <Button
+                  variant='outlined'
+                  block
+                  className={styles.cancelBtn}
+                  onClick={handleReject}
+                  disabled={isLoading}
+                  loading={isLoading}
+                >
                   Từ chối
                 </Button>
-                <Button variant='filled' block className={styles.enterBtn}>
+                <Button
+                  variant='filled'
+                  block
+                  className={styles.enterBtn}
+                  onClick={handleAccept}
+                  disabled={isLoading}
+                  loading={isLoading}
+                >
                   Chấp nhận
                 </Button>
               </>
-            )}
+            ) : appointmentStatus === 'approved' && hasMeetLink ? (
+              // Approved online/both appointments: Show "Enter appointment" button (has meet link)
+              <Button variant='filled' block className={styles.enterBtn} onClick={handleEnterAppointment}>
+                Vào phòng khám
+              </Button>
+            ) : null}
           </div>
         </div>
       </div>
