@@ -4,6 +4,9 @@
   padding: 24px;
 
   &.rejected {
+    opacity: 0.6;
+    pointer-events: none;
+
     .patientName {
       color: $text-disabled;
     }
@@ -14,6 +17,8 @@
 
     .conditionLink {
       color: $text-disabled;
+      cursor: default;
+      pointer-events: none;
     }
 
     .description {
@@ -30,6 +35,15 @@
 
     span {
       color: $text-disabled;
+    }
+
+    .actions {
+      pointer-events: none;
+
+      :global(.ant-btn) {
+        cursor: not-allowed;
+        pointer-events: none;
+      }
     }
   }
 }

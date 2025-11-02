@@ -122,7 +122,6 @@ export const useAppointments = ({
       }
       const qs = new URLSearchParams(filterQS);
       qs.set('page', String(pageIndex + 1)); // 1-based pages on the API
-      // console.log('getKey', qs.toString());
       return `${API_ENDPOINTS.LIST_APPOINTMENTS}?${qs.toString()}`;
     },
     [filterQS]
@@ -134,7 +133,10 @@ export const useAppointments = ({
     {
       revalidateOnFocus: swr?.revalidateOnFocus ?? false,
       revalidateIfStale: swr?.revalidateIfStale ?? false,
-      revalidateOnReconnect: swr?.revalidateOnReconnect ?? true
+      revalidateOnReconnect: swr?.revalidateOnReconnect ?? true,
+      revalidateFirstPage: false,
+      // Deduplicate requests to prevent refetching same pages
+      dedupingInterval: 2000
     }
   );
 
@@ -158,12 +160,12 @@ export const useAppointments = ({
   }, [filterQS]);
 
   // Helpers
-  const loadMore = () => {
+  const loadMore = useCallback(() => {
     if (!isReachingEnd && !isValidating) {
-      // console.log('loadMore', size);
-      setSize(size + 1);
+      // Only fetch the next page, don't refetch existing pages
+      setSize((prevSize) => prevSize + 1);
     }
-  };
+  }, [isReachingEnd, isValidating, setSize]);
 
   const refreshAll = () => mutate(); // revalidate all pages
 
@@ -238,7 +240,6 @@ export const useUpdateAppointment = () => {
     status: string
   ): Promise<UpdateAppointmentResponse | null | undefined> => {
     const params: UpdateAppointmentParams = {
-      id: 0, // API expects id in body (may be ignored in favor of URL param)
       status
     };
 
