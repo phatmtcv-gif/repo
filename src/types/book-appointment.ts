@@ -45,9 +45,14 @@ export interface AppointmentResponse {
   doctor_id: number;
   end_time: number;
   id: number;
+  initial_description?: string;
   link_online: string;
   notes: string;
   price: number;
+  specialty_id?: number;
+  specialty_name?: string;
+  specialty_sub_id?: number;
+  specialty_sub_name?: string;
   start_time: number;
   status: string;
   updated_at: string;
@@ -89,7 +94,6 @@ export interface AppointmentsListData {
 }
 
 export interface UpdateAppointmentParams {
-  id: number;
   status: string;
 }
 
