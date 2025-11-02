@@ -39,15 +39,15 @@ const transformApiToForm = (apiData: ScheduleSetting) => {
 
       const timeSlots = slots.map((s) => ({
         startTime: dayjs(
-          `${Math.floor(s.start_min / 100)
+          `${Math.floor(s.start_min / 60)
             .toString()
-            .padStart(2, '0')}:${(s.start_min % 100).toString().padStart(2, '0')}`,
+            .padStart(2, '0')}:${(s.start_min % 60).toString().padStart(2, '0')}`,
           'HH:mm'
         ),
         endTime: dayjs(
-          `${Math.floor(s.end_min / 100)
+          `${Math.floor(s.end_min / 60)
             .toString()
-            .padStart(2, '0')}:${(s.end_min % 100).toString().padStart(2, '0')}`,
+            .padStart(2, '0')}:${(s.end_min % 60).toString().padStart(2, '0')}`,
           'HH:mm'
         )
       }));
@@ -77,8 +77,8 @@ const transformFormToApi = (values) => {
         const start = dayjs(slot.startTime);
         const end = dayjs(slot.endTime);
 
-        const start_min = start.hour() * 100 + start.minute();
-        const end_min = end.hour() * 100 + end.minute();
+        const start_min = start.hour() * 60 + start.minute();
+        const end_min = end.hour() * 60 + end.minute();
 
         return { start_min, end_min };
       });
