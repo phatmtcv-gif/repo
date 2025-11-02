@@ -72,10 +72,7 @@ const getNotesPreview = (notes: string | null | undefined, maxLength = 50): stri
 export default function AppointmentCard({ appointment, onAccept, onReject, isLoading = false }: AppointmentCardProps) {
   // Memoized computed values - must be before early return
   const appointmentStatus = useMemo(() => getAppointmentStatus(appointment), [appointment]);
-  const isOnline = useMemo(
-    () => appointment?.appointment_type === 'online' || appointment?.appointment_type === 'both',
-    [appointment?.appointment_type]
-  );
+  const isOnline = useMemo(() => appointment?.appointment_type === 'online', [appointment?.appointment_type]);
   const linkOnline = useMemo(() => appointment?.link_online?.trim() || '', [appointment?.link_online]);
   const hasMeetLink = useMemo(() => isOnline || linkOnline !== '', [isOnline, linkOnline]);
 
@@ -92,8 +89,14 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
   }, [isOnline, appointmentStatus, linkOnline]);
 
   const appointmentId = appointment?.id ?? 'N/A';
-  const notesPreview = useMemo(() => getNotesPreview(appointment?.notes), [appointment?.notes]);
-  const notes = useMemo(() => getNotes(appointment?.notes), [appointment?.notes]);
+  const notesPreview = useMemo(
+    () => getNotesPreview(appointment?.specialty_sub_name),
+    [appointment?.specialty_sub_name]
+  );
+  const notes = useMemo(
+    () => getNotes(appointment?.notes?.length > 0 ? appointment?.notes : appointment?.initial_description),
+    [appointment?.notes, appointment?.initial_description]
+  );
   const isRejected = appointmentStatus === 'rejected';
 
   // Memoized handlers
@@ -129,9 +132,13 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
             <h3 className={styles.patientName}>ID: {appointmentId}</h3>
             <div className={styles.condition}>
               <span className={styles.conditionLabel}>Bệnh lý</span>
-              <a href='#' className={styles.conditionLink}>
-                {notesPreview}
-              </a>
+              {isRejected ? (
+                <span className={styles.conditionLink}>{notesPreview}</span>
+              ) : (
+                <a href='#' className={styles.conditionLink}>
+                  {notesPreview}
+                </a>
+              )}
             </div>
             <p className={styles.description}>{notes}</p>
           </div>
@@ -148,7 +155,7 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
             </div>
 
             <div className={styles.statusSection}>
-              {isOnline ? <IconGoogleMeet /> : <IconMarkerPin02 />}
+              {isOnline ? <IconGoogleMeet disabled={isRejected} /> : <IconMarkerPin02 />}
               <div className={styles.status}>
                 <div className={styles.label}>Hình thức</div>
                 <span>{platform}</span>
@@ -165,7 +172,7 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
                   block
                   className={styles.cancelBtn}
                   onClick={handleReject}
-                  disabled={isLoading}
+                  disabled={isLoading || isRejected}
                   loading={isLoading}
                 >
                   Từ chối
@@ -175,13 +182,13 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
                   block
                   className={styles.enterBtn}
                   onClick={handleAccept}
-                  disabled={isLoading}
+                  disabled={isLoading || isRejected}
                   loading={isLoading}
                 >
                   Chấp nhận
                 </Button>
               </>
-            ) : appointmentStatus === 'approved' && hasMeetLink ? (
+            ) : appointmentStatus === 'approved' && hasMeetLink && !isRejected ? (
               // Approved online/both appointments: Show "Enter appointment" button (has meet link)
               <Button variant='filled' block className={styles.enterBtn} onClick={handleEnterAppointment}>
                 Vào phòng khám
