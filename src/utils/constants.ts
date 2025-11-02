@@ -73,3 +73,9 @@ export const SuccessPageTypes = {
   PHARMACY_PRESCRIPTION: 'success-pharmacy-prescription',
   BOOKING: 'success-booking'
 } as const;
+
+export const AppointmentTypes = {
+  ONLINE: 'online',
+  ONSITE: 'onsite',
+  BOTH: 'both'
+} as const;

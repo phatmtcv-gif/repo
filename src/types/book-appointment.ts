@@ -43,7 +43,7 @@ type SlotsByDay = {
   sunday: Slot[];
 };
 
-type ScheduleSetting = {
+export type ScheduleSetting = {
   clinic_id: number;
   doctor_id: number;
   name: string;

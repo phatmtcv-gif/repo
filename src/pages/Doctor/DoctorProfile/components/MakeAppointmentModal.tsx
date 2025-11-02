@@ -9,7 +9,7 @@ import { useGetModalAtom } from '@/atoms';
 import { Button, Calendar, Modal, Radio } from '@/components/ui';
 import { useBookAppointment, useGetDoctorAvailableSlots } from '@/hooks';
 import { ScheduleType, Slot } from '@/types/user';
-import { ROUTES, SuccessPageTypes } from '@/utils';
+import { AppointmentTypes, ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './MakeAppointmentModal.module.scss';
 
@@ -42,7 +42,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
   const appointmentType = Form.useWatch('appointmentType', form);
 
   const initialValues = {
-    appointmentType: 'online',
+    appointmentType: AppointmentTypes.ONLINE,
     selectedDate: dayjs(),
     selectedTimeSlot: '',
     doctorNote: ''
@@ -126,9 +126,9 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
         >
           <Radio.Group className={styles.radioGroup}>
             <Radio
-              value='online'
+              value={AppointmentTypes.ONLINE}
               className={styles.radioButton}
-              style={{ borderColor: appointmentType === 'online' ? '#007BFF' : '' }}
+              style={{ borderColor: appointmentType === AppointmentTypes.ONLINE ? '#007BFF' : '' }}
             >
               <div className={styles.radioContent}>
                 <div className={styles.radioTitle}>Khám Online</div>
@@ -136,9 +136,9 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
               </div>
             </Radio>
             <Radio
-              value='onsite'
+              value={AppointmentTypes.ONSITE}
               className={styles.radioButton}
-              style={{ borderColor: appointmentType === 'onsite' ? '#007BFF' : '' }}
+              style={{ borderColor: appointmentType === AppointmentTypes.ONSITE ? '#007BFF' : '' }}
             >
               <div className={styles.radioContent}>
                 <div className={styles.radioTitle}>Khám Tại Phòng Khám</div>
