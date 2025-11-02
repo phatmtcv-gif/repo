@@ -221,12 +221,6 @@ export async function handleRefreshToken() {
       setLocalStorage(STORAGE_REFRESH_TOKEN, res.data.refresh_token);
       setLocalStorage(STORAGE_TOKEN_EXPIRY, (Date.now() + res.data.expires_in * 1000).toString());
       return true;
-    } else {
-      localStorage.removeItem(STORAGE_TOKEN);
-      localStorage.removeItem(STORAGE_REFRESH_TOKEN);
-      localStorage.removeItem(STORAGE_TOKEN_EXPIRY);
-      store.set(accessTokenAtom, '');
-      return false;
     }
   } catch {
     return false;
@@ -238,19 +232,15 @@ export const useLogout = () => {
   const { setMeInfo } = useMeAtom();
 
   const logout = () => {
-    // Clear tokens from storage
     localStorage.removeItem(STORAGE_TOKEN);
     localStorage.removeItem(STORAGE_REFRESH_TOKEN);
     localStorage.removeItem(STORAGE_TOKEN_EXPIRY);
 
-    // Clear from atom state
     setAccessToken('');
     setMeInfo(undefined);
 
-    // Clear SWR cache
     mutate(API_ENDPOINTS.PROFILE, undefined, false);
 
-    // Redirect to home or reload
     window.location.href = '/';
   };
 
