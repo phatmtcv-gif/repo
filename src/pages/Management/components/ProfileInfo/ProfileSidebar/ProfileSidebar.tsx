@@ -1,6 +1,7 @@
 import { Avatar } from 'antd';
 
-import { CameraOutlined } from '@ant-design/icons';
+import { IconCamera01 } from '@/assets/Icons';
+import { Button } from '@/components/ui';
 
 import styles from './ProfileSidebar.module.scss';
 
@@ -10,25 +11,21 @@ interface ProfileSidebarProps {
   onUploadPhoto?: () => void;
 }
 
-export default function ProfileSidebar({
-  avatarInitial = 'A',
-  name = 'Nhà Thuốc Ngọc Minh II',
-  onUploadPhoto
-}: ProfileSidebarProps) {
+export default function ProfileSidebar({ avatarInitial, name, onUploadPhoto }: ProfileSidebarProps) {
   return (
     <div className={styles.sidebar}>
       <div className={styles.avatarContainer}>
-        <Avatar size={120} style={{ backgroundColor: '#C5D0E8', fontSize: '48px', fontWeight: 'bold' }}>
-          {avatarInitial}
-        </Avatar>
+        <Avatar size={128} src={avatarInitial} />
       </div>
 
-      <button className={styles.uploadButton} onClick={onUploadPhoto}>
-        <CameraOutlined />
-        <span>Cập nhật ảnh</span>
-      </button>
+      <div className={styles.infoContainer}>
+        <Button variant='outlined' className={styles.uploadButton} onClick={onUploadPhoto}>
+          <IconCamera01 />
+          <span>Cập nhật ảnh</span>
+        </Button>
 
-      <h2 className={styles.name}>{name}</h2>
+        <h2 className={styles.name}>{name}</h2>
+      </div>
     </div>
   );
 }

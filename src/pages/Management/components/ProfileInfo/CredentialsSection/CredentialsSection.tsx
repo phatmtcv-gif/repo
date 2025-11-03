@@ -1,15 +1,34 @@
 import { Form, Input, InputNumber } from 'antd';
+import { useEffect } from 'react';
+
+import { useMeAtom } from '@/atoms';
+import { useSpecialties } from '@/hooks';
+import { ROLES } from '@/utils';
 
 import styles from './CredentialsSection.module.scss';
 
 export default function CredentialsSection() {
   const [form] = Form.useForm();
 
+  const { meInfo } = useMeAtom();
+
+  const { specialties } = useSpecialties();
+
+  useEffect(() => {
+    if (meInfo && meInfo.role === ROLES.DOCTOR) {
+      form.setFieldsValue({
+        specialization: specialties.find((s) => s.id === meInfo.specialty_id)?.name || '',
+        yearsExperience: meInfo.years_of_exp,
+        workplace: '',
+        workplaceAddress: ''
+      });
+    }
+  }, [meInfo, form]);
+
   return (
     <div className={styles.section}>
-      <h3 className={styles.title}>Kinh nghiệm & Chuyên khoa</h3>
-
       <Form form={form} layout='vertical' className={styles.formContainer}>
+        <h3 className={styles.title}>Kinh nghiệm & Chuyên khoa</h3>
         <div className={styles.row}>
           <Form.Item
             name='specialization'

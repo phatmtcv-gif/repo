@@ -63,7 +63,6 @@ export default function DocumentsSection() {
     <div className={styles.section}>
       <h3 className={styles.title}>Giấy phép</h3>
 
-      {/* Business License */}
       <div className={styles.documentGroup}>
         <label className={styles.label}>Giấy phép Kinh doanh *</label>
         <div className={styles.uploadArea}>
@@ -75,7 +74,6 @@ export default function DocumentsSection() {
         {businessLicense && <FileRow file={businessLicense} onDelete={() => setBusinessLicense(null)} />}
       </div>
 
-      {/* Certifications */}
       <div className={styles.documentGroup}>
         <label className={styles.label}>Giấy chứng nhận đủ điều kiện hành nghề được *</label>
         <div className={styles.uploadArea}>
@@ -95,7 +93,6 @@ export default function DocumentsSection() {
         </div>
       </div>
 
-      {/* Distribution Certificate */}
       <div className={styles.documentGroup}>
         <label className={styles.label}>Giấy chứng nhận phân phối thuốc *</label>
         <div className={styles.uploadArea}>
@@ -107,7 +104,6 @@ export default function DocumentsSection() {
         {distributionCert && <FileRow file={distributionCert} onDelete={() => setDistributionCert(null)} />}
       </div>
 
-      {/* Good Practice Certificate */}
       <div className={styles.documentGroup}>
         <label className={styles.label}>Giấy chứng nhận thuốc tốt *</label>
         <div className={styles.uploadArea}>

@@ -1,15 +1,36 @@
-import { DatePicker, Form, Input, Radio } from 'antd';
+import dayjs from 'dayjs';
+
+import { DatePicker, Form, Input } from 'antd';
+import { useEffect } from 'react';
+
+import { useMeAtom } from '@/atoms';
+import { Radio } from '@/components/ui';
+import { ROLES } from '@/utils';
 
 import styles from './AccountInfoSection.module.scss';
 
 export default function AccountInfoSection() {
   const [form] = Form.useForm();
 
+  const { meInfo } = useMeAtom();
+
+  useEffect(() => {
+    if (meInfo) {
+      form.setFieldsValue({
+        fullName: meInfo.role === ROLES.PHARMACY ? meInfo.pharmacy_name : meInfo.full_name,
+        phone: meInfo.phone,
+        email: '',
+        dateOfBirth: dayjs(),
+        address: meInfo.address,
+        gender: 'male'
+      });
+    }
+  }, [meInfo, form]);
+
   return (
     <div className={styles.section}>
-      <h3 className={styles.title}>Thông tin cá nhân</h3>
-
       <Form form={form} layout='vertical' className={styles.formContainer}>
+        <h3 className={styles.title}>Thông tin cá nhân</h3>
         <div className={styles.row}>
           <Form.Item
             name='fullName'

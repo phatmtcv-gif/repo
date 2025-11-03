@@ -1,72 +1,48 @@
 .container {
-  min-height: 100vh;
-  background-color: #f5f5f5;
+  background-color: $grey-200;
+  padding: 32px 40px;
+  overflow-y: auto;
   position: relative;
 }
 
 .header {
-  position: sticky;
+  position: fixed;
+  width: 100%;
+  max-width: 1296px;
+  top: $header-height-lg;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 40px;
-  background: white;
-  border-bottom: 1px solid #f0f0f0;
-}
+  padding: 32px 0;
+  background-color: $grey-200;
+  .headerTitle {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 34px;
+    letter-spacing: 0.15px;
+    color: #212b36;
+  }
 
-.headerTitle {
-  font-size: 24px;
-  font-weight: 600;
-  margin: 0;
-  color: #000;
-}
-
-.notificationBtn {
-  background-color: #e8e8e8;
-  border-color: #e8e8e8;
-  color: #999;
-
-  &:hover {
-    background-color: #d9d9d9;
-    border-color: #d9d9d9;
+  .btnSaveInfo {
+    width: 131px;
   }
 }
 
 .content {
-  display: grid;
-  grid-template-columns: 280px 1fr;
+  display: flex;
   gap: 24px;
-  padding: 24px 40px;
-
-  @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
+  margin-top: $header-height-lg;
+  max-width: 1296px;
+  justify-content: space-between;
 }
 
 .sidebar {
-  position: sticky;
-  top: 24px;
-  height: fit-content;
-
-  @media (max-width: 1024px) {
-    position: static;
-  }
-}
-
-.main {
+  max-width: 344px;
   flex: 1;
 }
 
-.actions {
-  display: flex;
-  gap: 12px;
-  padding: 24px;
-  background: white;
-  border-radius: 8px;
-  margin-top: 24px;
-
-  button {
-    min-width: 120px;
-  }
+.main {
+  // max-width: 712px;
+  flex: 1;
 }
