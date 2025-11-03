@@ -9,8 +9,11 @@ import {
   IconSearch,
   IconUser01
 } from '@/assets/Icons';
+import { useGetModalAtom } from '@/atoms';
 import { Button, Pagination } from '@/components/ui';
+import { MODAL_TYPES } from '@/utils/constants';
 
+import { ModalCreatePrescription } from './ModalCreatePrescription/ModalCreatePrescription';
 import styles from './PrescriptionTreatment.module.scss';
 
 interface PatientCard {
@@ -117,13 +120,45 @@ const mockPatients: PatientCard[] = [
     date: '22/08/2025',
     location: 'Hồ Chí Minh',
     doctor: 'Nơi'
+  },
+  {
+    id: '10',
+    name: 'Trần Thị Mỹ Dung',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Dung',
+    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
+    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
+    date: '22/08/2025',
+    location: 'Hồ Chí Minh',
+    doctor: 'Nơi'
+  },
+  {
+    id: '11',
+    name: 'Nguyễn Hoàng Kiên Dung',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Kiên',
+    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
+    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
+    date: '22/08/2025',
+    location: 'Hồ Chí Minh',
+    doctor: 'Nơi'
+  },
+  {
+    id: '12',
+    name: 'Trần Sơn Nam',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Nam',
+    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
+    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
+    date: '22/08/2025',
+    location: 'Hồ Chí Minh',
+    doctor: 'Nơi'
   }
 ];
 
 export default function PrescriptionTreatment() {
   const [searchText, setSearchText] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6;
+  const itemsPerPage = 9;
+
+  const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
 
   const filteredPatients = mockPatients.filter((patient) =>
     patient.name.toLowerCase().includes(searchText.toLowerCase())
@@ -135,7 +170,11 @@ export default function PrescriptionTreatment() {
     <div className={styles.container}>
       <div className={styles.header}>
         <h1 className={styles.title}>Kê đơn và điều trị</h1>
-        <Button variant='filled' className={styles.createBtn}>
+        <Button
+          variant='filled'
+          className={styles.createBtn}
+          onClick={() => openModal(MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL)}
+        >
           Tạo đơn thuốc
         </Button>
       </div>
@@ -214,6 +253,10 @@ export default function PrescriptionTreatment() {
           showSizeChanger={false}
         />
       </div>
+      <ModalCreatePrescription
+        visible={isVisibleModal === MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL}
+        onClose={() => closeModal()}
+      />
     </div>
   );
 }

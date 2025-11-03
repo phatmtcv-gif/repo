@@ -36,3 +36,4 @@ export { default as IconPlus } from './icon_plus';
 export { default as IconTrash02 } from './icon_trash_02';
 export { default as IconChevronDown } from './icon_chevron_down';
 export { default as IconUser01 } from './icon_user_01';
+export { default as IconCamera01 } from './icon_camera_01';
