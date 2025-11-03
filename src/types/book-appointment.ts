@@ -97,7 +97,15 @@ export interface UpdateAppointmentParams {
   status: string;
 }
 
+export interface AppointmentCountData {
+  approved: number;
+  online: number;
+  onsite: number;
+  rejected: number;
+}
+
 export type BookAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;
 export type BookAppointmentScheduleResponse = ResponseBacSiOi<ScheduleSetting>;
 export type AppointmentsListResponse = ResponseBacSiOi<AppointmentsListData>;
 export type UpdateAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;
+export type AppointmentCountResponse = ResponseBacSiOi<AppointmentCountData>;
