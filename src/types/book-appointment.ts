@@ -56,6 +56,8 @@ export interface AppointmentResponse {
   start_time: number;
   status: string;
   updated_at: string;
+  patient_name: string;
+  patient_avatar: string;
 }
 
 type Slot = {
