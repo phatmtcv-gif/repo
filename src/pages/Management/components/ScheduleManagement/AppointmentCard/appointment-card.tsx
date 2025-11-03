@@ -127,9 +127,9 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
     <div className={`${styles.card} ${isRejected ? styles.rejected : ''}`}>
       <div className={styles.cardContent}>
         <div className={styles.patientInfo}>
-          <Avatar size={48} className={styles.avatar} />
+          <Avatar size={48} className={styles.avatar} src={appointment?.patient_avatar ?? ''} />
           <div className={styles.patientDetails}>
-            <h3 className={styles.patientName}>ID: {appointmentId}</h3>
+            <h3 className={styles.patientName}>{appointment?.patient_name || `ID: ${appointmentId}`}</h3>
             <div className={styles.condition}>
               <span className={styles.conditionLabel}>Bệnh lý</span>
               {isRejected ? (
