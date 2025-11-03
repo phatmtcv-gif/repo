@@ -8,7 +8,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
-  max-width: 1080px;
+  max-width: 1296px;
 
   .title {
     font-weight: 600;
@@ -28,7 +28,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
-  max-width: 1080px;
+  max-width: 1296px;
 
   .searchInput {
     max-width: 289px;
@@ -77,12 +77,14 @@
   display: flex;
   gap: 24px;
   flex-wrap: wrap;
+  max-width: 1296px;
 
   .card {
-    max-width: 344px;
+    // max-width: 344px;
     background-color: #ffffff;
     border-radius: 16px;
     padding: 24px;
+    flex: 1 1 calc(33.333% - 16px);
   }
 
   .cardHeader {

@@ -45,8 +45,10 @@ export interface DoctorProfile {
   avatar?: string;
   role: Extract<Role, 'doctor'>;
   full_name: string;
+  image?: string;
   phone: string;
   address: string;
+  address_clinic: string;
   specialty_id: number;
   specialty: string;
   years_of_exp: number;
@@ -63,6 +65,8 @@ export interface DoctorProfile {
   reviews: number;
   distance: string;
   clinic_id: number;
+  specialty_name: string;
+  price?: number;
 }
 
 export interface PharmacyProfile {

@@ -3,20 +3,12 @@ import { useIntl } from 'react-intl';
 
 import { IconBankNote, IconBriefcase, IconClock, IconHospital, IconMarkerPin01 } from '@/assets/Icons';
 import { Rate, Tag } from '@/components/ui';
+import { DoctorProfile } from '@/types/user';
 
 import styles from './DoctorInfo.module.scss';
 
 type DoctorInfoProps = {
-  doctor: {
-    full_name: string;
-    hospital: string;
-    specialty: string;
-    location: string;
-    time: number;
-    fee: number;
-    rating: number;
-    reviews: number;
-  };
+  doctor: DoctorProfile;
   className?: string;
   isDisplayFindAddressBtn?: boolean;
 };
@@ -40,7 +32,7 @@ const DoctorInfo = (props: DoctorInfoProps) => {
             <IconBriefcase />
             <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_specialization' })}</span>
           </div>
-          <span className={styles.value}>{doctor.specialty}</span>
+          <span className={styles.value}>{doctor.specialty_name}</span>
         </div>
 
         <div className={styles.detailRow}>
@@ -48,7 +40,7 @@ const DoctorInfo = (props: DoctorInfoProps) => {
             <IconMarkerPin01 color='secondary' />
             <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_location' })}</span>
           </div>
-          <span className={styles.value}>{doctor.location}</span>
+          <span className={styles.value}>{doctor.address_clinic}</span>
         </div>
 
         <div className={styles.detailRow}>
@@ -64,7 +56,7 @@ const DoctorInfo = (props: DoctorInfoProps) => {
             <IconBankNote />
             <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_fee' })}</span>
           </div>
-          <span className={styles.value}>{doctor.fee}</span>
+          <span className={styles.value}>{doctor.price}</span>
         </div>
 
         <div className={styles.rating}>

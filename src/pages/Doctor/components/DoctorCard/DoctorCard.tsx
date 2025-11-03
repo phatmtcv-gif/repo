@@ -2,34 +2,21 @@ import { Card } from 'antd';
 import React from 'react';
 
 import { Doctor as DoctorImage } from '@/assets/images';
+import { DoctorProfile } from '@/types/user';
 
 import DoctorActionSection from './DoctorActionSection';
 import styles from './DoctorCard.module.scss';
 import DoctorInfo from './DoctorInfo';
 
-interface Doctor {
-  id: number;
-  full_name: string;
-  image?: string;
-  hospital: string;
-  specialty: string;
-  location: string;
-  time: number;
-  fee: number;
-  rating: number;
-  reviews: number;
-  distance: string;
-}
-
-const DoctorImg = ({ doctor }: { doctor: Doctor }) => {
+const DoctorImg = ({ doctor }: { doctor: DoctorProfile }) => {
   return (
     <div className={styles.doctorImage}>
-      <img src={doctor.image || DoctorImage} alt={doctor.full_name} />
+      <img src={doctor?.image || DoctorImage} alt={doctor?.full_name} />
     </div>
   );
 };
 
-const DoctorCard = (props: { doctor: Doctor; isDisplayFindAddressBtn?: boolean }) => {
+const DoctorCard = (props: { doctor: DoctorProfile; isDisplayFindAddressBtn?: boolean }) => {
   const { doctor, isDisplayFindAddressBtn = false } = props;
 
   const renderCardContent = () => {
