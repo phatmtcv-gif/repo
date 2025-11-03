@@ -91,7 +91,10 @@ export default function Home() {
             layout='vertical'
             scrollToFirstError
           >
-            <Form.Item name='painLocation' rules={[{ required: true }]}>
+            <Form.Item
+              name='painLocation'
+              rules={[{ required: true, message: formatMessage({ id: 'specialty_required' }) }]}
+            >
               <Select
                 className={styles.select}
                 placeholder={formatMessage({ id: 'select_pain_location' })}
@@ -101,7 +104,10 @@ export default function Home() {
                 loading={isLoadingSpecialties}
               />
             </Form.Item>
-            <Form.Item name='painDescription' rules={[{ required: true }]}>
+            <Form.Item
+              name='painDescription'
+              rules={[{ required: true, message: formatMessage({ id: 'symptom_required' }) }]}
+            >
               <Select
                 className={styles.select}
                 placeholder={formatMessage({ id: 'select_pain_description' })}

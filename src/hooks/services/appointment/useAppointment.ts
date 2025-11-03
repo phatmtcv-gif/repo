@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo } from 'react';
 
+import useSWR from 'swr';
+import { mutate } from 'swr';
 import useSWRInfinite, { SWRInfiniteKeyLoader } from 'swr/infinite';
 import useSWRMutation from 'swr/mutation';
-import { mutate } from 'swr';
 
 import { UseGetAPI, UsePutJSON } from '@/hooks/api';
 import {
+  AppointmentCountResponse,
   AppointmentModeType,
   AppointmentResponse,
   AppointmentStatusType,
@@ -122,7 +124,6 @@ export const useAppointments = ({
       }
       const qs = new URLSearchParams(filterQS);
       qs.set('page', String(pageIndex + 1)); // 1-based pages on the API
-      // console.log('getKey', qs.toString());
       return `${API_ENDPOINTS.LIST_APPOINTMENTS}?${qs.toString()}`;
     },
     [filterQS]
@@ -134,7 +135,10 @@ export const useAppointments = ({
     {
       revalidateOnFocus: swr?.revalidateOnFocus ?? false,
       revalidateIfStale: swr?.revalidateIfStale ?? false,
-      revalidateOnReconnect: swr?.revalidateOnReconnect ?? true
+      revalidateOnReconnect: swr?.revalidateOnReconnect ?? true,
+      revalidateFirstPage: false,
+      // Deduplicate requests to prevent refetching same pages
+      dedupingInterval: 2000
     }
   );
 
@@ -158,12 +162,12 @@ export const useAppointments = ({
   }, [filterQS]);
 
   // Helpers
-  const loadMore = () => {
+  const loadMore = useCallback(() => {
     if (!isReachingEnd && !isValidating) {
-      // console.log('loadMore', size);
-      setSize(size + 1);
+      // Only fetch the next page, don't refetch existing pages
+      setSize((prevSize) => prevSize + 1);
     }
-  };
+  }, [isReachingEnd, isValidating, setSize]);
 
   const refreshAll = () => mutate(); // revalidate all pages
 
@@ -238,7 +242,6 @@ export const useUpdateAppointment = () => {
     status: string
   ): Promise<UpdateAppointmentResponse | null | undefined> => {
     const params: UpdateAppointmentParams = {
-      id: 0, // API expects id in body (may be ignored in favor of URL param)
       status
     };
 
@@ -253,6 +256,9 @@ export const useUpdateAppointment = () => {
       return false;
     });
 
+    // Also invalidate the appointment counts cache
+    mutate(API_ENDPOINTS.APPOINTMENT_COUNT);
+
     return res;
   };
 
@@ -261,5 +267,50 @@ export const useUpdateAppointment = () => {
     isLoading: isMutating,
     error: error || null,
     isMutating
+  };
+};
+
+/**
+ * Hook to fetch appointment counts by status and mode
+ *
+ * @example
+ * const { counts, isLoading, refetch } = useAppointmentCounts();
+ *
+ * // counts will be: { approved: 0, online: 0, offline: 0, rejected: 0 }
+ * // Note: API returns 'onsite' but we map it to 'offline' for consistency with UI
+ */
+export const useAppointmentCounts = () => {
+  const getApi = UseGetAPI();
+
+  const { data, error, isLoading, mutate } = useSWR<AppointmentCountResponse>(API_ENDPOINTS.APPOINTMENT_COUNT, getApi, {
+    revalidateOnFocus: false,
+    revalidateOnReconnect: true
+  });
+
+  // Map API response to component format (onsite -> offline)
+  const counts = useMemo(() => {
+    const apiCounts = data?.data;
+    if (!apiCounts) {
+      return {
+        approved: 0,
+        online: 0,
+        offline: 0,
+        rejected: 0
+      };
+    }
+
+    return {
+      approved: apiCounts.approved ?? 0,
+      online: apiCounts.online ?? 0,
+      offline: apiCounts.onsite ?? 0, // Map onsite to offline
+      rejected: apiCounts.rejected ?? 0
+    };
+  }, [data]);
+
+  return {
+    counts,
+    isLoading,
+    error: error || null,
+    refetch: mutate
   };
 };

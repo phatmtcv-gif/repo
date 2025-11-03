@@ -1,10 +1,10 @@
 import { Layout, Spin, Tabs } from 'antd';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import IconPlus from '@/assets/Icons/icon_plus';
 import { useGetModalAtom } from '@/atoms';
-import { Button } from '@/components/ui';
-import { messageError, messageSuccess, useAppointments, useUpdateAppointment } from '@/hooks';
+import { Button, SpinLoading } from '@/components/ui';
+import { messageError, messageSuccess, useAppointmentCounts, useAppointments, useUpdateAppointment } from '@/hooks';
 import { AppointmentStatus } from '@/types/book-appointment';
 import { MODAL_TYPES } from '@/utils';
 
@@ -14,19 +14,20 @@ import styles from './ScheduleManagement.module.scss';
 
 export default function AppointmentManager() {
   const [activeTab, setActiveTab] = useState('approved');
-  const [updatingId, setUpdatingId] = useState<number | null>(null);
   const { openModal, isVisibleModal } = useGetModalAtom();
   const { updateAppointment, isLoading: isUpdating } = useUpdateAppointment();
+  const isFirstMount = useRef(true);
 
   // Map tab keys to API filter parameters
   const getTabFilters = useCallback((tab: string) => {
     switch (tab) {
       case 'offline':
         // "Tại phòng khám" tab filters by mode='onsite' (not status)
-        return { mode: 'onsite' };
-      case 'approved':
+        return { mode: 'onsite', status: 'new' };
       case 'online':
+        return { mode: 'online', status: 'new' };
       case 'rejected':
+      case 'approved':
         // Other tabs filter by status
         return { status: tab };
       default:
@@ -36,60 +37,64 @@ export default function AppointmentManager() {
 
   const tabFilters = useMemo(() => getTabFilters(activeTab), [activeTab, getTabFilters]);
 
+  // Memoize options to prevent creating new object reference on every render
+  const appointmentOptions = useMemo(
+    () => ({
+      limit: 5,
+      ...tabFilters
+    }),
+    [tabFilters]
+  );
+
   // Fetch appointments filtered by active tab with infinite scroll
-  const { items, isLoading, isLoadingMore, loadMore, refreshAll } = useAppointments({
-    limit: 10,
-    ...tabFilters
-  });
+  const { items, isLoading, isLoadingMore, loadMore, refreshAll } = useAppointments(appointmentOptions);
+
+  // Fetch appointment counts from API
+  const { counts: tabCounts, refetch: refetchCounts } = useAppointmentCounts();
+
+  // Refetch appointments and counts when tab changes (skip initial mount)
+  useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+    refreshAll();
+    refetchCounts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab]);
 
   // Handle accept appointment
   const handleAccept = useCallback(
     async (id: number) => {
       try {
-        setUpdatingId(id);
         await updateAppointment(id, AppointmentStatus.APPROVED);
-        // Refresh the appointments list after successful update
+        // Refresh the appointments list and counts after successful update
         refreshAll();
+        refetchCounts();
         messageSuccess('Chấp nhận thành công', 'Lịch hẹn đã được chấp nhận');
-      } catch (error) {
-        console.error('Failed to accept appointment:', error);
+      } catch {
         messageError('Chấp nhận thất bại', 'Không thể chấp nhận lịch hẹn. Vui lòng thử lại.');
-      } finally {
-        setUpdatingId(null);
       }
     },
-    [updateAppointment, refreshAll]
+    [updateAppointment, refreshAll, refetchCounts]
   );
 
   // Handle reject appointment
   const handleReject = useCallback(
     async (id: number) => {
       try {
-        setUpdatingId(id);
         await updateAppointment(id, AppointmentStatus.REJECTED);
-        // Refresh the appointments list after successful update
+        // Refresh the appointments list and counts after successful update
         refreshAll();
+        refetchCounts();
         messageSuccess('Từ chối thành công', 'Lịch hẹn đã được từ chối');
       } catch (error) {
         console.error('Failed to reject appointment:', error);
         messageError('Từ chối thất bại', 'Không thể từ chối lịch hẹn. Vui lòng thử lại.');
-      } finally {
-        setUpdatingId(null);
       }
     },
-    [updateAppointment, refreshAll]
+    [updateAppointment, refreshAll, refetchCounts]
   );
-
-  // TODO: Replace with real API call to get tab counts
-  // Fake tab counts for now - will implement API call later
-  const tabCounts = useMemo(() => {
-    return {
-      approved: 12,
-      online: 8,
-      offline: 5,
-      rejected: 3
-    };
-  }, []);
 
   // Infinite scroll: Load more when scrolling near the bottom
   const handleScroll = useCallback(() => {
@@ -157,12 +162,13 @@ export default function AppointmentManager() {
       </div>
 
       <Tabs activeKey={activeTab} onChange={setActiveTab} items={tabItems} className={styles.tabs} />
+      {isUpdating && <SpinLoading size='large' overlay={true} />}
 
       <div className={styles.appointmentsList}>
         {isLoading ? (
           <Spin size='large' />
         ) : !items || items.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Không có lịch hẹn nào</div>
+          <div style={{ textAlign: 'center' }}>Không có lịch hẹn nào</div>
         ) : (
           <>
             {items.map((appointment) => (
@@ -171,7 +177,7 @@ export default function AppointmentManager() {
                 appointment={appointment}
                 onAccept={handleAccept}
                 onReject={handleReject}
-                isLoading={isUpdating && updatingId === appointment.id}
+                isLoading={isUpdating}
               />
             ))}
             {isLoadingMore && (
