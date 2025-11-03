@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import IconPlus from '@/assets/Icons/icon_plus';
 import { useGetModalAtom } from '@/atoms';
 import { Button, SpinLoading } from '@/components/ui';
-import { messageError, messageSuccess, useAppointments, useUpdateAppointment } from '@/hooks';
+import { messageError, messageSuccess, useAppointmentCounts, useAppointments, useUpdateAppointment } from '@/hooks';
 import { AppointmentStatus } from '@/types/book-appointment';
 import { MODAL_TYPES } from '@/utils';
 
@@ -49,13 +49,17 @@ export default function AppointmentManager() {
   // Fetch appointments filtered by active tab with infinite scroll
   const { items, isLoading, isLoadingMore, loadMore, refreshAll } = useAppointments(appointmentOptions);
 
-  // Refetch page 1 when tab changes (skip initial mount)
+  // Fetch appointment counts from API
+  const { counts: tabCounts, refetch: refetchCounts } = useAppointmentCounts();
+
+  // Refetch appointments and counts when tab changes (skip initial mount)
   useEffect(() => {
     if (isFirstMount.current) {
       isFirstMount.current = false;
       return;
     }
     refreshAll();
+    refetchCounts();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
 
@@ -64,14 +68,15 @@ export default function AppointmentManager() {
     async (id: number) => {
       try {
         await updateAppointment(id, AppointmentStatus.APPROVED);
-        // Refresh the appointments list after successful update
+        // Refresh the appointments list and counts after successful update
         refreshAll();
+        refetchCounts();
         messageSuccess('Chấp nhận thành công', 'Lịch hẹn đã được chấp nhận');
       } catch {
         messageError('Chấp nhận thất bại', 'Không thể chấp nhận lịch hẹn. Vui lòng thử lại.');
       }
     },
-    [updateAppointment, refreshAll]
+    [updateAppointment, refreshAll, refetchCounts]
   );
 
   // Handle reject appointment
@@ -79,27 +84,17 @@ export default function AppointmentManager() {
     async (id: number) => {
       try {
         await updateAppointment(id, AppointmentStatus.REJECTED);
-        // Refresh the appointments list after successful update
+        // Refresh the appointments list and counts after successful update
         refreshAll();
+        refetchCounts();
         messageSuccess('Từ chối thành công', 'Lịch hẹn đã được từ chối');
       } catch (error) {
         console.error('Failed to reject appointment:', error);
         messageError('Từ chối thất bại', 'Không thể từ chối lịch hẹn. Vui lòng thử lại.');
       }
     },
-    [updateAppointment, refreshAll]
+    [updateAppointment, refreshAll, refetchCounts]
   );
-
-  // TODO: Replace with real API call to get tab counts
-  // Fake tab counts for now - will implement API call later
-  const tabCounts = useMemo(() => {
-    return {
-      approved: 12,
-      online: 8,
-      offline: 5,
-      rejected: 3
-    };
-  }, []);
 
   // Infinite scroll: Load more when scrolling near the bottom
   const handleScroll = useCallback(() => {
