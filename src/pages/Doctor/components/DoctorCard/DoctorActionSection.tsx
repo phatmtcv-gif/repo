@@ -29,7 +29,6 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
   const handleChoseDoctor = (doctorId: number) => {
     if (meInfo?.id) {
       const path = ROUTES.DOCTOR_PROFILE.replace(':id', doctorId.toString());
-      // Preserve query params (specialty info) when navigating to doctor profile
       navigate(path + location.search);
     } else {
       openModal(MODAL_TYPES.LOGIN_MODAL);
@@ -38,7 +37,7 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
 
   return (
     <div className={styles.actionSection}>
-      <div className={styles.distance}>Cách bạn {doctor.distance} km</div>
+      {doctor.distance && <div className={styles.distance}>Cách bạn {doctor.distance} km</div>}
       {!isDisplayFindAddressBtn && (
         <Button variant='filled' className={styles.selectButton} onClick={() => handleChoseDoctor(doctor.id)}>
           {formatMessage({ id: 'select_doctor_button' })}

@@ -54,13 +54,17 @@ export const useUpdateDoctorProfile = () => {
 export const useGetListDoctors = ({
   page,
   limit,
-  specialty_id
+  specialty_id,
+  patient_address,
+  radius
 }: {
   page: number;
   limit: number;
   specialty_id?: number;
+  patient_address?: string;
+  radius?: number;
 }) => {
-  const params = buildQuery({ page, limit, specialty_id });
+  const params = buildQuery({ page, limit, specialty_id, patient_address, radius });
   const {
     data,
     error,
