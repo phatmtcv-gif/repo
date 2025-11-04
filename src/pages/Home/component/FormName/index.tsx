@@ -25,6 +25,7 @@ export function FormName({
   const requiredMessage = requiredMessageId
     ? formatMessage({ id: requiredMessageId as never })
     : formatMessage({ id: 'full_name_required' });
+
   return (
     <Form.Item
       className={styles.field}
@@ -42,7 +43,7 @@ export function FormName({
           validator: (_, value) => {
             if (!value) return Promise.resolve();
             const v = (value ?? '').trim();
-            if (v.length < 2) return Promise.reject(new Error(formatMessage({ id: 'full_name_min_length' })));
+            if (v.length < 1) return Promise.reject(new Error(requiredMessage));
             return Promise.resolve();
           }
         }

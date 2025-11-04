@@ -20,3 +20,16 @@ export const setLocalStorage = <T>(keyName: string, value: T): void => {
     console.error(err);
   }
 };
+
+export const removeLocalStorage = (keyName: string): void => {
+  try {
+    window.localStorage.removeItem(keyName);
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export interface RememberMeData {
+  phone: string;
+  role: string;
+}
