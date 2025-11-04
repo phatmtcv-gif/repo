@@ -13,6 +13,7 @@ import {
   AppointmentStatusType,
   AppointmentsListResponse,
   UpdateAppointmentParams,
+  UpdateAppointmentRequest,
   UpdateAppointmentResponse
 } from '@/types/book-appointment';
 
@@ -217,10 +218,19 @@ export const useAppointments = ({
  * const { updateAppointment, isLoading, error } = useUpdateAppointment();
  *
  * // Accept appointment
- * await updateAppointment(appointmentId, 'approved');
+ * await updateAppointment({
+ *   id: appointmentId,
+ *   params: { status: 'approved' }
+ * });
  *
- * // Reject appointment
- * await updateAppointment(appointmentId, 'rejected');
+ * // Reject appointment with reason
+ * await updateAppointment({
+ *   id: appointmentId,
+ *   params: {
+ *     status: 'rejected',
+ *     reason_reject: 'conflicting_schedule'
+ *   }
+ * });
  */
 export const useUpdateAppointment = () => {
   const putJSON = UsePutJSON();
@@ -229,23 +239,19 @@ export const useUpdateAppointment = () => {
     trigger: originalTrigger,
     isMutating,
     error
-  } = useSWRMutation<UpdateAppointmentResponse, Error, string, { id: number; params: UpdateAppointmentParams }>(
+  } = useSWRMutation<UpdateAppointmentResponse, Error, string, UpdateAppointmentRequest>(
     API_ENDPOINTS.UPDATE_APPOINTMENT,
-    async (url: string, { arg }: { arg: { id: number; params: UpdateAppointmentParams } }) => {
+    async (url: string, { arg }: { arg: UpdateAppointmentRequest }) => {
       const endpoint = url.replace(':id', arg.id.toString());
-      return putJSON<UpdateAppointmentResponse>(endpoint, arg.params);
+      const params: UpdateAppointmentParams = arg.params;
+      return putJSON<UpdateAppointmentResponse>(endpoint, params);
     }
   );
 
   const updateAppointment = async (
-    id: number,
-    status: string
+    request: UpdateAppointmentRequest
   ): Promise<UpdateAppointmentResponse | null | undefined> => {
-    const params: UpdateAppointmentParams = {
-      status
-    };
-
-    const res = await originalTrigger({ id, params });
+    const res = await originalTrigger(request);
 
     // Invalidate all appointment list caches to refresh the data
     // This will trigger revalidation of all useAppointments hooks

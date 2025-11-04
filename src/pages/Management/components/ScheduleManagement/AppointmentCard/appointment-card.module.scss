@@ -2,50 +2,6 @@
   background-color: $primary-contrast-text;
   border-radius: 16px;
   padding: 24px;
-
-  &.rejected {
-    opacity: 0.6;
-    pointer-events: none;
-
-    .patientName {
-      color: $text-disabled;
-    }
-
-    .conditionLabel {
-      color: $text-disabled;
-    }
-
-    .conditionLink {
-      color: $text-disabled;
-      cursor: default;
-      pointer-events: none;
-    }
-
-    .description {
-      color: $text-disabled;
-    }
-
-    .label {
-      color: $text-disabled;
-    }
-
-    .date {
-      color: $text-disabled;
-    }
-
-    span {
-      color: $text-disabled;
-    }
-
-    .actions {
-      pointer-events: none;
-
-      :global(.ant-btn) {
-        cursor: not-allowed;
-        pointer-events: none;
-      }
-    }
-  }
 }
 
 .cardContent {
@@ -121,7 +77,7 @@
   .detailsInfo {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 26px;
+    // margin-bottom: 26px;
   }
 
   .timeSection,
@@ -134,6 +90,35 @@
       color: #212b36;
       margin-bottom: 4px;
     }
+  }
+
+  .rejectionContainer {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .rejectionStatus {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: $error-main;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-weight: bold !important;
+  }
+
+  .rejectionReason {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: $error-main;
+    text-align: right;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    flex: 1;
   }
 
   .timeDateContainer {
@@ -184,6 +169,7 @@
 .actions {
   display: flex;
   gap: 18px;
+  margin-top: 16px;
 }
 
 .enterBtn {
@@ -280,7 +266,7 @@
     .detailsInfo {
       flex-direction: column;
       gap: 16px;
-      margin-bottom: 20px;
+      // margin-bottom: 20px;
     }
   }
 
@@ -345,10 +331,6 @@
   .appointmentDetails {
     padding: 12px;
     gap: 8px;
-
-    .detailsInfo {
-      margin-bottom: 16px;
-    }
 
     .label {
       font-size: 11px;
