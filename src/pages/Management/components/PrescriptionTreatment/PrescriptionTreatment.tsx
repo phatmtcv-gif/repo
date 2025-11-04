@@ -13,7 +13,7 @@ import { useGetModalAtom } from '@/atoms';
 import { Button, Pagination } from '@/components/ui';
 import { MODAL_TYPES } from '@/utils/constants';
 
-import { ModalCreatePrescription } from './ModalCreatePrescription/ModalCreatePrescription';
+import ModalCreatePrescription from './ModalCreatePrescription/ModalCreatePrescription';
 import styles from './PrescriptionTreatment.module.scss';
 
 interface PatientCard {
@@ -254,7 +254,7 @@ export default function PrescriptionTreatment() {
         />
       </div>
       <ModalCreatePrescription
-        visible={isVisibleModal === MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL}
+        open={isVisibleModal === MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL}
         onClose={() => closeModal()}
       />
     </div>
