@@ -5,15 +5,18 @@ import IconPlus from '@/assets/Icons/icon_plus';
 import { useGetModalAtom } from '@/atoms';
 import { Button, SpinLoading } from '@/components/ui';
 import { messageError, messageSuccess, useAppointmentCounts, useAppointments, useUpdateAppointment } from '@/hooks';
-import { AppointmentStatus } from '@/types/book-appointment';
+import { AppointmentResponse, AppointmentStatus } from '@/types/book-appointment';
 import { MODAL_TYPES } from '@/utils';
 
 import AppointmentCard from './AppointmentCard/appointment-card';
 import AppointmentModal from './AppointmentModal/appointment-modal';
+import ConfirmAppointmentModal from './ConfirmAppointmentModal/confirm-appointment-modal';
+import RejectAppointmentModal from './RejectAppointmentModal/reject-appointment-modal';
 import styles from './ScheduleManagement.module.scss';
 
 export default function AppointmentManager() {
   const [activeTab, setActiveTab] = useState('approved');
+  const [selectedAppointment, setSelectedAppointment] = useState<AppointmentResponse | null>(null);
   const { openModal, isVisibleModal } = useGetModalAtom();
   const { updateAppointment, isLoading: isUpdating } = useUpdateAppointment();
   const isFirstMount = useRef(true);
@@ -63,38 +66,84 @@ export default function AppointmentManager() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
 
-  // Handle accept appointment
+  // Handle accept appointment - open confirmation modal
   const handleAccept = useCallback(
-    async (id: number) => {
-      try {
-        await updateAppointment(id, AppointmentStatus.APPROVED);
-        // Refresh the appointments list and counts after successful update
-        refreshAll();
-        refetchCounts();
-        messageSuccess('Chấp nhận thành công', 'Lịch hẹn đã được chấp nhận');
-      } catch {
-        messageError('Chấp nhận thất bại', 'Không thể chấp nhận lịch hẹn. Vui lòng thử lại.');
-      }
+    (appointment: AppointmentResponse) => {
+      setSelectedAppointment(appointment);
+      openModal(MODAL_TYPES.CONFIRM_APPOINTMENT_MODAL);
     },
-    [updateAppointment, refreshAll, refetchCounts]
+    [openModal]
   );
 
-  // Handle reject appointment
+  // Handle confirm appointment after modal confirmation
+  const handleConfirmAppointment = useCallback(async () => {
+    if (!selectedAppointment) return;
+
+    try {
+      await updateAppointment({
+        id: selectedAppointment?.id ?? 0,
+        params: {
+          status: AppointmentStatus.APPROVED
+        }
+      });
+      // Refresh the appointments list and counts after successful update
+      refreshAll();
+      refetchCounts();
+      messageSuccess('Chấp nhận thành công', 'Lịch hẹn đã được chấp nhận');
+      openModal(null);
+      setSelectedAppointment(null);
+    } catch {
+      messageError('Chấp nhận thất bại', 'Không thể chấp nhận lịch hẹn. Vui lòng thử lại.');
+    }
+  }, [selectedAppointment, updateAppointment, refreshAll, refetchCounts, openModal]);
+
+  // Handle close confirmation modal
+  const handleCloseConfirmModal = useCallback(() => {
+    openModal(null);
+    setSelectedAppointment(null);
+  }, [openModal]);
+
+  // Handle reject appointment - open rejection modal
   const handleReject = useCallback(
-    async (id: number) => {
+    (appointment: AppointmentResponse) => {
+      setSelectedAppointment(appointment);
+      openModal(MODAL_TYPES.REJECT_APPOINTMENT_MODAL);
+    },
+    [openModal]
+  );
+
+  // Handle confirm rejection after modal confirmation
+  const handleConfirmRejection = useCallback(
+    async (reasonText: string) => {
+      if (!selectedAppointment) return;
+
       try {
-        await updateAppointment(id, AppointmentStatus.REJECTED);
+        await updateAppointment({
+          id: selectedAppointment?.id ?? 0,
+          params: {
+            status: AppointmentStatus.REJECTED,
+            reason_reject: reasonText
+          }
+        });
         // Refresh the appointments list and counts after successful update
         refreshAll();
         refetchCounts();
         messageSuccess('Từ chối thành công', 'Lịch hẹn đã được từ chối');
+        openModal(null);
+        setSelectedAppointment(null);
       } catch (error) {
         console.error('Failed to reject appointment:', error);
         messageError('Từ chối thất bại', 'Không thể từ chối lịch hẹn. Vui lòng thử lại.');
       }
     },
-    [updateAppointment, refreshAll, refetchCounts]
+    [selectedAppointment, updateAppointment, refreshAll, refetchCounts, openModal]
   );
+
+  // Handle close rejection modal
+  const handleCloseRejectModal = useCallback(() => {
+    openModal(null);
+    setSelectedAppointment(null);
+  }, [openModal]);
 
   // Infinite scroll: Load more when scrolling near the bottom
   const handleScroll = useCallback(() => {
@@ -189,6 +238,20 @@ export default function AppointmentManager() {
         )}
       </div>
       <AppointmentModal open={isVisibleModal === MODAL_TYPES.APPOINTMENT_MODAL} onClose={() => openModal(null)} />
+      <ConfirmAppointmentModal
+        open={isVisibleModal === MODAL_TYPES.CONFIRM_APPOINTMENT_MODAL}
+        onClose={handleCloseConfirmModal}
+        appointment={selectedAppointment}
+        onConfirm={handleConfirmAppointment}
+        isLoading={isUpdating}
+      />
+      <RejectAppointmentModal
+        open={isVisibleModal === MODAL_TYPES.REJECT_APPOINTMENT_MODAL}
+        onClose={handleCloseRejectModal}
+        appointment={selectedAppointment}
+        onConfirm={handleConfirmRejection}
+        isLoading={isUpdating}
+      />
     </Layout.Content>
   );
 }

@@ -58,6 +58,7 @@ export interface AppointmentResponse {
   updated_at: string;
   patient_name: string;
   patient_avatar: string;
+  reason_reject?: string;
 }
 
 type Slot = {
@@ -97,6 +98,12 @@ export interface AppointmentsListData {
 
 export interface UpdateAppointmentParams {
   status: string;
+  reason_reject?: string;
+}
+
+export interface UpdateAppointmentRequest {
+  id: number;
+  params: UpdateAppointmentParams;
 }
 
 export interface AppointmentCountData {

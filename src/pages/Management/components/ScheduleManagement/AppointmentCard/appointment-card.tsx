@@ -11,8 +11,8 @@ import styles from './appointment-card.module.scss';
 
 interface AppointmentCardProps {
   appointment: AppointmentResponse;
-  onAccept?: (id: number) => void;
-  onReject?: (id: number) => void;
+  onAccept?: (appointment: AppointmentResponse) => void;
+  onReject?: (appointment: AppointmentResponse) => void;
   isLoading?: boolean;
 }
 
@@ -99,18 +99,26 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
   );
   const isRejected = appointmentStatus === 'rejected';
 
+  // Get rejection reason from API
+  const rejectionReason = useMemo(() => {
+    if (isRejected) {
+      return appointment?.reason_reject || '';
+    }
+    return '';
+  }, [isRejected, appointment?.reason_reject]);
+
   // Memoized handlers
   const handleAccept = useCallback(() => {
-    if (appointment?.id && onAccept) {
-      onAccept(appointment.id);
+    if (appointment && onAccept) {
+      onAccept(appointment);
     }
-  }, [appointment?.id, onAccept]);
+  }, [appointment, onAccept]);
 
   const handleReject = useCallback(() => {
-    if (appointment?.id && onReject) {
-      onReject(appointment.id);
+    if (appointment && onReject) {
+      onReject(appointment);
     }
-  }, [appointment?.id, onReject]);
+  }, [appointment, onReject]);
 
   const handleEnterAppointment = useCallback(() => {
     if (linkOnline) {
@@ -155,14 +163,19 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
             </div>
 
             <div className={styles.statusSection}>
-              {isOnline ? <IconGoogleMeet disabled={isRejected} /> : <IconMarkerPin02 />}
+              {isOnline ? <IconGoogleMeet /> : <IconMarkerPin02 />}
               <div className={styles.status}>
                 <div className={styles.label}>Hình thức</div>
                 <span>{platform}</span>
               </div>
             </div>
           </div>
-
+          {isRejected && (
+            <div className={styles.rejectionContainer}>
+              <div className={styles.rejectionStatus}>Bác sĩ từ chối</div>
+              {rejectionReason?.trim() && <div className={styles.rejectionReason}>{rejectionReason}</div>}
+            </div>
+          )}
           <div className={styles.actions}>
             {appointmentStatus === 'new' ? (
               // New appointments: Show Accept/Reject buttons
@@ -172,7 +185,7 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
                   block
                   className={styles.cancelBtn}
                   onClick={handleReject}
-                  disabled={isLoading || isRejected}
+                  disabled={isLoading}
                   loading={isLoading}
                 >
                   Từ chối
@@ -182,7 +195,7 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
                   block
                   className={styles.enterBtn}
                   onClick={handleAccept}
-                  disabled={isLoading || isRejected}
+                  disabled={isLoading}
                   loading={isLoading}
                 >
                   Chấp nhận
