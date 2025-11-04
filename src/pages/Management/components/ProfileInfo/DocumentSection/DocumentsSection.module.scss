@@ -1,0 +1,104 @@
+.section {
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.documentGroup {
+  margin-bottom: 28px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+
+  &::after {
+    content: ' *';
+    color: #ff4d4f;
+  }
+}
+
+.uploadArea {
+  margin-bottom: 16px;
+
+  :global(.ant-upload-drag) {
+    border: 2px dashed #d9d9d9 !important;
+    border-radius: 6px;
+
+    &:hover {
+      border-color: #40a9ff !important;
+    }
+  }
+
+  :global(.ant-upload-drag-icon) {
+    display: none;
+  }
+
+  :global(.ant-upload-text) {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #262626;
+  }
+}
+
+.hint {
+  color: #8c8c8c !important;
+  font-size: 12px !important;
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+}
+
+.fileInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.iconPdf {
+  font-size: 20px;
+  color: #ff4d4f;
+}
+
+.iconImage {
+  font-size: 20px;
+  color: #52c41a;
+}
+
+.fileName {
+  font-size: 14px;
+  color: #262626;
+  word-break: break-word;
+}
+
+.fileActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+}

@@ -90,7 +90,6 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   };
 
   const response = await fetch(apiURL, requestOptions);
-
   if (response.status === 401 && !skipTokenRefresh && !shouldSkipRefresh(path)) {
     const refreshSuccessful = await handleRefreshToken();
 

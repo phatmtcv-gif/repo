@@ -1,101 +1,172 @@
-import { Layout, Tabs } from 'antd';
-import { useState } from 'react';
+import { Layout, Spin, Tabs } from 'antd';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import IconPlus from '@/assets/Icons/icon_plus';
 import { useGetModalAtom } from '@/atoms';
-import { Button } from '@/components/ui';
+import { Button, SpinLoading } from '@/components/ui';
+import { messageError, messageSuccess, useAppointmentCounts, useAppointments, useUpdateAppointment } from '@/hooks';
+import { AppointmentResponse, AppointmentStatus } from '@/types/book-appointment';
 import { MODAL_TYPES } from '@/utils';
 
 import AppointmentCard from './AppointmentCard/appointment-card';
 import AppointmentModal from './AppointmentModal/appointment-modal';
+import ConfirmAppointmentModal from './ConfirmAppointmentModal/confirm-appointment-modal';
+import RejectAppointmentModal from './RejectAppointmentModal/reject-appointment-modal';
 import styles from './ScheduleManagement.module.scss';
-
-interface Appointment {
-  id: string;
-  patientName: string;
-  patientImage: string;
-  condition: string;
-  conditionLink: string;
-  description: string;
-  time: string;
-  date: string;
-  status: 'approved' | 'online' | 'clinic' | 'rejected';
-  platform?: string;
-  form: 'online' | 'clinic';
-}
-
-const mockAppointments: Appointment[] = [
-  {
-    id: '1',
-    patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
-    condition: 'Bệnh lý',
-    conditionLink: 'Có - đau rát sau khi ăn',
-    description:
-      'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
-    time: '17:00 - 18:00',
-    date: '22 tháng 08, 2025',
-    status: 'approved',
-    platform: 'Online - Google Meet',
-    form: 'online'
-  },
-  {
-    id: '2',
-    patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
-    condition: 'Bệnh lý',
-    conditionLink: 'Có - đau rát sau khi ăn',
-    description:
-      'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
-    time: '17:00 - 18:00',
-    date: '22 tháng 08, 2025',
-    status: 'online',
-    platform: 'Tại phòng khám',
-    form: 'clinic'
-  },
-  {
-    id: '3',
-    patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
-    condition: 'Bệnh lý',
-    conditionLink: 'Có - đau rát sau khi ăn',
-    description:
-      'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
-    time: '17:00 - 18:00',
-    date: '22 tháng 08, 2025',
-    status: 'rejected',
-    platform: 'Tại phòng khám',
-    form: 'clinic'
-  },
-  {
-    id: '3',
-    patientName: 'Nguyễn Thành Nam',
-    patientImage: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jade',
-    condition: 'Bệnh lý',
-    conditionLink: 'Có - đau rát sau khi ăn',
-    description:
-      'Đau từ lúc sau khi ăn, có chủ chứng ho nhiều và ho đờm.Có nhiều chủ chứng là phát sinh mà search GG với chatgpt ra toàn các bệnh nguy hiểm nên nhớ nên tư vấn',
-    time: '17:00 - 18:00',
-    date: '22 tháng 08, 2025',
-    status: 'clinic',
-    platform: 'Online - Google Meet',
-    form: 'online'
-  }
-];
 
 export default function AppointmentManager() {
   const [activeTab, setActiveTab] = useState('approved');
+  const [selectedAppointment, setSelectedAppointment] = useState<AppointmentResponse | null>(null);
   const { openModal, isVisibleModal } = useGetModalAtom();
+  const { updateAppointment, isLoading: isUpdating } = useUpdateAppointment();
+  const isFirstMount = useRef(true);
+
+  // Map tab keys to API filter parameters
+  const getTabFilters = useCallback((tab: string) => {
+    switch (tab) {
+      case 'offline':
+        // "Tại phòng khám" tab filters by mode='onsite' (not status)
+        return { mode: 'onsite', status: 'new' };
+      case 'online':
+        return { mode: 'online', status: 'new' };
+      case 'rejected':
+      case 'approved':
+        // Other tabs filter by status
+        return { status: tab };
+      default:
+        return {};
+    }
+  }, []);
+
+  const tabFilters = useMemo(() => getTabFilters(activeTab), [activeTab, getTabFilters]);
+
+  // Memoize options to prevent creating new object reference on every render
+  const appointmentOptions = useMemo(
+    () => ({
+      limit: 5,
+      ...tabFilters
+    }),
+    [tabFilters]
+  );
+
+  // Fetch appointments filtered by active tab with infinite scroll
+  const { items, isLoading, isLoadingMore, loadMore, refreshAll } = useAppointments(appointmentOptions);
+
+  // Fetch appointment counts from API
+  const { counts: tabCounts, refetch: refetchCounts } = useAppointmentCounts();
+
+  // Refetch appointments and counts when tab changes (skip initial mount)
+  useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+    refreshAll();
+    refetchCounts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab]);
+
+  // Handle accept appointment - open confirmation modal
+  const handleAccept = useCallback(
+    (appointment: AppointmentResponse) => {
+      setSelectedAppointment(appointment);
+      openModal(MODAL_TYPES.CONFIRM_APPOINTMENT_MODAL);
+    },
+    [openModal]
+  );
+
+  // Handle confirm appointment after modal confirmation
+  const handleConfirmAppointment = useCallback(async () => {
+    if (!selectedAppointment) return;
+
+    try {
+      await updateAppointment({
+        id: selectedAppointment?.id ?? 0,
+        params: {
+          status: AppointmentStatus.APPROVED
+        }
+      });
+      // Refresh the appointments list and counts after successful update
+      refreshAll();
+      refetchCounts();
+      messageSuccess('Chấp nhận thành công', 'Lịch hẹn đã được chấp nhận');
+      openModal(null);
+      setSelectedAppointment(null);
+    } catch {
+      messageError('Chấp nhận thất bại', 'Không thể chấp nhận lịch hẹn. Vui lòng thử lại.');
+    }
+  }, [selectedAppointment, updateAppointment, refreshAll, refetchCounts, openModal]);
+
+  // Handle close confirmation modal
+  const handleCloseConfirmModal = useCallback(() => {
+    openModal(null);
+    setSelectedAppointment(null);
+  }, [openModal]);
+
+  // Handle reject appointment - open rejection modal
+  const handleReject = useCallback(
+    (appointment: AppointmentResponse) => {
+      setSelectedAppointment(appointment);
+      openModal(MODAL_TYPES.REJECT_APPOINTMENT_MODAL);
+    },
+    [openModal]
+  );
+
+  // Handle confirm rejection after modal confirmation
+  const handleConfirmRejection = useCallback(
+    async (reasonText: string) => {
+      if (!selectedAppointment) return;
+
+      try {
+        await updateAppointment({
+          id: selectedAppointment?.id ?? 0,
+          params: {
+            status: AppointmentStatus.REJECTED,
+            reason_reject: reasonText
+          }
+        });
+        // Refresh the appointments list and counts after successful update
+        refreshAll();
+        refetchCounts();
+        messageSuccess('Từ chối thành công', 'Lịch hẹn đã được từ chối');
+        openModal(null);
+        setSelectedAppointment(null);
+      } catch (error) {
+        console.error('Failed to reject appointment:', error);
+        messageError('Từ chối thất bại', 'Không thể từ chối lịch hẹn. Vui lòng thử lại.');
+      }
+    },
+    [selectedAppointment, updateAppointment, refreshAll, refetchCounts, openModal]
+  );
+
+  // Handle close rejection modal
+  const handleCloseRejectModal = useCallback(() => {
+    openModal(null);
+    setSelectedAppointment(null);
+  }, [openModal]);
+
+  // Infinite scroll: Load more when scrolling near the bottom
+  const handleScroll = useCallback(() => {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight;
+    const clientHeight = document.documentElement.clientHeight;
+
+    if (scrollTop + clientHeight >= scrollHeight - 100) {
+      loadMore();
+    }
+  }, [loadMore]);
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [handleScroll]);
 
   const tabItems = [
     {
       key: 'approved',
       label: (
         <span>
-          Đã duyệt{' '}
-          <span className={`${styles.badge} ${styles.approved}`}>
-            {mockAppointments.filter((appointment) => appointment.status === 'approved').length}
-          </span>
+          Đã duyệt <span className={`${styles.badge} ${styles.approved}`}>{tabCounts.approved}</span>
         </span>
       )
     },
@@ -103,21 +174,15 @@ export default function AppointmentManager() {
       key: 'online',
       label: (
         <span>
-          Khám Online{' '}
-          <span className={`${styles.badge} ${styles.online}`}>
-            {mockAppointments.filter((appointment) => appointment.status === 'online').length}
-          </span>
+          Khám Online <span className={`${styles.badge} ${styles.online}`}>{tabCounts.online}</span>
         </span>
       )
     },
     {
-      key: 'clinic',
+      key: 'offline',
       label: (
         <span>
-          Tại phòng khám{' '}
-          <span className={`${styles.badge} ${styles.clinic}`}>
-            {mockAppointments.filter((appointment) => appointment.status === 'clinic').length}
-          </span>
+          Tại phòng khám <span className={`${styles.badge} ${styles.clinic}`}>{tabCounts.offline}</span>
         </span>
       )
     },
@@ -125,10 +190,7 @@ export default function AppointmentManager() {
       key: 'rejected',
       label: (
         <span>
-          Từ chối{' '}
-          <span className={`${styles.badge} ${styles.rejected}`}>
-            {mockAppointments.filter((appointment) => appointment.status === 'rejected').length}
-          </span>
+          Từ chối <span className={`${styles.badge} ${styles.rejected}`}>{tabCounts.rejected}</span>
         </span>
       )
     }
@@ -149,15 +211,47 @@ export default function AppointmentManager() {
       </div>
 
       <Tabs activeKey={activeTab} onChange={setActiveTab} items={tabItems} className={styles.tabs} />
+      {isUpdating && <SpinLoading size='large' overlay={true} />}
 
       <div className={styles.appointmentsList}>
-        {mockAppointments
-          .filter((appointment) => appointment.status === activeTab)
-          .map((appointment) => (
-            <AppointmentCard key={appointment.id} appointment={appointment} />
-          ))}
+        {isLoading ? (
+          <Spin size='large' />
+        ) : !items || items.length === 0 ? (
+          <div style={{ textAlign: 'center' }}>Không có lịch hẹn nào</div>
+        ) : (
+          <>
+            {items.map((appointment) => (
+              <AppointmentCard
+                key={`${activeTab}-${appointment?.id ?? 'unknown'}`}
+                appointment={appointment}
+                onAccept={handleAccept}
+                onReject={handleReject}
+                isLoading={isUpdating}
+              />
+            ))}
+            {isLoadingMore && (
+              <div style={{ textAlign: 'center', padding: '20px' }}>
+                <Spin size='large' />
+              </div>
+            )}
+          </>
+        )}
       </div>
       <AppointmentModal open={isVisibleModal === MODAL_TYPES.APPOINTMENT_MODAL} onClose={() => openModal(null)} />
+      <ConfirmAppointmentModal
+        open={isVisibleModal === MODAL_TYPES.CONFIRM_APPOINTMENT_MODAL}
+        onClose={handleCloseConfirmModal}
+        appointment={selectedAppointment}
+        onConfirm={handleConfirmAppointment}
+        isLoading={isUpdating}
+      />
+      <RejectAppointmentModal
+        open={isVisibleModal === MODAL_TYPES.REJECT_APPOINTMENT_MODAL}
+        onClose={handleCloseRejectModal}
+        appointment={selectedAppointment}
+        onConfirm={handleConfirmRejection}
+        isLoading={isUpdating}
+      />
     </Layout.Content>
   );
 }

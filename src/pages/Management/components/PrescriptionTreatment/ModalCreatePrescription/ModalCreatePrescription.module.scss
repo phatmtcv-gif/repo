@@ -1,0 +1,201 @@
+.ModalCreatePrescription {
+  :global {
+    .ant-modal-content {
+      padding: 0;
+    }
+
+    .ant-modal-header {
+      padding: 16px 24px;
+      border-bottom: $border-textfield-outline;
+      margin-bottom: 0;
+
+      .ant-modal-title {
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 26px;
+        letter-spacing: -0.45px;
+        color: #212b36;
+      }
+    }
+
+    .ant-modal-body {
+      padding: 24px;
+    }
+
+    .ant-modal-footer {
+      padding: 16px 24px;
+      margin-top: 0;
+    }
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    :global {
+      .ant-form-item {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .headerSection {
+    :global {
+      .ant-row {
+        align-items: center;
+      }
+    }
+
+    label {
+      font-weight: 400;
+      font-size: 14px;
+      color: #000000;
+      line-height: 22px;
+      letter-spacing: 0px;
+    }
+  }
+
+  .select {
+    max-width: 467px;
+    float: right;
+    height: 48px;
+  }
+
+  .medicinesButtonGroup {
+    display: flex;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: $border-textfield-outline;
+
+    .addButton {
+      width: auto;
+      height: 36px;
+    }
+  }
+
+  .tableContainer {
+    :global(.ant-table) {
+      border-radius: 4px;
+      overflow: hidden;
+
+      :global(.ant-table-thead > tr > th) {
+        background-color: #2331f229;
+        font-weight: 600;
+        color: #1f2937;
+
+        padding: 12px 8px;
+        text-align: left;
+        font-size: 13px;
+      }
+
+      :global(.ant-table-tbody > tr) {
+        &:hover > :global(td) {
+          background-color: #f9fafb;
+        }
+
+        > :global(td) {
+          padding: 12px 8px;
+          border-color: #e5e7eb;
+          vertical-align: middle;
+        }
+      }
+    }
+  }
+}
+
+.medicinesTable {
+  font-size: 13px;
+}
+
+.medicineInput {
+  border: 1px solid #e5e7eb;
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-size: 13px;
+
+  &:hover {
+    border-color: #d1d5db;
+  }
+
+  &:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+  }
+}
+
+.medicineSelect {
+  :global(.ant-select-selector) {
+    border: 1px solid #e5e7eb;
+    border-radius: 3px;
+    padding: 6px 8px !important;
+    font-size: 13px;
+
+    &:hover {
+      border-color: #d1d5db;
+    }
+  }
+
+  :global(.ant-select-focused .ant-select-selector) {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+  }
+}
+
+.deleteButton {
+  color: #ef4444;
+  padding: 4px;
+  height: auto;
+
+  &:hover {
+    color: #dc2626;
+  }
+}
+
+.cancelButton {
+  border-color: #d1d5db;
+  color: #374151;
+  border-radius: 4px;
+  padding: 8px 24px;
+  font-weight: 500;
+
+  &:hover {
+    color: #1f2937;
+    border-color: #9ca3af;
+  }
+}
+
+.submitButton {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  border-radius: 4px;
+  padding: 8px 24px;
+  font-weight: 500;
+
+  &:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+}
+
+@media (max-width: 768px) {
+  .headerSection {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .medicinesButtonGroup {
+    flex-wrap: wrap;
+  }
+
+  .tableContainer {
+    :global(.ant-table) {
+      font-size: 12px;
+
+      :global(.ant-table-thead > tr > th),
+      :global(.ant-table-tbody > tr > td) {
+        padding: 8px 4px;
+      }
+    }
+  }
+}

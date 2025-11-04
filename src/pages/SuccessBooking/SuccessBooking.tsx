@@ -51,6 +51,23 @@ const SuccessBooking = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
 
+  const formatAppointmentDate = (dateString: string | null | undefined): string => {
+    if (!dateString || typeof dateString !== 'string') {
+      return '09 Tháng 10, 2025';
+    }
+    // Parse date in DD-MM-YYYY format
+    const date = dayjs(dateString, 'DD-MM-YYYY');
+    if (!date.isValid()) {
+      // Try parsing as ISO format or other formats
+      const fallbackDate = dayjs(dateString);
+      if (fallbackDate.isValid()) {
+        return fallbackDate.format('DD [Tháng] MM, YYYY');
+      }
+      return '09 Tháng 10, 2025';
+    }
+    return date.format('DD [Tháng] MM, YYYY');
+  };
+
   const renderMoreInfo = () => {
     if (state?.data && state.type === SuccessPageTypes.BOOKING) {
       return {
@@ -58,7 +75,7 @@ const SuccessBooking = () => {
         timeSlot: {
           label: 'Thời gian',
           time: state.data.time_range || '12:00 - 13:00',
-          date: dayjs(state.data.appointment_date).format('DD/MM/YYYY') || '09 Tháng 10, 2025'
+          date: formatAppointmentDate(state?.data?.appointment_date ?? '')
         }
       };
     }

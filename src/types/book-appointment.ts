@@ -1,6 +1,29 @@
 import { ScheduleType } from './user';
 import { ResponseBacSiOi } from './utils';
 
+/**
+ * Appointment status values
+ */
+export enum AppointmentStatus {
+  NEW = 'new',
+  APPROVED = 'approved',
+  REJECTED = 'rejected',
+  DONE = 'done',
+  ONLINE = 'online',
+  CLINIC = 'clinic'
+}
+
+/**
+ * Appointment mode/visit type values
+ */
+export enum AppointmentMode {
+  ONLINE = 'online',
+  OFFLINE = 'offline'
+}
+
+export type AppointmentStatusType = AppointmentStatus | string;
+export type AppointmentModeType = AppointmentMode | string;
+
 export interface BookAppointmentParams {
   appointment_type: ScheduleType;
   booking_day: string;
@@ -9,17 +32,89 @@ export interface BookAppointmentParams {
   end_time: number;
   notes: string;
   start_time: number;
+  fee: number;
+  specialty_id?: number;
+  specialty_sub_id?: number;
 }
 
 export interface AppointmentResponse {
-  appointment_id: string;
+  appointment_type: ScheduleType;
+  booking_day: string;
+  clinic_id: number;
+  created_at: string;
   doctor_id: number;
-  appointment_date: string;
-  time_slot_id: number;
-  time_range: string;
-  consultation_type: ScheduleType;
-  status: 'booked' | 'completed' | 'canceled' | 'confirmed';
-  patient_message: string;
+  end_time: number;
+  id: number;
+  initial_description?: string;
+  link_online: string;
+  notes: string;
+  price: number;
+  specialty_id?: number;
+  specialty_name?: string;
+  specialty_sub_id?: number;
+  specialty_sub_name?: string;
+  start_time: number;
+  status: string;
+  updated_at: string;
+  patient_name: string;
+  patient_avatar: string;
+  reason_reject?: string;
+}
+
+type Slot = {
+  start_min: number;
+  end_min: number;
+};
+
+type SlotsByDay = {
+  monday: Slot[];
+  tuesday: Slot[];
+  wednesday: Slot[];
+  thursday: Slot[];
+  friday: Slot[];
+  saturday: Slot[];
+  sunday: Slot[];
+};
+
+export type ScheduleSetting = {
+  clinic_id: number;
+  doctor_id: number;
+  name: string;
+  address: string;
+  days_of_week: number[]; // 0 = Sunday, 1 = Monday, etc.
+  slots_by_day: SlotsByDay;
+  appointment_type: 'online' | 'offline' | string; // extend if needed
+  price: number;
+};
+
+export interface AppointmentsListData {
+  pagination: {
+    page: number;
+    size: number;
+    total: number;
+  };
+  result: AppointmentResponse[];
+}
+
+export interface UpdateAppointmentParams {
+  status: string;
+  reason_reject?: string;
+}
+
+export interface UpdateAppointmentRequest {
+  id: number;
+  params: UpdateAppointmentParams;
+}
+
+export interface AppointmentCountData {
+  approved: number;
+  online: number;
+  onsite: number;
+  rejected: number;
 }
 
 export type BookAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;
+export type BookAppointmentScheduleResponse = ResponseBacSiOi<ScheduleSetting>;
+export type AppointmentsListResponse = ResponseBacSiOi<AppointmentsListData>;
+export type UpdateAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;
+export type AppointmentCountResponse = ResponseBacSiOi<AppointmentCountData>;

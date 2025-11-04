@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconCalendarCheck01, IconSearch } from '@/assets/Icons';
 import { useGetModalAtom, useMeAtom } from '@/atoms';
@@ -21,6 +21,7 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
   const { doctor, isDisplayFindAddressBtn } = props;
   const { formatMessage } = useIntl();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { openModal } = useGetModalAtom();
   const { meInfo } = useMeAtom();
@@ -28,7 +29,7 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
   const handleChoseDoctor = (doctorId: number) => {
     if (meInfo?.id) {
       const path = ROUTES.DOCTOR_PROFILE.replace(':id', doctorId.toString());
-      navigate(path);
+      navigate(path + location.search);
     } else {
       openModal(MODAL_TYPES.LOGIN_MODAL);
     }
@@ -36,7 +37,7 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
 
   return (
     <div className={styles.actionSection}>
-      <div className={styles.distance}>Cách bạn {doctor.distance} km</div>
+      {doctor.distance && <div className={styles.distance}>Cách bạn {doctor.distance} km</div>}
       {!isDisplayFindAddressBtn && (
         <Button variant='filled' className={styles.selectButton} onClick={() => handleChoseDoctor(doctor.id)}>
           {formatMessage({ id: 'select_doctor_button' })}

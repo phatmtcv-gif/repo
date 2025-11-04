@@ -67,6 +67,22 @@
       :global(.ant-input) {
         font-size: 14px;
       }
+
+      input {
+        width: 100%;
+        height: 40px;
+        padding: 8px 12px;
+        border-radius: $button-radius;
+        border: $border-textfield-outline;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.3s;
+
+        &:focus {
+          border-color: $primary-main;
+          box-shadow: 0 0 0 2px rgba($primary-main, 0.2);
+        }
+      }
     }
 
     .filterButton {
@@ -101,6 +117,43 @@
 
   :global(.ant-card-bordered) {
     border: none;
+  }
+}
+
+:global {
+  .pac-container {
+    border-radius: 8px;
+    margin-top: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .pac-item {
+    padding: 8px 12px;
+    cursor: pointer;
+
+    span {
+      font-family: 'Inter' sans-serif;
+      font-size: 14px;
+      line-height: 20px;
+      color: $text-primary;
+    }
+
+    &:hover {
+      background-color: rgba($primary-main, 0.05);
+    }
+
+    .pac-icon.pac-icon-marker {
+      display: none;
+    }
+  }
+
+  .pac-item-selected {
+    background-color: rgba($primary-main, 0.1);
+  }
+
+  .pac-logo:after {
+    display: none;
   }
 }
 

@@ -1,10 +1,12 @@
-import { Card } from 'antd';
+import { Card, Spin } from 'antd';
+import { useMemo } from 'react';
 import { useIntl } from 'react-intl';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconFile, IconPharmacy, IconSearch } from '@/assets/Icons';
 import { Button, Tag } from '@/components/ui';
-import { ROUTES, departmentsDataJson } from '@/utils';
+import { useSpecialties } from '@/hooks/services';
+import { ROUTES } from '@/utils';
 
 import styles from './SearchResults.module.scss';
 
@@ -13,16 +15,51 @@ export default function SearchResults() {
   const queryParams = new URLSearchParams(location.search);
   const { formatMessage } = useIntl();
   const navigate = useNavigate();
+  const { specialties, isLoading: isLoadingSpecialties } = useSpecialties();
 
-  const dept = queryParams.get('dept');
-  const symptom = queryParams.get('symptom');
+  const deptParam = queryParams.get('dept');
+  const symptomParam = queryParams.get('symptom');
 
-  const currentDept = departmentsDataJson.find((d) => d.value === dept);
-  const currentSymptom = currentDept?.symptoms.find((s) => s.id === symptom);
+  // Parse query params to numbers
+  const deptId = deptParam ? Number(deptParam) : null;
+  const symptomId = symptomParam ? Number(symptomParam) : null;
+
+  // Transform specialties to match the form format
+  const departmentsDataJson = useMemo(() => {
+    return specialties.map((specialty) => ({
+      label: specialty.name,
+      value: specialty.id,
+      symptoms: specialty.subs.map((sub) => ({
+        id: sub.id,
+        name: sub.name,
+        description: sub.description
+      }))
+    }));
+  }, [specialties]);
+
+  const currentDept = useMemo(() => {
+    if (!deptId) return undefined;
+    return departmentsDataJson.find((d) => d.value === deptId);
+  }, [departmentsDataJson, deptId]);
+
+  const currentSymptom = useMemo(() => {
+    if (!symptomId || !currentDept) return undefined;
+    return currentDept.symptoms.find((s) => s.id === symptomId);
+  }, [currentDept, symptomId]);
 
   const handleFindDoctorAdvice = () => {
     navigate(ROUTES.LIST_DOCTORS + location.search);
   };
+
+  if (isLoadingSpecialties) {
+    return (
+      <div className={styles.SearchResults}>
+        <div className={styles.container}>
+          <Spin size='large' />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.SearchResults}>

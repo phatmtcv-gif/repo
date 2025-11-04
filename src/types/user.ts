@@ -1,4 +1,4 @@
-import { ROLES } from '@/utils/constants';
+import { AppointmentTypes, ROLES } from '@/utils/constants';
 
 import { Pagination, ResponseBacSiOi } from './utils';
 
@@ -45,8 +45,10 @@ export interface DoctorProfile {
   avatar?: string;
   role: Extract<Role, 'doctor'>;
   full_name: string;
+  image?: string;
   phone: string;
   address: string;
+  address_clinic: string;
   specialty_id: number;
   specialty: string;
   years_of_exp: number;
@@ -62,6 +64,9 @@ export interface DoctorProfile {
   rating: number;
   reviews: number;
   distance: string;
+  clinic_id: number;
+  specialty_name: string;
+  price?: number;
 }
 
 export interface PharmacyProfile {
@@ -113,7 +118,7 @@ export interface Slot {
   start_min: number;
 }
 
-export type ScheduleType = 'online' | 'onsite' | string;
+export type ScheduleType = (typeof AppointmentTypes)[keyof typeof AppointmentTypes];
 
 export type UserResponse = ResponseBacSiOi<Profile>;
 export type LoginResponse = ResponseBacSiOi<LoginDataResponse>;

@@ -1,6 +1,7 @@
-import { Dropdown, Form, Input, Spin } from 'antd';
+import { Dropdown, Form, Spin } from 'antd';
 import type { MenuProps } from 'antd';
 import { useCallback, useEffect, useState } from 'react';
+import GooglePlacesAutocomplete from 'react-google-autocomplete';
 import { useIntl } from 'react-intl';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -9,23 +10,28 @@ import { Button } from '@/components/ui';
 import { useGetListDoctors } from '@/hooks';
 import { DoctorProfile } from '@/types/user';
 import { ROUTES } from '@/utils';
+import { GOOGLE_MAPS_API_KEY } from '@/utils/constants';
 
 import { DoctorCard } from '../components';
 import styles from './ListDoctors.module.scss';
 
 const distanceOptions = [
-  { key: '0.5', label: '<0.5 km', value: 0.5 },
   { key: '1', label: '<1 km', value: 1 },
-  { key: '1.5', label: '<1.5 km', value: 1.5 },
   { key: '2', label: '<2 km', value: 2 },
-  { key: '2.5', label: '<2.5 km', value: 2.5 },
   { key: '3', label: '<3 km', value: 3 },
-  { key: '4', label: '<4 km', value: 4 }
+  { key: '4', label: '<4 km', value: 4 },
+  { key: '5', label: '<5 km', value: 5 },
+  { key: '6', label: '<6 km', value: 6 },
+  { key: '7', label: '<7 km', value: 7 },
+  { key: '8', label: '<8 km', value: 8 },
+  { key: '9', label: '<9 km', value: 9 },
+  { key: '10', label: '<10 km', value: 10 }
 ];
 
 export default function DoctorList() {
   const { formatMessage } = useIntl();
-  const [selectedDistance, setSelectedDistance] = useState('<0.5 km');
+  const [selectedDistance, setSelectedDistance] = useState(distanceOptions[0]);
+  const [patientAddress, setPatientAddress] = useState('');
   const [form] = Form.useForm();
   const navigate = useNavigate();
   const location = useLocation();
@@ -35,10 +41,25 @@ export default function DoctorList() {
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
 
+  // Get specialty_id from URL query params
+  const queryParams = new URLSearchParams(location.search);
+  const specialtyIdParam = queryParams.get('dept');
+  const specialtyId = specialtyIdParam ? Number(specialtyIdParam) : undefined;
+
   const { data, isLoading } = useGetListDoctors({
     page: page,
-    limit: 10
+    limit: 10,
+    specialty_id: specialtyId,
+    radius: patientAddress ? selectedDistance.value : undefined,
+    patient_address: patientAddress
   });
+
+  useEffect(() => {
+    setPage(1);
+    setDoctors([]);
+    setHasMore(true);
+    setLoading(false);
+  }, [specialtyId]);
 
   useEffect(() => {
     if (data?.data?.result) {
@@ -75,10 +96,7 @@ export default function DoctorList() {
     key: option.key,
     label: option.label,
     onClick: () => {
-      setSelectedDistance(option.label);
-      setPage(1);
-      setDoctors([]);
-      setHasMore(true);
+      setSelectedDistance(option);
     }
   }));
 
@@ -101,14 +119,29 @@ export default function DoctorList() {
 
         <Form form={form} className={styles.searchBar}>
           <Form.Item name='address' className={styles.searchInput}>
-            <Input
+            <GooglePlacesAutocomplete
+              apiKey={GOOGLE_MAPS_API_KEY}
+              style={{ width: '100%', height: '40px', padding: '8px 12px' }}
+              onPlaceSelected={(place) => {
+                console.log('place', place);
+                setPatientAddress(place.formatted_address || '');
+                form.setFieldsValue({ address: place.formatted_address });
+              }}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                if (e.target.value === '') setPatientAddress('');
+              }}
+              options={{
+                types: ['geocode'],
+                componentRestrictions: { country: 'vn' }
+              }}
               placeholder={formatMessage({ id: 'list_doctors_search_placeholder' })}
               className={styles.searchInput}
+              defaultValue={form.getFieldValue('address')}
             />
           </Form.Item>
           <Dropdown menu={{ items: menuItems }} trigger={['click']} placement='bottomRight'>
             <Button variant='outlined' icon={<IconFilterOutlined />} className={styles.filterButton}>
-              {selectedDistance}
+              {selectedDistance.label}
             </Button>
           </Dropdown>
         </Form>

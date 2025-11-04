@@ -24,5 +24,9 @@
     line-height: $body2-line-height;
     letter-spacing: $body2-letter-spacing;
     font-weight: $body2-weight;
+    overflow: unset;
+    word-spacing: unset;
+    text-overflow: unset;
+    white-space: unset;
   }
 }

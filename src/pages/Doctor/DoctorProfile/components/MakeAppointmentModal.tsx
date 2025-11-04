@@ -1,14 +1,15 @@
 import dayjs, { Dayjs } from 'dayjs';
 
-import { Form, Radio } from 'antd';
+import { Form } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-import { Button, Calendar, Modal } from '@/components/ui';
+import { useGetModalAtom } from '@/atoms';
+import { Button, Calendar, Modal, Radio } from '@/components/ui';
 import { useBookAppointment, useGetDoctorAvailableSlots } from '@/hooks';
 import { ScheduleType, Slot } from '@/types/user';
-import { ROUTES, SuccessPageTypes } from '@/utils';
+import { AppointmentTypes, ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './MakeAppointmentModal.module.scss';
 
@@ -17,6 +18,8 @@ type MakeAppointmentModalProps = {
   onClose: () => void;
   doctorId: number;
   doctorName?: string;
+  fee?: number;
+  clinic_id?: number;
 };
 
 type AppointmentFormValues = {
@@ -27,24 +30,34 @@ type AppointmentFormValues = {
 };
 
 const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
-  const { open, onClose, doctorId, doctorName } = props;
+  const { open, onClose, doctorId, doctorName, fee, clinic_id } = props;
   const navigate = useNavigate();
+  const location = useLocation();
   const [form] = Form.useForm<AppointmentFormValues>();
   const [timeSlots, setTimeSlots] = useState<Slot[]>([]);
+
+  const { closeModal } = useGetModalAtom();
+
+  // Get specialty info from URL query params if available
+  const queryParams = new URLSearchParams(location.search);
+  const specialtyIdParam = queryParams.get('dept');
+  const specialtySubIdParam = queryParams.get('symptom');
+  const specialtyId = specialtyIdParam ? Number(specialtyIdParam) : undefined;
+  const specialtySubId = specialtySubIdParam ? Number(specialtySubIdParam) : undefined;
 
   const selectedDate = Form.useWatch('selectedDate', form);
   const selectedTimeSlot = Form.useWatch('selectedTimeSlot', form);
   const appointmentType = Form.useWatch('appointmentType', form);
 
   const initialValues = {
-    appointmentType: 'online',
+    appointmentType: AppointmentTypes.ONLINE,
     selectedDate: dayjs(),
     selectedTimeSlot: '',
     doctorNote: ''
   };
 
   const { data } = useGetDoctorAvailableSlots({
-    doctorId: 2032,
+    doctorId: doctorId,
     date: selectedDate?.format('DD-MM-YYYY') || null //03-11-2025
   });
 
@@ -67,14 +80,25 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
           booking_day: values.selectedDate?.format('DD-MM-YYYY') || '',
           start_time: Number(selectedTimeSlot.split('-')[0]),
           end_time: Number(selectedTimeSlot.split('-')[1]),
-          clinic_id: 1,
+          clinic_id: clinic_id || 0,
           notes: values.patient_message,
-          appointment_type: values.appointmentType
+          appointment_type: values.appointmentType,
+          fee: fee || 0,
+          specialty_id: specialtyId,
+          specialty_sub_id: specialtySubId
         });
 
-        if (res.data?.appointment_id) {
+        if (res.data?.id) {
+          closeModal();
           navigate(ROUTES.SUCCESS_BOOKING, {
-            state: { type: SuccessPageTypes.BOOKING, data: { ...res.data, doctorName } }
+            state: {
+              type: SuccessPageTypes.BOOKING,
+              data: {
+                time_range: `${handleRenderTime(res.data.start_time)} - ${handleRenderTime(res.data.end_time)}`,
+                appointment_date: res.data.booking_day,
+                doctorName
+              }
+            }
           });
         }
       })
@@ -112,9 +136,9 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
         >
           <Radio.Group className={styles.radioGroup}>
             <Radio
-              value='online'
+              value={AppointmentTypes.ONLINE}
               className={styles.radioButton}
-              style={{ borderColor: appointmentType === 'online' ? '#007BFF' : '' }}
+              style={{ borderColor: appointmentType === AppointmentTypes.ONLINE ? '#007BFF' : '' }}
             >
               <div className={styles.radioContent}>
                 <div className={styles.radioTitle}>Khám Online</div>
@@ -122,9 +146,9 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
               </div>
             </Radio>
             <Radio
-              value='onsite'
+              value={AppointmentTypes.ONSITE}
               className={styles.radioButton}
-              style={{ borderColor: appointmentType === 'onsite' ? '#007BFF' : '' }}
+              style={{ borderColor: appointmentType === AppointmentTypes.ONSITE ? '#007BFF' : '' }}
             >
               <div className={styles.radioContent}>
                 <div className={styles.radioTitle}>Khám Tại Phòng Khám</div>
@@ -136,7 +160,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
 
         <div className={styles.priceSection}>
           <span className={styles.priceLabel}>Chi phí thăm khám</span>
-          <span className={styles.priceValue}>500.000 đ/giờ</span>
+          <span className={styles.priceValue}>{fee} đ/giờ</span>
         </div>
 
         <div className={styles.dateTimeSection}>

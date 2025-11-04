@@ -8,7 +8,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
-  max-width: 1080px;
+  max-width: 1296px;
 
   .title {
     font-weight: 600;
@@ -28,7 +28,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
-  max-width: 1080px;
+  max-width: 1296px;
 
   .searchInput {
     max-width: 289px;
@@ -77,12 +77,14 @@
   display: flex;
   gap: 24px;
   flex-wrap: wrap;
+  max-width: 1296px;
 
   .card {
-    max-width: 344px;
+    // max-width: 344px;
     background-color: #ffffff;
     border-radius: 16px;
     padding: 24px;
+    flex: 1 1 calc(33.333% - 16px);
   }
 
   .cardHeader {
@@ -189,4 +191,156 @@
   display: flex;
   justify-content: center;
   padding: 16px 0;
+}
+
+@media (max-width: $screen-lg) {
+  .container {
+    padding: 24px 32px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+
+    .title {
+      font-size: 22px;
+    }
+  }
+
+  .controls {
+    margin-bottom: 20px;
+
+    .searchInput {
+      max-width: 250px;
+      height: 42px;
+    }
+  }
+
+  .cardsGrid {
+    gap: 20px;
+
+    .card {
+      max-width: 320px;
+      padding: 20px;
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .container {
+    padding: 20px 24px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+
+    .title {
+      font-size: 20px;
+    }
+
+    .createBtn {
+      width: 100%;
+    }
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+
+    .searchInput {
+      max-width: none;
+      width: 100%;
+    }
+
+    .filterSelect {
+      width: 100%;
+    }
+  }
+
+  .cardsGrid {
+    gap: 16px;
+
+    .card {
+      max-width: none;
+      width: 100%;
+    }
+
+    .footerItem {
+      min-width: 120px;
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    gap: 12px;
+    margin-bottom: 12px;
+
+    .title {
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+
+  .controls {
+    gap: 12px;
+    margin-bottom: 12px;
+
+    .searchInput {
+      height: 38px;
+      font-size: 13px;
+    }
+  }
+
+  .cardsGrid {
+    gap: 12px;
+
+    .card {
+      padding: 16px;
+    }
+
+    .cardHeader {
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .patientName {
+      font-size: 15px;
+    }
+
+    .description {
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .dateContainer {
+      font-size: 11px;
+      margin: 6px 0 12px;
+    }
+
+    .footer {
+      gap: 8px;
+    }
+
+    .footerItem {
+      min-width: 100px;
+      font-size: 13px;
+    }
+  }
+
+  .actions {
+    gap: 6px;
+    padding-top: 6px;
+  }
+
+  .pagination {
+    padding: 12px 0;
+  }
 }

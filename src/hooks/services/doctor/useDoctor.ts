@@ -2,7 +2,12 @@ import useSWR, { mutate } from 'swr';
 import useSWRMutation from 'swr/mutation';
 
 import { UseGetAPI, UsePostJSON, UsePutJSON } from '@/hooks/api';
-import { BookAppointmentParams, BookAppointmentResponse } from '@/types/book-appointment';
+import {
+  BookAppointmentParams,
+  BookAppointmentResponse,
+  BookAppointmentScheduleResponse,
+  ScheduleSetting
+} from '@/types/book-appointment';
 import {
   DoctorAvailableSlotsResponse,
   DoctorProfileUpdateResponse,
@@ -46,8 +51,20 @@ export const useUpdateDoctorProfile = () => {
   };
 };
 
-export const useGetListDoctors = ({ page, limit }: { page: number; limit: number }) => {
-  const params = buildQuery({ page, limit });
+export const useGetListDoctors = ({
+  page,
+  limit,
+  specialty_id,
+  patient_address,
+  radius
+}: {
+  page: number;
+  limit: number;
+  specialty_id?: number;
+  patient_address?: string;
+  radius?: number;
+}) => {
+  const params = buildQuery({ page, limit, specialty_id, patient_address, radius });
   const {
     data,
     error,
@@ -147,6 +164,57 @@ export const useBookAppointment = () => {
 
   return {
     bookAppointment,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
+  };
+};
+
+export const useGetDoctorSchedule = ({ doctorId }: { doctorId: number | null }) => {
+  const endpoint = doctorId ? API_ENDPOINTS.DOCTORS_SCHEDULE.replace(':id', doctorId.toString()) : null;
+  const {
+    data,
+    error,
+    isLoading,
+    mutate: mutateDoctorSchedule
+  } = useSWR<BookAppointmentScheduleResponse>(endpoint, UseGetAPI(), {
+    revalidateOnFocus: false
+  });
+
+  const refetchDoctorSchedule = async () => {
+    await mutateDoctorSchedule();
+  };
+
+  return {
+    data,
+    error,
+    isLoading,
+    refetchDoctorSchedule
+  };
+};
+
+export const useUpdateDoctorSchedule = () => {
+  const putJSON = UsePutJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<BookAppointmentScheduleResponse, Error, string, ScheduleSetting>(
+    API_ENDPOINTS.UPDATE_DOCTOR_SCHEDULE,
+    async (url: string, { arg }) => {
+      return putJSON<BookAppointmentScheduleResponse>(url, arg);
+    }
+  );
+
+  const updateSchedule = async (params: ScheduleSetting): Promise<BookAppointmentScheduleResponse> => {
+    const res = await originalTrigger(params);
+
+    return res;
+  };
+
+  return {
+    updateSchedule,
     isLoading: isMutating,
     error: error || null,
     isMutating
