@@ -171,7 +171,24 @@ export default function AppointmentModal({ open, onClose }: AppointmentModalProp
                 <div key={field.key} className={styles.daySchedule}>
                   <div className={styles.dayHeader}>
                     <Form.Item name={[field.name, 'enabled']} valuePropName='checked'>
-                      <Switch className={styles.dayToggle} />
+                      <Switch
+                        className={styles.dayToggle}
+                        onChange={(checked) => {
+                          if (checked) {
+                            form.setFieldValue(
+                              ['schedules', field.name, 'timeSlots'],
+                              [
+                                {
+                                  startTime: dayjs('09:00', 'HH:mm'),
+                                  endTime: dayjs('10:00', 'HH:mm')
+                                }
+                              ]
+                            );
+                          } else {
+                            form.setFieldValue(['schedules', field.name, 'timeSlots'], []);
+                          }
+                        }}
+                      />
                     </Form.Item>
                     <div className={styles.dayLabel}>{DAYS[scheduleIndex].label}</div>
                   </div>
