@@ -1,16 +1,28 @@
 .container {
   display: flex;
-  height: 100vh;
-  background: #f9fafb;
+  position: relative;
 }
 
 .sidebar {
-  width: 360px;
+  position: absolute;
+  top: 32px;
+  left: 48px;
+  bottom: 42px;
+  width: 368px;
+  // max-width: 1044px;
+  // height: 100%;
   background: #fff;
   border-right: 1px solid #eee;
   padding: 16px;
   display: flex;
   flex-direction: column;
+  z-index: 1;
+  overflow-y: scroll;
+
+  .icon {
+    width: 45px;
+    height: 45px;
+  }
 }
 
 .header {
@@ -85,7 +97,7 @@
 }
 
 .mapContainer {
-  flex: 1;
+  height: calc(100vh - $header-height-lg);
 }
 
 .map {
