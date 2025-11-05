@@ -3,6 +3,8 @@ import { lazy } from 'react';
 import { AntdLayout, ProtectedRoute } from '@/components/Layout';
 import { ROUTES } from '@/utils';
 
+import PharmacySelect from './pages/Pharmacies/PharmacySelect';
+
 const Home = lazy(() => import('pages/Home'));
 const SearchResults = lazy(() => import('pages/SearchResults'));
 const ListDoctors = lazy(() => import('@/pages/Doctor/ListDoctors'));
@@ -14,7 +16,7 @@ const NotFoundPage = lazy(() => import('pages/NotFoundPage'));
 const SignUp = lazy(() => import('pages/SignUp'));
 const AccessDenied = lazy(() => import('@/pages/AccessDenied'));
 const TestPresignedUpload = lazy(() => import('@/pages/TestPresignedUpload'));
-const FindPharmacies = lazy(() => import('@/pages/FindPharmacies'));
+const FindPharmacies = lazy(() => import('@/pages/Pharmacies/FindPharmacies'));
 const MedicalInfo = lazy(() => import('@/pages/MedicalInfo'));
 
 const routes = [
@@ -65,6 +67,10 @@ const routes = [
       {
         path: ROUTES.MEDICAL_INFO,
         element: <MedicalInfo />
+      },
+      {
+        path: ROUTES.PHARMACY_SELECT,
+        element: <PharmacySelect />
       }
     ]
   },

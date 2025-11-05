@@ -10,5 +10,6 @@ export const ROUTES = {
   ACCESS_DENIED: '/access-denied',
   TEST_PRESIGNED_UPLOAD: '/test-presigned-upload',
   FIND_PHARMACIES: '/find-pharmacies',
-  MEDICAL_INFO: '/medical-info'
+  MEDICAL_INFO: '/medical-info',
+  PHARMACY_SELECT: '/pharmacy-select'
 };

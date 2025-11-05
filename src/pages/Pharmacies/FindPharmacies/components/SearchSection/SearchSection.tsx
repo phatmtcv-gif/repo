@@ -1,8 +1,8 @@
 import { Input, Select, Tabs } from 'antd';
 import { useState } from 'react';
 
+import MapComponent from '../../../components/MapComponent/MapComponent';
 import LocationList from '../LocationList/LocationList';
-import MapComponent from '../MapComponent/MapComponent';
 import styles from './SearchSection.module.scss';
 
 interface SearchSectionProps {

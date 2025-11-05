@@ -13,7 +13,9 @@ interface Location {
 }
 
 interface MapComponentProps {
-  locations: Location[];
+  locations?: Location[];
+  defaultZoom?: number;
+  className?: string;
 }
 
 function Markers({ locations }: { locations: Location[] }) {
@@ -45,20 +47,21 @@ function Markers({ locations }: { locations: Location[] }) {
   );
 }
 
-export default function MapComponent({ locations }: MapComponentProps) {
+export default function MapComponent({ locations, defaultZoom = 10, className }: MapComponentProps) {
   const defaultCenter = { lat: 10.7769, lng: 106.7009 };
 
   return (
-    <div className={styles.mapContainer}>
+    <div className={`${styles.mapContainer} ${className}`}>
       <Map
         mapId='my-map'
         defaultCenter={defaultCenter}
-        defaultZoom={10}
+        defaultZoom={defaultZoom}
         gestureHandling='greedy'
         disableDefaultUI={false}
         style={{ width: '100%', height: '100%' }}
+        mapTypeControl={false}
       >
-        <Markers locations={locations} />
+        {locations && <Markers locations={locations} />}
       </Map>
     </div>
   );
