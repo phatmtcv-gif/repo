@@ -7,7 +7,7 @@ import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Button } from '@/components/ui';
 import { useGetMe } from '@/hooks';
 import { DoctorOnboardingModal, LoginModal, PharmacyOnboardingModal, RegisterModal } from '@/pages/Home/component';
-import RegisterSuccessModal from '@/pages/Home/component/RegisterSuccessModal';
+import ForgotPassword from '@/pages/Home/component/ForgotPassword';
 import { MODAL_TYPES } from '@/utils';
 
 import styles from './Header.module.scss';
@@ -70,10 +70,10 @@ const Header: React.FC = () => {
           </div>
         )}
         <RegisterModal />
-        <RegisterSuccessModal />
         <LoginModal />
         <DoctorOnboardingModal open={isVisibleDoctorModal} onClose={closeModal} />
         <PharmacyOnboardingModal open={isVisiblePharmacyModal} onClose={closeModal} />
+        <ForgotPassword />
       </div>
       <SideMenu open={openSideMenu} onClose={() => setOpenSideMenu(false)} />
     </AntHeader>
