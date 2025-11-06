@@ -1,0 +1,95 @@
+.notFoundPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $grey-50;
+  padding: $space-xl $space-md;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.content {
+  text-align: center;
+  width: 100%;
+}
+
+.errorCode {
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  color: $primary-main;
+  margin: 0 0 $space-md 0;
+  letter-spacing: -2px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: $text-primary;
+  margin: 0 0 $space-md 0;
+  letter-spacing: -0.5px;
+}
+
+.description {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $text-secondary;
+  margin: 0 0 $space-xl 0;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.homeButton {
+  min-width: 180px;
+  height: 48px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+@media (max-width: $screen-md) {
+  .notFoundPage {
+    padding: $space-lg $space-sm;
+  }
+
+  .errorCode {
+    font-size: 96px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .errorCode {
+    font-size: 80px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .description {
+    font-size: 14px;
+    margin-bottom: $space-lg;
+  }
+
+  .homeButton {
+    width: 100%;
+    max-width: 280px;
+  }
+}

@@ -4,7 +4,7 @@ import { useIntl } from 'react-intl';
 
 import { Input, Select } from '@/components/ui';
 import { useSpecialties } from '@/hooks';
-import { normalizeInteger } from '@/pages/Home/component/validation';
+import { normalizeInteger } from '@/utils';
 
 import styles from './StepSpecialty.module.scss';
 
