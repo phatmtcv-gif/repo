@@ -81,7 +81,7 @@ export default function LoginModal(): React.ReactElement {
   };
 
   const handleForgotPassword = () => {
-    // Forgot password functionality
+    openModal(MODAL_TYPES.RESET_PASSWORD_MODAL);
   };
 
   return (
