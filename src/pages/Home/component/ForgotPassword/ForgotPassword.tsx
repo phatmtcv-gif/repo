@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
 import EnterVerificationCodeModal from './EnterVerificationCodeModal';
-import styles from './ForgotPassword.module.scss';
 import PasswordUpdateSuccessModal from './PasswordUpdateSuccessModal';
 import ResetPasswordModal from './ResetPasswordModal';
 import SetPasswordModal from './SetPasswordModal';
@@ -9,7 +8,7 @@ import SetPasswordModal from './SetPasswordModal';
 const ForgotPassword = () => {
   const [phone, setPhone] = useState('');
   return (
-    <div className={styles.forgotPassword}>
+    <>
       <ResetPasswordModal
         onNext={(phone) => {
           setPhone(phone);
@@ -27,7 +26,7 @@ const ForgotPassword = () => {
         }}
       />
       <PasswordUpdateSuccessModal />
-    </div>
+    </>
   );
 };
 
