@@ -11,7 +11,7 @@ import { Role } from '@/types/user';
 import { MODAL_TYPES, ROLES, STORAGE_REMEMBER_ME, getLocalStorage, removeLocalStorage, setLocalStorage } from '@/utils';
 import type { RememberMeData } from '@/utils/storage';
 
-import RegisterTabs from '../RegisterTabs';
+import RegisterTabs from '../RegisterModal/RegisterTabs';
 import styles from './LoginModal.module.scss';
 
 const { Title, Text } = Typography;

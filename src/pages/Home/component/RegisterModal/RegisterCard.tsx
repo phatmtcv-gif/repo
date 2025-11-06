@@ -7,14 +7,14 @@ import AppLogo from '@/components/AppLogo/AppLogo';
 import { Button } from '@/components/ui';
 import { useRegisterDoctor, useRegisterPatient, useRegisterPharmacy } from '@/hooks/services';
 import { messageSuccess } from '@/hooks/utils/message';
-import FormName from '@/pages/Home/component/FormName/index';
-import FormPassword from '@/pages/Home/component/FormPassword/index';
-import FormPhone from '@/pages/Home/component/FormPhone/index';
-import RegisterTabs, { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
 import type { RegisterParams, RegisterPharmacyParams } from '@/types/user';
 import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
+import FormName from './FormName';
+import FormPassword from './FormPassword';
+import FormPhone from './FormPhone';
 import styles from './RegisterCard.module.scss';
+import RegisterTabs, { RegisterRole } from './RegisterTabs';
 
 export interface RegisterPayload {
   role: RegisterRole;

@@ -5,9 +5,9 @@ import { useNavigate } from 'react-router-dom';
 
 import { BgUploadFile } from '@/assets/images';
 import ProgressStep from '@/components/ProgressStep/ProgressStep';
-import DoctorOnboardingCard from '@/pages/Home/component/DoctorOnboardingCard/index';
 import { ROUTES, SuccessPageTypes } from '@/utils';
 
+import DoctorOnboardingCard from './DoctorOnboardingCard';
 import styles from './DoctorOnboardingModal.module.scss';
 
 const { Title } = Typography;

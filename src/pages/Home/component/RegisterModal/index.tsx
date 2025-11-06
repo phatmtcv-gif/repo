@@ -2,11 +2,11 @@ import { Modal } from 'antd';
 import React, { useCallback, useEffect, useState } from 'react';
 
 import { useGetModalAtom } from '@/atoms/ModalAtom';
-import RegisterCard from '@/pages/Home/component/RegisterCard/index';
-import type { RegisterRole } from '@/pages/Home/component/RegisterTabs/index';
 import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
+import RegisterCard from './RegisterCard';
 import styles from './RegisterModal.module.scss';
+import { RegisterRole } from './RegisterTabs';
 
 export interface RegisterModalProps {
   initialRole?: RegisterRole;

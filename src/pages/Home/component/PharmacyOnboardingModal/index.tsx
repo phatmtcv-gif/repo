@@ -4,9 +4,9 @@ import { useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 
 import { BgUploadFile } from '@/assets/images';
-import PharmacyOnboardingCard from '@/pages/Home/component/PharmacyOnboardingCard/index';
 import { ROUTES, SuccessPageTypes } from '@/utils';
 
+import PharmacyOnboardingCard from './PharmacyOnboardingCard';
 import styles from './PharmacyOnboardingModal.module.scss';
 
 const { Text } = Typography;

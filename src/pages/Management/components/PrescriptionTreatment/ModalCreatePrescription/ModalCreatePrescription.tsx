@@ -1,7 +1,9 @@
 import { Form, Input, Popconfirm, Table } from 'antd';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { Button, Modal, Select } from '@/components/ui';
+import { ROUTES } from '@/utils';
 
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 
@@ -21,6 +23,7 @@ interface PrescriptionModalProps {
 }
 
 export default function ModalCreatePrescription({ open, onClose }: PrescriptionModalProps) {
+  const navigate = useNavigate();
   const [form] = Form.useForm();
   const [medicines, setMedicines] = useState<Medicine[]>([
     {
@@ -152,21 +155,22 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     }
   ];
 
+  const handleCreatePrescription = () => {
+    navigate(ROUTES.PHARMACY_SELECT);
+    onClose();
+  };
+
   return (
     <Modal
       title='Tạo đơn thuốc'
       open={open}
       onCancel={onClose}
       width={800}
-      footer={[
-        <Button key='cancel' variant='outlined' className={styles.cancelButton} onClick={onClose}>
-          Hủy
-        </Button>,
-        <Button key='submit' variant='filled' className={styles.submitButton}>
-          Tạo đơn thuốc
-        </Button>
-      ]}
+      footer={true}
       className={styles.ModalCreatePrescription}
+      okText='Tạo đơn thuốc'
+      onOk={handleCreatePrescription}
+      cancelText='Huỷ'
     >
       <Form form={form} className={styles.form}>
         <div className={styles.headerSection}>
@@ -180,7 +184,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
         </div>
 
         <Form.Item label='Chuẩn đoán bệnh án' layout='vertical'>
-          <Input.TextArea placeholder='Nhập chuẩn đoán bệnh án' rows={4} className={styles.textarea} />
+          <Input.TextArea placeholder='Nhập chuẩn đoán bệnh án' rows={1} className={styles.textarea} />
         </Form.Item>
 
         <div className={styles.medicinesButtonGroup}>
