@@ -195,8 +195,16 @@
 @media (max-width: $screen-lg) {
   .appointmentModal {
     :global {
+      .ant-modal-header {
+        padding: 14px 20px;
+      }
+
       .ant-modal-body {
-        max-height: 600px;
+        padding: 20px;
+      }
+
+      .ant-modal-footer {
+        padding: 14px 20px;
       }
     }
   }
@@ -204,21 +212,14 @@
   .appointmentModalContent {
     .section {
       .inputField {
-        max-width: 350px;
+        width: 100%;
+        max-width: 408px;
       }
     }
 
-    .radioGroup {
-      gap: 20px;
-    }
-
-    .scheduleSection .daySchedule {
+    .daySchedule {
       .timeSlots {
-        gap: 6px;
-      }
-
-      .addSlotBtn {
-        margin-left: 48px;
+        flex-wrap: wrap;
       }
     }
   }
@@ -227,58 +228,111 @@
 @media (max-width: $screen-md) {
   .appointmentModal {
     :global {
+      .ant-modal-header {
+        padding: 12px 18px;
+      }
+
       .ant-modal-body {
-        max-height: 500px;
+        padding: 18px;
+      }
+
+      .ant-modal-footer {
+        padding: 12px 18px;
       }
     }
   }
 
   .appointmentModalContent {
     .section {
-      flex-direction: column;
-      gap: 12px;
       margin-bottom: 20px;
 
+      :global {
+        .ant-form-item-row {
+          flex-direction: column;
+        }
+      }
+
+      .sectionLabelWrapper,
+      .sectionLabel {
+        font-size: 13px;
+        line-height: 20px;
+      }
+
       .inputField {
-        max-width: none;
         width: 100%;
+        max-width: 100%;
+        float: none;
+
+        :global(.ant-input) {
+          font-size: 13px;
+          line-height: 20px;
+        }
       }
     }
 
     .radioGroup {
-      flex-direction: column;
-      gap: 12px;
+      gap: 16px;
+      flex-wrap: wrap;
+
+      :global {
+        .ant-radio-label {
+          font-size: 13px;
+          line-height: 18px;
+        }
+      }
     }
 
     .scheduleSection .daySchedule {
-      flex-direction: column;
+      flex-direction: row;
       align-items: flex-start;
       gap: 16px;
       margin-bottom: 20px;
 
       .dayHeader {
         gap: 12px;
+
+        .dayLabel {
+          font-size: 13px;
+          line-height: 18px;
+        }
       }
 
       .timeSlots {
         width: 100%;
-        flex-direction: column;
-        gap: 4px;
+        flex-direction: row;
+        align-items: flex-start;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 12px;
 
         .timeSlotsContainer {
+          width: 100%;
           gap: 16px;
         }
 
         .timeSlotRow {
+          width: 100%;
+          flex-wrap: wrap;
+          gap: 6px;
+
           .timeInput {
             width: 70px;
+            font-size: 13px;
+          }
+
+          .timeSeparator {
+            font-size: 13px;
+          }
+
+          .removeSlotBtn {
+            font-size: 13px;
+            margin-left: 0;
           }
         }
       }
 
-      .addSlotBtn {
-        margin-left: 0;
-        align-self: flex-start;
+      .timePicker {
+        width: 70px;
       }
     }
   }
@@ -288,24 +342,26 @@
   .appointmentModal {
     :global {
       .ant-modal-header {
-        padding-bottom: 12px;
+        padding: 10px 16px;
       }
 
       .ant-modal-body {
-        max-height: 400px;
         padding: 16px;
+      }
+
+      .ant-modal-footer {
+        padding: 10px 16px;
       }
     }
   }
 
   .appointmentModalContent {
     .section {
-      gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
 
       .sectionLabelWrapper,
       .sectionLabel {
-        font-size: 13px;
+        font-size: 12px;
         line-height: 18px;
       }
 
@@ -313,18 +369,19 @@
         padding: 10px 12px;
 
         :global(.ant-input) {
-          font-size: 13px;
+          font-size: 12px;
           line-height: 18px;
         }
       }
     }
 
     .radioGroup {
-      gap: 8px;
+      gap: 12px;
+      flex-direction: column;
 
       :global {
         .ant-radio-label {
-          font-size: 13px;
+          font-size: 12px;
           line-height: 16px;
         }
       }
@@ -332,10 +389,10 @@
 
     .scheduleSection .daySchedule {
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
 
       .dayHeader {
-        gap: 8px;
+        gap: 10px;
 
         :global {
           .ant-switch {
@@ -345,22 +402,24 @@
         }
 
         .dayLabel {
-          font-size: 13px;
+          font-size: 12px;
           line-height: 16px;
         }
       }
 
       .timeSlots {
+        gap: 10px;
+
         .timeSlotsContainer {
           gap: 12px;
         }
 
         .timeSlotRow {
-          gap: 6px;
+          gap: 4px;
 
           .timeInput {
-            width: 60px;
-            padding: 4px 6px;
+            width: 65px;
+            padding: 5px 6px;
             font-size: 12px;
           }
 
@@ -370,16 +429,14 @@
           }
 
           .removeSlotBtn {
-            padding: 2px 6px;
+            padding: 3px 6px;
             font-size: 12px;
           }
         }
       }
 
-      .addSlotBtn {
-        font-size: 14px;
-        padding: 2px 6px;
-        margin-top: 4px;
+      .timePicker {
+        width: 65px;
       }
     }
   }
