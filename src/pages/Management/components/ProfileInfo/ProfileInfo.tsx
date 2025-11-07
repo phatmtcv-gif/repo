@@ -1,13 +1,19 @@
 import dayjs from 'dayjs';
 
 import { Form } from 'antd';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useMeAtom } from '@/atoms';
 import { Button } from '@/components/ui';
 import { useUpdateDoctorProfile, useUpdatePharmacyProfile } from '@/hooks';
+import { useUpdatePatientProfile } from '@/hooks/services/patient/usePatient';
 import { messageError, messageSuccess } from '@/hooks/utils/message';
-import type { DoctorProfile, UpdateDoctorProfileParams, UpdatePharmacyProfileParams } from '@/types/user';
+import type {
+  DoctorProfile,
+  UpdateDoctorProfileParams,
+  UpdatePatientProfileParams,
+  UpdatePharmacyProfileParams
+} from '@/types/user';
 import { DATE_FORMATS, ROLES } from '@/utils';
 
 import AccountInfoSection from './AccountInfoSection/AccountInfoSection';
@@ -23,12 +29,8 @@ export default function ProfileInfo() {
 
   const { updateProfile: updateDoctorProfile, isLoading: isUpdatingDoctor } = useUpdateDoctorProfile();
   const { updateProfile: updatePharmacyProfile, isLoading: isUpdatingPharmacy } = useUpdatePharmacyProfile();
-
-  const isLoading = isUpdatingDoctor || isUpdatingPharmacy;
-
-  const initialValues = useMemo(() => {
-    return { ...meInfo };
-  }, [meInfo]);
+  const { updateProfile: updatePatientProfile, isLoading: isUpdatingPatient } = useUpdatePatientProfile();
+  const isLoading = isUpdatingDoctor || isUpdatingPharmacy || isUpdatingPatient;
 
   const handleValuesChange = () => {
     setIsFormDirty(true);
@@ -80,6 +82,16 @@ export default function ProfileInfo() {
 
         await updatePharmacyProfile(updateParams);
         messageSuccess('Cập nhật thành công', 'Thông tin nhà thuốc đã được cập nhật');
+      } else if (meInfo?.role === ROLES.PATIENT) {
+        const updateParams: UpdatePatientProfileParams = {
+          address: values.address || '',
+          birthday: dayjs(values.birthday).format(DATE_FORMATS.DATE_ONLY) || '',
+          email: values.email || '',
+          full_name: values.full_name || '',
+          gender: values.gender || 'male'
+        };
+        await updatePatientProfile(updateParams);
+        messageSuccess('Cập nhật thành công', 'Thông tin bệnh nhân đã được cập nhật');
       }
 
       setIsFormDirty(false);
@@ -91,7 +103,7 @@ export default function ProfileInfo() {
 
   return (
     <div className={styles.container}>
-      <Form form={form} layout='vertical' onValuesChange={handleValuesChange} initialValues={initialValues}>
+      <Form form={form} layout='vertical' onValuesChange={handleValuesChange}>
         <header className={styles.header}>
           <h1 className={styles.headerTitle}>Thông tin tài khoản</h1>
           <Button

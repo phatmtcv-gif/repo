@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 
 import { useMeAtom } from '@/atoms';
 import { Radio } from '@/components/ui';
-import { ROLES } from '@/utils';
+import { DATE_FORMATS, ROLES } from '@/utils';
 
 import styles from './AccountInfoSection.module.scss';
 
@@ -23,7 +23,7 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
         fullName: meInfo.role === ROLES.PHARMACY ? meInfo.pharmacy_name : meInfo.full_name,
         phone: meInfo.phone,
         email: meInfo.email,
-        birthday: meInfo.birthday ? dayjs(meInfo.birthday) : undefined,
+        birthday: meInfo.birthday ? dayjs(meInfo.birthday, DATE_FORMATS.DATE_ONLY) : undefined,
         address: meInfo.address,
         gender: meInfo.gender
       });
