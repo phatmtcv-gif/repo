@@ -123,6 +123,14 @@ export interface UpdateDoctorProfileParams {
   hospital?: string;
 }
 
+export interface UpdatePatientProfileParams {
+  address?: string;
+  birthday?: string;
+  email?: string;
+  full_name?: string;
+  gender?: 'male' | 'female';
+}
+
 export interface UpdatePharmacyProfileParams {
   business_license: string[];
   cert_of_eligibility_pharmacy: string[];
@@ -150,5 +158,6 @@ export type UserResponse = ResponseBacSiOi<Profile>;
 export type LoginResponse = ResponseBacSiOi<LoginDataResponse>;
 export type DoctorProfileUpdateResponse = ResponseBacSiOi<DoctorProfile>;
 export type PharmacyProfileUpdateResponse = ResponseBacSiOi<PharmacyProfile>;
+export type PatientProfileUpdateResponse = ResponseBacSiOi<PatientProfile>;
 export type ListDoctorsResponse = ResponseBacSiOi<{ pagination: Pagination; result: DoctorProfile[] }>;
 export type DoctorAvailableSlotsResponse = ResponseBacSiOi<Slot[]>;
