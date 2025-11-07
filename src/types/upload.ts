@@ -25,8 +25,16 @@ export interface UploadProgress {
   uploadedUrl?: string;
 }
 
+export type UploadCategory =
+  | 'license'
+  | 'others'
+  | 'businessLicense'
+  | 'pharmacyPracticeCert'
+  | 'drugDistributionCert'
+  | 'goodDrugCert';
+
 export interface UploadFileWithId {
   id: string;
   file: File;
-  category: 'license' | 'others' | 'businessLicense' | 'pharmacyPracticeCert' | 'drugDistributionCert' | 'goodDrugCert';
+  category: UploadCategory;
 }

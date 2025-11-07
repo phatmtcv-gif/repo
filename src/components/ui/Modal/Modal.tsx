@@ -5,7 +5,16 @@ import Button from '../button/button';
 import styles from './Modal.module.scss';
 
 const Modal: React.FC<AntdModalProps> = (props) => {
-  const { className = '', okText = 'OK', cancelText = 'Cancel', onOk, onCancel, footer = true, ...rest } = props;
+  const {
+    className = '',
+    okText = 'OK',
+    cancelText = 'Cancel',
+    onOk,
+    onCancel,
+    footer = true,
+    confirmLoading,
+    ...rest
+  } = props;
 
   return (
     <AntdModal
@@ -18,7 +27,7 @@ const Modal: React.FC<AntdModalProps> = (props) => {
               {cancelText}
             </Button>
 
-            <Button variant='filled' onClick={onOk} style={{ width: 'auto' }}>
+            <Button loading={confirmLoading} variant='filled' onClick={onOk} style={{ width: 'auto' }}>
               {okText}
             </Button>
           </div>

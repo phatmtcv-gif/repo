@@ -45,13 +45,14 @@ export default function DoctorList() {
   const queryParams = new URLSearchParams(location.search);
   const specialtyIdParam = queryParams.get('dept');
   const specialtyId = specialtyIdParam ? Number(specialtyIdParam) : undefined;
+  const addressParam = queryParams.get('address') || '';
 
   const { data, isLoading } = useGetListDoctors({
     page: page,
     limit: 10,
     specialty_id: specialtyId,
     radius: patientAddress ? selectedDistance.value : undefined,
-    patient_address: patientAddress
+    patient_address: patientAddress || addressParam
   });
 
   useEffect(() => {
@@ -123,7 +124,6 @@ export default function DoctorList() {
               apiKey={GOOGLE_MAPS_API_KEY}
               style={{ width: '100%', height: '40px', padding: '8px 12px' }}
               onPlaceSelected={(place) => {
-                console.log('place', place);
                 setPatientAddress(place.formatted_address || '');
                 form.setFieldsValue({ address: place.formatted_address });
               }}

@@ -71,9 +71,6 @@ export const useGetListDoctors = ({
     isLoading,
     mutate: mutateListDoctors
   } = useSWR<ListDoctorsResponse>(`${API_ENDPOINTS.LIST_DOCTORS}${params}`, UseGetAPI(), {
-    onSuccess: (data) => {
-      console.log('data', data);
-    },
     revalidateOnFocus: false
   });
 

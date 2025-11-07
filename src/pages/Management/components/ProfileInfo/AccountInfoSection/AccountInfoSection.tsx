@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
 
 import { DatePicker, Form, Input } from 'antd';
+import type { FormInstance } from 'antd';
 import { useEffect } from 'react';
 
 import { useMeAtom } from '@/atoms';
@@ -9,9 +10,11 @@ import { ROLES } from '@/utils';
 
 import styles from './AccountInfoSection.module.scss';
 
-export default function AccountInfoSection() {
-  const [form] = Form.useForm();
+interface AccountInfoSectionProps {
+  form: FormInstance;
+}
 
+export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
   const { meInfo } = useMeAtom();
 
   useEffect(() => {
@@ -19,17 +22,17 @@ export default function AccountInfoSection() {
       form.setFieldsValue({
         fullName: meInfo.role === ROLES.PHARMACY ? meInfo.pharmacy_name : meInfo.full_name,
         phone: meInfo.phone,
-        email: '',
-        dateOfBirth: dayjs(),
+        email: meInfo.email,
+        birthday: meInfo.birthday ? dayjs(meInfo.birthday) : undefined,
         address: meInfo.address,
-        gender: 'male'
+        gender: meInfo.gender
       });
     }
   }, [meInfo, form]);
 
   return (
     <div className={styles.section}>
-      <Form form={form} layout='vertical' className={styles.formContainer}>
+      <div className={styles.formContainer}>
         <h3 className={styles.title}>Thông tin cá nhân</h3>
         <div className={styles.row}>
           <Form.Item
@@ -52,7 +55,7 @@ export default function AccountInfoSection() {
         </div>
 
         <div className={styles.row}>
-          <Form.Item name='dateOfBirth' label='Năm sinh' className={styles.formItem}>
+          <Form.Item name='birthday' label='Năm sinh' className={styles.formItem}>
             <DatePicker placeholder='Nhập ngày sinh của bạn' size='large' style={{ width: '100%' }} />
           </Form.Item>
 
@@ -76,7 +79,7 @@ export default function AccountInfoSection() {
             <Radio value='female'>Nữ</Radio>
           </Radio.Group>
         </Form.Item>
-      </Form>
+      </div>
     </div>
   );
 }

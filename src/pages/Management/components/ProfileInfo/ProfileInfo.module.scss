@@ -48,13 +48,114 @@
 }
 
 @media (max-width: $screen-xl) {
+  .container {
+    padding: 28px 32px;
+  }
+
+  .header {
+    padding: 28px 0;
+    padding-right: 32px;
+  }
+
+  .content {
+    gap: 20px;
+    max-width: 100%;
+  }
+
+  .sidebar {
+    max-width: 300px;
+  }
 }
 
 @media (max-width: $screen-lg) {
+  .container {
+    padding: 24px 28px;
+  }
+
+  .header {
+    // top: $header-height-md;
+    padding: 24px 0;
+    padding-right: 28px;
+
+    .headerTitle {
+      font-size: 22px;
+      line-height: 30px;
+    }
+
+    .btnSaveInfo {
+      width: 120px;
+    }
+  }
+
+  .content {
+    margin-top: $header-height-md;
+    gap: 20px;
+    flex-direction: column;
+  }
+
+  .sidebar {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: $screen-md) {
+  .container {
+    padding: 20px 24px;
+  }
+
+  .header {
+    top: $header-height-md;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    padding-right: 24px;
+
+    .headerTitle {
+      font-size: 20px;
+      line-height: 28px;
+    }
+
+    .btnSaveInfo {
+      width: 100%;
+      max-width: 200px;
+    }
+  }
+
+  .content {
+    margin-top: calc($header-height-md);
+    gap: 16px;
+  }
+
+  .sidebar {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: $screen-sm) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    top: $header-height-sm;
+    padding: 16px 0;
+    padding-right: 16px;
+    gap: 12px;
+
+    .headerTitle {
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    .btnSaveInfo {
+      width: 100%;
+      max-width: none;
+    }
+  }
+
+  .content {
+    margin-top: calc($header-height-sm);
+    gap: 12px;
+  }
 }

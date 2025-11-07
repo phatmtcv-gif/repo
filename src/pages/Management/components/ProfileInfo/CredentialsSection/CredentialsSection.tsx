@@ -1,4 +1,5 @@
 import { Form, Input, InputNumber } from 'antd';
+import type { FormInstance } from 'antd';
 import { useEffect } from 'react';
 
 import { useMeAtom } from '@/atoms';
@@ -7,27 +8,29 @@ import { ROLES } from '@/utils';
 
 import styles from './CredentialsSection.module.scss';
 
-export default function CredentialsSection() {
-  const [form] = Form.useForm();
+interface CredentialsSectionProps {
+  form: FormInstance;
+}
 
+export default function CredentialsSection({ form }: CredentialsSectionProps) {
   const { meInfo } = useMeAtom();
-
   const { specialties } = useSpecialties();
 
   useEffect(() => {
     if (meInfo && meInfo.role === ROLES.DOCTOR) {
       form.setFieldsValue({
+        specialty_id: meInfo.specialty_id,
         specialization: specialties.find((s) => s.id === meInfo.specialty_id)?.name || '',
         yearsExperience: meInfo.years_of_exp,
-        workplace: '',
-        workplaceAddress: ''
+        hospital: meInfo.hospital || '',
+        address_hospital: meInfo.address_hospital || ''
       });
     }
-  }, [meInfo, form]);
+  }, [meInfo, form, specialties]);
 
   return (
     <div className={styles.section}>
-      <Form form={form} layout='vertical' className={styles.formContainer}>
+      <div className={styles.formContainer}>
         <h3 className={styles.title}>Kinh nghiệm & Chuyên khoa</h3>
         <div className={styles.row}>
           <Form.Item
@@ -50,17 +53,17 @@ export default function CredentialsSection() {
         </div>
 
         <Form.Item
-          name='workplace'
+          name='hospital'
           label='Nơi công tác *'
           rules={[{ required: true, message: 'Vui lòng nhập nơi công tác' }]}
         >
           <Input.TextArea placeholder='VD: Bệnh Viện Đại Học Y Dược TP.HCM' rows={3} />
         </Form.Item>
 
-        <Form.Item name='workplaceAddress' label='Địa chỉ công tác *' rules={[{ required: true }]}>
+        <Form.Item name='address_hospital' label='Địa chỉ công tác *' rules={[{ required: true }]}>
           <Input.TextArea placeholder='Nhập địa chỉ nơi bạn công tác' rows={3} />
         </Form.Item>
-      </Form>
+      </div>
     </div>
   );
 }
