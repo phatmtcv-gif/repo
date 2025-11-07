@@ -1,5 +1,5 @@
 import { Form } from 'antd';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 
@@ -7,7 +7,7 @@ import { Ellipse, IconBacSiOiTextLarge, IconDoctor } from '@/assets/Icons';
 import { doctorHoldingStethoscopeImg } from '@/assets/images';
 import { Button, Select } from '@/components/ui';
 import { useSpecialties } from '@/hooks/services';
-import { ROUTES } from '@/utils';
+import { ROUTES, getCurrentPosition } from '@/utils';
 
 import styles from './Home.module.scss';
 
@@ -29,7 +29,6 @@ export default function Home() {
     form.setFieldValue('painDescription', undefined);
   };
 
-  // Transform specialties to match the form format
   const departmentsDataJson = useMemo(() => {
     return specialties.map((specialty) => ({
       label: specialty.name,
@@ -53,6 +52,37 @@ export default function Home() {
   const onFinish = async (values: FindDoctorValuesForm) => {
     navigate(`${ROUTES.SEARCH_RESULTS}?dept=${values.painLocation}&symptom=${values.painDescription}`);
   };
+
+  const getLocationWithReverseGeocode = async () => {
+    try {
+      const position = await getCurrentPosition({
+        enableHighAccuracy: true,
+        timeout: 5000,
+        maximumAge: 0
+      });
+
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+
+      const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+
+      const data = await response.json();
+
+      console.log({
+        latitude: lat,
+        longitude: lng,
+        accuracy: position.coords.accuracy,
+        address: data.display_name || 'Address not found',
+        timestamp: new Date(position.timestamp).toLocaleString()
+      });
+    } catch {
+      console.log('Failed to get location');
+    }
+  };
+
+  useEffect(() => {
+    getLocationWithReverseGeocode();
+  }, []);
 
   return (
     <section className={styles.hero}>

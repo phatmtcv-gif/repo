@@ -7,9 +7,12 @@ import CredentialsSection from './CredentialsSection/CredentialsSection';
 import DocumentsSection from './DocumentSection/DocumentsSection';
 import styles from './ProfileInfo.module.scss';
 import ProfileSidebar from './ProfileSidebar/ProfileSidebar';
+import { Form } from 'antd';
 
 export default function ProfileInfo() {
   const { meInfo } = useMeAtom();
+  const [form] = Form.useForm();
+
   const handleSaveInfo = () => {
     console.log('Opening notifications...');
   };
