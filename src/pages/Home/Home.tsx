@@ -21,6 +21,7 @@ export default function Home() {
   const [form] = Form.useForm();
   const navigate = useNavigate();
   const { specialties, isLoading: isLoadingSpecialties } = useSpecialties();
+  const [address, setAddress] = useState<string>('');
 
   const [selectedDept, setSelectedDept] = useState<number>();
 
@@ -50,7 +51,9 @@ export default function Home() {
     })) || [];
 
   const onFinish = async (values: FindDoctorValuesForm) => {
-    navigate(`${ROUTES.SEARCH_RESULTS}?dept=${values.painLocation}&symptom=${values.painDescription}`);
+    navigate(
+      `${ROUTES.SEARCH_RESULTS}?dept=${values.painLocation}&symptom=${values.painDescription}&address=${address}`
+    );
   };
 
   const getLocationWithReverseGeocode = async () => {
@@ -75,6 +78,7 @@ export default function Home() {
         address: data.display_name || 'Address not found',
         timestamp: new Date(position.timestamp).toLocaleString()
       });
+      setAddress(data.display_name || 'Address not found');
     } catch {
       console.log('Failed to get location');
     }

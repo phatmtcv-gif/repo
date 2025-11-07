@@ -67,6 +67,10 @@ export interface DoctorProfile {
   clinic_id: number;
   specialty_name: string;
   price?: number;
+  birthday: string;
+  email: string;
+  gender: 'male' | 'female';
+  address_hospital: string;
 }
 
 export interface PharmacyProfile {
@@ -83,6 +87,9 @@ export interface PharmacyProfile {
   is_verified: boolean;
   created_at: string;
   updated_at: string;
+  birthday: string;
+  email: string;
+  gender: 'male' | 'female';
 }
 
 export interface PatientProfile {
@@ -94,6 +101,9 @@ export interface PatientProfile {
   is_verified: boolean;
   created_at: string;
   updated_at: string;
+  birthday: string;
+  email: string;
+  gender: 'male' | 'female';
 }
 
 export type Profile = DoctorProfile | PharmacyProfile | PatientProfile;
@@ -103,6 +113,14 @@ export interface UpdateDoctorProfileParams {
   years_of_exp: number;
   certificate: string[];
   other_certificate: string[];
+  address?: string;
+  address_hospital?: string;
+  avatar?: string;
+  birthday?: string;
+  email?: string;
+  full_name?: string;
+  gender?: 'male' | 'female';
+  hospital?: string;
 }
 
 export interface UpdatePharmacyProfileParams {
@@ -110,6 +128,14 @@ export interface UpdatePharmacyProfileParams {
   cert_of_eligibility_pharmacy: string[];
   cert_drug_distribution: string[];
   cert_good_medicine: string[];
+  address?: string;
+  address_hospital?: string;
+  avatar?: string;
+  birthday?: string;
+  email?: string;
+  full_name?: string;
+  gender?: 'male' | 'female';
+  pharmacy_name?: string;
 }
 
 export interface Slot {

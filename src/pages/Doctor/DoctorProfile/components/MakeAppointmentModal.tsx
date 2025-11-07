@@ -61,7 +61,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
     date: selectedDate?.format('DD-MM-YYYY') || null //03-11-2025
   });
 
-  const { bookAppointment } = useBookAppointment();
+  const { bookAppointment, isLoading } = useBookAppointment();
 
   useEffect(() => {
     if (data?.data?.length) {
@@ -127,6 +127,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
       width={700}
       className={styles.appointmentModal}
       title='Đặt lịch khám'
+      confirmLoading={isLoading}
     >
       <Form form={form} className={styles.modalContent} initialValues={initialValues}>
         <Form.Item

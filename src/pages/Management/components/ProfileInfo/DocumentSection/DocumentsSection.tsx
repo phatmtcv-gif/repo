@@ -1,126 +1,385 @@
-import { Button, Tag, Upload } from 'antd';
-import { useState } from 'react';
+import { Button, Tag, Upload, UploadFile } from 'antd';
+import type { FormInstance } from 'antd';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+import { useMeAtom } from '@/atoms';
+import { messageError } from '@/hooks/utils/message';
+import { useParallelFileUpload } from '@/hooks/utils/useParallelFileUpload';
+import type { UploadCategory, UploadFileWithId } from '@/types/upload';
+import { ROLES } from '@/utils';
 
 import { DeleteOutlined, FileImageOutlined, FilePdfOutlined } from '@ant-design/icons';
 
 import styles from './DocumentsSection.module.scss';
 
-interface FileItem {
-  id: string;
-  name: string;
-  type: 'pdf' | 'image';
-  verified: boolean;
+interface DocumentsSectionProps {
+  form: FormInstance;
+  onDocumentChange?: () => void;
 }
 
-export default function DocumentsSection() {
-  const [businessLicense, setBusinessLicense] = useState<FileItem | null>(null);
-  const [certifications, setCertifications] = useState<FileItem[]>([
-    {
-      id: '1',
-      name: 'Chung-chi-du-giay-phep-lam-nghe.jpg',
-      type: 'image',
-      verified: true
-    },
-    {
-      id: '2',
-      name: 'Chung-chi-du-giay-phep-lam-nghe.jpg',
-      type: 'image',
-      verified: true
-    }
-  ]);
-  const [distributionCert, setDistributionCert] = useState<FileItem | null>(null);
-  const [goodsPractice, setGoodsPractice] = useState<FileItem[]>([
-    {
-      id: '1',
-      name: 'Chung-chi-du-giay-phep-lam-nghe.jpg',
-      type: 'image',
-      verified: true
-    }
-  ]);
+export default function DocumentsSection({ form, onDocumentChange }: DocumentsSectionProps) {
+  const { meInfo } = useMeAtom();
+  const uploadedFilesRef = useRef<Set<string>>(new Set());
 
-  const getFileIcon = (type: 'pdf' | 'image') => {
-    return type === 'pdf' ? (
-      <FilePdfOutlined className={styles.iconPdf} />
-    ) : (
-      <FileImageOutlined className={styles.iconImage} />
-    );
+  const [businessLicense, setBusinessLicense] = useState<UploadFile[]>([]);
+  const [certifications, setCertifications] = useState<UploadFile[]>([]);
+  const [distributionCert, setDistributionCert] = useState<UploadFile[]>([]);
+  const [goodsPractice, setGoodsPractice] = useState<UploadFile[]>([]);
+
+  useEffect(() => {
+    if (meInfo) {
+      if (meInfo.role === ROLES.DOCTOR) {
+        const certFiles: UploadFile[] = (meInfo.certificate || []).map((url, index) => ({
+          uid: `cert-${index}`,
+          name: url.split('/').pop() || `certificate-${index}.jpg`,
+          status: 'done',
+          url
+        }));
+        const otherCertFiles: UploadFile[] = (meInfo.other_certificate || []).map((url, index) => ({
+          uid: `other-cert-${index}`,
+          name: url.split('/').pop() || `other-certificate-${index}.jpg`,
+          status: 'done',
+          url
+        }));
+
+        setCertifications(certFiles);
+        setGoodsPractice(otherCertFiles);
+        form.setFieldsValue({
+          certificate: meInfo.certificate || [],
+          other_certificate: meInfo.other_certificate || []
+        });
+      } else if (meInfo.role === ROLES.PHARMACY) {
+        const pharmacyInfo = meInfo;
+        const businessLicenseFiles: UploadFile[] = (pharmacyInfo.business_license || []).map(
+          (url: string, index: number) => ({
+            uid: `business-${index}`,
+            name: url.split('/').pop() || `business-license-${index}.pdf`,
+            status: 'done',
+            url
+          })
+        );
+        const certFiles: UploadFile[] = (pharmacyInfo.cert_of_eligibility_pharmacy || []).map(
+          (url: string, index: number) => ({
+            uid: `pharmacy-cert-${index}`,
+            name: url.split('/').pop() || `pharmacy-cert-${index}.jpg`,
+            status: 'done',
+            url
+          })
+        );
+        const distCertFiles: UploadFile[] = (pharmacyInfo.cert_drug_distribution || []).map(
+          (url: string, index: number) => ({
+            uid: `dist-cert-${index}`,
+            name: url.split('/').pop() || `dist-cert-${index}.pdf`,
+            status: 'done',
+            url
+          })
+        );
+        const goodsFiles: UploadFile[] = (pharmacyInfo.cert_good_medicine || []).map((url: string, index: number) => ({
+          uid: `goods-${index}`,
+          name: url.split('/').pop() || `goods-${index}.jpg`,
+          status: 'done',
+          url
+        }));
+
+        setBusinessLicense(businessLicenseFiles);
+        setCertifications(certFiles);
+        setDistributionCert(distCertFiles);
+        setGoodsPractice(goodsFiles);
+        form.setFieldsValue({
+          businessLicense: pharmacyInfo.business_license || [],
+          certifications: pharmacyInfo.cert_of_eligibility_pharmacy || [],
+          distributionCert: pharmacyInfo.cert_drug_distribution || [],
+          goodsPractice: pharmacyInfo.cert_good_medicine || []
+        });
+      }
+    }
+  }, [meInfo, form]);
+
+  const uploadCallbacks = useMemo(
+    () => ({
+      onProgress: () => {},
+      onOverallProgress: () => {},
+      onComplete: (results) => {
+        const errorCount = results.filter((r) => r.status === 'error').length;
+
+        const newUploadedFiles = results.filter((r) => r.status === 'completed').map((r) => r.fileId);
+        newUploadedFiles.forEach((fileId) => uploadedFilesRef.current.add(fileId));
+
+        // Update form with uploaded URLs
+        results.forEach((result) => {
+          if (result.status === 'completed' && result.uploadedUrl) {
+            const category = result.fileId.split('-')[0];
+            const currentUrls =
+              form.getFieldValue(
+                category === 'businessLicense'
+                  ? 'businessLicense'
+                  : category === 'pharmacyPracticeCert'
+                    ? 'certifications'
+                    : category === 'drugDistributionCert'
+                      ? 'distributionCert'
+                      : category === 'goodDrugCert'
+                        ? 'goodsPractice'
+                        : category === 'license'
+                          ? 'certificate'
+                          : 'other_certificate'
+              ) || [];
+
+            if (!currentUrls.includes(result.uploadedUrl)) {
+              form.setFieldsValue({
+                [category]: [...currentUrls, result.uploadedUrl]
+              });
+              onDocumentChange?.();
+            }
+          }
+        });
+
+        if (errorCount > 0) {
+          messageError('Tải lên thất bại', `${errorCount} file(s) failed to upload`);
+        }
+      },
+      onError: (error: string) => {
+        messageError('Lỗi tải lên', error);
+      }
+    }),
+    [form, onDocumentChange]
+  );
+
+  const { uploadFiles } = useParallelFileUpload(uploadCallbacks);
+
+  const getFileIcon = (file: UploadFile) => {
+    const isPdf = file.name?.endsWith('.pdf') || file.type === 'application/pdf';
+    return isPdf ? <FilePdfOutlined className={styles.iconPdf} /> : <FileImageOutlined className={styles.iconImage} />;
   };
 
-  const FileRow = ({ file, onDelete }: { file: FileItem; onDelete: () => void }) => (
-    <div className={styles.fileRow}>
-      <div className={styles.fileInfo}>
-        {getFileIcon(file.type)}
-        <span className={styles.fileName}>{file.name}</span>
-      </div>
-      <div className={styles.fileActions}>
-        {file.verified && <Tag color='green'>Đã xác thực</Tag>}
-        <Button type='text' danger size='small' icon={<DeleteOutlined />} onClick={onDelete} />
-      </div>
-    </div>
+  const handleFileChange = useCallback(
+    async (fileList: UploadFile[], category: UploadCategory) => {
+      const currentFileIds = fileList.map((file) => `${category}-${file.uid}`);
+      uploadedFilesRef.current.forEach((fileId) => {
+        if (!currentFileIds.includes(fileId)) {
+          uploadedFilesRef.current.delete(fileId);
+        }
+      });
+
+      if (fileList.length > 0) {
+        const filesToUpload: UploadFileWithId[] = fileList
+          .filter((file) => file.originFileObj)
+          .map((file) => ({
+            id: `${category}-${file.uid}`,
+            file: file.originFileObj as File,
+            category:
+              category === 'pharmacyPracticeCert'
+                ? 'license'
+                : category === 'goodDrugCert'
+                  ? 'goodDrugCert'
+                  : (category as UploadCategory)
+          }))
+          .filter((fileWithId) => !uploadedFilesRef.current.has(fileWithId.id));
+
+        if (filesToUpload.length > 0) {
+          try {
+            await uploadFiles(filesToUpload);
+          } catch {
+            // Error handled by message system
+          }
+        }
+
+        if (category === 'businessLicense') {
+          setBusinessLicense(fileList);
+        } else if (category === 'pharmacyPracticeCert' || category === 'license') {
+          setCertifications(fileList);
+        } else if (category === 'drugDistributionCert') {
+          setDistributionCert(fileList);
+        } else {
+          setGoodsPractice(fileList);
+        }
+      } else {
+        // Clear URLs when files are removed
+        const fieldName =
+          category === 'pharmacyPracticeCert'
+            ? 'certificate'
+            : category === 'goodDrugCert'
+              ? 'other_certificate'
+              : category;
+        form.setFieldsValue({ [fieldName]: [] });
+        onDocumentChange?.();
+        if (category === 'businessLicense') {
+          setBusinessLicense([]);
+        } else if (category === 'pharmacyPracticeCert' || category === 'license') {
+          setCertifications([]);
+        } else if (category === 'drugDistributionCert') {
+          setDistributionCert([]);
+        } else {
+          setGoodsPractice([]);
+        }
+      }
+    },
+    [uploadFiles, form, onDocumentChange]
   );
+
+  const FileRow = ({ file, onDelete }: { file: UploadFile; onDelete: () => void }) => {
+    const isVerified = file.status === 'done' && file.url;
+    return (
+      <div className={styles.fileRow}>
+        <div className={styles.fileInfo}>
+          {getFileIcon(file)}
+          <span className={styles.fileName}>{file.name}</span>
+        </div>
+        <div className={styles.fileActions}>
+          {isVerified && <Tag color='green'>Đã xác thực</Tag>}
+          <Button type='text' danger size='small' icon={<DeleteOutlined />} onClick={onDelete} />
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className={styles.section}>
       <h3 className={styles.title}>Giấy phép</h3>
 
-      <div className={styles.documentGroup}>
-        <label className={styles.label}>Giấy phép Kinh doanh *</label>
-        <div className={styles.uploadArea}>
-          <Upload.Dragger maxCount={1} accept='.pdf' className={styles.uploader}>
-            <p>Kéo thả file hoặc click để chọn</p>
-            <p className={styles.hint}>Chỉ nhận file PDF</p>
-          </Upload.Dragger>
+      {meInfo?.role === ROLES.PHARMACY && (
+        <div className={styles.documentGroup}>
+          <label className={styles.label}>Giấy phép Kinh doanh *</label>
+          <div className={styles.uploadArea}>
+            <Upload.Dragger
+              maxCount={1}
+              accept='.pdf'
+              className={styles.uploader}
+              fileList={businessLicense}
+              onChange={(info) => handleFileChange(info.fileList, 'businessLicense')}
+              beforeUpload={() => false}
+            >
+              <p>Kéo thả file hoặc click để chọn</p>
+              <p className={styles.hint}>Chỉ nhận file PDF</p>
+            </Upload.Dragger>
+          </div>
+          {businessLicense.length > 0 && (
+            <div className={styles.fileList}>
+              {businessLicense.map((file) => (
+                <FileRow
+                  key={file.uid}
+                  file={file}
+                  onDelete={() =>
+                    handleFileChange(
+                      businessLicense.filter((f) => f.uid !== file.uid),
+                      'businessLicense'
+                    )
+                  }
+                />
+              ))}
+            </div>
+          )}
         </div>
-        {businessLicense && <FileRow file={businessLicense} onDelete={() => setBusinessLicense(null)} />}
-      </div>
+      )}
 
       <div className={styles.documentGroup}>
-        <label className={styles.label}>Giấy chứng nhận đủ điều kiện hành nghề được *</label>
+        <label className={styles.label}>
+          {meInfo?.role === ROLES.DOCTOR
+            ? 'Giấy chứng nhận đủ điều kiện hành nghề *'
+            : 'Giấy chứng nhận đủ điều kiện hành nghề được *'}
+        </label>
         <div className={styles.uploadArea}>
-          <Upload.Dragger maxCount={5} accept='.jpg,.png,.jpeg' className={styles.uploader}>
+          <Upload.Dragger
+            maxCount={5}
+            accept='.jpg,.png,.jpeg'
+            className={styles.uploader}
+            fileList={certifications}
+            onChange={(info) =>
+              handleFileChange(info.fileList, meInfo?.role === ROLES.DOCTOR ? 'license' : 'pharmacyPracticeCert')
+            }
+            beforeUpload={() => false}
+          >
             <p>Kéo thả file hoặc click để chọn</p>
             <p className={styles.hint}>Hỗ trợ JPG, PNG</p>
           </Upload.Dragger>
         </div>
-        <div className={styles.fileList}>
-          {certifications.map((file) => (
-            <FileRow
-              key={file.id}
-              file={file}
-              onDelete={() => setCertifications(certifications.filter((f) => f.id !== file.id))}
-            />
-          ))}
-        </div>
+        {certifications.length > 0 && (
+          <div className={styles.fileList}>
+            {certifications.map((file) => (
+              <FileRow
+                key={file.uid}
+                file={file}
+                onDelete={() =>
+                  handleFileChange(
+                    certifications.filter((f) => f.uid !== file.uid),
+                    meInfo?.role === ROLES.DOCTOR ? 'license' : 'pharmacyPracticeCert'
+                  )
+                }
+              />
+            ))}
+          </div>
+        )}
       </div>
 
-      <div className={styles.documentGroup}>
-        <label className={styles.label}>Giấy chứng nhận phân phối thuốc *</label>
-        <div className={styles.uploadArea}>
-          <Upload.Dragger maxCount={1} accept='.pdf' className={styles.uploader}>
-            <p>Kéo thả file hoặc click để chọn</p>
-            <p className={styles.hint}>Chỉ nhận file PDF</p>
-          </Upload.Dragger>
+      {meInfo?.role === ROLES.PHARMACY && (
+        <div className={styles.documentGroup}>
+          <label className={styles.label}>Giấy chứng nhận phân phối thuốc *</label>
+          <div className={styles.uploadArea}>
+            <Upload.Dragger
+              maxCount={1}
+              accept='.pdf'
+              className={styles.uploader}
+              fileList={distributionCert}
+              onChange={(info) => handleFileChange(info.fileList, 'drugDistributionCert')}
+              beforeUpload={() => false}
+            >
+              <p>Kéo thả file hoặc click để chọn</p>
+              <p className={styles.hint}>Chỉ nhận file PDF</p>
+            </Upload.Dragger>
+          </div>
+          {distributionCert.length > 0 && (
+            <div className={styles.fileList}>
+              {distributionCert.map((file) => (
+                <FileRow
+                  key={file.uid}
+                  file={file}
+                  onDelete={() =>
+                    handleFileChange(
+                      distributionCert.filter((f) => f.uid !== file.uid),
+                      'drugDistributionCert'
+                    )
+                  }
+                />
+              ))}
+            </div>
+          )}
         </div>
-        {distributionCert && <FileRow file={distributionCert} onDelete={() => setDistributionCert(null)} />}
-      </div>
+      )}
 
       <div className={styles.documentGroup}>
-        <label className={styles.label}>Giấy chứng nhận thuốc tốt *</label>
+        <label className={styles.label}>
+          {meInfo?.role === ROLES.DOCTOR ? 'Giấy chứng nhận khác *' : 'Giấy chứng nhận thuốc tốt *'}
+        </label>
         <div className={styles.uploadArea}>
-          <Upload.Dragger maxCount={5} accept='.jpg,.png,.jpeg' className={styles.uploader}>
+          <Upload.Dragger
+            maxCount={5}
+            accept='.jpg,.png,.jpeg'
+            className={styles.uploader}
+            fileList={goodsPractice}
+            onChange={(info) =>
+              handleFileChange(info.fileList, meInfo?.role === ROLES.DOCTOR ? 'goodDrugCert' : 'goodDrugCert')
+            }
+            beforeUpload={() => false}
+          >
             <p>Kéo thả file hoặc click để chọn</p>
             <p className={styles.hint}>Hỗ trợ JPG, PNG</p>
           </Upload.Dragger>
         </div>
-        <div className={styles.fileList}>
-          {goodsPractice.map((file) => (
-            <FileRow
-              key={file.id}
-              file={file}
-              onDelete={() => setGoodsPractice(goodsPractice.filter((f) => f.id !== file.id))}
-            />
-          ))}
-        </div>
+        {goodsPractice.length > 0 && (
+          <div className={styles.fileList}>
+            {goodsPractice.map((file) => (
+              <FileRow
+                key={file.uid}
+                file={file}
+                onDelete={() =>
+                  handleFileChange(
+                    goodsPractice.filter((f) => f.uid !== file.uid),
+                    meInfo?.role === ROLES.DOCTOR ? 'goodDrugCert' : 'goodDrugCert'
+                  )
+                }
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

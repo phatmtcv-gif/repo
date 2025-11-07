@@ -1,42 +1,134 @@
+import dayjs from 'dayjs';
+
+import { Form } from 'antd';
+import { useEffect, useMemo, useState } from 'react';
+
 import { useMeAtom } from '@/atoms';
 import { Button } from '@/components/ui';
-import { ROLES } from '@/utils';
+import { useUpdateDoctorProfile, useUpdatePharmacyProfile } from '@/hooks';
+import { messageError, messageSuccess } from '@/hooks/utils/message';
+import type { DoctorProfile, UpdateDoctorProfileParams, UpdatePharmacyProfileParams } from '@/types/user';
+import { DATE_FORMATS, ROLES } from '@/utils';
 
 import AccountInfoSection from './AccountInfoSection/AccountInfoSection';
 import CredentialsSection from './CredentialsSection/CredentialsSection';
 import DocumentsSection from './DocumentSection/DocumentsSection';
 import styles from './ProfileInfo.module.scss';
 import ProfileSidebar from './ProfileSidebar/ProfileSidebar';
-import { Form } from 'antd';
 
 export default function ProfileInfo() {
   const { meInfo } = useMeAtom();
   const [form] = Form.useForm();
+  const [isFormDirty, setIsFormDirty] = useState(false);
 
-  const handleSaveInfo = () => {
-    console.log('Opening notifications...');
+  const { updateProfile: updateDoctorProfile, isLoading: isUpdatingDoctor } = useUpdateDoctorProfile();
+  const { updateProfile: updatePharmacyProfile, isLoading: isUpdatingPharmacy } = useUpdatePharmacyProfile();
+
+  const isLoading = isUpdatingDoctor || isUpdatingPharmacy;
+
+  const initialValues = useMemo(() => {
+    return { ...meInfo };
+  }, [meInfo]);
+
+  const handleValuesChange = () => {
+    setIsFormDirty(true);
+  };
+
+  useEffect(() => {
+    if (meInfo) {
+      setIsFormDirty(false);
+    }
+  }, [meInfo]);
+
+  const handleSaveInfo = async () => {
+    try {
+      const values = await form.validateFields();
+
+      if (meInfo?.role === ROLES.DOCTOR) {
+        const updateParams: UpdateDoctorProfileParams = {
+          specialty_id: values.specialty_id || meInfo.specialty_id,
+          years_of_exp: values.yearsExperience || meInfo.years_of_exp,
+          certificate: values.certificate || meInfo.certificate || [],
+          other_certificate: values.other_certificate || meInfo.other_certificate || [],
+          address: values.address || meInfo.address || '',
+          address_hospital: values.address_hospital || meInfo.address_hospital || '',
+          avatar: values.avatar || meInfo.avatar || '',
+          birthday: dayjs(values.birthday).format(DATE_FORMATS.DATE_ONLY) || meInfo.birthday || '',
+          email: values.email || meInfo.email || '',
+          full_name: values.full_name || meInfo.full_name || '',
+          gender: values.gender || meInfo.gender || 'male',
+          hospital: values.hospital || meInfo.hospital || ''
+        };
+
+        await updateDoctorProfile(updateParams);
+        messageSuccess('Cập nhật thành công', 'Thông tin bác sĩ đã được cập nhật');
+      } else if (meInfo?.role === ROLES.PHARMACY) {
+        const updateParams: UpdatePharmacyProfileParams = {
+          business_license: values.businessLicense || [],
+          cert_of_eligibility_pharmacy: values.certifications || [],
+          cert_drug_distribution: values.distributionCert || [],
+          cert_good_medicine: values.goodsPractice || [],
+          address: values.address || meInfo.address || '',
+          address_hospital: values.address_hospital || '',
+          avatar: values.avatar || '',
+          birthday: values.birthday || '',
+          email: values.email || '',
+          full_name: values.full_name || '',
+          gender: values.gender || 'male',
+          pharmacy_name: values.pharmacy_name || ''
+        };
+
+        await updatePharmacyProfile(updateParams);
+        messageSuccess('Cập nhật thành công', 'Thông tin nhà thuốc đã được cập nhật');
+      }
+
+      setIsFormDirty(false);
+    } catch (error) {
+      console.error('Validation failed:', error);
+      messageError('Cập nhật thất bại', 'Vui lòng kiểm tra lại thông tin đã nhập');
+    }
   };
 
   return (
     <div className={styles.container}>
-      <header className={styles.header}>
-        <h1 className={styles.headerTitle}>Thông tin tài khoản</h1>
-        <Button variant='filled' disabled size='large' onClick={handleSaveInfo} className={styles.btnSaveInfo}>
-          Lưu thông tin
-        </Button>
-      </header>
+      <Form form={form} layout='vertical' onValuesChange={handleValuesChange} initialValues={initialValues}>
+        <header className={styles.header}>
+          <h1 className={styles.headerTitle}>Thông tin tài khoản</h1>
+          <Button
+            variant='filled'
+            disabled={!isFormDirty || isLoading}
+            size='large'
+            onClick={handleSaveInfo}
+            className={styles.btnSaveInfo}
+            loading={isLoading}
+          >
+            Lưu thông tin
+          </Button>
+        </header>
 
-      <div className={styles.content}>
-        <aside className={styles.sidebar}>
-          <ProfileSidebar name={meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : meInfo?.full_name} />
-        </aside>
+        <div className={styles.content}>
+          <aside className={styles.sidebar}>
+            <ProfileSidebar
+              form={form}
+              name={meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : meInfo?.full_name}
+              avatarInitial={
+                meInfo?.role === ROLES.DOCTOR
+                  ? (meInfo as DoctorProfile).avatar || (meInfo as DoctorProfile).image
+                  : undefined
+              }
+              onAvatarChange={() => setIsFormDirty(true)}
+            />
+          </aside>
 
-        <main className={styles.main}>
-          <AccountInfoSection />
-          {meInfo?.role === ROLES.DOCTOR && <CredentialsSection />}
-          {(meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY) && <DocumentsSection />}
-        </main>
-      </div>
+          <main className={styles.main}>
+            <AccountInfoSection form={form} />
+            {meInfo?.role === ROLES.DOCTOR && <CredentialsSection form={form} />}
+            {(meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY) && (
+              <DocumentsSection form={form} onDocumentChange={() => setIsFormDirty(true)} />
+            )}
+          </main>
+        </div>
+      </Form>
     </div>
   );
 }
