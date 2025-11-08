@@ -33,7 +33,10 @@ export function FormPhone(): React.ReactElement {
           validator: (_, value) => {
             if (!value) return Promise.resolve(); // let required rule handle empty
             const normalized = normalizeVietnamPhone(value);
-            const ok = /^0\d{9,10}$/.test(normalized);
+            const ok =
+              /^0(32|33|34|35|36|37|38|39|96|97|98|86|83|84|85|81|82|88|91|94|70|79|77|76|78|90|93|89|56|58|92|59|99)\d{7}$/.test(
+                normalized
+              );
             return ok ? Promise.resolve() : Promise.reject(new Error(formatMessage({ id: 'phone_number_invalid' })));
           }
         }
@@ -44,6 +47,7 @@ export function FormPhone(): React.ReactElement {
         placeholder={formatMessage({ id: 'phone_number_placeholder' })}
         inputSize='large'
         className={styles.input}
+        type='tel'
       />
     </Form.Item>
   );

@@ -28,7 +28,7 @@ export function FormPassword(): React.ReactElement {
         name='password'
         rules={[
           { required: true, message: formatMessage({ id: 'password_required' }) },
-          { min: 6, message: formatMessage({ id: 'password_min_length' }) },
+          { min: 8, message: formatMessage({ id: 'password_min_length' }) },
           { max: 150, message: formatMessage({ id: 'password_max_length' }) },
           {
             validator: (_, value: string) => {
