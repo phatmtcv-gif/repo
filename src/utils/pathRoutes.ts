@@ -5,6 +5,7 @@ export const ROUTES = {
   DOCTOR_PROFILE: '/doctors/:id',
   SUCCESS_BOOKING: '/success-booking',
   MANAGEMENT: '/management',
+  PRESCRIPTION_DETAIL: '/prescriptions/:id',
   SIGN_IN: '/sign-in',
   SIGN_UP: '/sign-up',
   ACCESS_DENIED: '/access-denied',

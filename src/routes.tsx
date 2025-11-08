@@ -18,6 +18,7 @@ const AccessDenied = lazy(() => import('@/pages/AccessDenied'));
 const TestPresignedUpload = lazy(() => import('@/pages/TestPresignedUpload'));
 const FindPharmacies = lazy(() => import('@/pages/Pharmacies/FindPharmacies'));
 const MedicalInfo = lazy(() => import('@/pages/MedicalInfo'));
+const PrescriptionDetail = lazy(() => import('@/pages/PrescriptionDetail/PrescriptionDetailPage'));
 
 const routes = [
   {
@@ -49,6 +50,14 @@ const routes = [
         element: (
           <ProtectedRoute>
             <Management />
+          </ProtectedRoute>
+        )
+      },
+      {
+        path: ROUTES.PRESCRIPTION_DETAIL,
+        element: (
+          <ProtectedRoute>
+            <PrescriptionDetail />
           </ProtectedRoute>
         )
       },
