@@ -2,8 +2,10 @@
 
 import { Button, Input, Layout, Pagination, Select, Table, Tag } from 'antd';
 import { useState } from 'react';
-
+import { useNavigate } from 'react-router-dom';
 import { PlusOutlined, SearchOutlined } from '@ant-design/icons';
+
+import { ROUTES } from '@/utils';
 
 import styles from './MedicationManagement.module.scss';
 
@@ -122,6 +124,7 @@ const getStatusTag = (status: string) => {
 };
 
 export default function MedicationManagement() {
+  const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 10;
 
@@ -171,8 +174,15 @@ export default function MedicationManagement() {
       title: 'Hành động',
       key: 'action',
       width: 120,
-      render: () => (
-        <a href='#' className={styles.actionLink}>
+      render: (_: unknown, record: Medication) => (
+        <a
+          href='#'
+          className={styles.actionLink}
+          onClick={(e) => {
+            e.preventDefault();
+            navigate(ROUTES.PRESCRIPTION_DETAIL.replace(':id', record.prescriptionId));
+          }}
+        >
           Xem chi tiết
         </a>
       )
