@@ -29,4 +29,8 @@
     text-overflow: unset;
     white-space: unset;
   }
+
+  :global(.ant-select-item-option-state) {
+    display: none;
+  }
 }
