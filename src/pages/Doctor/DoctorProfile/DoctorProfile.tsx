@@ -101,7 +101,7 @@ const DoctorProfile = () => {
       </div>
       <MakeAppointmentModal
         doctorId={Number(id)}
-        fee={data?.data?.fee}
+        fee={data?.data?.price}
         clinic_id={data?.data?.clinic_id}
         open={isVisibleModal === MODAL_TYPES.MAKE_APPOINTMENT_MODAL}
         onClose={closeModal}

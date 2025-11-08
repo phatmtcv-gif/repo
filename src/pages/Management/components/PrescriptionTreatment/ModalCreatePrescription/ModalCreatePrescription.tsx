@@ -5,6 +5,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { IconPlus, IconTrash02 } from '@/assets/Icons';
 import { Button, Modal, Select } from '@/components/ui';
+import { useDoctorCreatePrescription } from '@/hooks';
+import { AppointmentResponse, PrescriptionParams } from '@/types/book-appointment';
 import { ROUTES } from '@/utils';
 
 import { SearchOutlined } from '@ant-design/icons';
@@ -19,75 +21,127 @@ interface Medicine {
   usage: string;
 }
 
-interface Patient {
-  id: string;
-  name: string;
-  phone: string;
-  appointmentTime: string;
-  appointmentDate: string;
-}
-
 interface PrescriptionModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-const mockPatients: Patient[] = [
+const mockPatients: AppointmentResponse[] = [
   {
-    id: '1',
-    name: 'Nguyễn Thanh Tâm',
-    phone: '0389076122',
-    appointmentTime: '09:00',
-    appointmentDate: '22/12/2025'
+    id: 201,
+    doctor_id: 2013,
+    clinic_id: 2,
+    patient_name: 'Dang Ngoc Quang',
+    phone: '0377509254',
+    patient_id: 1003,
+    patient_avatar: 'https://cdn2.fptshop.com.vn/unsafe/800x0/avatar_anime_nam_cute_1_921cee29b0.jpg',
+    appointment_type: 'online',
+    booking_day: '12-11-2025',
+    start_time: 540,
+    end_time: 600,
+    notes: '',
+    price: 400000,
+    status: 'new',
+    reason_reject: '',
+    link_online: 'https://meet.google.com/dqi-ezen-kqe',
+    specialty_id: 1,
+    specialty_name: 'Nội Tim mạch - Tổng quát',
+    specialty_sub_id: 1,
+    specialty_sub_name: 'Đau thắt ngực',
+    initial_description:
+      'Cảm giác bó chặt, đè nặng hoặc bỏng rát ở giữa ngực; có thể lan ra tay, vai, cổ hoặc hàm và thường nặng hơn khi gắng sức.',
+    created_at: '2025-11-07T10:22:04Z',
+    updated_at: '2025-11-07T10:22:04Z'
   },
   {
-    id: '2',
-    name: 'Nguyễn Minh Tâm',
-    phone: '0389076123',
-    appointmentTime: '10:00',
-    appointmentDate: '22/12/2025'
+    id: 200,
+    doctor_id: 2013,
+    clinic_id: 2,
+    patient_name: 'Dang Ngoc Quang',
+    phone: '0377509254',
+    patient_id: 1003,
+    patient_avatar: 'https://cdn2.fptshop.com.vn/unsafe/800x0/avatar_anime_nam_cute_1_921cee29b0.jpg',
+    appointment_type: 'online',
+    booking_day: '11-11-2025',
+    start_time: 540,
+    end_time: 600,
+    notes: '',
+    price: 400000,
+    status: 'new',
+    reason_reject: '',
+    link_online: 'https://meet.google.com/hio-eaeu-tyx',
+    specialty_id: 1,
+    specialty_name: 'Nội Tim mạch - Tổng quát',
+    specialty_sub_id: 1,
+    specialty_sub_name: 'Đau thắt ngực',
+    initial_description:
+      'Cảm giác bó chặt, đè nặng hoặc bỏng rát ở giữa ngực; có thể lan ra tay, vai, cổ hoặc hàm và thường nặng hơn khi gắng sức.',
+    created_at: '2025-11-07T10:21:15Z',
+    updated_at: '2025-11-07T10:21:16Z'
   },
   {
-    id: '3',
-    name: 'Cao Thanh Sang',
-    phone: '0389076124',
-    appointmentTime: '11:00',
-    appointmentDate: '22/12/2025'
+    id: 199,
+    doctor_id: 2013,
+    clinic_id: 2,
+    patient_name: 'Dang Ngoc Quang',
+    phone: '0377509254',
+    patient_id: 1003,
+    patient_avatar: 'https://cdn2.fptshop.com.vn/unsafe/800x0/avatar_anime_nam_cute_1_921cee29b0.jpg',
+    appointment_type: 'online',
+    booking_day: '08-11-2025',
+    start_time: 540,
+    end_time: 600,
+    notes: '',
+    price: 400000,
+    status: 'new',
+    reason_reject: '',
+    link_online: 'https://meet.google.com/yrd-cjzz-qya',
+    specialty_id: 1,
+    specialty_name: 'Nội Tim mạch - Tổng quát',
+    specialty_sub_id: 1,
+    specialty_sub_name: 'Đau thắt ngực',
+    initial_description:
+      'Cảm giác bó chặt, đè nặng hoặc bỏng rát ở giữa ngực; có thể lan ra tay, vai, cổ hoặc hàm và thường nặng hơn khi gắng sức.',
+    created_at: '2025-11-07T10:20:48Z',
+    updated_at: '2025-11-07T10:20:48Z'
   },
   {
-    id: '4',
-    name: 'Trần Văn A',
-    phone: '0389076125',
-    appointmentTime: '14:00',
-    appointmentDate: '22/12/2025'
-  },
-  {
-    id: '5',
-    name: 'Lê Thị B',
-    phone: '0389076126',
-    appointmentTime: '15:00',
-    appointmentDate: '22/12/2025'
-  },
-  {
-    id: '6',
-    name: 'Phạm Văn C',
-    phone: '0389076127',
-    appointmentTime: '16:00',
-    appointmentDate: '22/12/2025'
-  },
-  {
-    id: '7',
-    name: 'Hoàng Thị D',
-    phone: '0389076128',
-    appointmentTime: '17:00',
-    appointmentDate: '22/12/2025'
+    id: 198,
+    doctor_id: 2013,
+    clinic_id: 2,
+    patient_name: 'Dang Ngoc Quang',
+    phone: '0377509254',
+    patient_id: 1003,
+    patient_avatar: 'https://cdn2.fptshop.com.vn/unsafe/800x0/avatar_anime_nam_cute_1_921cee29b0.jpg',
+    appointment_type: 'online',
+    booking_day: '09-11-2025',
+    start_time: 540,
+    end_time: 600,
+    notes: '',
+    price: 400000,
+    status: 'new',
+    reason_reject: '',
+    link_online: 'https://meet.google.com/ysp-hcjq-fkh',
+    specialty_id: 1,
+    specialty_name: 'Nội Tim mạch - Tổng quát',
+    specialty_sub_id: 2,
+    specialty_sub_name: 'Tim đập nhanh kèm khó thở',
+    initial_description: 'Cảm giác tim đập dồn dập hoặc bỏ lỡ nhịp đi kèm thở hụt hơi, như không lấy đủ không khí.',
+    created_at: '2025-11-07T10:18:11Z',
+    updated_at: '2025-11-07T10:18:12Z'
   }
 ];
+
+interface PatientOption {
+  value: string;
+  label: string;
+  patient: AppointmentResponse;
+}
 
 export default function ModalCreatePrescription({ open, onClose }: PrescriptionModalProps) {
   const navigate = useNavigate();
   const [form] = Form.useForm();
-  const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
+  const [selectedPatient, setSelectedPatient] = useState<AppointmentResponse | null>(null);
   const [patientSearch, setPatientSearch] = useState('');
   const [medicines, setMedicines] = useState<Medicine[]>([
     {
@@ -98,6 +152,8 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
       usage: 'Uống 1 viên 1 lần, 2 lần 1 ngày'
     }
   ]);
+
+  console.log('setSelectedPatient', selectedPatient);
 
   const handleAddMedicine = () => {
     const newMedicine: Medicine = {
@@ -198,29 +254,40 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     }
   ];
 
-  const handleCreatePrescription = () => {
+  const { createPrescription, isLoading } = useDoctorCreatePrescription();
+
+  const handleCreatePrescription = async () => {
     console.log(medicines);
     const formData = form.getFieldsValue();
     console.log(formData);
     console.log('selectedPatient', selectedPatient);
-    navigate(ROUTES.PHARMACY_SELECT);
-    onClose();
+    const prescriptionParams: PrescriptionParams = {
+      appointment_id: selectedPatient?.id || 0,
+      diagnosis: formData.diagnosis || '',
+      items: medicines.map((medicine) => ({
+        drug_name: medicine.name,
+        quantity: medicine.quantity,
+        unit: medicine.unit,
+        dosage: medicine.usage
+      })),
+      notes: formData.notes || ''
+    };
+    const response = await createPrescription(prescriptionParams);
+    if (response.data?.id) {
+      navigate(ROUTES.PHARMACY_SELECT);
+      onClose();
+    }
   };
 
   const filteredPatients = mockPatients.filter(
     (patient) =>
-      patient.name.toLowerCase().includes(patientSearch.toLowerCase()) || patient.phone.includes(patientSearch)
+      patient.patient_name.toLowerCase().includes(patientSearch.toLowerCase()) ||
+      patient?.phone?.includes(patientSearch)
   );
 
-  interface PatientOption {
-    value: string;
-    label: string;
-    patient: Patient;
-  }
-
   const patientOptions: PatientOption[] = filteredPatients.map((patient) => ({
-    value: patient.id,
-    label: patient.name,
+    value: patient.patient_id?.toString() || '',
+    label: patient.patient_name,
     patient: patient
   }));
 
@@ -232,12 +299,10 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     if (!patient) return <span>{option?.label}</span>;
     return (
       <div className={styles.patientOption}>
-        <div className={styles.patientOptionName}>{patient.name}</div>
+        <div className={styles.patientOptionName}>{patient.patient_name}</div>
         <div className={styles.patientOptionMeta}>
           <span className={styles.patientPhoneBadge}>{patient.phone}</span>
-          <span className={styles.patientAppointment}>
-            {patient.appointmentTime} - {patient.appointmentDate}
-          </span>
+          <span className={styles.patientAppointment}>{patient.booking_day}</span>
         </div>
       </div>
     );
@@ -249,11 +314,9 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     if (!patient) return <span>{label}</span>;
     return (
       <div className={styles.selectedPatient} onClick={(e) => e.stopPropagation()}>
-        <span className={styles.selectedPatientName}>{patient.name}</span>
+        <span className={styles.selectedPatientName}>{patient.patient_name}</span>
         <span className={styles.selectedPatientPhoneBadge}>{patient.phone}</span>
-        <span className={styles.selectedPatientAppointment}>
-          {patient.appointmentTime} - {patient.appointmentDate}
-        </span>
+        <span className={styles.selectedPatientAppointment}>{patient.booking_day}</span>
         {onClose && (
           <span className={styles.tagClose} onClick={onClose}>
             ×
@@ -274,6 +337,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
       okText='Tạo đơn thuốc'
       onOk={handleCreatePrescription}
       cancelText='Huỷ'
+      confirmLoading={isLoading}
     >
       <Form form={form} className={styles.form}>
         <div className={styles.headerSection}>
@@ -288,17 +352,17 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
               value={selectedPatient ? [selectedPatient.id] : []}
               onChange={(values) => {
                 const validValues = Array.isArray(values)
-                  ? values.filter((v) => mockPatients.some((p) => p.id === v))
+                  ? values.filter((v) => mockPatients.some((p) => p.patient_id?.toString() === v))
                   : [];
                 const lastValue = validValues.length > 0 ? validValues[validValues.length - 1] : null;
 
                 if (lastValue) {
-                  const patient = mockPatients.find((p) => p.id === lastValue);
+                  const patient = mockPatients.find((p) => p.patient_id?.toString() === lastValue);
                   setSelectedPatient(patient || null);
-                  form.setFieldsValue({ patientId: lastValue });
+                  form.setFieldsValue({ patientId: patient?.patient_id?.toString() || '' });
                 } else {
                   setSelectedPatient(null);
-                  form.setFieldsValue({ patientId: undefined });
+                  form.setFieldsValue({ patientId: '' });
                 }
               }}
               maxTagCount={1}
