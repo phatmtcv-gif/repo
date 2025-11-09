@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 
 import { useMeAtom } from '@/atoms';
 import { Radio } from '@/components/ui';
+import { DoctorProfile } from '@/types/user';
 import { DATE_FORMATS, ROLES } from '@/utils';
 
 import styles from './AccountInfoSection.module.scss';
@@ -20,7 +21,7 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
   useEffect(() => {
     if (meInfo) {
       form.setFieldsValue({
-        fullName: meInfo.role === ROLES.PHARMACY ? meInfo.pharmacy_name : meInfo.full_name,
+        fullName: meInfo.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile).full_name || '',
         phone: meInfo.phone,
         email: meInfo.email,
         birthday: meInfo.birthday ? dayjs(meInfo.birthday, DATE_FORMATS.DATE_ONLY) : undefined,

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui';
 import { useGetMe } from '@/hooks';
 import { DoctorOnboardingModal, LoginModal, PharmacyOnboardingModal, RegisterModal } from '@/pages/Home/component';
 import ForgotPassword from '@/pages/Home/component/ForgotPassword';
+import { Role } from '@/types/user';
 import { MODAL_TYPES } from '@/utils';
 
 import styles from './Header.module.scss';
@@ -57,7 +58,7 @@ const Header: React.FC = () => {
 
         {meInfo?.id ? (
           <div className={styles.profile}>
-            <Profile role={meInfo?.role} name={name} isVerified={meInfo?.is_verified} />
+            <Profile role={meInfo?.role as Role} name={name || ''} isVerified={meInfo?.is_verified} />
           </div>
         ) : (
           <div className={styles.auth}>

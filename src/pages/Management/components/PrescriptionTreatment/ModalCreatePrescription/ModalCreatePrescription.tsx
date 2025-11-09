@@ -5,8 +5,10 @@ import { useNavigate } from 'react-router-dom';
 
 import { IconPlus, IconTrash02 } from '@/assets/Icons';
 import { Button, Modal, Select } from '@/components/ui';
-import { useDoctorCreatePrescription } from '@/hooks';
+import { messageSuccess, useDoctorCreatePrescription } from '@/hooks';
+import { useAppointments } from '@/hooks';
 import { AppointmentResponse, PrescriptionParams } from '@/types/book-appointment';
+import { AppointmentStatus } from '@/types/book-appointment';
 import { ROUTES } from '@/utils';
 
 import { SearchOutlined } from '@ant-design/icons';
@@ -25,112 +27,6 @@ interface PrescriptionModalProps {
   open: boolean;
   onClose: () => void;
 }
-
-const mockPatients: AppointmentResponse[] = [
-  {
-    id: 201,
-    doctor_id: 2013,
-    clinic_id: 2,
-    patient_name: 'Dang Ngoc Quang',
-    phone: '0377509254',
-    patient_id: 1003,
-    patient_avatar: 'https://cdn2.fptshop.com.vn/unsafe/800x0/avatar_anime_nam_cute_1_921cee29b0.jpg',
-    appointment_type: 'online',
-    booking_day: '12-11-2025',
-    start_time: 540,
-    end_time: 600,
-    notes: '',
-    price: 400000,
-    status: 'new',
-    reason_reject: '',
-    link_online: 'https://meet.google.com/dqi-ezen-kqe',
-    specialty_id: 1,
-    specialty_name: 'Nội Tim mạch - Tổng quát',
-    specialty_sub_id: 1,
-    specialty_sub_name: 'Đau thắt ngực',
-    initial_description:
-      'Cảm giác bó chặt, đè nặng hoặc bỏng rát ở giữa ngực; có thể lan ra tay, vai, cổ hoặc hàm và thường nặng hơn khi gắng sức.',
-    created_at: '2025-11-07T10:22:04Z',
-    updated_at: '2025-11-07T10:22:04Z'
-  },
-  {
-    id: 200,
-    doctor_id: 2013,
-    clinic_id: 2,
-    patient_name: 'Dang Ngoc Quang',
-    phone: '0377509254',
-    patient_id: 1003,
-    patient_avatar: 'https://cdn2.fptshop.com.vn/unsafe/800x0/avatar_anime_nam_cute_1_921cee29b0.jpg',
-    appointment_type: 'online',
-    booking_day: '11-11-2025',
-    start_time: 540,
-    end_time: 600,
-    notes: '',
-    price: 400000,
-    status: 'new',
-    reason_reject: '',
-    link_online: 'https://meet.google.com/hio-eaeu-tyx',
-    specialty_id: 1,
-    specialty_name: 'Nội Tim mạch - Tổng quát',
-    specialty_sub_id: 1,
-    specialty_sub_name: 'Đau thắt ngực',
-    initial_description:
-      'Cảm giác bó chặt, đè nặng hoặc bỏng rát ở giữa ngực; có thể lan ra tay, vai, cổ hoặc hàm và thường nặng hơn khi gắng sức.',
-    created_at: '2025-11-07T10:21:15Z',
-    updated_at: '2025-11-07T10:21:16Z'
-  },
-  {
-    id: 199,
-    doctor_id: 2013,
-    clinic_id: 2,
-    patient_name: 'Dang Ngoc Quang',
-    phone: '0377509254',
-    patient_id: 1003,
-    patient_avatar: 'https://cdn2.fptshop.com.vn/unsafe/800x0/avatar_anime_nam_cute_1_921cee29b0.jpg',
-    appointment_type: 'online',
-    booking_day: '08-11-2025',
-    start_time: 540,
-    end_time: 600,
-    notes: '',
-    price: 400000,
-    status: 'new',
-    reason_reject: '',
-    link_online: 'https://meet.google.com/yrd-cjzz-qya',
-    specialty_id: 1,
-    specialty_name: 'Nội Tim mạch - Tổng quát',
-    specialty_sub_id: 1,
-    specialty_sub_name: 'Đau thắt ngực',
-    initial_description:
-      'Cảm giác bó chặt, đè nặng hoặc bỏng rát ở giữa ngực; có thể lan ra tay, vai, cổ hoặc hàm và thường nặng hơn khi gắng sức.',
-    created_at: '2025-11-07T10:20:48Z',
-    updated_at: '2025-11-07T10:20:48Z'
-  },
-  {
-    id: 198,
-    doctor_id: 2013,
-    clinic_id: 2,
-    patient_name: 'Dang Ngoc Quang',
-    phone: '0377509254',
-    patient_id: 1003,
-    patient_avatar: 'https://cdn2.fptshop.com.vn/unsafe/800x0/avatar_anime_nam_cute_1_921cee29b0.jpg',
-    appointment_type: 'online',
-    booking_day: '09-11-2025',
-    start_time: 540,
-    end_time: 600,
-    notes: '',
-    price: 400000,
-    status: 'new',
-    reason_reject: '',
-    link_online: 'https://meet.google.com/ysp-hcjq-fkh',
-    specialty_id: 1,
-    specialty_name: 'Nội Tim mạch - Tổng quát',
-    specialty_sub_id: 2,
-    specialty_sub_name: 'Tim đập nhanh kèm khó thở',
-    initial_description: 'Cảm giác tim đập dồn dập hoặc bỏ lỡ nhịp đi kèm thở hụt hơi, như không lấy đủ không khí.',
-    created_at: '2025-11-07T10:18:11Z',
-    updated_at: '2025-11-07T10:18:12Z'
-  }
-];
 
 interface PatientOption {
   value: string;
@@ -153,8 +49,6 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     }
   ]);
 
-  console.log('setSelectedPatient', selectedPatient);
-
   const handleAddMedicine = () => {
     const newMedicine: Medicine = {
       id: Date.now().toString(),
@@ -165,6 +59,8 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     };
     setMedicines([...medicines, newMedicine]);
   };
+
+  const { items: appointments } = useAppointments({ limit: 100, status: AppointmentStatus.APPROVED });
 
   const handleDeleteMedicine = (id: string) => {
     setMedicines(medicines.filter((med) => med.id !== id));
@@ -257,10 +153,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
   const { createPrescription, isLoading } = useDoctorCreatePrescription();
 
   const handleCreatePrescription = async () => {
-    console.log(medicines);
     const formData = form.getFieldsValue();
-    console.log(formData);
-    console.log('selectedPatient', selectedPatient);
     const prescriptionParams: PrescriptionParams = {
       appointment_id: selectedPatient?.id || 0,
       diagnosis: formData.diagnosis || '',
@@ -274,19 +167,20 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     };
     const response = await createPrescription(prescriptionParams);
     if (response.data?.id) {
+      messageSuccess('Tạo đơn thuốc thành công');
       navigate(ROUTES.PHARMACY_SELECT);
       onClose();
     }
   };
 
-  const filteredPatients = mockPatients.filter(
+  const filteredPatients = appointments.filter(
     (patient) =>
       patient.patient_name.toLowerCase().includes(patientSearch.toLowerCase()) ||
       patient?.phone?.includes(patientSearch)
   );
 
   const patientOptions: PatientOption[] = filteredPatients.map((patient) => ({
-    value: patient.patient_id?.toString() || '',
+    value: patient.id.toString(),
     label: patient.patient_name,
     patient: patient
   }));
@@ -310,7 +204,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
 
   const tagRender = (props: { label?: React.ReactNode; value: string | number; onClose?: () => void }) => {
     const { label, value, onClose } = props;
-    const patient = mockPatients.find((p) => p.id === value);
+    const patient = patientOptions.find((p) => p.value === value)?.patient;
     if (!patient) return <span>{label}</span>;
     return (
       <div className={styles.selectedPatient} onClick={(e) => e.stopPropagation()}>
@@ -352,14 +246,14 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
               value={selectedPatient ? [selectedPatient.id] : []}
               onChange={(values) => {
                 const validValues = Array.isArray(values)
-                  ? values.filter((v) => mockPatients.some((p) => p.patient_id?.toString() === v))
+                  ? values.filter((v) => appointments.some((p) => p.id.toString() === v))
                   : [];
                 const lastValue = validValues.length > 0 ? validValues[validValues.length - 1] : null;
 
                 if (lastValue) {
-                  const patient = mockPatients.find((p) => p.patient_id?.toString() === lastValue);
+                  const patient = appointments.find((p) => p.id.toString() === lastValue);
                   setSelectedPatient(patient || null);
-                  form.setFieldsValue({ patientId: patient?.patient_id?.toString() || '' });
+                  form.setFieldsValue({ patientId: patient?.id.toString() || '' });
                 } else {
                   setSelectedPatient(null);
                   form.setFieldsValue({ patientId: '' });
@@ -369,7 +263,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
               options={patientOptions.map((p) => ({ value: p.value, label: p.label }))}
               optionRender={(option: unknown) => renderPatientOption(option as PatientOption)}
               tagRender={tagRender}
-              popupRender={(menu) => (
+              dropdownRender={(menu) => (
                 <>
                   <div className={styles.searchWrapper}>
                     <SearchOutlined className={styles.searchIcon} />
@@ -400,7 +294,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
         <Form.Item name='diagnosis' label='Chẩn đoán bệnh án' layout='vertical' className={styles.diagnosisItem}>
           <Input.TextArea
             placeholder='Nhập chẩn đoán bệnh án'
-            autoSize={{ minRows: 3, maxRows: 6 }}
+            autoSize={{ minRows: 1, maxRows: 5 }}
             className={styles.textarea}
           />
         </Form.Item>

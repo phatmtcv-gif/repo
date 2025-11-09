@@ -74,22 +74,22 @@ export interface DoctorProfile {
 }
 
 export interface PharmacyProfile {
-  id: number;
-  role: Extract<Role, 'pharmacy'>;
-  pharmacy_name: string;
-  pharmacy_representative: string;
-  phone: string;
-  address: string;
-  business_license: string[];
-  cert_of_eligibility_pharmacy: string[];
-  cert_drug_distribution: string[];
-  cert_good_medicine: string[];
-  is_verified: boolean;
-  created_at: string;
-  updated_at: string;
-  birthday: string;
-  email: string;
-  gender: 'male' | 'female';
+  id?: number;
+  role?: Extract<Role, 'pharmacy'>;
+  pharmacy_name?: string;
+  pharmacy_representative?: string;
+  phone?: string;
+  address?: string;
+  business_license?: string[];
+  cert_of_eligibility_pharmacy?: string[];
+  cert_drug_distribution?: string[];
+  cert_good_medicine?: string[];
+  is_verified?: boolean;
+  created_at?: string;
+  updated_at?: string;
+  birthday?: string;
+  email?: string;
+  gender?: 'male' | 'female';
 }
 
 export interface PatientProfile {
