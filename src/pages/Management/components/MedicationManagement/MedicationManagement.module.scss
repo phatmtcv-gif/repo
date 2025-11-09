@@ -160,6 +160,7 @@
     .ant-table-tbody > tr > td {
       border-bottom: 1px solid #f0f0f0;
       padding: 12px 16px;
+      vertical-align: middle;
     }
 
     .ant-table-tbody > tr:hover > td {
@@ -193,7 +194,9 @@
 .doctorCell {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  height: 100%;
 }
 
 .avatar {
