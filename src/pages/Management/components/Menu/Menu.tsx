@@ -5,6 +5,7 @@ import { useLocation } from 'react-router-dom';
 import { IconCalendarCheck02, IconFileCheck02, IconUserCircle } from '@/assets/Icons';
 import { useMeAtom } from '@/atoms';
 import { Tag } from '@/components/ui';
+import { DoctorProfile } from '@/types/user';
 import { ListMenuKeys, ROLES, ROLE_LABELS } from '@/utils';
 
 import { CalendarOutlined } from '@ant-design/icons';
@@ -105,7 +106,7 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
           {meInfo?.role && ROLE_LABELS[meInfo?.role]}
         </Tag>
         <div className={styles.doctorName}>
-          {meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : meInfo?.full_name}
+          {meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile).full_name || ''}
         </div>
       </div>
 

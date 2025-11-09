@@ -122,7 +122,7 @@ export default function ProfileInfo() {
           <aside className={styles.sidebar}>
             <ProfileSidebar
               form={form}
-              name={meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : meInfo?.full_name}
+              name={meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile).full_name || ''}
               avatarInitial={
                 meInfo?.role === ROLES.DOCTOR
                   ? (meInfo as DoctorProfile).avatar || (meInfo as DoctorProfile).image

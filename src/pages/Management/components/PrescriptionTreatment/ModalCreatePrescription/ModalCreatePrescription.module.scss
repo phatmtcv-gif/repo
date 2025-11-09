@@ -305,7 +305,6 @@
   }
 }
 
-// Patient dropdown styles
 .searchWrapper {
   padding: 12px;
   border-bottom: 1px solid #e5e7eb;
@@ -387,29 +386,281 @@
   font-size: 14px;
 }
 
-@media (max-width: 768px) {
-  .headerSection {
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .select {
-    max-width: 100%;
-    float: none;
-  }
-
-  .medicinesButtonGroup {
-    flex-wrap: wrap;
-  }
-
-  .tableContainer {
-    :global(.ant-table) {
-      font-size: 12px;
-
-      :global(.ant-table-thead > tr > th),
-      :global(.ant-table-tbody > tr > td) {
-        padding: 8px 4px;
+@media (max-width: $screen-lg) {
+  .ModalCreatePrescription {
+    :global {
+      .ant-modal {
+        max-width: calc(100vw - 32px) !important;
       }
     }
+
+    .select {
+      max-width: 100%;
+    }
+
+    .tableContainer {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .ModalCreatePrescription {
+    :global {
+      .ant-modal {
+        max-width: calc(100vw - 24px) !important;
+      }
+
+      .ant-modal-header {
+        padding: 12px 16px;
+      }
+
+      .ant-modal-body {
+        padding: 16px;
+      }
+
+      .ant-modal-footer {
+        padding: 12px 16px;
+      }
+    }
+
+    .form {
+      gap: 16px;
+    }
+
+    .headerSection {
+      label {
+        margin-bottom: 8px;
+      }
+    }
+
+    .select {
+      max-width: 100%;
+      float: none;
+    }
+
+    .medicinesButtonGroup {
+      flex-direction: column;
+      gap: 12px;
+
+      .addButton {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .tableContainer {
+      :global {
+        .ant-table-wrapper {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .ant-table {
+          min-width: 600px;
+        }
+
+        .ant-table-thead > tr > th {
+          padding: 12px 8px;
+          font-size: 13px;
+        }
+
+        .ant-table-tbody > tr > td {
+          padding: 8px 4px;
+        }
+      }
+    }
+  }
+
+  .medicineInput {
+    font-size: 12px;
+    padding: 12px;
+  }
+
+  .medicineSelect {
+    :global(.ant-select-selector) {
+      font-size: 12px;
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .ModalCreatePrescription {
+    :global {
+      .ant-modal {
+        max-width: calc(100vw - 16px) !important;
+        margin: 8px;
+      }
+
+      .ant-modal-header {
+        padding: 10px 12px;
+
+        .ant-modal-title {
+          font-size: 16px;
+          line-height: 24px;
+        }
+      }
+
+      .ant-modal-body {
+        padding: 12px;
+      }
+    }
+
+    .form {
+      gap: 12px;
+    }
+
+    .headerSection {
+      label {
+        font-size: 13px;
+      }
+    }
+
+    .select {
+      height: 44px;
+
+      :global(.ant-select-selector) {
+        height: 44px !important;
+        padding: 0 10px;
+      }
+
+      :global(.ant-select-selection-item) {
+        line-height: 44px;
+        height: 44px;
+        font-size: 13px;
+      }
+
+      :global(.ant-select-selection-placeholder) {
+        line-height: 44px;
+        height: 44px;
+        font-size: 13px;
+      }
+    }
+
+    .selectedPatient {
+      gap: 4px;
+
+      .selectedPatientName {
+        font-size: 13px;
+      }
+
+      .selectedPatientPhoneBadge {
+        font-size: 11px;
+        padding: 2px 6px;
+      }
+
+      .selectedPatientAppointment {
+        font-size: 12px;
+      }
+    }
+
+    .diagnosisItem {
+      :global(.ant-form-item-label) {
+        padding-bottom: 6px;
+      }
+
+      label {
+        font-size: 13px;
+      }
+    }
+
+    .textarea {
+      font-size: 13px;
+    }
+
+    .medicinesButtonGroup {
+      padding-top: 16px;
+      gap: 8px;
+
+      .addButton {
+        height: 40px;
+        font-size: 13px;
+      }
+    }
+
+    .tableContainer {
+      :global {
+        .ant-table {
+          min-width: 500px;
+        }
+
+        .ant-table-thead > tr > th {
+          padding: 10px 6px;
+          font-size: 12px;
+        }
+
+        .ant-table-tbody > tr > td {
+          padding: 6px 4px;
+        }
+      }
+    }
+  }
+
+  .medicinesTable {
+    font-size: 12px;
+  }
+
+  .medicineInput {
+    font-size: 12px;
+    padding: 10px;
+    height: 40px;
+  }
+
+  .medicineSelect {
+    height: 40px;
+
+    :global(.ant-select-selector) {
+      font-size: 12px;
+      height: 40px !important;
+    }
+  }
+
+  .deleteButton {
+    height: 40px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .searchWrapper {
+    padding: 10px;
+
+    .searchIcon {
+      left: 16px;
+      font-size: 13px;
+    }
+
+    .searchInput {
+      padding-left: 32px;
+      height: 32px;
+      font-size: 13px;
+    }
+  }
+
+  .patientOption {
+    .patientOptionName {
+      font-size: 13px;
+    }
+
+    .patientOptionMeta {
+      gap: 6px;
+
+      .patientPhoneBadge {
+        font-size: 11px;
+        padding: 2px 6px;
+      }
+
+      .patientAppointment {
+        font-size: 12px;
+      }
+    }
+  }
+
+  .noResults {
+    padding: 12px;
+    font-size: 13px;
   }
 }
