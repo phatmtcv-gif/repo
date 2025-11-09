@@ -77,11 +77,11 @@ export default function PrescriptionDetailContent() {
   const navigate = useNavigate();
   const prescriptionId = id ? parseInt(id, 10) : null;
   const { prescription: apiPrescription, isLoading, error, refetch } = usePrescription(prescriptionId);
-  const { updatePrescriptionStatus, isLoading: isUpdatingStatus } = useUpdatePrescriptionStatus();
+  const { updatePrescriptionStatus } = useUpdatePrescriptionStatus();
   const { updateDrugPrices, isLoading: isUpdatingDrugPrices } = useUpdateDrugPrices();
 
   // Combined loading state for all update operations
-  const isUpdating = isUpdatingStatus || isUpdatingDrugPrices;
+  const isUpdating = isUpdatingDrugPrices;
 
   const [data, setData] = useState<PrescriptionResponse | null>(apiPrescription || null);
   const [confirmReceiveModalOpen, setConfirmReceiveModalOpen] = useState(false);
@@ -568,9 +568,8 @@ export default function PrescriptionDetailContent() {
       </Card>
       <ConfirmReceivePrescriptionModal
         open={confirmReceiveModalOpen}
-        onClose={() => setConfirmReceiveModalOpen(false)}
+        onCancel={() => setConfirmReceiveModalOpen(false)}
         onConfirm={handleConfirmReceive}
-        isLoading={isUpdating}
       />
 
       <CancelPrescriptionModal

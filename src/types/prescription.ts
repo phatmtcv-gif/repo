@@ -87,3 +87,20 @@ export interface UpdatePrescriptionParams {
 
 export type UpdatePrescriptionResponse = ResponseBacSiOi<PrescriptionResponse>;
 
+export interface UpdatePrescriptionStatusParams {
+  action: 'cancel' | 'confirm' | 'complete';
+  reason?: string;
+}
+
+export type UpdatePrescriptionStatusResponse = ResponseBacSiOi<PrescriptionResponse>;
+
+export interface UpdateDrugPriceItem {
+  drug_id: string;
+  price: number;
+}
+
+export interface UpdateDrugPricesParams {
+  items: UpdateDrugPriceItem[];
+}
+
+export type UpdateDrugPricesResponse = ResponseBacSiOi<PrescriptionResponse>;
