@@ -237,8 +237,8 @@ $border-color: #f4f6f8;
   flex-direction: column;
 
   &:last-child {
-    border-left: 1px solid #e5e8eb;
-    padding-left: 24px;
+    // border-left: 1px solid #e5e8eb;
+    padding-left: 48px;
   }
 
   &:first-child {
@@ -277,8 +277,9 @@ $border-color: #f4f6f8;
 
 .infoRow {
   display: flex;
-  gap: 8px;
+  justify-content: space-between;
   align-items: flex-start;
+  gap: 8px;
 }
 
 .label {
@@ -286,7 +287,7 @@ $border-color: #f4f6f8;
   font-weight: 600;
   line-height: 22px;
   color: $text-primary;
-  min-width: 120px;
+  text-align: left;
   flex-shrink: 0;
 }
 
@@ -295,7 +296,8 @@ $border-color: #f4f6f8;
   font-weight: 400;
   line-height: 22px;
   color: $text-primary;
-  flex: 1;
+  text-align: right;
+  flex-shrink: 0;
 }
 
 // Chẩn đoán bệnh án
@@ -338,6 +340,7 @@ $border-color: #f4f6f8;
     .ant-table-tbody > tr > td {
       border-bottom: 1px solid #e5e8eb;
       padding: 12px 16px;
+      vertical-align: middle;
     }
 
     .ant-table-tbody > tr:hover > td {
@@ -348,26 +351,27 @@ $border-color: #f4f6f8;
 
 .totalRow {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   gap: 16px;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 2px dashed #e5e8eb;
 }
 
 .totalLabel {
   font-size: 16px;
   font-weight: 600;
   color: $text-primary;
+  text-align: left;
 }
 
 .sum {
   font-size: 18px;
   font-weight: 700;
-  color: $primary-blue;
+  color: #ff3324;
   min-width: 150px;
   text-align: right;
+  padding-right: 24px;
 }
 
 // Responsive
@@ -481,4 +485,24 @@ $border-color: #f4f6f8;
     font-size: 13px;
     line-height: 20px;
   }
+}
+
+.dosageContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.dosageText {
+  font-size: 14px;
+  line-height: 22px;
+  color: $text-primary;
+}
+
+.notesText {
+  font-size: 13px;
+  line-height: 20px;
+  color: #637381;
+  margin-top: 4px;
 }

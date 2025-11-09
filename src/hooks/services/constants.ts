@@ -27,5 +27,9 @@ export const API_ENDPOINTS = {
   BOOK_APPOINTMENT: '/api/v1/appointments',
   LIST_APPOINTMENTS: '/api/v1/appointments',
   UPDATE_APPOINTMENT: '/api/v1/appointments/:id',
-  APPOINTMENT_COUNT: '/api/v1/appointments/count'
+  APPOINTMENT_COUNT: '/api/v1/appointments/count',
+  // Prescriptions
+  LIST_PRESCRIPTIONS: '/api/v1/prescriptions',
+  PRESCRIPTION_BY_ID: '/api/v1/prescriptions/:id',
+  UPDATE_PHARMACY_PRESCRIPTION: '/api/v1/pharmacy/prescriptions/:id'
 } as const;
