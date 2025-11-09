@@ -70,7 +70,9 @@
 .filterContainer {
   display: flex;
   gap: 12px;
-  margin-bottom: 24px;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 24px !important;
   background-color: #fff;
   padding: 12px;
   border-radius: 8px;
@@ -87,9 +89,51 @@
   }
 }
 
+.statusFilterWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.statusLabel {
+  font-weight: 600;
+  color: #212b36;
+}
+
 .filterSelect {
-  width: 200px;
-  height: 36px;
+  :global(.ant-select-selector) {
+    padding: 0;
+    height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  :global(.ant-select-selection-item) {
+    font-weight: 600;
+    color: #212b36;
+  }
+}
+
+// Dropdown styles to show full text
+.filterSelectDropdown {
+  min-width: max-content !important;
+
+  :global(.ant-select-item) {
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    padding: 8px 16px;
+    min-width: max-content;
+  }
+
+  :global(.ant-select-item-option-content) {
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    display: block;
+    width: auto;
+    min-width: max-content;
+  }
 }
 
 .tableContainer {
@@ -182,7 +226,7 @@
 
 .paginationContainer {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   padding: 16px;
   background-color: #fff;
   border-radius: 8px;
@@ -190,6 +234,91 @@
   :global {
     .ant-pagination {
       margin: 0;
+    }
+
+    .ant-pagination-item {
+      background-color: transparent;
+      border: none;
+      min-width: 32px;
+      height: 32px;
+      line-height: 32px;
+      border-radius: 50%;
+
+      a {
+        color: #666;
+        font-weight: 400;
+      }
+
+      &:hover {
+        background-color: transparent;
+        border: none;
+
+        a {
+          color: #333;
+        }
+      }
+    }
+
+    .ant-pagination-item-active {
+      background-color: #000;
+      border: none;
+      border-radius: 50%;
+
+      a {
+        color: #ffffff;
+        font-weight: 500;
+      }
+
+      &:hover {
+        background-color: #000;
+        border: none;
+
+        a {
+          color: #ffffff;
+        }
+      }
+    }
+
+    .ant-pagination-prev,
+    .ant-pagination-next {
+      background-color: transparent;
+      border: none;
+      min-width: 32px;
+      height: 32px;
+      line-height: 32px;
+
+      .ant-pagination-item-link {
+        color: #666;
+        border: none;
+        background-color: transparent;
+      }
+
+      &:hover {
+        .ant-pagination-item-link {
+          color: #333;
+          border: none;
+          background-color: transparent;
+        }
+      }
+
+      &.ant-pagination-disabled {
+        .ant-pagination-item-link {
+          color: #d9d9d9;
+        }
+      }
+    }
+
+    .ant-pagination-jump-prev,
+    .ant-pagination-jump-next {
+      .ant-pagination-item-link {
+        color: #666;
+      }
+
+      &:hover {
+        .ant-pagination-item-link {
+          color: #333;
+        }
+      }
     }
   }
 }

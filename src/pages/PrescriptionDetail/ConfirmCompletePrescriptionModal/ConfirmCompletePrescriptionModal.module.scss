@@ -1,0 +1,51 @@
+.modal {
+  :global(.ant-modal-content) {
+    border-radius: 8px;
+  }
+
+  :global(.ant-modal-header) {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 20px 24px;
+  }
+
+  :global(.ant-modal-title) {
+    font-size: 18px;
+    font-weight: 600;
+    color: #212b36;
+  }
+
+  :global(.ant-modal-body) {
+    padding: 24px;
+  }
+
+  :global(.ant-modal-footer) {
+    border-top: 1px solid #f0f0f0;
+    padding: 16px 24px;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #212b36;
+}
+
+.warning {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #637381;
+
+  strong {
+    font-weight: 600;
+    color: #212b36;
+  }
+}
+
