@@ -103,10 +103,10 @@ export const usePrescriptions = ({ limit = 20, status, appointment_id, swr }: Us
     mutate: mutateSWR,
     isValidating
   } = useSWRInfinite<PrescriptionsListResponse>(getKey, (url: string) => getApi<PrescriptionsListResponse>(url), {
-    revalidateOnFocus: swr?.revalidateOnFocus ?? false,
+    revalidateOnFocus: swr?.revalidateOnFocus ?? true,
     revalidateIfStale: swr?.revalidateIfStale ?? false,
     revalidateOnReconnect: swr?.revalidateOnReconnect ?? true,
-    revalidateFirstPage: false,
+    revalidateFirstPage: true,
     // Deduplicate requests to prevent refetching same pages
     dedupingInterval: 2000
   });
@@ -266,12 +266,28 @@ export const useUpdatePrescription = () => {
 export const useUpdatePrescriptionStatus = () => {
   const postJSON = UsePostJSON();
 
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<
+    UpdatePrescriptionStatusResponse,
+    Error,
+    string,
+    { id: number; params: UpdatePrescriptionStatusParams }
+  >(
+    API_ENDPOINTS.UPDATE_PRESCRIPTION_STATUS,
+    async (url: string, { arg }: { arg: { id: number; params: UpdatePrescriptionStatusParams } }) => {
+      const endpoint = url.replace(':id', arg.id.toString());
+      return postJSON<UpdatePrescriptionStatusResponse>(endpoint, arg.params);
+    }
+  );
+
   const updatePrescriptionStatus = async (
     id: number,
     params: UpdatePrescriptionStatusParams
   ): Promise<UpdatePrescriptionStatusResponse> => {
-    const endpoint = API_ENDPOINTS.UPDATE_PRESCRIPTION_STATUS.replace(':id', id.toString());
-    const res = await postJSON<UpdatePrescriptionStatusResponse>(endpoint, params);
+    const res = await originalTrigger({ id, params });
 
     // Refetch prescription detail after updating
     const prescriptionEndpoint = API_ENDPOINTS.PRESCRIPTION_BY_ID.replace(':id', id.toString());
@@ -281,7 +297,10 @@ export const useUpdatePrescriptionStatus = () => {
   };
 
   return {
-    updatePrescriptionStatus
+    updatePrescriptionStatus,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
   };
 };
 
