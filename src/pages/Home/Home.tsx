@@ -51,9 +51,7 @@ export default function Home() {
     })) || [];
 
   const onFinish = async (values: FindDoctorValuesForm) => {
-    navigate(
-      `${ROUTES.SEARCH_RESULTS}?dept=${values.painLocation}&symptom=${values.painDescription}&address=${address}`
-    );
+    navigate(`${ROUTES.LIST_DOCTORS}?dept=${values.painLocation}&symptom=${values.painDescription}&address=${address}`);
   };
 
   const getLocationWithReverseGeocode = async () => {
