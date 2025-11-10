@@ -297,6 +297,7 @@ export default function MedicationManagement() {
           pagination={false}
           loading={isLoading}
           className={styles.table}
+          scroll={{ x: 810 }}
         />
         <div className={styles.paginationContainer}>
           <Pagination

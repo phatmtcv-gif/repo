@@ -5,7 +5,8 @@
 
   :global(.ant-modal-header) {
     border-bottom: 1px solid #f0f0f0;
-    padding: 20px 24px;
+    // padding: 20px 24px;
+    padding-bottom: 16px;
   }
 
   :global(.ant-modal-title) {
@@ -15,12 +16,13 @@
   }
 
   :global(.ant-modal-body) {
-    padding: 24px;
+    padding: 0;
   }
 
   :global(.ant-modal-footer) {
     border-top: 1px solid #f0f0f0;
-    padding: 16px 24px;
+    // padding: 16px 24px;
+    padding-top: 16px;
   }
 }
 
