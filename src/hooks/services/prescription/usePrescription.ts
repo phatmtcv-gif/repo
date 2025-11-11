@@ -7,6 +7,7 @@ import useSWRMutation from 'swr/mutation';
 
 import { UseGetAPI, UsePostJSON, UsePutJSON } from '@/hooks/api';
 import {
+  PrescriptionCountResponse,
   PrescriptionDetailResponse,
   PrescriptionResponse,
   PrescriptionsListResponse,
@@ -341,5 +342,51 @@ export const useUpdateDrugPrices = () => {
     isLoading: isMutating,
     error: error || null,
     isMutating
+  };
+};
+
+/**
+ * Hook to fetch prescription counts by status
+ *
+ * @example
+ * const { total, preparing, completed, isLoading, refetch } = usePrescriptionCount();
+ */
+export const usePrescriptionCount = () => {
+  const getApi = UseGetAPI();
+
+  const { data, error, isLoading, mutate } = useSWR<PrescriptionCountResponse>(
+    API_ENDPOINTS.PRESCRIPTION_COUNT,
+    getApi,
+    {
+      revalidateOnFocus: false,
+      revalidateOnReconnect: true
+    }
+  );
+
+  // Extract counts from API response with fallback to 0
+  const counts = useMemo(() => {
+    const apiCounts = data?.data;
+    if (!apiCounts) {
+      return {
+        total: 0,
+        preparing: 0,
+        completed: 0
+      };
+    }
+
+    return {
+      total: apiCounts.total ?? 0,
+      preparing: apiCounts.preparing ?? 0,
+      completed: apiCounts.completed ?? 0
+    };
+  }, [data]);
+
+  return {
+    total: counts.total,
+    preparing: counts.preparing,
+    completed: counts.completed,
+    isLoading,
+    error: error || null,
+    refetch: mutate
   };
 };

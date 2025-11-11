@@ -104,3 +104,11 @@ export interface UpdateDrugPricesParams {
 }
 
 export type UpdateDrugPricesResponse = ResponseBacSiOi<PrescriptionResponse>;
+
+export interface PrescriptionCountData {
+  total: number;
+  preparing: number;
+  completed: number;
+}
+
+export type PrescriptionCountResponse = ResponseBacSiOi<PrescriptionCountData>;

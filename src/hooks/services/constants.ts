@@ -33,5 +33,6 @@ export const API_ENDPOINTS = {
   LIST_PRESCRIPTIONS: '/api/v1/prescriptions',
   PRESCRIPTION_BY_ID: '/api/v1/prescriptions/:id',
   UPDATE_PHARMACY_PRESCRIPTION: '/api/v1/pharmacy/prescriptions/:id',
-  UPDATE_PRESCRIPTION_STATUS: '/api/v1/prescriptions/:id/status'
+  UPDATE_PRESCRIPTION_STATUS: '/api/v1/prescriptions/:id/status',
+  PRESCRIPTION_COUNT: '/api/v1/prescriptions/count'
 } as const;
