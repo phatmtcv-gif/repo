@@ -15,7 +15,7 @@ type DoctorInfoProps = {
 
 const DoctorInfo = (props: DoctorInfoProps) => {
   const { doctor, className, isDisplayFindAddressBtn } = props;
-  const { formatMessage } = useIntl();
+  const { formatMessage, formatNumber } = useIntl();
 
   return (
     <div className={`${styles.doctorInfo} ${className}`}>
@@ -48,7 +48,7 @@ const DoctorInfo = (props: DoctorInfoProps) => {
             <IconClock />
             <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_time' })}</span>
           </div>
-          <span className={styles.value}>{doctor.time}</span>
+          <span className={styles.value}>{doctor.time} giờ</span>
         </div>
 
         <div className={styles.detailRow}>
@@ -56,7 +56,7 @@ const DoctorInfo = (props: DoctorInfoProps) => {
             <IconBankNote />
             <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_fee' })}</span>
           </div>
-          <span className={styles.value}>{doctor.price}</span>
+          <span className={styles.value}>{formatNumber(doctor.price || 0)} đ/lần</span>
         </div>
 
         <div className={styles.rating}>

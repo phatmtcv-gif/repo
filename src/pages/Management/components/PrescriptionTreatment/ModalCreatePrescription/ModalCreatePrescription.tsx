@@ -5,6 +5,10 @@ import { useNavigate } from 'react-router-dom';
 
 import { IconPlus, IconTrash02 } from '@/assets/Icons';
 import { Button, Modal, Select } from '@/components/ui';
+import { messageSuccess, useDoctorCreatePrescription } from '@/hooks';
+import { useAppointments } from '@/hooks';
+import { AppointmentResponse, PrescriptionParams } from '@/types/book-appointment';
+import { AppointmentStatus } from '@/types/book-appointment';
 import { ROUTES } from '@/utils';
 
 import { SearchOutlined } from '@ant-design/icons';
@@ -19,75 +23,21 @@ interface Medicine {
   usage: string;
 }
 
-interface Patient {
-  id: string;
-  name: string;
-  phone: string;
-  appointmentTime: string;
-  appointmentDate: string;
-}
-
 interface PrescriptionModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-const mockPatients: Patient[] = [
-  {
-    id: '1',
-    name: 'Nguyễn Thanh Tâm',
-    phone: '0389076122',
-    appointmentTime: '09:00',
-    appointmentDate: '22/12/2025'
-  },
-  {
-    id: '2',
-    name: 'Nguyễn Minh Tâm',
-    phone: '0389076123',
-    appointmentTime: '10:00',
-    appointmentDate: '22/12/2025'
-  },
-  {
-    id: '3',
-    name: 'Cao Thanh Sang',
-    phone: '0389076124',
-    appointmentTime: '11:00',
-    appointmentDate: '22/12/2025'
-  },
-  {
-    id: '4',
-    name: 'Trần Văn A',
-    phone: '0389076125',
-    appointmentTime: '14:00',
-    appointmentDate: '22/12/2025'
-  },
-  {
-    id: '5',
-    name: 'Lê Thị B',
-    phone: '0389076126',
-    appointmentTime: '15:00',
-    appointmentDate: '22/12/2025'
-  },
-  {
-    id: '6',
-    name: 'Phạm Văn C',
-    phone: '0389076127',
-    appointmentTime: '16:00',
-    appointmentDate: '22/12/2025'
-  },
-  {
-    id: '7',
-    name: 'Hoàng Thị D',
-    phone: '0389076128',
-    appointmentTime: '17:00',
-    appointmentDate: '22/12/2025'
-  }
-];
+interface PatientOption {
+  value: string;
+  label: string;
+  patient: AppointmentResponse;
+}
 
 export default function ModalCreatePrescription({ open, onClose }: PrescriptionModalProps) {
   const navigate = useNavigate();
   const [form] = Form.useForm();
-  const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
+  const [selectedPatient, setSelectedPatient] = useState<AppointmentResponse | null>(null);
   const [patientSearch, setPatientSearch] = useState('');
   const [medicines, setMedicines] = useState<Medicine[]>([
     {
@@ -109,6 +59,8 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     };
     setMedicines([...medicines, newMedicine]);
   };
+
+  const { items: appointments } = useAppointments({ limit: 100, status: AppointmentStatus.APPROVED });
 
   const handleDeleteMedicine = (id: string) => {
     setMedicines(medicines.filter((med) => med.id !== id));
@@ -198,29 +150,38 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     }
   ];
 
-  const handleCreatePrescription = () => {
-    console.log(medicines);
+  const { createPrescription, isLoading } = useDoctorCreatePrescription();
+
+  const handleCreatePrescription = async () => {
     const formData = form.getFieldsValue();
-    console.log(formData);
-    console.log('selectedPatient', selectedPatient);
-    navigate(ROUTES.PHARMACY_SELECT);
-    onClose();
+    const prescriptionParams: PrescriptionParams = {
+      appointment_id: selectedPatient?.id || 0,
+      diagnosis: formData.diagnosis || '',
+      items: medicines.map((medicine) => ({
+        drug_name: medicine.name,
+        quantity: medicine.quantity,
+        unit: medicine.unit,
+        dosage: medicine.usage
+      })),
+      notes: formData.notes || ''
+    };
+    const response = await createPrescription(prescriptionParams);
+    if (response.data?.id) {
+      messageSuccess('Tạo đơn thuốc thành công');
+      navigate(ROUTES.PHARMACY_SELECT);
+      onClose();
+    }
   };
 
-  const filteredPatients = mockPatients.filter(
+  const filteredPatients = appointments.filter(
     (patient) =>
-      patient.name.toLowerCase().includes(patientSearch.toLowerCase()) || patient.phone.includes(patientSearch)
+      patient.patient_name.toLowerCase().includes(patientSearch.toLowerCase()) ||
+      patient?.phone?.includes(patientSearch)
   );
 
-  interface PatientOption {
-    value: string;
-    label: string;
-    patient: Patient;
-  }
-
   const patientOptions: PatientOption[] = filteredPatients.map((patient) => ({
-    value: patient.id,
-    label: patient.name,
+    value: patient.id.toString(),
+    label: patient.patient_name,
     patient: patient
   }));
 
@@ -232,12 +193,10 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     if (!patient) return <span>{option?.label}</span>;
     return (
       <div className={styles.patientOption}>
-        <div className={styles.patientOptionName}>{patient.name}</div>
+        <div className={styles.patientOptionName}>{patient.patient_name}</div>
         <div className={styles.patientOptionMeta}>
           <span className={styles.patientPhoneBadge}>{patient.phone}</span>
-          <span className={styles.patientAppointment}>
-            {patient.appointmentTime} - {patient.appointmentDate}
-          </span>
+          <span className={styles.patientAppointment}>{patient.booking_day}</span>
         </div>
       </div>
     );
@@ -245,15 +204,13 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
 
   const tagRender = (props: { label?: React.ReactNode; value: string | number; onClose?: () => void }) => {
     const { label, value, onClose } = props;
-    const patient = mockPatients.find((p) => p.id === value);
+    const patient = patientOptions.find((p) => p.value === value)?.patient;
     if (!patient) return <span>{label}</span>;
     return (
       <div className={styles.selectedPatient} onClick={(e) => e.stopPropagation()}>
-        <span className={styles.selectedPatientName}>{patient.name}</span>
+        <span className={styles.selectedPatientName}>{patient.patient_name}</span>
         <span className={styles.selectedPatientPhoneBadge}>{patient.phone}</span>
-        <span className={styles.selectedPatientAppointment}>
-          {patient.appointmentTime} - {patient.appointmentDate}
-        </span>
+        <span className={styles.selectedPatientAppointment}>{patient.booking_day}</span>
         {onClose && (
           <span className={styles.tagClose} onClick={onClose}>
             ×
@@ -274,6 +231,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
       okText='Tạo đơn thuốc'
       onOk={handleCreatePrescription}
       cancelText='Huỷ'
+      confirmLoading={isLoading}
     >
       <Form form={form} className={styles.form}>
         <div className={styles.headerSection}>
@@ -288,24 +246,24 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
               value={selectedPatient ? [selectedPatient.id] : []}
               onChange={(values) => {
                 const validValues = Array.isArray(values)
-                  ? values.filter((v) => mockPatients.some((p) => p.id === v))
+                  ? values.filter((v) => appointments.some((p) => p.id.toString() === v))
                   : [];
                 const lastValue = validValues.length > 0 ? validValues[validValues.length - 1] : null;
 
                 if (lastValue) {
-                  const patient = mockPatients.find((p) => p.id === lastValue);
+                  const patient = appointments.find((p) => p.id.toString() === lastValue);
                   setSelectedPatient(patient || null);
-                  form.setFieldsValue({ patientId: lastValue });
+                  form.setFieldsValue({ patientId: patient?.id.toString() || '' });
                 } else {
                   setSelectedPatient(null);
-                  form.setFieldsValue({ patientId: undefined });
+                  form.setFieldsValue({ patientId: '' });
                 }
               }}
               maxTagCount={1}
               options={patientOptions.map((p) => ({ value: p.value, label: p.label }))}
               optionRender={(option: unknown) => renderPatientOption(option as PatientOption)}
               tagRender={tagRender}
-              popupRender={(menu) => (
+              dropdownRender={(menu) => (
                 <>
                   <div className={styles.searchWrapper}>
                     <SearchOutlined className={styles.searchIcon} />
@@ -336,7 +294,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
         <Form.Item name='diagnosis' label='Chẩn đoán bệnh án' layout='vertical' className={styles.diagnosisItem}>
           <Input.TextArea
             placeholder='Nhập chẩn đoán bệnh án'
-            autoSize={{ minRows: 3, maxRows: 6 }}
+            autoSize={{ minRows: 1, maxRows: 5 }}
             className={styles.textarea}
           />
         </Form.Item>

@@ -6,6 +6,8 @@ import {
   BookAppointmentParams,
   BookAppointmentResponse,
   BookAppointmentScheduleResponse,
+  PrescriptionParams,
+  PrescriptionResponse,
   ScheduleSetting
 } from '@/types/book-appointment';
 import {
@@ -212,6 +214,34 @@ export const useUpdateDoctorSchedule = () => {
 
   return {
     updateSchedule,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
+  };
+};
+
+export const useDoctorCreatePrescription = () => {
+  const postJSON = UsePostJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<PrescriptionResponse, Error, string, PrescriptionParams>(
+    API_ENDPOINTS.CREATE_PRESCRIPTION,
+    async (url: string, { arg }) => {
+      return postJSON<PrescriptionResponse>(url, arg);
+    }
+  );
+
+  const createPrescription = async (params: PrescriptionParams): Promise<PrescriptionResponse> => {
+    const res = await originalTrigger(params);
+
+    return res;
+  };
+
+  return {
+    createPrescription,
     isLoading: isMutating,
     error: error || null,
     isMutating

@@ -15,10 +15,11 @@ export const API_ENDPOINTS = {
   DOCTOR_PROFILE: '/api/v1/doctor/profile',
   PHARMACY_PROFILE: '/api/v1/pharmacy/profile',
   PATIENT_PROFILE: '/api/v1/patient/profile',
-  // Doctors List
+  // Doctors
   DOCTORS: '/api/v1/doctors',
   DOCTORS_SCHEDULE: '/api/v1/doctors/:id/schedule',
   UPDATE_DOCTOR_SCHEDULE: '/api/v1/doctor/schedule',
+  CREATE_PRESCRIPTION: '/api/v1/prescriptions',
   // Specialties
   SPECIALTIES: '/api/v1/config/specialties',
   LIST_DOCTORS: '/api/v1/doctors',

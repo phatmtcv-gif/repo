@@ -59,6 +59,8 @@ export interface AppointmentResponse {
   patient_name: string;
   patient_avatar: string;
   reason_reject?: string;
+  phone?: string;
+  patient_id?: number;
 }
 
 type Slot = {
@@ -113,8 +115,59 @@ export interface AppointmentCountData {
   rejected: number;
 }
 
+export interface Prescription {
+  id: number;
+  pharmacy_id: number | null;
+  status: 'new' | 'processing' | 'completed' | string;
+  notes: string;
+  diagnosis: string;
+  items: PrescriptionItem[];
+  total_price: number;
+  created_at: string;
+  updated_at: string;
+  patient: Patient;
+  doctor: Doctor;
+  appointment: Appointment;
+}
+
+export interface PrescriptionItem {
+  drug_id?: string;
+  drug_name?: string;
+  dosage?: string;
+  quantity?: number;
+  unit?: string;
+  price?: number;
+  subtotal?: number;
+  notes?: string;
+}
+
+export interface Patient {
+  id: number;
+  full_name: string;
+  phone: string;
+  gender: 'male' | 'female' | 'other' | string;
+}
+
+export interface Doctor {
+  id: number;
+  full_name: string;
+  avatar: string;
+}
+
+export interface Appointment {
+  id: number;
+}
+
+export interface PrescriptionParams {
+  appointment_id: number;
+  diagnosis: string;
+  items: PrescriptionItem[];
+  notes: string;
+}
+
 export type BookAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;
 export type BookAppointmentScheduleResponse = ResponseBacSiOi<ScheduleSetting>;
 export type AppointmentsListResponse = ResponseBacSiOi<AppointmentsListData>;
 export type UpdateAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;
 export type AppointmentCountResponse = ResponseBacSiOi<AppointmentCountData>;
+export type PrescriptionResponse = ResponseBacSiOi<Prescription>;

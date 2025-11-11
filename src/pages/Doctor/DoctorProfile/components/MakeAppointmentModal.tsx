@@ -65,7 +65,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
 
   useEffect(() => {
     if (data?.data?.length) {
-      setTimeSlots(data.data.filter((slot) => slot.is_available));
+      setTimeSlots(data.data);
     } else {
       setTimeSlots([]);
     }
@@ -184,13 +184,15 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
                 {timeSlots.length > 0 ? (
                   timeSlots.map((slot) => (
                     <Button
+                      disabled={!slot.is_available}
                       variant='outlined'
                       block
                       key={slot.start_min}
-                      className={`${styles.timeSlotButton} ${selectedTimeSlot === `${slot.start_min}-${slot.end_min}` ? styles.selected : ''}`}
+                      className={`${styles.timeSlotButton} ${selectedTimeSlot === `${slot.start_min}-${slot.end_min}` ? styles.selected : ''} ${!slot.is_available ? styles.disabled : ''}`}
                       onClick={() => handleSelectedTimeSlot(`${slot.start_min}-${slot.end_min}`)}
                     >
                       {handleRenderTime(slot.start_min)} - {handleRenderTime(slot.end_min)}
+                      {!slot.is_available && <div className={styles.disabledText}>Có người đặt</div>}
                     </Button>
                   ))
                 ) : (

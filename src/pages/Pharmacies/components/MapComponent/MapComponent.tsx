@@ -47,7 +47,32 @@ function Markers({ locations }: { locations: Location[] }) {
   );
 }
 
-export default function MapComponent({ locations, defaultZoom = 10, className }: MapComponentProps) {
+function DefaultZone({ center, radius = 10000 }: { center: { lat: number; lng: number }; radius?: number }) {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!map) return;
+
+    const circle = new window.google.maps.Circle({
+      strokeColor: '#4285F4',
+      strokeOpacity: 0.8,
+      strokeWeight: 2,
+      fillColor: '#4285F4',
+      fillOpacity: 0.15,
+      map,
+      center,
+      radius // radius in meters (10km default)
+    });
+
+    return () => {
+      circle.setMap(null);
+    };
+  }, [map, center, radius]);
+
+  return null;
+}
+
+export default function MapComponent({ locations, defaultZoom = 100, className }: MapComponentProps) {
   const defaultCenter = { lat: 10.7769, lng: 106.7009 };
 
   return (
@@ -61,6 +86,7 @@ export default function MapComponent({ locations, defaultZoom = 10, className }:
         style={{ width: '100%', height: '100%' }}
         mapTypeControl={false}
       >
+        <DefaultZone center={defaultCenter} radius={10000} />
         {locations && <Markers locations={locations} />}
       </Map>
     </div>

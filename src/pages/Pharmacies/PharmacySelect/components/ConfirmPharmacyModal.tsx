@@ -3,6 +3,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { Modal } from '@/components/ui';
+import { PharmacyProfile } from '@/types/user';
 import { ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './ConfirmPharmacyModal.module.scss';
@@ -10,10 +11,7 @@ import styles from './ConfirmPharmacyModal.module.scss';
 interface Props {
   open: boolean;
   onCancel: () => void;
-  pharmacy: {
-    id: number;
-    name: string;
-  };
+  pharmacy: PharmacyProfile;
 }
 
 const ConfirmPharmacyModal: React.FC<Props> = ({ open, onCancel, pharmacy }) => {
@@ -38,7 +36,8 @@ const ConfirmPharmacyModal: React.FC<Props> = ({ open, onCancel, pharmacy }) => 
       className={styles.modal}
     >
       <Typography.Paragraph>
-        Sau khi xác nhận, đơn thuốc sẽ được gửi ngay đến <span className={styles.highlight}>{pharmacy.name}</span>.
+        Sau khi xác nhận, đơn thuốc sẽ được gửi ngay đến{' '}
+        <span className={styles.highlight}>{pharmacy.pharmacy_name}</span>.
       </Typography.Paragraph>
       <Typography.Paragraph>
         Sau khi xác nhận, đơn thuốc sẽ được chuyển trực tiếp để nhà thuốc chuẩn bị thuốc cho bệnh nhân.
