@@ -9,22 +9,22 @@ function Swr({ children }: { children: React.ReactNode }) {
   return (
     <SWRConfig
       value={{
-        // errorRetryCount: 1,
-        // shouldRetryOnError: true,
+        errorRetryCount: 1,
+        shouldRetryOnError: true,
         revalidateOnFocus: false,
-        // revalidateIfStale: true,
+        revalidateIfStale: true,
         fetcher: getAPI,
         onError: async (error) => {
           const errorResponse = await error.response?.json();
           errorHandler(errorResponse?.error);
-        }
-        // onErrorRetry: (error, _, __, revalidate, { retryCount }) => {
-        //   if (retryCount > 1) return;
+        },
+        onErrorRetry: (error, _, __, revalidate, { retryCount }) => {
+          if (retryCount > 1) return;
 
-        //   if (error?.response?.status === 401 && error?.response?.message === 'Unauthorized')
-        //     return setTimeout(() => revalidate({ retryCount }), 1000);
-        //   return;
-        // }
+          // if (error?.response?.status === 401 && error?.response?.message === 'Unauthorized')
+          //   return setTimeout(() => revalidate({ retryCount }), 1000);
+          // return;
+        }
       }}
     >
       {children}

@@ -7,7 +7,7 @@ import { Ellipse, IconBacSiOiTextLarge, IconDoctor } from '@/assets/Icons';
 import { doctorHoldingStethoscopeImg } from '@/assets/images';
 import { Button, Select } from '@/components/ui';
 import { useSpecialties } from '@/hooks/services';
-import { ROUTES, getCurrentPosition } from '@/utils';
+import { ROUTES, STORAGE_PATIENT_LAT, STORAGE_PATIENT_LNG, getCurrentPosition, setLocalStorage } from '@/utils';
 
 import styles from './Home.module.scss';
 
@@ -21,7 +21,6 @@ export default function Home() {
   const [form] = Form.useForm();
   const navigate = useNavigate();
   const { specialties, isLoading: isLoadingSpecialties } = useSpecialties();
-  const [address, setAddress] = useState<string>('');
 
   const [selectedDept, setSelectedDept] = useState<number>();
 
@@ -51,7 +50,7 @@ export default function Home() {
     })) || [];
 
   const onFinish = async (values: FindDoctorValuesForm) => {
-    navigate(`${ROUTES.LIST_DOCTORS}?dept=${values.painLocation}&symptom=${values.painDescription}&address=${address}`);
+    navigate(`${ROUTES.LIST_DOCTORS}?dept=${values.painLocation}&symptom=${values.painDescription}`);
   };
 
   const getLocationWithReverseGeocode = async () => {
@@ -65,18 +64,8 @@ export default function Home() {
       const lat = position.coords.latitude;
       const lng = position.coords.longitude;
 
-      const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
-
-      const data = await response.json();
-
-      console.log({
-        latitude: lat,
-        longitude: lng,
-        accuracy: position.coords.accuracy,
-        address: data.display_name || 'Address not found',
-        timestamp: new Date(position.timestamp).toLocaleString()
-      });
-      setAddress(data.display_name || 'Address not found');
+      setLocalStorage(STORAGE_PATIENT_LAT, lat.toString());
+      setLocalStorage(STORAGE_PATIENT_LNG, lng.toString());
     } catch {
       console.log('Failed to get location');
     }

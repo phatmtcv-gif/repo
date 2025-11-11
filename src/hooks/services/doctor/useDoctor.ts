@@ -58,15 +58,19 @@ export const useGetListDoctors = ({
   limit,
   specialty_id,
   patient_address,
-  radius
+  radius,
+  patient_lat,
+  patient_lng
 }: {
   page: number;
   limit: number;
   specialty_id?: number;
   patient_address?: string;
   radius?: number;
+  patient_lat?: number;
+  patient_lng?: number;
 }) => {
-  const params = buildQuery({ page, limit, specialty_id, patient_address, radius });
+  const params = buildQuery({ page, limit, specialty_id, patient_address, radius, patient_lat, patient_lng });
   const {
     data,
     error,

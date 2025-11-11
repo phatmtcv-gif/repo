@@ -88,3 +88,7 @@ export const AppointmentTypes = {
   ONSITE: 'onsite',
   BOTH: 'both'
 } as const;
+
+// Storage
+export const STORAGE_PATIENT_LAT = 'patient_lat';
+export const STORAGE_PATIENT_LNG = 'patient_lng';
