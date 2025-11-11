@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconCompleted, IconPreparing, IconPrescriptionTotal } from '@/assets/Icons';
 import { Pagination } from '@/components/ui';
-import { usePrescriptions } from '@/hooks/services';
+import { usePrescriptionCount, usePrescriptions } from '@/hooks/services';
 import { useDebounce } from '@/hooks/utils';
 import { PrescriptionResponse, PrescriptionStatus } from '@/types/prescription';
 import { ROUTES } from '@/utils';
@@ -89,6 +89,9 @@ export default function MedicationManagement() {
     ...(appointmentId && { appointment_id: appointmentId })
   });
 
+  // Fetch prescription counts from API
+  const { total, preparing, completed, refetch: refetchCounts } = usePrescriptionCount();
+
   const location = useLocation();
   const hasRefreshedRef = useRef(false);
 
@@ -100,6 +103,7 @@ export default function MedicationManagement() {
     if (isFromDetailPage && !hasRefreshedRef.current) {
       hasRefreshedRef.current = true;
       refreshAll();
+      refetchCounts();
       // Reset after a short delay to allow refresh on next navigation
       setTimeout(() => {
         hasRefreshedRef.current = false;
@@ -226,9 +230,7 @@ export default function MedicationManagement() {
           </div>
           <div className={styles.statContent}>
             <div className={styles.statLabel}>Tổng đơn thuốc</div>
-            <div className={styles.statValue}>
-              {items.length > 0 ? pagination?.total || items.length : items.length}
-            </div>
+            <div className={styles.statValue}>{total}</div>
           </div>
         </div>
 
@@ -238,9 +240,7 @@ export default function MedicationManagement() {
           </div>
           <div className={styles.statContent}>
             <div className={styles.statLabel}>Đang chuẩn bị</div>
-            <div className={styles.statValue}>
-              {items.filter((p) => getStatus(p?.status) === PrescriptionStatus.CONFIRMED).length}
-            </div>
+            <div className={styles.statValue}>{preparing}</div>
           </div>
         </div>
 
@@ -250,9 +250,7 @@ export default function MedicationManagement() {
           </div>
           <div className={styles.statContent}>
             <div className={styles.statLabel}>Hoàn thành</div>
-            <div className={styles.statValue}>
-              {items.filter((p) => getStatus(p?.status) === PrescriptionStatus.COMPLETED).length}
-            </div>
+            <div className={styles.statValue}>{completed}</div>
           </div>
         </div>
       </div>
