@@ -9,8 +9,8 @@ import { IconChevronLeft, IconFilterOutlined } from '@/assets/Icons';
 import { Button } from '@/components/ui';
 import { useGetListDoctors } from '@/hooks';
 import { DoctorProfile } from '@/types/user';
-import { ROUTES } from '@/utils';
-import { GOOGLE_MAPS_API_KEY } from '@/utils/constants';
+import { ROUTES, getLocalStorage } from '@/utils';
+import { GOOGLE_MAPS_API_KEY, STORAGE_PATIENT_LAT, STORAGE_PATIENT_LNG } from '@/utils/constants';
 
 import { DoctorCard } from '../components';
 import styles from './ListDoctors.module.scss';
@@ -30,7 +30,7 @@ const distanceOptions = [
 
 export default function DoctorList() {
   const { formatMessage } = useIntl();
-  const [selectedDistance, setSelectedDistance] = useState(distanceOptions[0]);
+  const [selectedDistance, setSelectedDistance] = useState(distanceOptions[9]);
   const [patientAddress, setPatientAddress] = useState('');
   const [form] = Form.useForm();
   const navigate = useNavigate();
@@ -41,18 +41,20 @@ export default function DoctorList() {
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
 
-  // Get specialty_id from URL query params
   const queryParams = new URLSearchParams(location.search);
   const specialtyIdParam = queryParams.get('dept');
   const specialtyId = specialtyIdParam ? Number(specialtyIdParam) : undefined;
-  const addressParam = queryParams.get('address') || '';
+  const patientLat = getLocalStorage<number>(STORAGE_PATIENT_LAT, 0);
+  const patientLng = getLocalStorage<number>(STORAGE_PATIENT_LNG, 0);
 
   const { data, isLoading } = useGetListDoctors({
     page: page,
     limit: 10,
     specialty_id: specialtyId,
-    radius: patientAddress ? selectedDistance.value : undefined,
-    patient_address: patientAddress || addressParam
+    radius: selectedDistance.value,
+    patient_address: patientAddress,
+    patient_lat: patientAddress ? undefined : patientLat,
+    patient_lng: patientAddress ? undefined : patientLng
   });
 
   useEffect(() => {
@@ -106,7 +108,7 @@ export default function DoctorList() {
       <div className={styles.header}>
         <Button
           variant='outlined'
-          onClick={() => navigate(ROUTES.SEARCH_RESULTS + location.search)}
+          onClick={() => navigate(ROUTES.HOME)}
           icon={<IconChevronLeft />}
           className={styles.backButton}
         >

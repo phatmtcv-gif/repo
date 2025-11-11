@@ -8,7 +8,10 @@ import styles from './Rate.module.scss';
 const Rate: React.FC<RateProps> = ({ className, ...props }) => {
   return (
     <AntdRate
-      character={({ index }) => <IconStar active={index !== undefined && index < (props.defaultValue || 0)} />}
+      character={(propsStar) => {
+        const currentValue = props.value !== undefined ? props.value : props.defaultValue || 0;
+        return <IconStar active={propsStar.index !== undefined && propsStar.index < currentValue} />;
+      }}
       className={`${styles.rate} ${className}`}
       {...props}
     />

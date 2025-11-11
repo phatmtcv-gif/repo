@@ -65,6 +65,8 @@
     display: flex;
     flex-direction: row;
     align-items: flex-start;
+    justify-content: space-between;
+    padding: 0;
     flex-wrap: nowrap;
     gap: 16px;
   }
@@ -102,6 +104,78 @@
   line-height: 26px;
   letter-spacing: 0%;
   color: $text-primary;
+}
+
+.reviewFormCard {
+  border: $border-textfield-outline;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+  background-color: $primary-contrast-text;
+
+  :global(.ant-card-body) {
+    padding: 0;
+  }
+}
+
+.formTitle {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: 0px;
+  color: $text-primary;
+  margin-bottom: 20px;
+}
+
+.formItem {
+  margin-bottom: 20px;
+
+  :global(.ant-form-item-label) {
+    padding-bottom: 8px;
+
+    label {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 22px;
+      color: $text-primary;
+    }
+  }
+}
+
+.formRating {
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.textArea {
+  border-radius: 8px;
+  resize: vertical;
+
+  :global(.ant-input) {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
+.anonymousCheckbox {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  color: $text-primary;
+
+  :global(.ant-checkbox-inner) {
+    border-radius: 4px;
+  }
+}
+
+.submitButton {
+  width: 100%;
+  height: 48px;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 8px;
 }
 
 @media (max-width: $screen-lg) {
@@ -168,6 +242,52 @@
   .reviewComment {
     font-size: 13px;
     line-height: 24px;
+  }
+
+  .reviewFormCard {
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+
+  .formTitle {
+    font-size: 17px;
+    line-height: 24px;
+    margin-bottom: 18px;
+  }
+
+  .formItem {
+    margin-bottom: 18px;
+
+    :global(.ant-form-item-label) {
+      label {
+        font-size: 13px;
+        line-height: 20px;
+      }
+    }
+  }
+
+  .formRating {
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .textArea {
+    :global(.ant-input) {
+      font-size: 13px;
+      line-height: 20px;
+    }
+  }
+
+  .anonymousCheckbox {
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .submitButton {
+    height: 44px;
+    font-size: 15px;
   }
 }
 
@@ -239,6 +359,53 @@
     font-size: 12px;
     line-height: 22px;
   }
+
+  .reviewFormCard {
+    padding: 16px;
+    margin-bottom: 24px;
+    border-radius: 10px;
+  }
+
+  .formTitle {
+    font-size: 16px;
+    line-height: 22px;
+    margin-bottom: 16px;
+  }
+
+  .formItem {
+    margin-bottom: 16px;
+
+    :global(.ant-form-item-label) {
+      label {
+        font-size: 12px;
+        line-height: 18px;
+      }
+    }
+  }
+
+  .formRating {
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .textArea {
+    :global(.ant-input) {
+      font-size: 12px;
+      line-height: 18px;
+    }
+  }
+
+  .anonymousCheckbox {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .submitButton {
+    height: 42px;
+    font-size: 14px;
+  }
 }
 
 @media (max-width: $screen-sm) {
@@ -306,5 +473,52 @@
   .reviewComment {
     font-size: 11px;
     line-height: 20px;
+  }
+
+  .reviewFormCard {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .formTitle {
+    font-size: 15px;
+    line-height: 20px;
+    margin-bottom: 14px;
+  }
+
+  .formItem {
+    margin-bottom: 14px;
+
+    :global(.ant-form-item-label) {
+      label {
+        font-size: 11px;
+        line-height: 16px;
+      }
+    }
+  }
+
+  .formRating {
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .textArea {
+    :global(.ant-input) {
+      font-size: 11px;
+      line-height: 16px;
+    }
+  }
+
+  .anonymousCheckbox {
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .submitButton {
+    height: 40px;
+    font-size: 13px;
   }
 }
