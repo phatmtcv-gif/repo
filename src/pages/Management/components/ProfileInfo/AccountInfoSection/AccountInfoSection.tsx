@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 import { useMeAtom } from '@/atoms';
 import { Radio } from '@/components/ui';
 import { DoctorProfile } from '@/types/user';
-import { ROLES } from '@/utils';
+import { DATE_FORMATS, ROLES } from '@/utils';
 
 import styles from './AccountInfoSection.module.scss';
 
@@ -57,7 +57,12 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
 
         <div className={styles.row}>
           <Form.Item name='birthday' label='Năm sinh' className={styles.formItem}>
-            <DatePicker placeholder='Nhập ngày sinh của bạn' size='large' style={{ width: '100%' }} />
+            <DatePicker
+              placeholder='Nhập ngày sinh của bạn'
+              size='large'
+              style={{ width: '100%' }}
+              format={DATE_FORMATS.DATE_ONLY}
+            />
           </Form.Item>
 
           <Form.Item

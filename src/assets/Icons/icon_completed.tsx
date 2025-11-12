@@ -6,11 +6,7 @@ interface IconCompletedProps {
   className?: string;
 }
 
-const IconCompleted: React.FC<IconCompletedProps> = ({
-  width = 56,
-  height = 56,
-  className
-}) => {
+const IconCompleted: React.FC<IconCompletedProps> = ({ width = 56, height = 56, className }) => {
   return (
     <svg
       width={width}
@@ -20,14 +16,7 @@ const IconCompleted: React.FC<IconCompletedProps> = ({
       xmlns='http://www.w3.org/2000/svg'
       className={className}
     >
-      <circle
-        cx='28.0004'
-        cy='28'
-        r='26.6'
-        stroke='#919EAB'
-        strokeOpacity='0.16'
-        strokeWidth='2'
-      />
+      <circle cx='28.0004' cy='28' r='26.6' stroke='#919EAB' strokeOpacity='0.16' strokeWidth='2' />
       <path
         opacity='0.48'
         d='M1.40039 28C1.40039 42.6908 13.3096 54.6 28.0004 54.6C42.6912 54.6 54.6004 42.6908 54.6004 28C54.6004 13.3093 42.6912 1.40002 28.0004 1.40002'
@@ -52,5 +41,3 @@ const IconCompleted: React.FC<IconCompletedProps> = ({
 };
 
 export default IconCompleted;
-
-

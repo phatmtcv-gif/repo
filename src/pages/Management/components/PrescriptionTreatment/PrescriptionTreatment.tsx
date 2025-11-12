@@ -1,5 +1,5 @@
-import { Avatar, Divider, Input, Select, Tag } from 'antd';
-import { useState } from 'react';
+import { Avatar, Divider, Input, Layout, Select, Spin, Tag } from 'antd';
+import { useMemo, useState } from 'react';
 
 import {
   IconChevronDown,
@@ -11,252 +11,201 @@ import {
 } from '@/assets/Icons';
 import { useGetModalAtom } from '@/atoms';
 import { Button, Pagination } from '@/components/ui';
+import { usePrescriptions } from '@/hooks/services';
+import { useDebounce } from '@/hooks/utils';
+import { PrescriptionResponse } from '@/types/prescription';
 import { MODAL_TYPES } from '@/utils/constants';
+import { formatDate } from '@/utils/datetime';
+import { getGenderVietnamese } from '@/utils/utils';
 
 import ModalCreatePrescription from './ModalCreatePrescription/ModalCreatePrescription';
 import styles from './PrescriptionTreatment.module.scss';
 
-interface PatientCard {
-  id: string;
-  name: string;
-  avatar: string;
-  condition: string;
-  description: string;
-  date: string;
-  location: string;
-  doctor: string;
-}
-
-const mockPatients: PatientCard[] = [
-  {
-    id: '1',
-    name: 'Nguyễn Minh Toàn',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Nguyễn',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description:
-      'Ho lâu ngày - Miễn kháng sinh nếu có dấu hiệu ho lâu thì tìm tới bác sĩ ngay nếu có biến chứng - Hiển thị 3 dòng ...',
-    date: '22/08/2025',
-    location: 'Hà Nội',
-    doctor: 'Nơi'
-  },
-  {
-    id: '2',
-    name: 'Trần Thị Dương',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Trần',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
-    date: '22/08/2025',
-    location: 'Bình Tân',
-    doctor: 'Nơi'
-  },
-  {
-    id: '3',
-    name: 'Nguyễn Hà Phương',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Phương',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
-    date: '22/08/2025',
-    location: 'Bình Tân',
-    doctor: 'Nơi'
-  },
-  {
-    id: '4',
-    name: 'Cao Thị Lý Hải',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Cao',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
-    date: '22/08/2025',
-    location: 'Lâm Đồng',
-    doctor: 'Nơi'
-  },
-  {
-    id: '5',
-    name: 'Trần Thị Chung',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Chung',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description:
-      'Ho lâu ngày - Miễn kháng sinh nếu có dấu hiệu ho lâu thì tìm tới bác sĩ ngay nếu có biến chứng - Hiển thị 3 dòng ...',
-    date: '22/08/2025',
-    location: 'Hồ Chí Minh',
-    doctor: 'Nơi'
-  },
-  {
-    id: '6',
-    name: 'Hoàng Minh Tuấn',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Hoàng',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description:
-      'Ho lâu ngày - Miễn kháng sinh nếu có dấu hiệu ho lâu thì tìm tới bác sĩ ngay nếu có biến chứng - Hiển thị 3 dòng ...',
-    date: '22/08/2025',
-    location: 'Hồ Chí Minh',
-    doctor: 'Nơi'
-  },
-  {
-    id: '7',
-    name: 'Trần Thị Mỹ Dung',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Dung',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
-    date: '22/08/2025',
-    location: 'Hồ Chí Minh',
-    doctor: 'Nơi'
-  },
-  {
-    id: '8',
-    name: 'Nguyễn Hoàng Kiên Dung',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Kiên',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
-    date: '22/08/2025',
-    location: 'Hồ Chí Minh',
-    doctor: 'Nơi'
-  },
-  {
-    id: '9',
-    name: 'Trần Sơn Nam',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Nam',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
-    date: '22/08/2025',
-    location: 'Hồ Chí Minh',
-    doctor: 'Nơi'
-  },
-  {
-    id: '10',
-    name: 'Trần Thị Mỹ Dung',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Dung',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
-    date: '22/08/2025',
-    location: 'Hồ Chí Minh',
-    doctor: 'Nơi'
-  },
-  {
-    id: '11',
-    name: 'Nguyễn Hoàng Kiên Dung',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Kiên',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
-    date: '22/08/2025',
-    location: 'Hồ Chí Minh',
-    doctor: 'Nơi'
-  },
-  {
-    id: '12',
-    name: 'Trần Sơn Nam',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Nam',
-    condition: 'Ho lâu ngày - Mắc khăng ưm niêu',
-    description: 'Ho lâu ngày - Mắc khăng ưm niêu có đau tức sau khi ăn - Hẹn tái khám - Hẹn tái 3 dùng...',
-    date: '22/08/2025',
-    location: 'Hồ Chí Minh',
-    doctor: 'Nơi'
-  }
-];
-
 export default function PrescriptionTreatment() {
   const [searchText, setSearchText] = useState('');
+  const [province, setProvince] = useState<string>('all');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 9;
 
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
 
-  const filteredPatients = mockPatients.filter((patient) =>
-    patient.name.toLowerCase().includes(searchText.toLowerCase())
-  );
+  // Debounce search query to avoid excessive API calls
+  const debouncedSearchQuery = useDebounce(searchText, 500);
 
-  const paginatedPatients = filteredPatients.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+  // Extract patient_name from search query
+  const patientName = useMemo(() => {
+    const trimmed = debouncedSearchQuery.trim();
+    return trimmed || undefined;
+  }, [debouncedSearchQuery]);
+
+  // Memoize hook options to prevent unnecessary resets
+  const prescriptionOptions = useMemo(() => {
+    const options: {
+      limit: number;
+      patient_name?: string;
+      province?: string;
+      swr?: { revalidateFirstPage?: boolean };
+    } = {
+      limit: itemsPerPage,
+      swr: { revalidateFirstPage: false }
+    };
+    if (patientName) {
+      options.patient_name = patientName;
+    }
+    if (province && province !== 'all') {
+      options.province = province;
+    }
+    return options;
+  }, [itemsPerPage, patientName, province]);
+
+  // Use API hook with pagination
+  const { items, pagination, isLoading, loadMore, isReachingEnd } = usePrescriptions(prescriptionOptions);
+
+  // API already filters by patient_name, so use items directly
+  const filteredPrescriptions = items;
+
+  // Calculate pagination for current page
+  const paginatedPrescriptions = useMemo(() => {
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    return filteredPrescriptions.slice(start, end);
+  }, [filteredPrescriptions, currentPage, itemsPerPage]);
+
+  // Handle page change
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    // Load more data if needed (for infinite scroll approach)
+    // Only load more if we need data beyond what's currently loaded
+    const totalLoaded = items.length;
+    const neededForPage = page * itemsPerPage;
+    if (neededForPage > totalLoaded && !isReachingEnd && items.length > 0) {
+      loadMore();
+    }
+  };
 
   return (
-    <div className={styles.container}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Kê đơn và điều trị</h1>
-        <Button
-          variant='filled'
-          className={styles.createBtn}
-          onClick={() => openModal(MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL)}
-        >
-          Tạo đơn thuốc
-        </Button>
-      </div>
+    <Layout.Content className={styles.content}>
+      <div className={styles.container}>
+        <div className={styles.header}>
+          <h1 className={styles.title}>Kê đơn và điều trị</h1>
+          <Button
+            variant='filled'
+            className={styles.createBtn}
+            onClick={() => openModal(MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL)}
+          >
+            Tạo đơn thuốc
+          </Button>
+        </div>
 
-      <div className={styles.controls}>
-        <Input
-          placeholder='Tìm kiếm bệnh nhân'
-          prefix={<IconSearch color='text/secondary' />}
-          className={styles.searchInput}
-          value={searchText}
-          onChange={(e) => {
-            setSearchText(e.target.value);
-            setCurrentPage(1);
-          }}
-        />
-        <Select
-          defaultValue='all'
-          className={styles.filterSelect}
-          suffixIcon={<IconChevronDown />}
-          options={[
-            { label: 'Khu vực: Tất cả', value: 'all' },
-            { label: 'Hà Nội', value: 'hanoi' },
-            { label: 'Hồ Chí Minh', value: 'hcm' },
-            { label: 'Đà Nẵng', value: 'danang' }
-          ]}
-        />
-      </div>
+        <div className={styles.controls}>
+          <Input
+            placeholder='Tìm kiếm bệnh nhân'
+            prefix={<IconSearch color='text/secondary' />}
+            className={styles.searchInput}
+            value={searchText}
+            onChange={(e) => {
+              setSearchText(e.target.value);
+              setCurrentPage(1);
+            }}
+          />
+          <Select
+            value={province}
+            className={styles.filterSelect}
+            suffixIcon={<IconChevronDown />}
+            onChange={(value) => {
+              setProvince(value);
+              setCurrentPage(1);
+            }}
+            options={[
+              { label: 'Khu vực: Tất cả', value: 'all' },
+              { label: 'Hà Nội', value: 'Hà Nội' },
+              { label: 'Hồ Chí Minh', value: 'Hồ Chí Minh' },
+              { label: 'Đà Nẵng', value: 'Đà Nẵng' }
+            ]}
+          />
+        </div>
 
-      <div className={styles.cardsGrid}>
-        {paginatedPatients.map((patient) => (
-          <div key={patient.id} className={styles.card}>
-            <div className={styles.cardHeader}>
-              <Avatar src={patient.avatar} size={48} className={styles.avatar} />
-              <div className={styles.patientInfo}>
-                <Tag className={styles.tag}>Người khám bệnh</Tag>
-                <h3 className={styles.patientName}>{patient.name}</h3>
-              </div>
-            </div>
-
-            <div className={styles.condition}>
-              <IconFileCheck02 />
-              <p className={styles.description}>{patient.description}</p>
-            </div>
-
-            <div className={styles.dateContainer}>
-              <div className={styles.dateLabel}>Ngày tạo đơn</div>
-              <div className={styles.dateValue}>{patient.date}</div>
-            </div>
-
-            <Divider variant='dashed' />
-
-            <div className={styles.footer}>
-              <div className={styles.footerItem}>
-                <IconUser01 />
-                <div>Nam</div>
-              </div>
-              <div className={styles.footerItem}>
-                <IconMarkerPin01 color='secondary' />
-                <div>{patient.location}</div>
-              </div>
-              <div className={styles.footerItem}>
-                <IconMedicine />
-                <div>3</div>
-              </div>
-            </div>
+        {isLoading && filteredPrescriptions.length === 0 ? (
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '40px' }}>
+            <Spin size='large' />
           </div>
-        ))}
-      </div>
+        ) : paginatedPrescriptions.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Không tìm thấy đơn thuốc nào</div>
+        ) : (
+          <>
+            <div className={styles.cardsGrid}>
+              {paginatedPrescriptions.map((prescription: PrescriptionResponse) => {
+                const patientName = prescription?.patient?.full_name || '--';
+                const notes = prescription?.diagnosis ?? prescription?.notes;
+                const createdDate = formatDate(prescription?.created_at, 'DD/MM/YYYY');
+                const gender = getGenderVietnamese(prescription?.patient?.gender);
+                const medicationCount = prescription?.items?.length || 0;
+                const avatarUrl =
+                  prescription?.patient?.avatar ||
+                  'https://api.dicebear.com/7.x/avataaars/svg?seed=${prescription?.patient?.id || 0}';
 
-      <div className={styles.pagination}>
-        <Pagination
-          current={currentPage}
-          total={filteredPatients.length}
-          pageSize={itemsPerPage}
-          onChange={setCurrentPage}
-          showSizeChanger={false}
+                return (
+                  <div key={prescription.id} className={styles.card}>
+                    <div className={styles.cardHeader}>
+                      <Avatar src={avatarUrl} size={48} className={styles.avatar} />
+                      <div className={styles.patientInfo}>
+                        <Tag className={styles.tag}>Người khám bệnh</Tag>
+                        <h3 className={styles.patientName}>{patientName}</h3>
+                      </div>
+                    </div>
+
+                    <div className={styles.condition}>
+                      <IconFileCheck02 />
+                      <p className={styles.description}>{notes}</p>
+                    </div>
+
+                    <div className={styles.dateContainer}>
+                      <div className={styles.dateLabel}>Ngày tạo đơn</div>
+                      <div className={styles.dateValue}>{createdDate}</div>
+                    </div>
+
+                    <Divider variant='dashed' />
+
+                    <div className={styles.footer}>
+                      <div className={styles.footerItem}>
+                        <IconUser01 />
+                        <div>{gender}</div>
+                      </div>
+                      <div className={styles.footerItem}>
+                        <IconMarkerPin01 color='secondary' />
+                        <div>{prescription?.patient?.address || '--'}</div>
+                      </div>
+                      <div className={styles.footerItem}>
+                        <IconMedicine />
+                        <div>{medicationCount}</div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className={styles.pagination}>
+              <Pagination
+                current={currentPage}
+                total={
+                  filteredPrescriptions.length > 0
+                    ? pagination?.total || filteredPrescriptions.length
+                    : filteredPrescriptions.length
+                }
+                pageSize={itemsPerPage}
+                onChange={handlePageChange}
+                showSizeChanger={false}
+                disabled={isLoading}
+              />
+            </div>
+          </>
+        )}
+        <ModalCreatePrescription
+          open={isVisibleModal === MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL}
+          onClose={() => closeModal()}
         />
       </div>
-      <ModalCreatePrescription
-        open={isVisibleModal === MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL}
-        onClose={() => closeModal()}
-      />
-    </div>
+    </Layout.Content>
   );
 }

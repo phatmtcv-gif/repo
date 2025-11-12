@@ -46,3 +46,16 @@ export const getCurrentPosition = (options: PositionOptions) => {
     );
   });
 };
+
+/**
+ * Convert gender value to Vietnamese
+ * @param gender - Gender value (male, female, or Vietnamese)
+ * @returns Vietnamese gender string (Nam, Nữ) or original value
+ */
+export const getGenderVietnamese = (gender: string | undefined | null): string => {
+  if (!gender) return '--';
+  const lowerGender = gender.toLowerCase();
+  if (lowerGender === 'male') return 'Nam';
+  if (lowerGender === 'female') return 'Nữ';
+  return gender; // Return as-is if already in Vietnamese or unknown value
+};
