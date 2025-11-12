@@ -1,10 +1,8 @@
 import { Typography } from 'antd';
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 
 import { Modal } from '@/components/ui';
 import { PharmacyProfile } from '@/types/user';
-import { ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './ConfirmPharmacyModal.module.scss';
 
@@ -12,24 +10,16 @@ interface Props {
   open: boolean;
   onCancel: () => void;
   pharmacy: PharmacyProfile;
+  handleConfirm: () => void;
 }
 
-const ConfirmPharmacyModal: React.FC<Props> = ({ open, onCancel, pharmacy }) => {
-  const navigate = useNavigate();
-  const handleConfirmModal = () => {
-    navigate(ROUTES.SUCCESS_BOOKING, {
-      state: {
-        type: SuccessPageTypes.PHARMACY_PRESCRIPTION
-      }
-    });
-  };
-
+const ConfirmPharmacyModal: React.FC<Props> = ({ open, onCancel, pharmacy, handleConfirm }) => {
   return (
     <Modal
       title='Xác nhận chọn nhà thuốc'
       open={open}
       onCancel={onCancel}
-      onOk={handleConfirmModal}
+      onOk={handleConfirm}
       okText='Xác nhận'
       cancelText='Hủy'
       centered

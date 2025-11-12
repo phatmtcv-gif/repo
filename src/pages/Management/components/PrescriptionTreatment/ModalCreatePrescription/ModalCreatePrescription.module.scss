@@ -346,14 +346,10 @@
   cursor: pointer;
   transition: background-color 0.2s;
 
-  &:hover {
-    background-color: #f9fafb;
-  }
-
   .patientOptionName {
     font-size: 14px;
     font-weight: 400;
-    color: #1f2937;
+    color: #1c252e;
     margin-bottom: 6px;
   }
 
@@ -369,7 +365,7 @@
       padding: 2px 8px;
       border-radius: 12px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 700;
     }
 
     .patientAppointment {

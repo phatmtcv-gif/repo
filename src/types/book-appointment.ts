@@ -1,3 +1,4 @@
+import { PrescriptionStatusType } from './prescription';
 import { ScheduleType } from './user';
 import { ResponseBacSiOi } from './utils';
 
@@ -165,9 +166,41 @@ export interface PrescriptionParams {
   notes: string;
 }
 
+export interface CreatePrescriptionTypeResponse {
+  id: number;
+  pharmacy_id: number | null;
+  status: PrescriptionStatusType;
+  notes: string;
+  diagnosis: string;
+  items: PrescriptionItem[];
+  total_price: 0;
+  created_at: string;
+  updated_at: string;
+  patient: {
+    id: 1003;
+    full_name: 'Dang Ngoc Quang';
+    phone: string;
+    gender: 'male';
+    avatar: '';
+    address: '50 Dương quảng hàm';
+    place_details: {
+      province: 'Thành phố Hồ Chí Minh';
+    };
+  };
+  doctor: {
+    id: 2013;
+    full_name: 'Quang';
+    avatar: 'https://bacsioi-dev.s3.sgp.io.cloud.ovh.net/1762509107_cropped-BacSiOi-FavICon-32x32.png';
+    specialty: 'Nội tổng quát';
+  };
+  appointment: {
+    id: 198;
+  };
+}
+
 export type BookAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;
 export type BookAppointmentScheduleResponse = ResponseBacSiOi<ScheduleSetting>;
 export type AppointmentsListResponse = ResponseBacSiOi<AppointmentsListData>;
 export type UpdateAppointmentResponse = ResponseBacSiOi<AppointmentResponse>;
 export type AppointmentCountResponse = ResponseBacSiOi<AppointmentCountData>;
-export type PrescriptionResponse = ResponseBacSiOi<Prescription>;
+export type CreatePrescriptionResponse = ResponseBacSiOi<CreatePrescriptionTypeResponse>;
