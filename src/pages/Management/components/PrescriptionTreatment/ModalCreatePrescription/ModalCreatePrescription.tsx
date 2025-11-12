@@ -39,6 +39,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
   const [form] = Form.useForm();
   const [selectedPatient, setSelectedPatient] = useState<AppointmentResponse | null>(null);
   const [patientSearch, setPatientSearch] = useState('');
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [medicines, setMedicines] = useState<Medicine[]>([
     {
       id: '1',
@@ -241,6 +242,8 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
               className={styles.select}
               placeholder='Chọn bệnh nhân'
               showSearch
+              open={dropdownOpen}
+              onOpenChange={setDropdownOpen}
               searchValue={patientSearch}
               onSearch={setPatientSearch}
               value={selectedPatient ? [selectedPatient.id] : []}
@@ -254,6 +257,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
                   const patient = appointments.find((p) => p.id.toString() === lastValue);
                   setSelectedPatient(patient || null);
                   form.setFieldsValue({ patientId: patient?.id.toString() || '' });
+                  setDropdownOpen(false);
                 } else {
                   setSelectedPatient(null);
                   form.setFieldsValue({ patientId: '' });
