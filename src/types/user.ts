@@ -90,6 +90,10 @@ export interface PharmacyProfile {
   birthday?: string;
   email?: string;
   gender?: 'male' | 'female';
+  distance?: string;
+  lat?: number;
+  lng?: number;
+  is_activated?: boolean;
 }
 
 export interface PatientProfile {
@@ -154,6 +158,15 @@ export interface Slot {
 
 export type ScheduleType = (typeof AppointmentTypes)[keyof typeof AppointmentTypes];
 
+export interface ListPharmaciesParams {
+  page?: number;
+  limit?: number;
+  patient_lat?: string;
+  patient_lng?: string;
+  patient_address?: string;
+  radius?: string;
+}
+
 export type UserResponse = ResponseBacSiOi<Profile>;
 export type LoginResponse = ResponseBacSiOi<LoginDataResponse>;
 export type DoctorProfileUpdateResponse = ResponseBacSiOi<DoctorProfile>;
@@ -161,3 +174,4 @@ export type PharmacyProfileUpdateResponse = ResponseBacSiOi<PharmacyProfile>;
 export type PatientProfileUpdateResponse = ResponseBacSiOi<PatientProfile>;
 export type ListDoctorsResponse = ResponseBacSiOi<{ pagination: Pagination; result: DoctorProfile[] }>;
 export type DoctorAvailableSlotsResponse = ResponseBacSiOi<Slot[]>;
+export type ListPharmaciesResponse = ResponseBacSiOi<{ pagination: Pagination; result: PharmacyProfile[] }>;

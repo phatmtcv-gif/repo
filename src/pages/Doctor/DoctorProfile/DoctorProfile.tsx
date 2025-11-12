@@ -53,30 +53,6 @@ const certificates = [
     image: Certificate
   }
 ];
-
-const reviews = [
-  {
-    name: 'Bệnh nhân - Nguyễn Thanh Tùng',
-    date: '8/2025',
-    rating: 4,
-    comment:
-      'Bác sĩ rất tận tâm, lắng nghe kỹ triệu chứng của tôi và giải thích rõ ràng từng bước điều trị. Tôi cảm thấy yên tâm hơn sau buổi tư vấn. Thời gian phản hồi nhanh, không phải chờ lâu.'
-  },
-  {
-    name: 'Công ty TNHH TI KI',
-    date: '8/2025',
-    rating: 4,
-    comment:
-      'Bác sĩ nhiệt tình và giải thích dễ hiểu. Tuy nhiên lúc kết nối video hơi giật một chút, mong hệ thống cải thiện để trải nghiệm được mượt hơn.'
-  },
-  {
-    name: 'Công ty TNHH TI KI',
-    date: '8/2025',
-    rating: 4,
-    comment:
-      'Bác sĩ nhiệt tình và giải thích dễ hiểu. Tuy nhiên lúc kết nối video hơi giật một chút, mong hệ thống cải thiện để trải nghiệm được mượt hơn.'
-  }
-];
 const DoctorProfile = () => {
   const { formatMessage } = useIntl();
   const { isVisibleModal, closeModal } = useGetModalAtom();
@@ -91,7 +67,11 @@ const DoctorProfile = () => {
         <div className={styles.leftSection}>
           {data?.data && <DoctorCard doctor={data?.data} isDisplayFindAddressBtn={true} />}
 
-          <ReviewsSection reviews={reviews} />
+          <ReviewsSection
+            rating={data?.data?.rating || 0}
+            totalReviews={data?.data?.reviews || 0}
+            doctorId={Number(id) || 0}
+          />
         </div>
 
         <div className={styles.rightSection}>

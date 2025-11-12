@@ -57,7 +57,7 @@ export default function ProfileInfo() {
           avatar: values.avatar || meInfo.avatar || '',
           birthday: dayjs(values.birthday).format(DATE_FORMATS.DATE_ONLY) || meInfo.birthday || '',
           email: values.email || meInfo.email || '',
-          full_name: values.full_name || meInfo.full_name || '',
+          full_name: values.fullName || meInfo.full_name || '',
           gender: values.gender || meInfo.gender || 'male',
           hospital: values.hospital || meInfo.hospital || ''
         };

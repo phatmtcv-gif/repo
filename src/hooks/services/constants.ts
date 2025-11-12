@@ -34,5 +34,13 @@ export const API_ENDPOINTS = {
   PRESCRIPTION_BY_ID: '/api/v1/prescriptions/:id',
   UPDATE_PHARMACY_PRESCRIPTION: '/api/v1/pharmacy/prescriptions/:id',
   UPDATE_PRESCRIPTION_STATUS: '/api/v1/prescriptions/:id/status',
-  PRESCRIPTION_COUNT: '/api/v1/prescriptions/count'
+  PRESCRIPTION_COUNT: '/api/v1/prescriptions/count',
+  // Reviews
+  REVIEW: '/api/v1/reviews',
+  GET_DOCTOR_REVIEWS: '/api/v1/doctors/:id/reviews',
+  UPDATE_REVIEW: '/api/v1/reviews/:id',
+  DELETE_REVIEW: '/api/v1/reviews/:id',
+  // Pharmacy
+  PHARMACIES: '/api/v1/pharmacies',
+  ASSIGN_PRESCRIPTION_TO_PHARMACY: '/api/v1/prescriptions/:id/pharmacy'
 } as const;

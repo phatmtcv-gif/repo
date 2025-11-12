@@ -24,7 +24,7 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
         fullName: meInfo.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile).full_name || '',
         phone: meInfo.phone,
         email: meInfo.email,
-        birthday: meInfo.birthday ? dayjs(meInfo.birthday, DATE_FORMATS.YEAR_MONTH_DAY) : undefined,
+        birthday: meInfo.birthday ? dayjs(meInfo.birthday) : undefined,
         address: meInfo.address,
         gender: meInfo.gender
       });
@@ -51,7 +51,7 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
             className={styles.formItem}
             rules={[{ required: true, message: 'Vui lòng nhập số điện thoại' }]}
           >
-            <Input placeholder='0389077288' size='large' />
+            <Input placeholder='0389077288' size='large' readOnly />
           </Form.Item>
         </div>
 

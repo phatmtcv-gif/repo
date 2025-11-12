@@ -5,3 +5,4 @@ export * from './doctor/useDoctor';
 export * from './pharmacy/usePharmacy';
 export * from './prescription/usePrescription';
 export * from './specialty/useSpecialty';
+export * from './patient/useReview';

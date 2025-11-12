@@ -79,6 +79,11 @@ const SuccessBooking = () => {
         }
       };
     }
+    if (state?.data && state.type === SuccessPageTypes.PHARMACY_PRESCRIPTION) {
+      return {
+        subtitleBold: `Nhà thuốc ${state.data.pharmacyName}`
+      };
+    }
   };
 
   return (
