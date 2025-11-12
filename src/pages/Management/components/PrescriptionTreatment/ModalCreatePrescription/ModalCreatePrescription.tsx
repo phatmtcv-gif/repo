@@ -168,7 +168,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     const response = await createPrescription(prescriptionParams);
     if (response.data?.id) {
       messageSuccess('Tạo đơn thuốc thành công');
-      navigate(ROUTES.PHARMACY_SELECT);
+      navigate(ROUTES.PHARMACY_SELECT + `?prescription_id=${response.data?.id}`);
       onClose();
     }
   };
@@ -263,7 +263,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
               options={patientOptions.map((p) => ({ value: p.value, label: p.label }))}
               optionRender={(option: unknown) => renderPatientOption(option as PatientOption)}
               tagRender={tagRender}
-              dropdownRender={(menu) => (
+              popupRender={(menu) => (
                 <>
                   <div className={styles.searchWrapper}>
                     <SearchOutlined className={styles.searchIcon} />

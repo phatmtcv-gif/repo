@@ -3,6 +3,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import { Form } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
 import { useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { useGetModalAtom } from '@/atoms';
@@ -30,6 +31,7 @@ type AppointmentFormValues = {
 };
 
 const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
+  const { formatNumber } = useIntl();
   const { open, onClose, doctorId, doctorName, fee, clinic_id } = props;
   const navigate = useNavigate();
   const location = useLocation();
@@ -161,7 +163,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
 
         <div className={styles.priceSection}>
           <span className={styles.priceLabel}>Chi phí thăm khám</span>
-          <span className={styles.priceValue}>{fee} đ/giờ</span>
+          <span className={styles.priceValue}>{formatNumber(fee || 0)} đ/giờ</span>
         </div>
 
         <div className={styles.dateTimeSection}>

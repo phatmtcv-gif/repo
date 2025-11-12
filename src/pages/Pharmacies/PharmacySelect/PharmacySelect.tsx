@@ -1,7 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
+import { messageSuccess, useAssignPrescriptionToPharmacy, useListPharmacies } from '@/hooks';
+import { usePrescription } from '@/hooks/services/prescription/usePrescription';
+import { PrescriptionResponse } from '@/types/prescription';
 import { PharmacyProfile } from '@/types/user';
-import { GOOGLE_MAPS_API_KEY } from '@/utils/constants';
+import { ROUTES } from '@/utils';
+import { GOOGLE_MAPS_API_KEY, SuccessPageTypes } from '@/utils/constants';
 
 import { APIProvider } from '@vis.gl/react-google-maps';
 
@@ -10,30 +15,53 @@ import styles from './PharmacySelect.module.scss';
 import ConfirmPharmacyModal from './components/ConfirmPharmacyModal';
 import SidebarSearchPharmacies from './components/SidebarSearchPharmacies/SidebarSearchPharmacies';
 
-const pharmacies: PharmacyProfile[] = [
-  {
-    id: 1,
-    pharmacy_name: 'Nhà thuốc Ngọc Minh 2',
-    address: '25A Nguyễn Bỉnh Khiêm, P. Quận 1, TP.HCM',
-    phone: '083 9909 312'
-  },
-  {
-    id: 2,
-    pharmacy_name: 'Nhà thuốc Trí Tâm 2',
-    address: '25A Nguyễn Bỉnh Khiêm, P. Quận 1, TP.HCM',
-    phone: '083 9909 312'
-  },
-  {
-    id: 3,
-    pharmacy_name: 'Chuỗi Nhà thuốc Ngọc Minh Hai Bà Trưng',
-    address: '25A Nguyễn Bỉnh Khiêm, P. Quận 1, TP.HCM',
-    phone: '083 9909 312'
-  }
-];
-
 const PharmacySelect: React.FC = () => {
-  const [selectedPharmacy, setSelectedPharmacy] = useState<PharmacyProfile | null>(null);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const searchParams = new URLSearchParams(location.search);
+  const prescriptionId = searchParams.get('prescription_id');
+
   const [openConfirm, setOpenConfirm] = useState(false);
+  const [prescriptionDetail, setPrescriptionDetail] = useState<PrescriptionResponse | null>(null);
+  const [selectedPharmacy, setSelectedPharmacy] = useState<PharmacyProfile | null>(null);
+  const [pharmacies, setPharmacies] = useState<PharmacyProfile[]>([]);
+
+  const { prescription: prescriptionData } = usePrescription(prescriptionId ? parseInt(prescriptionId, 10) : null);
+  const { data: pharmaciesData } = useListPharmacies({
+    limit: 10,
+    page: 1,
+    patient_address: prescriptionDetail?.patient.address || ''
+  });
+  const { assignPrescriptionToPharmacy } = useAssignPrescriptionToPharmacy();
+
+  useEffect(() => {
+    if (prescriptionData?.id) {
+      setPrescriptionDetail(prescriptionData);
+    }
+  }, [prescriptionData]);
+
+  useEffect(() => {
+    if (pharmaciesData?.data?.result) {
+      setPharmacies(pharmaciesData.data.result);
+    }
+  }, [pharmaciesData]);
+
+  const handleAssignPrescriptionToPharmacy = async () => {
+    setOpenConfirm(false);
+
+    const res = await assignPrescriptionToPharmacy(prescriptionDetail?.id || 0, selectedPharmacy?.id || 0);
+    if (res?.data?.id) {
+      messageSuccess('Gán đơn thuốc thành công');
+      navigate(ROUTES.SUCCESS_BOOKING, {
+        state: {
+          type: SuccessPageTypes.PHARMACY_PRESCRIPTION,
+          data: {
+            pharmacyName: selectedPharmacy?.pharmacy_name
+          }
+        }
+      });
+    }
+  };
 
   return (
     <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
@@ -43,11 +71,17 @@ const PharmacySelect: React.FC = () => {
           setSelectedPharmacy={setSelectedPharmacy}
           setOpenConfirm={setOpenConfirm}
           pharmacies={pharmacies}
+          prescriptionDetail={prescriptionDetail}
         />
         <MapComponent className={styles.mapContainer} />
 
         {selectedPharmacy && (
-          <ConfirmPharmacyModal open={openConfirm} onCancel={() => setOpenConfirm(false)} pharmacy={selectedPharmacy} />
+          <ConfirmPharmacyModal
+            open={openConfirm}
+            handleConfirm={handleAssignPrescriptionToPharmacy}
+            onCancel={() => setOpenConfirm(false)}
+            pharmacy={selectedPharmacy}
+          />
         )}
       </div>
     </APIProvider>

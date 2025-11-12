@@ -33,4 +33,8 @@
   :global(.ant-select-item-option-state) {
     display: none;
   }
+
+  :global(.ant-select-item-option-selected:not(.ant-select-item-option-disabled)) {
+    background-color: #919eab29;
+  }
 }

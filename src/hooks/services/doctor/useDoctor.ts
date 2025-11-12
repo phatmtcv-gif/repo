@@ -7,9 +7,9 @@ import {
   BookAppointmentResponse,
   BookAppointmentScheduleResponse,
   PrescriptionParams,
-  PrescriptionResponse,
   ScheduleSetting
 } from '@/types/book-appointment';
+import { PrescriptionDetailResponse } from '@/types/prescription';
 import {
   DoctorAvailableSlotsResponse,
   DoctorProfileUpdateResponse,
@@ -231,14 +231,14 @@ export const useDoctorCreatePrescription = () => {
     trigger: originalTrigger,
     isMutating,
     error
-  } = useSWRMutation<PrescriptionResponse, Error, string, PrescriptionParams>(
+  } = useSWRMutation<PrescriptionDetailResponse, Error, string, PrescriptionParams>(
     API_ENDPOINTS.CREATE_PRESCRIPTION,
     async (url: string, { arg }) => {
-      return postJSON<PrescriptionResponse>(url, arg);
+      return postJSON<PrescriptionDetailResponse>(url, arg);
     }
   );
 
-  const createPrescription = async (params: PrescriptionParams): Promise<PrescriptionResponse> => {
+  const createPrescription = async (params: PrescriptionParams): Promise<PrescriptionDetailResponse> => {
     const res = await originalTrigger(params);
 
     return res;

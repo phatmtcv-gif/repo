@@ -12,6 +12,7 @@ import {
 import { BacSiOiLogoImg } from '@/assets/images';
 import { Button, Tag } from '@/components/ui';
 import Input from '@/components/ui/Input/Input';
+import { PrescriptionResponse } from '@/types/prescription';
 import { PharmacyProfile } from '@/types/user';
 
 import styles from './SidebarSearchPharmacies.module.scss';
@@ -21,9 +22,15 @@ interface SidebarSearchPharmaciesProps {
   setSelectedPharmacy: (pharmacy: PharmacyProfile | null) => void;
   setOpenConfirm: (open: boolean) => void;
   pharmacies: PharmacyProfile[];
+  prescriptionDetail: PrescriptionResponse | null;
 }
 
-const SidebarSearchPharmacies = ({ setSelectedPharmacy, setOpenConfirm, pharmacies }: SidebarSearchPharmaciesProps) => {
+const SidebarSearchPharmacies = ({
+  setSelectedPharmacy,
+  setOpenConfirm,
+  pharmacies,
+  prescriptionDetail
+}: SidebarSearchPharmaciesProps) => {
   const [search, setSearch] = useState('');
 
   const filteredPharmacies = pharmacies.filter((p) => p.pharmacy_name?.toLowerCase().includes(search.toLowerCase()));
@@ -36,7 +43,7 @@ const SidebarSearchPharmacies = ({ setSelectedPharmacy, setOpenConfirm, pharmaci
             <IconFileMedicine />
           </div>
           <div>
-            <p className={styles.name}>Nguyễn Thanh Tâm</p>
+            <p className={styles.name}>{prescriptionDetail?.patient.full_name}</p>
             <p className={styles.desc}>Chọn nhà thuốc để xử lý đơn thuốc</p>
           </div>
           <div>
