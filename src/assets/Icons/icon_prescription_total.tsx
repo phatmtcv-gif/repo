@@ -39,4 +39,3 @@ const IconPrescriptionTotal: React.FC<IconPrescriptionTotalProps> = ({ width = 5
 };
 
 export default IconPrescriptionTotal;
-

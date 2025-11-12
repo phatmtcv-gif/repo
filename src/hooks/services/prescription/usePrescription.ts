@@ -36,12 +36,21 @@ export interface UsePrescriptionsOptions {
    */
   appointment_id?: number | string;
   /**
+   * Filter by patient_name
+   */
+  patient_name?: string;
+  /**
+   * Filter by province
+   */
+  province?: string;
+  /**
    * SWR config overrides
    */
   swr?: {
     revalidateOnFocus?: boolean;
     revalidateIfStale?: boolean;
     revalidateOnReconnect?: boolean;
+    revalidateFirstPage?: boolean;
   };
 }
 
@@ -54,7 +63,14 @@ export interface UsePrescriptionsOptions {
  *   status: 'pending'
  * });
  */
-export const usePrescriptions = ({ limit = 20, status, appointment_id, swr }: UsePrescriptionsOptions = {}) => {
+export const usePrescriptions = ({
+  limit = 20,
+  status,
+  appointment_id,
+  patient_name,
+  province,
+  swr = { revalidateFirstPage: true }
+}: UsePrescriptionsOptions = {}) => {
   const getApi = UseGetAPI();
 
   // Build a stable, memoized query string for filters (without page)
@@ -71,6 +87,14 @@ export const usePrescriptions = ({ limit = 20, status, appointment_id, swr }: Us
       params.appointment_id = appointment_id;
     }
 
+    if (patient_name !== undefined && patient_name !== null && patient_name !== '') {
+      params.patient_name = patient_name;
+    }
+
+    if (province !== undefined && province !== null && province !== '') {
+      params.province = province;
+    }
+
     const queryString = new URLSearchParams();
     Object.entries(params).forEach(([key, value]) => {
       if (value !== undefined && value !== null && value !== '') {
@@ -79,7 +103,7 @@ export const usePrescriptions = ({ limit = 20, status, appointment_id, swr }: Us
     });
 
     return queryString.toString();
-  }, [limit, status, appointment_id]);
+  }, [limit, status, appointment_id, patient_name, province]);
 
   // SWR getKey: returns null when we should stop loading
   const getKey: SWRInfiniteKeyLoader = useCallback(
@@ -107,7 +131,7 @@ export const usePrescriptions = ({ limit = 20, status, appointment_id, swr }: Us
     revalidateOnFocus: swr?.revalidateOnFocus ?? true,
     revalidateIfStale: swr?.revalidateIfStale ?? false,
     revalidateOnReconnect: swr?.revalidateOnReconnect ?? true,
-    revalidateFirstPage: true,
+    revalidateFirstPage: swr?.revalidateFirstPage ?? true,
     // Deduplicate requests to prevent refetching same pages
     dedupingInterval: 2000
   });

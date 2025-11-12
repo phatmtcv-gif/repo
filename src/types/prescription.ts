@@ -28,6 +28,8 @@ export interface PrescriptionPatient {
   full_name: string;
   phone: string;
   gender: string;
+  address?: string;
+  avatar?: string;
 }
 
 export interface PrescriptionDoctor {

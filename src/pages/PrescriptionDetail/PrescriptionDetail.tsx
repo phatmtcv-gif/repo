@@ -9,6 +9,7 @@ import { usePrescription, useUpdateDrugPrices, useUpdatePrescriptionStatus } fro
 import { API_ENDPOINTS } from '@/hooks/services/constants';
 import { messageError, messageSuccess } from '@/hooks/utils';
 import { PrescriptionResponse, PrescriptionStatus } from '@/types/prescription';
+import { getGenderVietnamese } from '@/utils/utils';
 
 import { ArrowLeftOutlined } from '@ant-design/icons';
 
@@ -518,7 +519,7 @@ export default function PrescriptionDetailContent() {
               </div>
               <div className={styles.infoRow}>
                 <span className={styles.label}>Giới tính:</span>
-                <span className={styles.value}>{displayData?.patient?.gender || '--'}</span>
+                <span className={styles.value}>{getGenderVietnamese(displayData?.patient?.gender)}</span>
               </div>
               <div className={styles.infoRow}>
                 <span className={styles.label}>Số điện thoại:</span>
