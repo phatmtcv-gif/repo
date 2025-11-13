@@ -88,13 +88,7 @@
 
 @media (max-width: $screen-sm) {
   .actionSection {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 0;
-    width: 100%;
-    margin-top: 10px;
+    margin-top: 40px;
   }
 
   .distance {
@@ -103,10 +97,11 @@
   }
 
   .selectButton {
-    width: 110px;
+    // width: 110px;
+    width: 100%;
     font-size: 11px;
     line-height: 14px;
-    height: 32px;
+    height: 46px;
   }
 
   .findAddressButton {

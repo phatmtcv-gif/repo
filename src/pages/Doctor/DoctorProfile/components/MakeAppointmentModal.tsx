@@ -190,7 +190,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
                       variant='outlined'
                       block
                       key={slot.start_min}
-                      className={`${styles.timeSlotButton} ${selectedTimeSlot === `${slot.start_min}-${slot.end_min}` ? styles.selected : ''} ${!slot.is_available ? styles.disabled : ''}`}
+                      className={`${styles.timeSlotButton} ${selectedTimeSlot === `${slot.start_min}-${slot.end_min}` && slot.is_available ? styles.selected : ''} ${!slot.is_available ? styles.disabled : ''}`}
                       onClick={() => handleSelectedTimeSlot(`${slot.start_min}-${slot.end_min}`)}
                     >
                       {handleRenderTime(slot.start_min)} - {handleRenderTime(slot.end_min)}

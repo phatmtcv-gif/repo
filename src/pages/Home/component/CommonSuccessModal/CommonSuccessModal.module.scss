@@ -12,29 +12,21 @@
 }
 
 .successTitle {
-  font-family: Inter !important;
-  font-weight: 600 !important;
-  font-style: normal !important;
-  font-size: 19px !important;
-  line-height: 23px !important;
-  letter-spacing: -0.45px !important;
-  text-align: left !important;
-  margin-top: $space-lg;
-  padding: 0;
-  color: $text-secondary !important;
+  font-family: Inter;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 34px;
+  letter-spacing: 0.15px;
+  color: #212b36;
+  margin-bottom: 0;
+  margin-top: 16px;
 }
 
-/* Body text styling for new UI */
 .bodyText {
-  font-family: Inter !important;
-  font-weight: 400 !important;
-  font-style: normal !important;
-  font-size: 15px !important;
-  line-height: 22px !important;
-  letter-spacing: 0px !important;
-  text-align: left !important;
-  color: $text-secondary !important;
-  margin-top: -8px;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0%;
+  color: #000000;
 }
 
 .illustration {
@@ -71,11 +63,6 @@
   .modal :global(.ant-modal-content) {
     gap: 20px;
     padding: 20px;
-  }
-
-  .successTitle {
-    font-size: 18px !important;
-    line-height: 22px !important;
   }
 
   .bodyText {

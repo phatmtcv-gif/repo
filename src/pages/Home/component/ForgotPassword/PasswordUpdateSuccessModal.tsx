@@ -11,7 +11,6 @@ const PasswordUpdateSuccessModal = () => {
 
   const handleLoginClick = () => {
     closeModal();
-    // Open login modal after closing success modal
     openModal(MODAL_TYPES.LOGIN_MODAL);
   };
 
@@ -25,11 +24,11 @@ const PasswordUpdateSuccessModal = () => {
       buttonText='Đăng nhập lại'
       buttonVariant='filled'
       onButtonClick={handleLoginClick}
-      width={463}
+      width={415}
       maskClosable={false}
+      type='reset-password'
     />
   );
 };
 
 export default PasswordUpdateSuccessModal;
-

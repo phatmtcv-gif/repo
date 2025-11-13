@@ -10,7 +10,7 @@ import { MODAL_TYPES } from '@/utils/constants';
 
 import styles from './ResetPasswordModal.module.scss';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 interface ResetPasswordModalProps {
   onNext?: (phone: string) => void;
@@ -46,9 +46,7 @@ const ResetPasswordModal = ({ onNext }: ResetPasswordModalProps) => {
           <AppLogo />
         </div>
 
-        <Title level={2} className={styles.title}>
-          Đặt lại mật khẩu
-        </Title>
+        <h2 className={styles.title}>Đặt lại mật khẩu</h2>
 
         <Form form={form} onFinish={handleSubmit} layout='vertical' className={styles.form} name='resetPasswordForm'>
           <Form.Item

@@ -1,0 +1,88 @@
+import useSWRMutation from 'swr/mutation';
+
+import { UsePostJSON, UsePutJSON } from '@/hooks/api';
+import { ResetPasswordParams, SendOTPParams, VerifyOTPParams } from '@/types/user';
+import { ResponseBacSiOi } from '@/types/utils';
+
+import { API_ENDPOINTS } from '../constants';
+
+export const useSendOTP = () => {
+  const postJSON = UsePostJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<ResponseBacSiOi<null> | null | undefined, Error, string, SendOTPParams>(
+    API_ENDPOINTS.SEND_OTP,
+    async (url: string, { arg }: { arg: SendOTPParams }) => {
+      return postJSON<ResponseBacSiOi<null>>(url, arg);
+    }
+  );
+
+  const sendOTP = async (params: SendOTPParams): Promise<ResponseBacSiOi<null> | null | undefined> => {
+    const res = await originalTrigger(params);
+    return res;
+  };
+
+  return {
+    sendOTP,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
+  };
+};
+
+export const useVerifyOTP = () => {
+  const postJSON = UsePostJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<ResponseBacSiOi<null> | null | undefined, Error, string, VerifyOTPParams>(
+    API_ENDPOINTS.VERIFY_OTP,
+    async (url: string, { arg }: { arg: VerifyOTPParams }) => {
+      return postJSON<ResponseBacSiOi<null>>(url, arg);
+    }
+  );
+
+  const verifyOTP = async (params: VerifyOTPParams): Promise<ResponseBacSiOi<null> | null | undefined> => {
+    const res = await originalTrigger(params);
+    return res;
+  };
+
+  return {
+    verifyOTP,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
+  };
+};
+
+export const useResetPassword = () => {
+  const putJSON = UsePutJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<ResponseBacSiOi<null> | null | undefined, Error, string, ResetPasswordParams>(
+    API_ENDPOINTS.RESET_PASSWORD,
+    async (url: string, { arg }: { arg: ResetPasswordParams }) => {
+      return putJSON<ResponseBacSiOi<null>>(url, arg);
+    }
+  );
+
+  const resetPassword = async (params: ResetPasswordParams): Promise<ResponseBacSiOi<null> | null | undefined> => {
+    const res = await originalTrigger(params);
+    return res;
+  };
+
+  return {
+    resetPassword,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
+  };
+};

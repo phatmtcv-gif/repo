@@ -69,28 +69,6 @@
   color: $text-primary;
 }
 
-.zaloIcon {
-  width: 20px;
-  height: 20px;
-  min-width: 20px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #0068ff 0%, #0068ff 50%, #00a3ff 50%, #00a3ff 100%);
-  position: relative;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &::before {
-    content: 'Z';
-    color: white;
-    font-size: 11px;
-    font-weight: 700;
-    font-family: Arial, sans-serif;
-    line-height: 1;
-  }
-}
-
 .phoneNumber {
   font-size: 15px;
   font-weight: 700;
