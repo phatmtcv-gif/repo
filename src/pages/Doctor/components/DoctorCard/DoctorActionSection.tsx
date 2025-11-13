@@ -37,7 +37,9 @@ const DoctorActionSection = (props: DoctorActionSectionProps) => {
 
   return (
     <div className={styles.actionSection}>
-      {/* {doctor.distance && <div className={styles.distance}>Cách bạn {doctor.distance} km</div>} */}
+      {doctor.distance && !isDisplayFindAddressBtn && (
+        <div className={styles.distance}>Cách bạn {doctor.distance} km</div>
+      )}
       {!isDisplayFindAddressBtn && (
         <Button variant='filled' className={styles.selectButton} onClick={() => handleChoseDoctor(doctor.id)}>
           {formatMessage({ id: 'select_doctor_button' })}

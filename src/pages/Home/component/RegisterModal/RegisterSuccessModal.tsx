@@ -19,6 +19,7 @@ export default function RegisterSuccessModal(): React.ReactElement {
       buttonVariant='outlined'
       width={463}
       maskClosable={false}
+      type='register'
     />
   );
 }

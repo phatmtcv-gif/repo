@@ -3,6 +3,9 @@ export const API_ENDPOINTS = {
   // Auth
   LOGIN: '/api/v1/auth/login',
   REFRESH_TOKEN: '/api/v1/auth/refresh',
+  SEND_OTP: '/api/v1/auth/otp/send',
+  VERIFY_OTP: '/api/v1/auth/otp/verify',
+  RESET_PASSWORD: '/api/v1/auth/password',
   // Profile
   PROFILE: '/api/v1/profile',
   // Upload

@@ -3,6 +3,7 @@ import React from 'react';
 import { useIntl } from 'react-intl';
 
 import { useGetModalAtom } from '@/atoms/ModalAtom';
+import AppLogo from '@/components/AppLogo/AppLogo';
 import Button from '@/components/ui/button/button';
 
 import styles from './CommonSuccessModal.module.scss';
@@ -20,6 +21,7 @@ export interface CommonSuccessModalProps {
   onButtonClick?: () => void;
   width?: number;
   maskClosable?: boolean;
+  type: 'register' | 'reset-password';
 }
 
 export default function CommonSuccessModal({
@@ -32,7 +34,8 @@ export default function CommonSuccessModal({
   buttonVariant = 'outlined',
   onButtonClick,
   width = 463,
-  maskClosable = false
+  maskClosable = false,
+  type
 }: CommonSuccessModalProps): React.ReactElement {
   const { formatMessage } = useIntl();
   const { isVisibleModal, closeModal } = useGetModalAtom();
@@ -57,28 +60,37 @@ export default function CommonSuccessModal({
       destroyOnClose
       maskClosable={maskClosable}
     >
-      {/* Illustration */}
-      <div className={styles.header}>
-        <img
-          src={illustration}
-          alt={illustrationAlt || formatMessage({ id: 'congratulations_alt' })}
-          className={styles.illustration}
-        />
-      </div>
+      {type === 'reset-password' && (
+        <div className={styles.logoContainer}>
+          <AppLogo />
+        </div>
+      )}
+      {type === 'register' && (
+        <div className={styles.headerRegister}>
+          <img
+            src={illustration}
+            alt={illustrationAlt || formatMessage({ id: 'congratulations_alt' })}
+            className={styles.illustration}
+          />
+        </div>
+      )}
 
-      {/* Success Message */}
       <Title level={3} className={styles.successTitle}>
         {title}
       </Title>
 
-      {/* Body Text (for new UI) */}
-      {bodyText && (
-        <Text className={styles.bodyText}>
-          {bodyText}
-        </Text>
+      {type === 'reset-password' && (
+        <div className={styles.headerResetPassword} style={{ margin: '32px 0' }}>
+          <img
+            src={illustration}
+            alt={illustrationAlt || formatMessage({ id: 'congratulations_alt' })}
+            className={styles.illustration}
+          />
+        </div>
       )}
 
-      {/* Action Button */}
+      {bodyText && <Text className={styles.bodyText}>{bodyText}</Text>}
+
       <div className={styles.actions}>
         <Button variant={buttonVariant} buttonSize='large' block onClick={handleButtonClick}>
           <span className={styles.buttonText}>{buttonText}</span>
@@ -87,4 +99,3 @@ export default function CommonSuccessModal({
     </Modal>
   );
 }
-

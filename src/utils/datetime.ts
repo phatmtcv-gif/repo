@@ -16,7 +16,7 @@ dayjs.extend(customParseFormat); // For parsing custom formats
 export const DATE_FORMATS = {
   DEFAULT: 'DD/MM/YYYY HH:mm:ss',
   DATE_TIME: 'DD/MM/YYYY HH:mm:ss',
-  DATE_TIME_WITHOUT_SECONDS: 'DD/MM/YYYY HH:mm',
+  DATE_TIME_WITHOUT_SECONDS: 'HH:mm - DD/MM/YYYY',
   DATE_ONLY: 'DD-MM-YYYY',
   TIME_ONLY: 'HH:mm:ss',
   TIME_WITHOUT_SECONDS: 'HH:mm',

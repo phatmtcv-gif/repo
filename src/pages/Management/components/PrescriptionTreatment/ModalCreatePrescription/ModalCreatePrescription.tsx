@@ -9,7 +9,7 @@ import { messageSuccess, useDoctorCreatePrescription } from '@/hooks';
 import { useAppointments } from '@/hooks';
 import { AppointmentResponse, PrescriptionParams } from '@/types/book-appointment';
 import { AppointmentStatus } from '@/types/book-appointment';
-import { ROUTES } from '@/utils';
+import { DATE_FORMATS, ROUTES, formatDate } from '@/utils';
 
 import { SearchOutlined } from '@ant-design/icons';
 
@@ -197,7 +197,9 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
         <div className={styles.patientOptionName}>{patient.patient_name}</div>
         <div className={styles.patientOptionMeta}>
           <span className={styles.patientPhoneBadge}>{patient.phone}</span>
-          <span className={styles.patientAppointment}>{patient.booking_day}</span>
+          <span className={styles.patientAppointment}>
+            {formatDate(patient.created_at, DATE_FORMATS.DATE_TIME_WITHOUT_SECONDS)}
+          </span>
         </div>
       </div>
     );
@@ -211,7 +213,9 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
       <div className={styles.selectedPatient} onClick={(e) => e.stopPropagation()}>
         <span className={styles.selectedPatientName}>{patient.patient_name}</span>
         <span className={styles.selectedPatientPhoneBadge}>{patient.phone}</span>
-        <span className={styles.selectedPatientAppointment}>{patient.booking_day}</span>
+        <span className={styles.selectedPatientAppointment}>
+          {formatDate(patient.created_at, DATE_FORMATS.DATE_TIME_WITHOUT_SECONDS)}
+        </span>
         {onClose && (
           <span className={styles.tagClose} onClick={onClose}>
             ×
@@ -243,7 +247,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
               placeholder='Chọn bệnh nhân'
               showSearch
               open={dropdownOpen}
-              onOpenChange={setDropdownOpen}
+              onDropdownVisibleChange={setDropdownOpen}
               searchValue={patientSearch}
               onSearch={setPatientSearch}
               value={selectedPatient ? [selectedPatient.id] : []}
@@ -267,7 +271,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
               options={patientOptions.map((p) => ({ value: p.value, label: p.label }))}
               optionRender={(option: unknown) => renderPatientOption(option as PatientOption)}
               tagRender={tagRender}
-              popupRender={(menu) => (
+              dropdownRender={(menu) => (
                 <>
                   <div className={styles.searchWrapper}>
                     <SearchOutlined className={styles.searchIcon} />

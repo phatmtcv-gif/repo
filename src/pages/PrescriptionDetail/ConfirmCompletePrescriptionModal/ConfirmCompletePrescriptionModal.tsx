@@ -1,4 +1,5 @@
 import { Modal } from '@/components/ui';
+
 import styles from './ConfirmCompletePrescriptionModal.module.scss';
 
 interface ConfirmCompletePrescriptionModalProps {
@@ -29,9 +30,7 @@ export default function ConfirmCompletePrescriptionModal({
       confirmLoading={isLoading}
     >
       <div className={styles.content}>
-        <p className={styles.message}>
-          Sau khi xác nhận, trạng thái đơn sẽ chuyển sang &quot;Hoàn thành&quot;.
-        </p>
+        <p className={styles.message}>Sau khi xác nhận, trạng thái đơn sẽ chuyển sang &quot;Hoàn thành&quot;.</p>
         <p className={styles.warning}>
           <strong>Lưu ý:</strong> Sau khi cập nhật, bạn <strong>không thể</strong> chỉnh sửa hoặc huỷ đơn thuốc này.
         </p>
@@ -39,4 +38,3 @@ export default function ConfirmCompletePrescriptionModal({
     </Modal>
   );
 }
-

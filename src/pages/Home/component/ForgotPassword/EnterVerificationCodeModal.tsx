@@ -1,6 +1,7 @@
 import { Modal, Typography } from 'antd';
 import React, { useEffect, useRef, useState } from 'react';
 
+import { IconZalo } from '@/assets/images';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import Button from '@/components/ui/button/button';
@@ -132,7 +133,7 @@ const EnterVerificationCodeModal = ({ phone = '0389 076 122', onNext, onResend }
 
         <div className={styles.instruction}>
           <Text className={styles.instructionText}>Mã xác thực sẽ gửi qua Zalo đến SĐt</Text>
-          <div className={styles.zaloIcon} />
+          <img src={IconZalo} alt='Zalo' className={styles.zaloIcon} />
           <Text className={styles.phoneNumber}>{phone}</Text>
         </div>
 

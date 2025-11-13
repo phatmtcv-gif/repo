@@ -23,6 +23,21 @@ export interface RegisterPharmacyParams extends RegisterParams {
   pharmacy_representative: string;
 }
 
+export interface SendOTPParams {
+  phone: string;
+  role: Role;
+}
+
+export interface VerifyOTPParams {
+  otp: string;
+  phone: string;
+  role: Role;
+}
+
+export interface ResetPasswordParams {
+  new_password: string;
+}
+
 export interface LoginDataResponse {
   access_token: string;
   refresh_token: string;
