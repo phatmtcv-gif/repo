@@ -124,16 +124,16 @@ export default function PrescriptionTreatment() {
         />
       </div>
 
-      {isLoading && filteredPrescriptions.length === 0 ? (
+      {isLoading && filteredPrescriptions?.length === 0 ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '40px' }}>
           <Spin size='large' />
         </div>
-      ) : paginatedPrescriptions.length === 0 ? (
+      ) : paginatedPrescriptions?.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Không tìm thấy đơn thuốc nào</div>
       ) : (
         <>
           <div className={styles.cardsGrid}>
-            {paginatedPrescriptions.map((prescription: PrescriptionResponse) => {
+            {paginatedPrescriptions?.map((prescription: PrescriptionResponse) => {
               const patientName = prescription?.patient?.full_name || '--';
               const notes = prescription?.diagnosis ?? prescription?.notes;
               const createdDate = formatDate(prescription?.created_at, 'DD/MM/YYYY');
