@@ -1,4 +1,4 @@
-import { Avatar, Divider, Input, Layout, Select, Spin, Tag } from 'antd';
+import { Avatar, Divider, Input, Select, Spin, Tag } from 'antd';
 import { useMemo, useState } from 'react';
 
 import {
@@ -84,128 +84,126 @@ export default function PrescriptionTreatment() {
   };
 
   return (
-    <Layout.Content className={styles.content}>
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <h1 className={styles.title}>Kê đơn và điều trị</h1>
-          <Button
-            variant='filled'
-            className={styles.createBtn}
-            onClick={() => openModal(MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL)}
-          >
-            Tạo đơn thuốc
-          </Button>
-        </div>
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <h1 className={styles.title}>Kê đơn và điều trị</h1>
+        <Button
+          variant='filled'
+          className={styles.createBtn}
+          onClick={() => openModal(MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL)}
+        >
+          Tạo đơn thuốc
+        </Button>
+      </div>
 
-        <div className={styles.controls}>
-          <Input
-            placeholder='Tìm kiếm bệnh nhân'
-            prefix={<IconSearch color='text/secondary' />}
-            className={styles.searchInput}
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              setCurrentPage(1);
-            }}
-          />
-          <Select
-            value={province}
-            className={styles.filterSelect}
-            suffixIcon={<IconChevronDown />}
-            onChange={(value) => {
-              setProvince(value);
-              setCurrentPage(1);
-            }}
-            options={[
-              { label: 'Khu vực: Tất cả', value: 'all' },
-              { label: 'Hà Nội', value: 'Hà Nội' },
-              { label: 'Hồ Chí Minh', value: 'Hồ Chí Minh' },
-              { label: 'Đà Nẵng', value: 'Đà Nẵng' }
-            ]}
-          />
-        </div>
-
-        {isLoading && filteredPrescriptions.length === 0 ? (
-          <div style={{ display: 'flex', justifyContent: 'center', padding: '40px' }}>
-            <Spin size='large' />
-          </div>
-        ) : paginatedPrescriptions.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Không tìm thấy đơn thuốc nào</div>
-        ) : (
-          <>
-            <div className={styles.cardsGrid}>
-              {paginatedPrescriptions.map((prescription: PrescriptionResponse) => {
-                const patientName = prescription?.patient?.full_name || '--';
-                const notes = prescription?.diagnosis ?? prescription?.notes;
-                const createdDate = formatDate(prescription?.created_at, 'DD/MM/YYYY');
-                const gender = getGenderVietnamese(prescription?.patient?.gender);
-                const medicationCount = prescription?.items?.length || 0;
-                const avatarUrl =
-                  prescription?.patient?.avatar ||
-                  'https://api.dicebear.com/7.x/avataaars/svg?seed=${prescription?.patient?.id || 0}';
-
-                return (
-                  <div key={prescription.id} className={styles.card}>
-                    <div className={styles.cardHeader}>
-                      <Avatar src={avatarUrl} size={48} className={styles.avatar} />
-                      <div className={styles.patientInfo}>
-                        <Tag className={styles.tag}>Người khám bệnh</Tag>
-                        <h3 className={styles.patientName}>{patientName}</h3>
-                      </div>
-                    </div>
-
-                    <div className={styles.condition}>
-                      <IconFileCheck02 />
-                      <p className={styles.description}>{notes}</p>
-                    </div>
-
-                    <div className={styles.dateContainer}>
-                      <div className={styles.dateLabel}>Ngày tạo đơn</div>
-                      <div className={styles.dateValue}>{createdDate}</div>
-                    </div>
-
-                    <Divider variant='dashed' />
-
-                    <div className={styles.footer}>
-                      <div className={styles.footerItem}>
-                        <IconUser01 />
-                        <div>{gender}</div>
-                      </div>
-                      <div className={styles.footerItem}>
-                        <IconMarkerPin01 color='secondary' />
-                        <div>{prescription?.patient?.address || '--'}</div>
-                      </div>
-                      <div className={styles.footerItem}>
-                        <IconMedicine />
-                        <div>{medicationCount}</div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className={styles.pagination}>
-              <Pagination
-                current={currentPage}
-                total={
-                  filteredPrescriptions.length > 0
-                    ? pagination?.total || filteredPrescriptions.length
-                    : filteredPrescriptions.length
-                }
-                pageSize={itemsPerPage}
-                onChange={handlePageChange}
-                showSizeChanger={false}
-                disabled={isLoading}
-              />
-            </div>
-          </>
-        )}
-        <ModalCreatePrescription
-          open={isVisibleModal === MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL}
-          onClose={() => closeModal()}
+      <div className={styles.controls}>
+        <Input
+          placeholder='Tìm kiếm bệnh nhân'
+          prefix={<IconSearch color='text/secondary' />}
+          className={styles.searchInput}
+          value={searchText}
+          onChange={(e) => {
+            setSearchText(e.target.value);
+            setCurrentPage(1);
+          }}
+        />
+        <Select
+          value={province}
+          className={styles.filterSelect}
+          suffixIcon={<IconChevronDown />}
+          onChange={(value) => {
+            setProvince(value);
+            setCurrentPage(1);
+          }}
+          options={[
+            { label: 'Khu vực: Tất cả', value: 'all' },
+            { label: 'Hà Nội', value: 'Hà Nội' },
+            { label: 'Hồ Chí Minh', value: 'Hồ Chí Minh' },
+            { label: 'Đà Nẵng', value: 'Đà Nẵng' }
+          ]}
         />
       </div>
-    </Layout.Content>
+
+      {isLoading && filteredPrescriptions.length === 0 ? (
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '40px' }}>
+          <Spin size='large' />
+        </div>
+      ) : paginatedPrescriptions.length === 0 ? (
+        <div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Không tìm thấy đơn thuốc nào</div>
+      ) : (
+        <>
+          <div className={styles.cardsGrid}>
+            {paginatedPrescriptions.map((prescription: PrescriptionResponse) => {
+              const patientName = prescription?.patient?.full_name || '--';
+              const notes = prescription?.diagnosis ?? prescription?.notes;
+              const createdDate = formatDate(prescription?.created_at, 'DD/MM/YYYY');
+              const gender = getGenderVietnamese(prescription?.patient?.gender);
+              const medicationCount = prescription?.items?.length || 0;
+              const avatarUrl =
+                prescription?.patient?.avatar ||
+                'https://api.dicebear.com/7.x/avataaars/svg?seed=${prescription?.patient?.id || 0}';
+
+              return (
+                <div key={prescription.id} className={styles.card}>
+                  <div className={styles.cardHeader}>
+                    <Avatar src={avatarUrl} size={48} className={styles.avatar} />
+                    <div className={styles.patientInfo}>
+                      <Tag className={styles.tag}>Người khám bệnh</Tag>
+                      <h3 className={styles.patientName}>{patientName}</h3>
+                    </div>
+                  </div>
+
+                  <div className={styles.condition}>
+                    <IconFileCheck02 />
+                    <p className={styles.description}>{notes}</p>
+                  </div>
+
+                  <div className={styles.dateContainer}>
+                    <div className={styles.dateLabel}>Ngày tạo đơn</div>
+                    <div className={styles.dateValue}>{createdDate}</div>
+                  </div>
+
+                  <Divider variant='dashed' />
+
+                  <div className={styles.footer}>
+                    <div className={styles.footerItem}>
+                      <IconUser01 />
+                      <div>{gender}</div>
+                    </div>
+                    <div className={styles.footerItem}>
+                      <IconMarkerPin01 color='secondary' />
+                      <div>{prescription?.patient?.address || '--'}</div>
+                    </div>
+                    <div className={styles.footerItem}>
+                      <IconMedicine />
+                      <div>{medicationCount}</div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className={styles.pagination}>
+            <Pagination
+              current={currentPage}
+              total={
+                filteredPrescriptions.length > 0
+                  ? pagination?.total || filteredPrescriptions.length
+                  : filteredPrescriptions.length
+              }
+              pageSize={itemsPerPage}
+              onChange={handlePageChange}
+              showSizeChanger={false}
+              disabled={isLoading}
+            />
+          </div>
+        </>
+      )}
+      <ModalCreatePrescription
+        open={isVisibleModal === MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL}
+        onClose={() => closeModal()}
+      />
+    </div>
   );
 }

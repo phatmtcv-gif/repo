@@ -12,6 +12,11 @@ $border-color: #f4f6f8;
   padding: 24px;
   background-color: #f2f5f7;
   min-height: 100%;
+
+  @media (max-width: $screen-sm) {
+    padding: 0;
+    margin-bottom: 54px;
+  }
 }
 
 .container {
@@ -106,6 +111,10 @@ $border-color: #f4f6f8;
       border-color: #2331f2;
     }
 
+    .ant-steps-item-wait .ant-steps-item-title {
+      color: #919EAB;
+    }
+
     .ant-steps-item-title {
       white-space: nowrap;
     }
@@ -121,6 +130,7 @@ $border-color: #f4f6f8;
       .ant-steps-item-title {
         font-size: 13px;
         line-height: 20px;
+        white-space: pre-line;
       }
 
       .ant-steps-item-icon {
@@ -142,6 +152,7 @@ $border-color: #f4f6f8;
       .ant-steps-item-title {
         font-size: 12px;
         line-height: 18px;
+        white-space: pre-line;
       }
 
       .ant-steps-item-icon {
@@ -166,6 +177,11 @@ $border-color: #f4f6f8;
 
   :global(.ant-card-body) {
     padding: 0;
+  }
+
+  @media (max-width: $screen-sm) {
+    position: relative;
+    padding-bottom: 70px;
   }
 }
 
@@ -199,6 +215,7 @@ $border-color: #f4f6f8;
 .cancelButton {
   border-color: #ff3324;
   color: #ff3324;
+  height: 48px;
 
   &:hover {
     border-color: #ff3324;
@@ -212,6 +229,7 @@ $border-color: #f4f6f8;
   border-color: $primary-blue;
   color: #ffffff;
   font-weight: 500;
+  height: 48px;
 
   &:hover {
     background-color: #0038b2;
@@ -248,7 +266,7 @@ $border-color: #f4f6f8;
   @media (max-width: $screen-lg) {
     &:last-child {
       border-left: none;
-      border-top: 1px solid #e5e8eb;
+      border-top: none;
       padding-left: 0;
       padding-top: 16px;
       margin-top: 16px;
@@ -347,6 +365,84 @@ $border-color: #f4f6f8;
       background-color: #f4f6f8;
     }
   }
+
+  @media (max-width: $screen-sm) {
+    display: none;
+  }
+}
+
+// Mobile Card View
+.mobileCards {
+  display: none;
+
+  @media (max-width: $screen-sm) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+  }
+}
+
+.mobileCard {
+  background-color: #f4f6f8;
+  border: 1px solid #e5e8eb;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobileCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mobileMedicationName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2331f2;
+  flex: 1;
+}
+
+.mobileQuantity {
+  font-size: 14px;
+  font-weight: 400;
+  color: $text-primary;
+  white-space: nowrap;
+}
+
+.mobileDosage {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobilePriceContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobilePriceInput {
+  flex: 1;
+  border-radius: 8px;
+
+  :global {
+    .ant-input {
+      border-radius: 8px;
+      height: 54px !important;
+    }
+  }
+}
+
+.mobileCurrency {
+  font-size: 14px;
+  font-weight: 400;
+  color: $text-primary;
+  white-space: nowrap;
 }
 
 .totalRow {
@@ -356,6 +452,19 @@ $border-color: #f4f6f8;
   gap: 16px;
   margin-top: 16px;
   padding-top: 16px;
+
+  @media (max-width: $screen-sm) {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    padding: 12px 16px;
+    margin: 0;
+    border-top: 1px solid #e5e8eb;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+  }
 }
 
 .totalLabel {
@@ -444,7 +553,7 @@ $border-color: #f4f6f8;
     }
 
     .headerActions {
-      flex-direction: column;
+      // flex-direction: column;
       width: 100%;
       gap: 8px;
 
@@ -457,6 +566,22 @@ $border-color: #f4f6f8;
   .infoGrid {
     gap: 0;
     margin-bottom: 16px;
+    margin-left: -12px;
+    margin-right: -12px;
+    width: calc(100% + 24px);
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .infoSection {
+    &:last-child {
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+
+    &:first-child {
+      padding-bottom: 16px;
+    }
   }
 
   .diagnosisSection {
