@@ -261,6 +261,7 @@ export default function MedicationManagement() {
           prefix={<SearchOutlined />}
           className={styles.searchInput}
           value={searchQuery}
+          // style={{ height: '48px' }}
           onChange={(e) => {
             setSearchQuery(e.target.value);
             setCurrentPage(1); // Reset to first page on search

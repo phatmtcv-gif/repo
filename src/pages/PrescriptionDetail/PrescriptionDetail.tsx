@@ -40,12 +40,15 @@ const getStatusTag = (status: PrescriptionStatus) => {
 const items = [
   {
     title: 'Tiếp nhận'
+    // status: 'process' as const
   },
   {
-    title: 'Chuẩn bị đơn thuốc'
+    title: 'Chuẩn bị\nđơn thuốc'
+    // status: 'process' as const
   },
   {
-    title: 'Hoàn thành đơn thuốc'
+    title: 'Hoàn thành\nđơn thuốc'
+    // status: 'process' as const
   }
 ];
 
@@ -222,9 +225,10 @@ export default function PrescriptionDetailContent() {
     try {
       const drugPriceItems = (data?.items || [])
         .filter((item) => item?.drug_id) // Only include items with drug_id
-        .map((item) => ({
+        .map((item, index) => ({
           drug_id: item.drug_id!,
-          price: item.price || 0
+          price: item.price || 0,
+          index
         }));
 
       if (drugPriceItems.length > 0) {
@@ -279,6 +283,60 @@ export default function PrescriptionDetailContent() {
       return `${day}/${month}/${year}, ${hours}:${minutes}`;
     } catch {
       return '--';
+    }
+  };
+
+  // Helper functions for price formatting
+  const formatNumber = (value: string | number | null | undefined): string => {
+    if (value === null || value === undefined || value === '') return '';
+    const numStr = typeof value === 'string' ? value.replace(/\./g, '') : value.toString();
+    if (numStr === '') return '';
+    return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  };
+
+  const parseNumber = (value: string): number | null => {
+    const cleaned = value.replace(/\./g, '');
+    if (cleaned === '') return null;
+    const num = Number(cleaned);
+    return isNaN(num) ? null : num;
+  };
+
+  const handlePriceChange = (index: number, value: string) => {
+    const status = getStatus(displayData?.status);
+    const isConfirmed = status === PrescriptionStatus.CONFIRMED;
+    if (!isConfirmed) return;
+
+    if (value === '' || /^[\d.]+$/.test(value)) {
+      const numValue = parseNumber(value);
+      if (data && data.items) {
+        setData({
+          ...data,
+          items: data.items.map((item, idx) => (idx === index ? { ...item, price: numValue || 0 } : item))
+        });
+      }
+    }
+  };
+
+  const handlePriceBlur = (index: number, value: string) => {
+    const status = getStatus(displayData?.status);
+    const isConfirmed = status === PrescriptionStatus.CONFIRMED;
+    if (!isConfirmed) return;
+
+    const numValue = parseNumber(value);
+    if (numValue !== null && numValue >= 0) {
+      if (data && data.items) {
+        setData({
+          ...data,
+          items: data.items.map((item, idx) => (idx === index ? { ...item, price: numValue } : item))
+        });
+      }
+    } else if (value && numValue === null) {
+      if (data && data.items) {
+        setData({
+          ...data,
+          items: data.items.map((item, idx) => (idx === index ? { ...item, price: 0 } : item))
+        });
+      }
     }
   };
 
@@ -350,23 +408,6 @@ export default function PrescriptionDetailContent() {
         const status = getStatus(displayData?.status);
         const isConfirmed = status === PrescriptionStatus.CONFIRMED;
 
-        const formatNumber = (value: string | number | null | undefined): string => {
-          if (value === null || value === undefined || value === '') return '';
-          // If it's a string, remove dots first, then format
-          const numStr = typeof value === 'string' ? value.replace(/\./g, '') : value.toString();
-          if (numStr === '') return '';
-          // Format with dots as thousand separators
-          return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-        };
-
-        const parseNumber = (value: string): number | null => {
-          // Remove all dots (thousand separators) and parse
-          const cleaned = value.replace(/\./g, '');
-          if (cleaned === '') return null;
-          const num = Number(cleaned);
-          return isNaN(num) ? null : num;
-        };
-
         // Get the current display value (formatted)
         // Show placeholder if price is 0, null, or undefined
         const price = record?.price;
@@ -380,42 +421,8 @@ export default function PrescriptionDetailContent() {
             style={{ width: '100%', textAlign: 'left', height: 54, borderRadius: 8 }}
             value={currentValue}
             disabled={!isConfirmed}
-            onChange={(e) => {
-              if (!isConfirmed) return;
-              const value = e.target.value;
-              // Allow empty string and numbers with dots
-              if (value === '' || /^[\d.]+$/.test(value)) {
-                const numValue = parseNumber(value);
-                if (data && data.items) {
-                  setData({
-                    ...data,
-                    items: data.items.map((item, idx) => (idx === index ? { ...item, price: numValue || 0 } : item))
-                  });
-                }
-              }
-            }}
-            onBlur={(e) => {
-              if (!isConfirmed) return;
-              const value = e.target.value;
-              const numValue = parseNumber(value);
-              // Validate and ensure formatting on blur
-              if (numValue !== null && numValue >= 0) {
-                if (data && data.items) {
-                  setData({
-                    ...data,
-                    items: data.items.map((item, idx) => (idx === index ? { ...item, price: numValue } : item))
-                  });
-                }
-              } else if (value && numValue === null) {
-                // Reset to 0 if invalid
-                if (data && data.items) {
-                  setData({
-                    ...data,
-                    items: data.items.map((item, idx) => (idx === index ? { ...item, price: 0 } : item))
-                  });
-                }
-              }
-            }}
+            onChange={(e) => handlePriceChange(index, e.target.value)}
+            onBlur={(e) => handlePriceBlur(index, e.target.value)}
           />
         );
       }
@@ -456,7 +463,17 @@ export default function PrescriptionDetailContent() {
 
       {currentStatusEnum !== PrescriptionStatus.CANCELLED && (
         <div className={styles.stepsWrap}>
-          <Steps size='small' current={currentStep} labelPlacement='vertical' items={items} />
+          <Steps
+            responsive={false}
+            status='wait'
+            size='small'
+            current={currentStep}
+            labelPlacement='vertical'
+            items={items.map((item, index) => ({
+              ...item,
+              status: currentStep === 0 && index === 0 ? 'process' : index > currentStep ? 'wait' : 'process'
+            }))}
+          />
         </div>
       )}
 
@@ -511,7 +528,7 @@ export default function PrescriptionDetailContent() {
         {/* Thông tin bệnh nhân và Bác sĩ - 2 cột, không có gap */}
         <div className={styles.infoGrid}>
           <div className={styles.infoSection}>
-            <h3 className={styles.sectionTitle}>Thông tin bệnh nhân</h3>
+            <h6 className={styles.sectionTitle}>Thông tin bệnh nhân</h6>
             <div className={styles.infoContent}>
               <div className={styles.infoRow}>
                 <span className={styles.label}>Tên:</span>
@@ -562,6 +579,47 @@ export default function PrescriptionDetailContent() {
           scroll={{ x: 960 }}
           className={styles.table}
         />
+        {/* Mobile Card View */}
+        <div className={styles.mobileCards}>
+          {(displayData?.items || []).map((item, index) => {
+            const status = getStatus(displayData?.status);
+            const isConfirmed = status === PrescriptionStatus.CONFIRMED;
+            const price = item?.price;
+            const shouldShowPlaceholder = price === null || price === undefined || price === 0;
+            const currentValue = shouldShowPlaceholder ? '' : formatNumber(price);
+            const dosage = item?.dosage || '--';
+            const notes = item?.notes || '';
+            const hasNotes = notes && notes.trim() !== '';
+
+            return (
+              <div key={item?.drug_id || `mobile-item-${index}`} className={styles.mobileCard}>
+                <div className={styles.mobileCardHeader}>
+                  <span className={styles.mobileMedicationName}>{item?.drug_name || '--'}</span>
+                  <span className={styles.mobileQuantity}>
+                    {item?.quantity || '--'} {item?.unit || ''}
+                  </span>
+                </div>
+                <div className={styles.mobileDosage}>
+                  <div className={styles.dosageText}>{dosage}</div>
+                  {hasNotes && <div className={styles.notesText}>{notes}</div>}
+                </div>
+                <div className={styles.mobilePriceContainer}>
+                  <Input
+                    size='small'
+                    placeholder='Nhập giá tiền'
+                    className={styles.mobilePriceInput}
+                    style={{ height: 54 }}
+                    value={currentValue}
+                    disabled={!isConfirmed}
+                    onChange={(e) => handlePriceChange(index, e.target.value)}
+                    onBlur={(e) => handlePriceBlur(index, e.target.value)}
+                  />
+                  <span className={styles.mobileCurrency}>VNĐ</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
         <div className={styles.totalRow}>
           <span className={styles.totalLabel}>Tổng:</span>
           <span className={styles.sum}>{total > 0 ? `${total.toLocaleString('vi-VN')} VNĐ` : '--'}</span>
