@@ -69,7 +69,7 @@ function HeaderBar({ code, status }: HeaderBarProps) {
           className={styles.backBtn}
           aria-label='Quay lại'
         />
-        <h1 className={styles.title}>Đơn thuốc {code}</h1>
+        <h1 className={styles.title}>{code}</h1>
         {getStatusTag(status)}
       </div>
     </div>
