@@ -111,6 +111,7 @@ export interface PrescriptionCountData {
   total: number;
   preparing: number;
   completed: number;
+  cancelled?: number;
 }
 
 export type PrescriptionCountResponse = ResponseBacSiOi<PrescriptionCountData>;

@@ -421,14 +421,16 @@ export const usePrescriptionCount = () => {
       return {
         total: 0,
         preparing: 0,
-        completed: 0
+        completed: 0,
+        cancelled: 0
       };
     }
 
     return {
       total: apiCounts.total ?? 0,
       preparing: apiCounts.preparing ?? 0,
-      completed: apiCounts.completed ?? 0
+      completed: apiCounts.completed ?? 0,
+      cancelled: apiCounts.cancelled ?? 0
     };
   }, [data]);
 
@@ -436,6 +438,7 @@ export const usePrescriptionCount = () => {
     total: counts.total,
     preparing: counts.preparing,
     completed: counts.completed,
+    cancelled: counts.cancelled,
     isLoading,
     error: error || null,
     refetch: mutate

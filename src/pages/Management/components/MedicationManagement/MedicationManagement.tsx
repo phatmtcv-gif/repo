@@ -9,7 +9,7 @@ import locale from 'antd/es/date-picker/locale/vi_VN';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { IconCalendar, IconCompleted, IconPreparing, IconPrescriptionTotal } from '@/assets/Icons';
+import { IconCalendar, IconCancelled, IconCompleted, IconPreparing, IconPrescriptionTotal } from '@/assets/Icons';
 import { Pagination } from '@/components/ui';
 import { usePrescriptionCount, usePrescriptions } from '@/hooks/services';
 import { useDebounce } from '@/hooks/utils';
@@ -149,7 +149,7 @@ export default function MedicationManagement() {
   });
 
   // Fetch prescription counts from API
-  const { total, preparing, completed, refetch: refetchCounts } = usePrescriptionCount();
+  const { total, preparing, completed, cancelled, refetch: refetchCounts } = usePrescriptionCount();
 
   const location = useLocation();
   const hasRefreshedRef = useRef(false);
@@ -300,6 +300,16 @@ export default function MedicationManagement() {
           <div className={styles.statContent}>
             <div className={styles.statLabel}>Đang chuẩn bị</div>
             <div className={styles.statValue}>{preparing}</div>
+          </div>
+        </div>
+
+        <div className={styles.statCard}>
+          <div className={styles.statIcon}>
+            <IconCancelled width={48} height={48} />
+          </div>
+          <div className={styles.statContent}>
+            <div className={styles.statLabel}>Đơn huỷ</div>
+            <div className={styles.statValue}>{cancelled}</div>
           </div>
         </div>
 
