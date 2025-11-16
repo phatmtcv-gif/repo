@@ -118,5 +118,8 @@
   "upload_in_progress": "Uploading ...",
   "upload_failed_title": "Upload failed",
   "upload_error_title": "Upload error",
-  "update_certificate_menu": "Update Certificates"
+  "update_certificate_menu": "Update Certificates",
+  "location_history_title": "My Location",
+  "list_doctors_empty_title": "No doctors found",
+  "list_doctors_empty_message": "We couldn't find any doctors matching your search criteria. Please try adjusting your location or distance filter."
 }

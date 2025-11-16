@@ -45,3 +45,4 @@ export { default as IconFileMedicine } from './icon_file_medicine';
 export { default as IconTarget02 } from './icon_target_02';
 export { default as IconPhone } from './icon_phone';
 export { default as IconNavigationPointer01 } from './icon_navigation_pointer_01';
+export { default as IconMyLocation } from './icon_my_location';

@@ -90,6 +90,7 @@ export interface DoctorProfile {
 
 export interface PharmacyProfile {
   id?: number;
+  avatar?: string;
   role?: Extract<Role, 'pharmacy'>;
   pharmacy_name?: string;
   pharmacy_representative?: string;
@@ -123,6 +124,7 @@ export interface PatientProfile {
   birthday: string;
   email: string;
   gender: 'male' | 'female';
+  avatar?: string;
 }
 
 export type Profile = DoctorProfile | PharmacyProfile | PatientProfile;
@@ -148,6 +150,7 @@ export interface UpdatePatientProfileParams {
   email?: string;
   full_name?: string;
   gender?: 'male' | 'female';
+  avatar?: string;
 }
 
 export interface UpdatePharmacyProfileParams {
