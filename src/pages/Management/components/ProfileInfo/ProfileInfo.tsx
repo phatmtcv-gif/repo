@@ -73,7 +73,7 @@ export default function ProfileInfo() {
           address: values.address || meInfo.address || '',
           address_hospital: values.address_hospital || '',
           avatar: values.avatar || '',
-          birthday: values.birthday || '',
+          birthday: dayjs(values.birthday).format(DATE_FORMATS.DATE_ONLY) || '',
           email: values.email || '',
           full_name: values.full_name || '',
           gender: values.gender || 'male',
@@ -88,7 +88,8 @@ export default function ProfileInfo() {
           birthday: dayjs(values.birthday).format(DATE_FORMATS.DATE_ONLY) || '',
           email: values.email || '',
           full_name: values.full_name || '',
-          gender: values.gender || 'male'
+          gender: values.gender || 'male',
+          avatar: values.avatar || meInfo.avatar || ''
         };
         await updatePatientProfile(updateParams);
         messageSuccess('Cập nhật thành công', 'Thông tin bệnh nhân đã được cập nhật');
@@ -123,11 +124,7 @@ export default function ProfileInfo() {
             <ProfileSidebar
               form={form}
               name={meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile).full_name || ''}
-              avatarInitial={
-                meInfo?.role === ROLES.DOCTOR
-                  ? (meInfo as DoctorProfile).avatar || (meInfo as DoctorProfile).image
-                  : undefined
-              }
+              avatarInitial={meInfo?.avatar || 'https://cdn-icons-png.flaticon.com/512/1430/1430453.png'}
               onAvatarChange={() => setIsFormDirty(true)}
             />
           </aside>
