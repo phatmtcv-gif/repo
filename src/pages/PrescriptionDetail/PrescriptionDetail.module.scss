@@ -328,7 +328,7 @@ $border-color: #f4f6f8;
 
 .diagnosisText {
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 22px;
   color: $text-primary;
   margin-top: 8px;
@@ -630,4 +630,13 @@ $border-color: #f4f6f8;
   line-height: 20px;
   color: #637381;
   margin-top: 4px;
+}
+
+// Make status tag text bold
+:global(.ant-tag) {
+  font-weight: 700;
+}
+
+.drugName {
+  font-weight: 700;
 }
