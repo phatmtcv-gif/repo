@@ -40,6 +40,7 @@ export { default as IconCamera01 } from './icon_camera_01';
 export { default as IconPrescriptionTotal } from './icon_prescription_total';
 export { default as IconPreparing } from './icon_preparing';
 export { default as IconCompleted } from './icon_completed';
+export { default as IconCancelled } from './icon_cancelled';
 export { default as IconFileMedicine } from './icon_file_medicine';
 export { default as IconTarget02 } from './icon_target_02';
 export { default as IconPhone } from './icon_phone';

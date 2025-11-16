@@ -1,10 +1,15 @@
 'use client';
 
-import { Input, Layout, Select, Table, Tag } from 'antd';
+import type { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
+import 'dayjs/locale/vi';
+
+import { DatePicker, Input, Layout, Select, Table, Tag } from 'antd';
+import locale from 'antd/es/date-picker/locale/vi_VN';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { IconCompleted, IconPreparing, IconPrescriptionTotal } from '@/assets/Icons';
+import { IconCalendar, IconCancelled, IconCompleted, IconPreparing, IconPrescriptionTotal } from '@/assets/Icons';
 import { Pagination } from '@/components/ui';
 import { usePrescriptionCount, usePrescriptions } from '@/hooks/services';
 import { useDebounce } from '@/hooks/utils';
@@ -15,10 +20,48 @@ import { DownOutlined, SearchOutlined } from '@ant-design/icons';
 
 import styles from './MedicationManagement.module.scss';
 
+const { RangePicker } = DatePicker;
+
+// Set dayjs locale to Vietnamese
+dayjs.locale('vi');
+
 // Helper function to format prescription ID
 const formatPrescriptionId = (id: number | undefined | null): string => {
   const numId = id || 0;
   return `DT-${numId}`;
+};
+
+// Helper function to format date range display
+const formatDateRangeValue = (date: Dayjs | null): string => {
+  if (!date) return '';
+  const today = dayjs();
+  const isToday = date.isSame(today, 'day');
+  if (isToday) {
+    return `Hôm nay, ${date.format('DD/MM/YYYY')}`;
+  }
+  return date.format('DD/MM/YYYY');
+};
+
+// Helper function to format date range for display
+const formatDateRangeDisplay = (dates: [Dayjs | null, Dayjs | null] | null): string => {
+  if (!dates || !dates[0] || !dates[1]) {
+    return '';
+  }
+  const [startDate, endDate] = dates;
+  const today = dayjs();
+  const isStartToday = startDate.isSame(today, 'day');
+  const isEndToday = endDate.isSame(today, 'day');
+  const isSameDay = startDate.isSame(endDate, 'day');
+
+  // If both dates are today and the same day, show single date format
+  if (isStartToday && isEndToday && isSameDay) {
+    return formatDateRangeValue(startDate);
+  }
+
+  // Otherwise show range format
+  const startFormatted = formatDateRangeValue(startDate);
+  const endFormatted = formatDateRangeValue(endDate);
+  return `${startFormatted} - ${endFormatted}`;
 };
 
 // Helper function to format date
@@ -65,13 +108,17 @@ export default function MedicationManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [dateRange, setDateRange] = useState<[Dayjs | null, Dayjs | null] | null>([dayjs(), dayjs()]);
+  const [tempDateRange, setTempDateRange] = useState<[Dayjs | null, Dayjs | null] | null>([dayjs(), dayjs()]);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const allowCloseRef = useRef(false);
   const pageSize = 20;
 
   // Debounce search query to avoid excessive API calls (500ms delay)
   const debouncedSearchQuery = useDebounce(searchQuery, 500);
 
-  // Parse search query: if it's a number, treat it as appointment_id
-  const appointmentId = useMemo(() => {
+  // Parse search query: if it's a number, treat it as prescription_id
+  const prescriptionId = useMemo(() => {
     const trimmed = debouncedSearchQuery.trim();
     if (!trimmed) return undefined;
     const num = Number(trimmed);
@@ -82,15 +129,27 @@ export default function MedicationManagement() {
     return undefined;
   }, [debouncedSearchQuery]);
 
+  // Format date range for API (YYYY-MM-DD format)
+  const dateRangeParams = useMemo(() => {
+    if (!dateRange || !dateRange[0] || !dateRange[1]) {
+      return {};
+    }
+    return {
+      from_date: dateRange[0].format('YYYY-MM-DD'),
+      to_date: dateRange[1].format('YYYY-MM-DD')
+    };
+  }, [dateRange]);
+
   // Use API hook with pagination
   const { items, pagination, isLoading, loadMore, isReachingEnd, refreshAll } = usePrescriptions({
     limit: pageSize,
     ...(statusFilter !== 'all' && { status: statusFilter }),
-    ...(appointmentId && { appointment_id: appointmentId })
+    ...(prescriptionId && { prescription_id: prescriptionId }),
+    ...dateRangeParams
   });
 
   // Fetch prescription counts from API
-  const { total, preparing, completed, refetch: refetchCounts } = usePrescriptionCount();
+  const { total, preparing, completed, cancelled, refetch: refetchCounts } = usePrescriptionCount();
 
   const location = useLocation();
   const hasRefreshedRef = useRef(false);
@@ -112,10 +171,10 @@ export default function MedicationManagement() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.state]);
 
-  // Filter by search query (client-side for other fields when not using appointment_id)
+  // Filter by search query (client-side for other fields when not using prescription_id)
   const filteredMedications = useMemo(() => {
-    // If using appointment_id search, API already filtered, return items as-is
-    if (appointmentId) return items;
+    // If using prescription_id search, API already filtered, return items as-is
+    if (prescriptionId) return items;
 
     // Otherwise, filter client-side for other fields
     if (!debouncedSearchQuery.trim()) return items;
@@ -127,7 +186,7 @@ export default function MedicationManagement() {
         prescription?.diagnosis?.toLowerCase().includes(query) ||
         prescription?.notes?.toLowerCase().includes(query)
     );
-  }, [items, debouncedSearchQuery, appointmentId]);
+  }, [items, debouncedSearchQuery, prescriptionId]);
 
   // Calculate pagination for current page
   const paginatedData = useMemo(() => {
@@ -153,7 +212,7 @@ export default function MedicationManagement() {
     {
       title: 'Đơn thuốc',
       key: 'prescription',
-      width: 120,
+      width: 260,
       render: (_: unknown, record: PrescriptionResponse) => (
         <div className={styles.prescriptionCell}>
           <div className={styles.prescriptionId}>{formatPrescriptionId(record?.id) || '--'}</div>
@@ -164,7 +223,7 @@ export default function MedicationManagement() {
     {
       title: 'Loại bệnh/Chẩn đoán',
       key: 'diagnosis',
-      width: 250,
+      width: 220,
       render: (_: unknown, record: PrescriptionResponse) => (
         <div className={styles.diseaseCell}>{record?.diagnosis || record?.notes || '--'}</div>
       )
@@ -172,7 +231,7 @@ export default function MedicationManagement() {
     {
       title: 'Bác sĩ kê đơn',
       key: 'doctor',
-      width: 200,
+      width: 286,
       align: 'center' as const,
       render: (_: unknown, record: PrescriptionResponse) => {
         const avatarUrl =
@@ -199,7 +258,7 @@ export default function MedicationManagement() {
     {
       title: 'Hành động',
       key: 'action',
-      width: 120,
+      width: 162,
       render: (_: unknown, record: PrescriptionResponse) => (
         <a
           href='#'
@@ -246,6 +305,16 @@ export default function MedicationManagement() {
 
         <div className={styles.statCard}>
           <div className={styles.statIcon}>
+            <IconCancelled width={48} height={48} />
+          </div>
+          <div className={styles.statContent}>
+            <div className={styles.statLabel}>Đơn huỷ</div>
+            <div className={styles.statValue}>{cancelled}</div>
+          </div>
+        </div>
+
+        <div className={styles.statCard}>
+          <div className={styles.statIcon}>
             <IconCompleted width={48} height={48} />
           </div>
           <div className={styles.statContent}>
@@ -267,6 +336,108 @@ export default function MedicationManagement() {
             setCurrentPage(1); // Reset to first page on search
           }}
         />
+        <div className={styles.dateRangeFilterWrapper}>
+          <div className={styles.customDateInput} onClick={() => setPickerOpen(true)}>
+            <span className={styles.dateInputText}>
+              {dateRange && dateRange[0] && dateRange[1] ? formatDateRangeDisplay(dateRange) : 'Từ ngày - Đến ngày'}
+            </span>
+            <IconCalendar />
+          </div>
+          <div className={styles.hiddenPicker}>
+            <RangePicker
+              value={pickerOpen ? tempDateRange : dateRange}
+              onChange={(dates) => {
+                // Only update tempDateRange, don't handle open/close
+                setTempDateRange(dates);
+              }}
+              onOpenChange={(open) => {
+                // Don't handle open/close here - only controlled by CTA buttons
+                // When opening, initialize tempDateRange with current confirmed value
+                if (open) {
+                  setTempDateRange(dateRange);
+                  allowCloseRef.current = false;
+                } else {
+                  // Prevent auto-close, keep picker open unless explicitly allowed by CTA buttons
+                  if (!allowCloseRef.current) {
+                    // Force it to stay open
+                    setTimeout(() => {
+                      if (!allowCloseRef.current) {
+                        setPickerOpen(true);
+                      }
+                    }, 0);
+                  }
+                }
+              }}
+              open={pickerOpen}
+              getPopupContainer={() => {
+                const wrapper = document.querySelector(`.${styles.dateRangeFilterWrapper}`) as HTMLElement;
+                return wrapper || document.body;
+              }}
+              locale={locale}
+              format={(value) => formatDateRangeValue(value)}
+              className={styles.dateRangePicker}
+              placeholder={['Từ ngày', 'Đến ngày']}
+              defaultValue={[dayjs(), dayjs()]}
+              allowClear
+              suffixIcon={null}
+              renderExtraFooter={() => (
+                <div className={styles.pickerFooter}>
+                  <button
+                    className={styles.todayButton}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      e.preventDefault();
+                      // Hôm nay: Set current day and close
+                      const today = dayjs();
+                      const todayRange: [Dayjs, Dayjs] = [today, today];
+                      setTempDateRange(todayRange);
+                      setDateRange(todayRange);
+                      setCurrentPage(1);
+                      // Allow close and close picker
+                      allowCloseRef.current = true;
+                      setPickerOpen(false);
+                    }}
+                  >
+                    Hôm nay
+                  </button>
+                  <div className={styles.footerActions}>
+                    <button
+                      className={styles.cancelButton}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        // Huỷ: Close date picker and keep current data (dateRange unchanged)
+                        // Reset tempDateRange to current dateRange
+                        setTempDateRange(dateRange);
+                        allowCloseRef.current = true;
+                        setPickerOpen(false);
+                      }}
+                    >
+                      Huỷ
+                    </button>
+                    <button
+                      className={styles.confirmButton}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        // Xác nhận: Submit selected date and close
+                        if (tempDateRange && tempDateRange[0] && tempDateRange[1]) {
+                          setDateRange(tempDateRange);
+                          setCurrentPage(1);
+                        }
+                        // Allow close and close picker
+                        allowCloseRef.current = true;
+                        setPickerOpen(false);
+                      }}
+                    >
+                      Xác nhận
+                    </button>
+                  </div>
+                </div>
+              )}
+            />
+          </div>
+        </div>
         <div className={styles.statusFilterWrapper}>
           <span className={styles.statusLabel}>Trạng thái đơn:</span>
           <Select
