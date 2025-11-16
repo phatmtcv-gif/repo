@@ -85,9 +85,6 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
       {infoBox && <div className={styles.infoBox} dangerouslySetInnerHTML={{ __html: infoBox }}></div>}
 
       <div className={styles.actions}>
-        <Button block variant='outlined' size='large' className={styles.exitButton} onClick={onExit}>
-          Thoát
-        </Button>
         <Button block variant='outlined' size='large' className={styles.homeButton} onClick={onReturnHome}>
           Quay về trang chủ
         </Button>
