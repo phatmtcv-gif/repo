@@ -15,7 +15,7 @@ import styles from './Calendar.module.scss';
 dayjs.extend(localeData);
 dayjs.locale('en');
 
-const CalendarCustom: React.FC = (props: CalendarProps<Dayjs>) => {
+const CalendarCustom: React.FC<CalendarProps<Dayjs>> = (props) => {
   const { className, ...rest } = props;
   const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
   const [showDropdown, setShowDropdown] = useState(false);

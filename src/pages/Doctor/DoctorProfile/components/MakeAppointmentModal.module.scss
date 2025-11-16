@@ -175,6 +175,20 @@
   }
 }
 
+.noTimeSlots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+
+  .noTimeSlotsIcon {
+    width: 88px;
+    height: 65px;
+  }
+}
+
 @media (max-width: $screen-lg) {
   .appointmentModal {
     max-width: 520px;
