@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { HeartImg } from '@/assets/images';
 import { useGetModalAtom } from '@/atoms';
 import { Button, Calendar, Modal, Radio } from '@/components/ui';
 import { useBookAppointment, useGetDoctorAvailableSlots } from '@/hooks';
@@ -172,7 +173,11 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
             className={styles.datePickerWrapper}
             rules={[{ required: true, message: 'Vui lòng chọn ngày khám!' }]}
           >
-            <Calendar />
+            <Calendar
+              disabledDate={(current) => {
+                return current && current < dayjs().startOf('day');
+              }}
+            />
           </Form.Item>
 
           <Form.Item
@@ -198,7 +203,12 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
                     </Button>
                   ))
                 ) : (
-                  <div className={styles.noTimeSlots}>Không có khung giờ khám nào khả dụng</div>
+                  <div className={styles.noTimeSlots}>
+                    <div className={styles.noTimeSlotsIcon}>
+                      <img src={HeartImg} alt='Heart' />
+                    </div>
+                    Hôm nay bác sĩ không có lịch khám.
+                  </div>
                 )}
               </div>
             </div>
