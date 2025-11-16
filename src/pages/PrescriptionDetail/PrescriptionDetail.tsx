@@ -346,10 +346,9 @@ export default function PrescriptionDetailContent() {
       dataIndex: 'drug_name',
       key: 'drug_name',
       width: 200,
-      render: (text: string, record: PrescriptionResponse['items'][0]) => (
+      render: (text: string) => (
         <div>
-          <div>{text || '--'}</div>
-          <div className={styles.mobileUnit}>{record?.unit || '--'}</div>
+          <div className={styles.drugName}>{text || '--'}</div>
         </div>
       )
     },
@@ -563,14 +562,12 @@ export default function PrescriptionDetailContent() {
             </div>
           </div>
         </div>
-
+        <h3 className={styles.sectionTitle}>Chẩn đoán bệnh án</h3>
         {/* Chẩn đoán bệnh án */}
         <div className={styles.diagnosisSection}>
-          <h3 className={styles.sectionTitle}>Chẩn đoán bệnh án</h3>
           <div className={styles.diagnosisText}>{displayData?.diagnosis || '--'}</div>
         </div>
 
-        <h3 className={styles.cardTitle}>Danh sách thuốc</h3>
         <Table
           columns={columns}
           dataSource={displayData?.items || []}

@@ -36,6 +36,10 @@ export interface UsePrescriptionsOptions {
    */
   appointment_id?: number | string;
   /**
+   * Filter by prescription_id
+   */
+  prescription_id?: number | string;
+  /**
    * Filter by patient_name
    */
   patient_name?: string;
@@ -43,6 +47,14 @@ export interface UsePrescriptionsOptions {
    * Filter by province
    */
   province?: string;
+  /**
+   * Filter by from_date (YYYY-MM-DD format)
+   */
+  from_date?: string;
+  /**
+   * Filter by to_date (YYYY-MM-DD format)
+   */
+  to_date?: string;
   /**
    * SWR config overrides
    */
@@ -67,8 +79,11 @@ export const usePrescriptions = ({
   limit = 20,
   status,
   appointment_id,
+  prescription_id,
   patient_name,
   province,
+  from_date,
+  to_date,
   swr = { revalidateFirstPage: true }
 }: UsePrescriptionsOptions = {}) => {
   const getApi = UseGetAPI();
@@ -87,12 +102,24 @@ export const usePrescriptions = ({
       params.appointment_id = appointment_id;
     }
 
+    if (prescription_id !== undefined && prescription_id !== null && prescription_id !== '') {
+      params.prescription_id = prescription_id;
+    }
+
     if (patient_name !== undefined && patient_name !== null && patient_name !== '') {
       params.patient_name = patient_name;
     }
 
     if (province !== undefined && province !== null && province !== '') {
       params.province = province;
+    }
+
+    if (from_date !== undefined && from_date !== null && from_date !== '') {
+      params.from_date = from_date;
+    }
+
+    if (to_date !== undefined && to_date !== null && to_date !== '') {
+      params.to_date = to_date;
     }
 
     const queryString = new URLSearchParams();
@@ -103,7 +130,7 @@ export const usePrescriptions = ({
     });
 
     return queryString.toString();
-  }, [limit, status, appointment_id, patient_name, province]);
+  }, [limit, status, appointment_id, prescription_id, patient_name, province, from_date, to_date]);
 
   // SWR getKey: returns null when we should stop loading
   const getKey: SWRInfiniteKeyLoader = useCallback(
