@@ -894,7 +894,7 @@
   }
 
   .appointmentDetails {
-    padding: 0;
+    padding: 16px;
     gap: 12px;
     max-width: 100%;
     border-radius: 8px;
@@ -903,6 +903,10 @@
       font-size: 12px;
       line-height: 16px;
       margin-bottom: 6px;
+    }
+
+    &[data-status='rejected'] {
+      padding: 0;
     }
   }
 
