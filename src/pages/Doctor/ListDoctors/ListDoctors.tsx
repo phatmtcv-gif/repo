@@ -7,7 +7,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconChevronLeft, IconDoctor, IconFilterOutlined } from '@/assets/Icons';
 import { Button } from '@/components/ui';
-import { useGetListDoctors } from '@/hooks';
+import { useDebounce, useGetListDoctors } from '@/hooks';
 import { DoctorProfile } from '@/types/user';
 import { ROUTES } from '@/utils';
 import { GOOGLE_MAPS_API_KEY } from '@/utils/constants';
@@ -38,6 +38,7 @@ export default function DoctorList() {
 
   const [selectedDistance, setSelectedDistance] = useState(distanceOptions[9]);
   const [patientAddress, setPatientAddress] = useState('');
+  const debouncedPatientAddress = useDebounce(patientAddress, 500);
   const [page, setPage] = useState(1);
   const [doctors, setDoctors] = useState<DoctorProfile[]>([]);
   const [hasMore, setHasMore] = useState(true);
@@ -55,7 +56,7 @@ export default function DoctorList() {
     limit: 10,
     specialty_id: specialtyId,
     radius: selectedDistance.value,
-    patient_address: patientAddress,
+    patient_address: debouncedPatientAddress,
     patient_lat: patientLatLng?.lat,
     patient_lng: patientLatLng?.lng
   });
@@ -115,6 +116,7 @@ export default function DoctorList() {
     } else {
       setIsTyping(true);
       setShowLocationHistory(false);
+      setPatientAddress(e.target.value);
     }
   };
 
@@ -224,6 +226,7 @@ export default function DoctorList() {
                 placeholder={formatMessage({ id: 'list_doctors_search_placeholder' })}
                 className={styles.searchInput}
                 defaultValue={form.getFieldValue('address')}
+                value={patientAddress}
               />
               {showLocationHistory && !patientAddress && !isTyping && (
                 <LocationHistoryDropdown
@@ -231,7 +234,7 @@ export default function DoctorList() {
                   onClose={() => setShowLocationHistory(false)}
                   onSelectCurrentLocation={(lat, lng) => {
                     setPatientLatLng({ lat, lng });
-                    setPatientAddress('');
+                    setPatientAddress('Vị trí của tôi');
                   }}
                 />
               )}

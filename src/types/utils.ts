@@ -5,6 +5,7 @@ export interface ResponseBacSiOi<T> {
   reason?: string;
   data?: T;
   metadata?: null;
+  status?: number;
 }
 
 export interface Pagination {

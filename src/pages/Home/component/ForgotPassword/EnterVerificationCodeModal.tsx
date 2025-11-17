@@ -13,11 +13,17 @@ const { Title, Text } = Typography;
 
 interface EnterVerificationCodeModalProps {
   phone?: string;
-  onNext?: (code: string) => void;
+  onNext?: (code: string) => Promise<boolean>;
   onResend?: () => void;
+  isLoading?: boolean;
 }
 
-const EnterVerificationCodeModal = ({ phone = '0389 076 122', onNext, onResend }: EnterVerificationCodeModalProps) => {
+const EnterVerificationCodeModal = ({
+  phone = '0389 076 122',
+  onNext,
+  onResend,
+  isLoading = false
+}: EnterVerificationCodeModalProps) => {
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisible = isVisibleModal === MODAL_TYPES.ENTER_VERIFICATION_CODE_MODAL;
   const [codes, setCodes] = useState<string[]>(Array(6).fill(''));
@@ -30,7 +36,6 @@ const EnterVerificationCodeModal = ({ phone = '0389 076 122', onNext, onResend }
       setCodes(Array(6).fill(''));
       setSeconds(60);
       setIsResendDisabled(true);
-      // Focus first input when modal opens
       setTimeout(() => {
         inputRefs.current[0]?.focus();
       }, 100);
@@ -49,11 +54,9 @@ const EnterVerificationCodeModal = ({ phone = '0389 076 122', onNext, onResend }
   }, [isVisible, seconds]);
 
   const handleCodeChange = (index: number, value: string) => {
-    // Only allow single digit
     if (value.length > 1) {
       value = value.slice(-1);
     }
-    // Only allow numbers
     if (value && !/^\d$/.test(value)) {
       return;
     }
@@ -62,7 +65,6 @@ const EnterVerificationCodeModal = ({ phone = '0389 076 122', onNext, onResend }
     newCodes[index] = value;
     setCodes(newCodes);
 
-    // Auto-focus next input
     if (value && index < 5) {
       inputRefs.current[index + 1]?.focus();
     }
@@ -83,24 +85,25 @@ const EnterVerificationCodeModal = ({ phone = '0389 076 122', onNext, onResend }
         newCodes[i] = pastedData[i] || '';
       }
       setCodes(newCodes);
-      // Focus the next empty input or the last one
       const nextEmptyIndex = newCodes.findIndex((code) => !code);
       const focusIndex = nextEmptyIndex === -1 ? 5 : nextEmptyIndex;
       inputRefs.current[focusIndex]?.focus();
     }
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     const code = codes.join('');
     if (code.length === 6 && onNext) {
-      onNext(code);
-      openModal(MODAL_TYPES.SET_PASSWORD_MODAL);
+      const success = await onNext(code);
+      if (success) {
+        openModal(MODAL_TYPES.SET_PASSWORD_MODAL);
+      }
     }
   };
 
-  const handleResend = () => {
+  const handleResend = async () => {
     if (!isResendDisabled && onResend) {
-      onResend();
+      await onResend();
       setSeconds(60);
       setIsResendDisabled(true);
       setCodes(Array(6).fill(''));
@@ -171,7 +174,8 @@ const EnterVerificationCodeModal = ({ phone = '0389 076 122', onNext, onResend }
           buttonSize='large'
           block
           onClick={handleNext}
-          disabled={!isCodeComplete}
+          disabled={!isCodeComplete || isLoading}
+          loading={isLoading}
           className={styles.nextButton}
         >
           Tiếp theo
