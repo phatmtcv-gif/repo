@@ -12,10 +12,11 @@ import styles from './SetPasswordModal.module.scss';
 const { Title, Text } = Typography;
 
 interface SetPasswordModalProps {
-  onConfirm?: (password: string) => void;
+  onConfirm?: (password: string) => Promise<boolean>;
+  isLoading?: boolean;
 }
 
-const SetPasswordModal = ({ onConfirm }: SetPasswordModalProps) => {
+const SetPasswordModal = ({ onConfirm, isLoading = false }: SetPasswordModalProps) => {
   const [form] = Form.useForm();
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisible = isVisibleModal === MODAL_TYPES.SET_PASSWORD_MODAL;
@@ -29,13 +30,14 @@ const SetPasswordModal = ({ onConfirm }: SetPasswordModalProps) => {
     }
   }, [isVisible, form]);
 
-  const handleSubmit = (values: { password: string; confirmPassword: string }) => {
+  const handleSubmit = async (values: { password: string; confirmPassword: string }) => {
     if (onConfirm) {
-      onConfirm(values.password);
+      const success = await onConfirm(values.password);
+      if (success) {
+        closeModal();
+        openModal(MODAL_TYPES.UPDATED_PASSWORD_SUCCESS_MODAL);
+      }
     }
-    closeModal();
-    // Open success modal after password is set
-    openModal(MODAL_TYPES.UPDATED_PASSWORD_SUCCESS_MODAL);
   };
 
   const isFormValid = password && confirmPassword && password === confirmPassword;
@@ -110,7 +112,8 @@ const SetPasswordModal = ({ onConfirm }: SetPasswordModalProps) => {
               buttonSize='large'
               block
               htmlType='submit'
-              disabled={!isFormValid}
+              disabled={!isFormValid || isLoading}
+              loading={isLoading}
               className={styles.confirmButton}
             >
               Xác nhận

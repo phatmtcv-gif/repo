@@ -13,19 +13,22 @@ import styles from './ResetPasswordModal.module.scss';
 const { Text } = Typography;
 
 interface ResetPasswordModalProps {
-  onNext?: (phone: string) => void;
+  onNext?: (phone: string) => Promise<boolean>;
+  isLoading?: boolean;
 }
 
-const ResetPasswordModal = ({ onNext }: ResetPasswordModalProps) => {
+const ResetPasswordModal = ({ onNext, isLoading = false }: ResetPasswordModalProps) => {
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
   const isVisible = isVisibleModal === MODAL_TYPES.RESET_PASSWORD_MODAL;
 
-  const handleSubmit = (values: { phone: string }) => {
+  const handleSubmit = async (values: { phone: string }) => {
     if (onNext) {
-      openModal(MODAL_TYPES.ENTER_VERIFICATION_CODE_MODAL);
-      onNext(values.phone);
+      const success = await onNext(values.phone);
+      if (success) {
+        openModal(MODAL_TYPES.ENTER_VERIFICATION_CODE_MODAL);
+      }
     }
   };
 
@@ -68,7 +71,15 @@ const ResetPasswordModal = ({ onNext }: ResetPasswordModalProps) => {
           </Form.Item>
 
           <Form.Item className={styles.formItem}>
-            <Button variant='filled' buttonSize='large' block htmlType='submit' className={styles.nextButton}>
+            <Button
+              variant='filled'
+              buttonSize='large'
+              block
+              htmlType='submit'
+              className={styles.nextButton}
+              loading={isLoading}
+              disabled={isLoading}
+            >
               Tiếp theo
             </Button>
           </Form.Item>
