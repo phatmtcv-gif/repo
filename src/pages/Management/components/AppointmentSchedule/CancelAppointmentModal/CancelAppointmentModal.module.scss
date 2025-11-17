@@ -15,7 +15,7 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 0;
-    padding: 0 24px 16px 16px;
+    padding: 0px 0px 16px 0px !important;
   }
 
   :global(.ant-modal-title) {
@@ -30,6 +30,7 @@
   }
 
   :global(.ant-modal-close) {
+    top: 20px;
     &:hover {
       color: #595959;
     }
@@ -46,7 +47,7 @@
   }
 
   :global(.ant-modal-body) {
-    padding: 0 16px 16px;
+    padding: 0 0px 24px;
   }
 
   :global(.ant-modal-footer) {

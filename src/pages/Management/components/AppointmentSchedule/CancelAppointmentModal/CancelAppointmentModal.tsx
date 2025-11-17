@@ -1,5 +1,5 @@
 import { Input, Modal } from 'antd';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import styles from './CancelAppointmentModal.module.scss';
 
@@ -11,7 +11,6 @@ interface CancelAppointmentModalProps {
   onConfirm: (reason: string) => void;
   isLoading?: boolean;
 }
-
 export default function CancelAppointmentModal({
   open,
   onClose,
@@ -19,6 +18,12 @@ export default function CancelAppointmentModal({
   isLoading = false
 }: CancelAppointmentModalProps) {
   const [reason, setReason] = useState('');
+
+  useEffect(() => {
+    if (!open) {
+      setReason('');
+    }
+  }, [open]);
 
   const handleConfirm = () => {
     onConfirm(reason);
@@ -67,4 +72,3 @@ export default function CancelAppointmentModal({
     </Modal>
   );
 }
-

@@ -297,7 +297,7 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
           </div>
         </div>
 
-        <div className={styles.appointmentDetails}>
+        <div className={styles.appointmentDetails} data-status={isRejected ? 'rejected' : undefined}>
           {!isRejected && (
             <>
               <div className={styles.detailsInfo}>
