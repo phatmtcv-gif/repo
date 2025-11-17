@@ -97,6 +97,11 @@
     background-color: $error-16;
     color: $error-dark;
   }
+
+  .completed {
+    background-color: $success-16;
+    color: $success-dark;
+  }
 }
 
 .appointmentsList {

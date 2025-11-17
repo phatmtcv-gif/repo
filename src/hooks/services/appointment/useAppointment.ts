@@ -301,7 +301,8 @@ export const useAppointmentCounts = () => {
         approved: 0,
         online: 0,
         offline: 0,
-        rejected: 0
+        rejected: 0,
+        completed: 0
       };
     }
 
@@ -309,7 +310,8 @@ export const useAppointmentCounts = () => {
       approved: apiCounts.approved ?? 0,
       online: apiCounts.online ?? 0,
       offline: apiCounts.onsite ?? 0, // Map onsite to offline
-      rejected: apiCounts.rejected ?? 0
+      rejected: apiCounts.rejected ?? 0,
+      completed: apiCounts.completed ?? 0
     };
   }, [data]);
 
@@ -318,5 +320,67 @@ export const useAppointmentCounts = () => {
     isLoading,
     error: error || null,
     refetch: mutate
+  };
+};
+
+/**
+ * Hook to cancel a patient appointment
+ *
+ * @example
+ * const { cancelAppointment, isLoading, error } = useCancelPatientAppointment();
+ *
+ * // Cancel appointment with reason
+ * await cancelAppointment({
+ *   appointmentId: 123,
+ *   reason_reject: 'Cannot attend due to emergency'
+ * });
+ */
+export const useCancelPatientAppointment = () => {
+  const putJSON = UsePutJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<UpdateAppointmentResponse, Error, string, { appointmentId: number; reason_reject: string }>(
+    API_ENDPOINTS.PATIENT_UPDATE_APPOINTMENT,
+    async (url: string, { arg }: { arg: { appointmentId: number; reason_reject: string } }) => {
+      const endpoint = url.replace(':id', arg.appointmentId.toString());
+      const body = {
+        status: 'rejected',
+        reason_reject: arg.reason_reject
+      };
+      return putJSON<UpdateAppointmentResponse>(endpoint, body);
+    }
+  );
+
+  const cancelAppointment = async ({
+    appointmentId,
+    reason_reject
+  }: {
+    appointmentId: number;
+    reason_reject: string;
+  }): Promise<UpdateAppointmentResponse | null | undefined> => {
+    const res = await originalTrigger({ appointmentId, reason_reject });
+
+    // Invalidate all appointment list caches to refresh the data
+    // This will trigger revalidation of all useAppointments hooks
+    mutate((key) => {
+      if (typeof key === 'string') {
+        return key.includes(API_ENDPOINTS.LIST_APPOINTMENTS);
+      }
+      return false;
+    });
+
+    // Also invalidate the appointment counts cache
+    mutate(API_ENDPOINTS.APPOINTMENT_COUNT);
+
+    return res;
+  };
+
+  return {
+    cancelAppointment,
+    isLoading: isMutating,
+    error: error || null
   };
 };

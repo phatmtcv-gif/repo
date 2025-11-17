@@ -11,6 +11,7 @@ import { MODAL_TYPES } from '@/utils';
 import AppointmentCard from './AppointmentCard/appointment-card';
 import AppointmentModal from './AppointmentModal/appointment-modal';
 import ConfirmAppointmentModal from './ConfirmAppointmentModal/confirm-appointment-modal';
+import ConfirmDoneAppointmentModal from './ConfirmDoneAppointmentModal/confirm-done-appointment-modal';
 import RejectAppointmentModal from './RejectAppointmentModal/reject-appointment-modal';
 import styles from './ScheduleManagement.module.scss';
 
@@ -31,6 +32,7 @@ export default function AppointmentManager() {
         return { mode: 'online', status: 'new' };
       case 'rejected':
       case 'approved':
+      case 'completed':
         // Other tabs filter by status
         return { status: tab };
       default:
@@ -145,6 +147,44 @@ export default function AppointmentManager() {
     setSelectedAppointment(null);
   }, [openModal]);
 
+  // Handle confirm done appointment - open confirmation modal
+  const handleConfirmDone = useCallback(
+    (appointment: AppointmentResponse) => {
+      setSelectedAppointment(appointment);
+      openModal(MODAL_TYPES.CONFIRM_DONE_APPOINTMENT_MODAL);
+    },
+    [openModal]
+  );
+
+  // Handle confirm done appointment after modal confirmation
+  const handleConfirmDoneAppointment = useCallback(async () => {
+    if (!selectedAppointment) return;
+
+    try {
+      await updateAppointment({
+        id: selectedAppointment?.id ?? 0,
+        params: {
+          status: 'completed'
+        }
+      });
+      // Refresh the appointments list and counts after successful update
+      refreshAll();
+      refetchCounts();
+      messageSuccess('Xác nhận đã khám thành công', 'Lịch hẹn đã được xác nhận đã khám');
+      openModal(null);
+      setSelectedAppointment(null);
+    } catch (error) {
+      console.error('Failed to confirm done appointment:', error);
+      messageError('Xác nhận thất bại', 'Không thể xác nhận đã khám. Vui lòng thử lại.');
+    }
+  }, [selectedAppointment, updateAppointment, refreshAll, refetchCounts, openModal]);
+
+  // Handle close confirm done modal
+  const handleCloseConfirmDoneModal = useCallback(() => {
+    openModal(null);
+    setSelectedAppointment(null);
+  }, [openModal]);
+
   // Infinite scroll: Load more when scrolling near the bottom
   const handleScroll = useCallback(() => {
     const scrollTop = document.documentElement.scrollTop;
@@ -193,6 +233,14 @@ export default function AppointmentManager() {
           Từ chối <span className={`${styles.badge} ${styles.rejected}`}>{tabCounts.rejected}</span>
         </span>
       )
+    },
+    {
+      key: 'completed',
+      label: (
+        <span>
+          Đã Khám <span className={`${styles.badge} ${styles.completed}`}>{tabCounts.completed}</span>
+        </span>
+      )
     }
   ];
 
@@ -226,6 +274,7 @@ export default function AppointmentManager() {
                 appointment={appointment}
                 onAccept={handleAccept}
                 onReject={handleReject}
+                onConfirmDone={handleConfirmDone}
                 isLoading={isUpdating}
               />
             ))}
@@ -250,6 +299,13 @@ export default function AppointmentManager() {
         onClose={handleCloseRejectModal}
         appointment={selectedAppointment}
         onConfirm={handleConfirmRejection}
+        isLoading={isUpdating}
+      />
+      <ConfirmDoneAppointmentModal
+        open={isVisibleModal === MODAL_TYPES.CONFIRM_DONE_APPOINTMENT_MODAL}
+        onClose={handleCloseConfirmDoneModal}
+        appointment={selectedAppointment}
+        onConfirm={handleConfirmDoneAppointment}
         isLoading={isUpdating}
       />
     </Layout.Content>

@@ -1,0 +1,1032 @@
+.card {
+  background-color: $primary-contrast-text;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.cardContent {
+  display: flex;
+  justify-content: space-between;
+}
+
+.doctorInfo {
+  display: flex;
+  gap: 22px;
+  flex: 1;
+  padding: 0 22px 14px 0;
+  flex-wrap: nowrap;
+
+  .avatar {
+    width: 120px;
+    height: 160px;
+    min-width: 120px;
+    min-height: 160px;
+    max-width: 120px;
+    max-height: 160px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 16px;
+    aspect-ratio: 120 / 160;
+  }
+
+  .doctorName {
+    display: none;
+  }
+
+  .doctorDetails {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    .doctorNameDesktop {
+      font-weight: 600;
+      font-size: 19px;
+      line-height: 23px;
+      letter-spacing: -0.45px;
+      color: $text-primary;
+      margin-bottom: 32px;
+      margin-top: 0;
+      display: block;
+    }
+  }
+}
+
+.doctorName {
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 23px;
+  letter-spacing: -0.45px;
+  color: $text-primary;
+  margin-bottom: 0;
+}
+
+.doctorNameDesktop {
+  display: none;
+}
+
+.condition {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  .conditionLabel {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: $text-primary;
+  }
+
+  .conditionValue {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: #2331F2;
+  }
+}
+
+.fee {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  .feeLabel {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: $text-primary;
+  }
+
+  .feeValue {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: $text-primary;
+  }
+}
+
+.message {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 8px;
+
+  .messageLabel {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: $text-primary;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .messageValue {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: $text-primary;
+    text-align: right;
+    margin: 0;
+    flex: 1;
+    max-width: calc(100% - 140px);
+  }
+}
+
+.appointmentDetails {
+  display: flex;
+  max-width: 504px;
+  padding: 24px;
+  flex-direction: column;
+  gap: 16px;
+  background-color: $grey-200;
+  flex: 1;
+  border-radius: 8px;
+
+  .detailsInfo {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .timeSection,
+  .statusSection {
+    .label {
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0px;
+      color: #212b36;
+      margin-bottom: 4px;
+    }
+  }
+
+  .timeDateContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+
+    .time {
+      background-color: #212b36;
+      width: auto;
+      height: 24px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 20px;
+      letter-spacing: 0px;
+      text-align: center;
+      color: $primary-contrast-text;
+    }
+
+    .date {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 19px;
+      letter-spacing: -0.15px;
+      color: #212b36;
+    }
+  }
+}
+
+.statusSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  span {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: #212b36;
+  }
+}
+
+.addressSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .addressLabel {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: #212b36;
+  }
+
+  .addressValue {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: #212b36;
+  }
+}
+
+.statusText {
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+  color: #212b36;
+}
+
+.rejectionContainer {
+  display: flex;
+  flex-direction: column;
+  // gap: 8px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  // padding: 12px 16px;
+  // margin-top: 8px;
+}
+
+.rejectionTitle {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+  color: $error-main;
+  margin-bottom: 4px;
+}
+
+.rejectionReasonWrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.rejectionReasonLabel {
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+  color: $text-primary;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.rejectionReason {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+  color: $text-primary;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  gap: 18px;
+  // margin-top: 16px;
+}
+
+.pendingButtonContainer,
+.approvedButtonContainer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.enterBtn {
+  background-color: #0050ff;
+  flex: 1;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+}
+
+.pendingBtn {
+  background-color: #E3F2FD;
+  color: #2331F2;
+  border: none;
+  font-weight: 600;
+  flex: 1;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+
+  &:disabled,
+  &.ant-btn-disabled {
+    background-color: #E3F2FD !important;
+    color: #2331F2 !important;
+    border: none !important;
+    cursor: not-allowed;
+    opacity: 1 !important;
+    pointer-events: none;
+  }
+}
+
+.ellipsisBtn {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+  border-radius: 8px;
+  background-color: #F5F5F5;
+  border: 1px solid #212b36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  &:hover {
+    background-color: #E0E0E0;
+  }
+
+  &:disabled {
+    // background-color: rgba(227, 242, 253, 1);
+    border-color: rgba(145, 158, 171, 0.2);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  :global {
+    .anticon {
+      font-size: 16px;
+      color: #212b36;
+    }
+  }
+}
+
+.doneBtn {
+  color: $text-disabled;
+  border: $border-textfield-outline;
+  background-color: transparent;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+
+  &:disabled,
+  &.ant-btn-disabled {
+    color: $text-disabled !important;
+    border-color: #919eab33 !important;
+    background-color: transparent !important;
+    cursor: not-allowed;
+    opacity: 1 !important;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .card {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .cardContent {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .doctorInfo {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    grid-template-rows: auto auto;
+    gap: 18px;
+    text-align: left;
+    padding: 0;
+    align-items: start;
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      min-width: 80px;
+      min-height: 80px;
+      max-width: 80px;
+      max-height: 80px;
+      border-radius: 12px;
+      grid-row: 1;
+      grid-column: 1;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+  }
+
+  .doctorName {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 18px;
+    line-height: 22px;
+    margin-bottom: 0;
+    text-align: left;
+    flex-shrink: 0;
+    display: block !important;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .doctorDetails {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 0;
+
+    .doctorNameDesktop {
+      display: none !important;
+    }
+  }
+
+  .condition,
+  .fee,
+  .message {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    text-align: left;
+    align-items: flex-start;
+    margin-top: 16px;
+
+    &:first-of-type {
+      margin-top: 16px;
+    }
+
+    .conditionLabel,
+    .feeLabel,
+    .messageLabel {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      flex-shrink: 0;
+      min-width: 100px;
+    }
+
+    .conditionValue,
+    .feeValue,
+    .messageValue {
+      font-size: 13px;
+      line-height: 18px;
+      text-align: right;
+      flex: 1;
+    }
+  }
+
+  .message {
+    gap: 12px;
+
+    .messageLabel {
+      white-space: nowrap;
+    }
+
+    .messageValue {
+      max-width: 100%;
+      line-height: 18px;
+      text-align: right;
+      word-break: break-word;
+    }
+  }
+
+  .appointmentDetails {
+    max-width: none;
+    // padding: 20px;
+    gap: 14px;
+  }
+
+  .actions {
+    gap: 12px;
+    flex-direction: row;
+  }
+
+  .pendingButtonContainer,
+  .approvedButtonContainer {
+    flex-direction: row;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .enterBtn,
+  .pendingBtn,
+  .doneBtn {
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    font-size: 14px;
+  }
+
+  .enterBtn,
+  .pendingBtn {
+    flex: 1;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .card {
+    // padding: 16px;
+    border-radius: 12px;
+  }
+
+  .cardContent {
+    gap: 16px;
+  }
+
+  .doctorInfo {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+    text-align: left;
+    padding: 0;
+    align-items: start;
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      min-width: 70px;
+      min-height: 70px;
+      max-width: 70px;
+      max-height: 70px;
+      border-radius: 12px;
+      grid-row: 1;
+      grid-column: 1;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+  }
+
+  .doctorName {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 17px;
+    line-height: 21px;
+    margin-bottom: 0;
+    text-align: left;
+    flex-shrink: 0;
+    display: block !important;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .doctorDetails {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 0;
+
+    .doctorNameDesktop {
+      display: none !important;
+    }
+  }
+
+  .doctorNameDesktop {
+    display: none !important;
+  }
+
+  .condition,
+  .fee,
+  .message {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    text-align: left;
+    align-items: flex-start;
+    margin-top: 16px;
+
+    &:first-of-type {
+      margin-top: 16px;
+    }
+
+    .conditionLabel,
+    .feeLabel,
+    .messageLabel {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      flex-shrink: 0;
+      min-width: 100px;
+    }
+
+    .conditionValue,
+    .feeValue,
+    .messageValue {
+      font-size: 13px;
+      line-height: 18px;
+      text-align: right;
+      flex: 1;
+    }
+  }
+
+  .message {
+    gap: 12px;
+
+    .messageLabel {
+      white-space: nowrap;
+    }
+
+    .messageValue {
+      max-width: 100%;
+      line-height: 18px;
+      text-align: right;
+      word-break: break-word;
+    }
+  }
+
+  .appointmentDetails {
+    padding: 16px;
+    gap: 14px;
+    border-radius: 8px;
+
+    .detailsInfo {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .label {
+      font-size: 12px;
+      line-height: 16px;
+      margin-bottom: 6px;
+    }
+  }
+
+  .timeDateContainer {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+
+    .time {
+      width: auto;
+      padding: 4px 8px;
+      height: 26px;
+      font-size: 12px;
+      line-height: 22px;
+    }
+
+    .date {
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+
+  .statusSection {
+    gap: 10px;
+    align-items: flex-start;
+
+    span {
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+
+  .addressSection {
+    gap: 6px;
+
+    .addressLabel {
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .addressValue {
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+
+  .statusText {
+    font-size: 14px;
+    line-height: 18px;
+    margin-bottom: 6px;
+  }
+
+  .rejectionContainer {
+    gap: 8px;
+    padding: 12px 14px;
+    margin-top: 6px;
+
+    .rejectionTitle {
+      font-size: 14px;
+      line-height: 18px;
+      margin-bottom: 4px;
+    }
+
+    .rejectionReasonWrapper {
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .rejectionReasonLabel {
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .rejectionReason {
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+
+  .actions {
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+
+    button {
+      flex: 1;
+      min-height: 44px;
+      font-size: 14px;
+    }
+  }
+
+  .pendingButtonContainer,
+  .approvedButtonContainer {
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+    align-items: stretch;
+
+    button {
+      min-height: 44px;
+      font-size: 14px;
+    }
+  }
+
+  .enterBtn,
+  .pendingBtn {
+    flex: 1;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .card {
+    padding: 16px;
+    margin: 0;
+    border-radius: 10px;
+  }
+
+  .cardContent {
+    gap: 14px;
+    flex-direction: column;
+  }
+
+  .doctorInfo {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+    text-align: left;
+    padding: 0;
+    align-items: start;
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      min-width: 60px;
+      min-height: 60px;
+      max-width: 60px;
+      max-height: 60px;
+      border-radius: 10px;
+      grid-row: 1;
+      grid-column: 1;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+  }
+
+  .doctorName {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 17px;
+    margin-bottom: 0;
+    line-height: 21px;
+    text-align: left;
+    letter-spacing: -0.3px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .doctorDetails {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 0;
+
+    .doctorNameDesktop {
+      display: none !important;
+    }
+  }
+
+  .doctorNameDesktop {
+    display: none !important;
+  }
+
+  .condition,
+  .fee,
+  .message {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    text-align: left;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 14px;
+
+    &:first-of-type {
+      margin-top: 14px;
+    }
+
+    .conditionLabel,
+    .feeLabel,
+    .messageLabel {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      flex-shrink: 0;
+      min-width: 90px;
+    }
+
+    .conditionValue,
+    .feeValue,
+    .messageValue {
+      font-size: 13px;
+      line-height: 18px;
+      text-align: right;
+      flex: 1;
+    }
+  }
+
+  .message {
+    gap: 10px;
+    margin-bottom: 12px;
+
+    .messageLabel {
+      white-space: nowrap;
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .messageValue {
+      max-width: 100%;
+      text-align: right;
+      line-height: 18px;
+      word-break: break-word;
+    }
+  }
+
+  .appointmentDetails {
+    padding: 0;
+    gap: 12px;
+    max-width: 100%;
+    border-radius: 8px;
+
+    .label {
+      font-size: 12px;
+      line-height: 16px;
+      margin-bottom: 6px;
+    }
+  }
+
+  .detailsInfo {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeSection,
+  .statusSection {
+    width: 100%;
+
+    .label {
+      font-size: 12px;
+      line-height: 16px;
+      margin-bottom: 6px;
+    }
+  }
+
+  .timeDateContainer {
+    gap: 6px;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 4px;
+
+    .time {
+      font-size: 12px;
+      padding: 4px 8px;
+      height: 26px;
+      line-height: 22px;
+      border-radius: 6px;
+    }
+
+    .date {
+      font-size: 13px;
+      line-height: 17px;
+    }
+  }
+
+  .statusSection {
+    gap: 10px;
+    align-items: flex-start;
+
+    span {
+      font-size: 13px;
+      line-height: 17px;
+    }
+  }
+
+  .addressSection {
+    gap: 6px;
+
+    .addressLabel {
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .addressValue {
+      font-size: 13px;
+      line-height: 17px;
+      word-break: break-word;
+    }
+  }
+
+  .statusText {
+    font-size: 13px;
+    line-height: 17px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .rejectionContainer {
+    gap: 6px;
+
+    .rejectionReasonWrapper {
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .rejectionReasonLabel {
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .rejectionReason {
+      font-size: 13px;
+      line-height: 17px;
+      word-break: break-word;
+    }
+  }
+
+  .actions {
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+
+    button {
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+
+  .pendingButtonContainer,
+  .approvedButtonContainer {
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+    align-items: stretch;
+
+    button {
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+
+  .enterBtn,
+  .pendingBtn {
+    flex: 1;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+  }
+}
+

@@ -1,0 +1,282 @@
+.content {
+  background-color: $grey-200;
+  padding: 32px 40px;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .title {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 31px;
+    letter-spacing: 0.15px;
+  }
+}
+
+.tabs {
+  :global {
+    .ant-tabs-nav {
+      border: none;
+      margin-bottom: 24px;
+    }
+
+    .ant-tabs-nav::before {
+      border-bottom: none;
+    }
+
+    .ant-tabs-tab + .ant-tabs-tab {
+      margin-left: 24px;
+    }
+
+    .ant-tabs-tab {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0px;
+      color: $text-secondary;
+    }
+
+    .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+      color: #1c252e;
+      text-shadow: none;
+    }
+
+    .ant-tabs-ink-bar {
+      background-color: #1c252e;
+    }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 24px;
+    border-radius: 6px;
+    padding: 0 6px;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    text-align: center;
+    margin-left: 8px;
+  }
+
+  .all {
+    background-color: $grey-16;
+    color: $text-secondary;
+  }
+
+  .approved {
+    background-color: $success-16;
+    color: $success-dark;
+  }
+
+  .rejected {
+    background-color: $error-16;
+    color: $error-dark;
+  }
+
+  .completed {
+    background-color: $success-16;
+    color: $success-dark;
+  }
+}
+
+.appointmentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  color: $text-secondary;
+  font-size: 14px;
+}
+
+@media (max-width: $screen-lg) {
+  .content {
+    padding: 24px 28px;
+    min-height: calc(100vh - 84px);
+  }
+
+  .header {
+    margin-bottom: 22px;
+
+    .title {
+      font-size: 22px;
+      line-height: 28px;
+    }
+  }
+
+  .tabs {
+    :global {
+      .ant-tabs-nav {
+        margin-bottom: 22px;
+      }
+
+      .ant-tabs-tab + .ant-tabs-tab {
+        margin-left: 20px;
+      }
+
+      .ant-tabs-tab {
+        font-size: 14px;
+        padding: 8px 4px;
+      }
+    }
+
+    .badge {
+      width: 26px;
+      height: 22px;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+  }
+
+  .appointmentsList {
+    gap: 20px;
+  }
+
+  .emptyState {
+    padding: 36px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .content {
+    padding: 20px 20px;
+    min-height: calc(100vh - 70px);
+  }
+
+  .header {
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    .title {
+      font-size: 20px;
+      line-height: 26px;
+      letter-spacing: 0.1px;
+    }
+  }
+
+  .tabs {
+    :global {
+      .ant-tabs-nav {
+        margin-bottom: 20px;
+      }
+
+      .ant-tabs-tab + .ant-tabs-tab {
+        margin-left: 16px;
+      }
+
+      .ant-tabs-tab {
+        font-size: 13px;
+        line-height: 18px;
+        padding: 8px 4px;
+      }
+
+      .ant-tabs-ink-bar {
+        height: 2px;
+      }
+    }
+
+    .badge {
+      width: 24px;
+      height: 20px;
+      font-size: 11px;
+      line-height: 18px;
+      margin-left: 6px;
+      border-radius: 5px;
+    }
+  }
+
+  .appointmentsList {
+    gap: 16px;
+  }
+
+  .emptyState {
+    padding: 32px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .content {
+    padding: 16px 12px;
+    min-height: calc(100vh - 64px);
+  }
+
+  .header {
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+
+    .title {
+      font-size: 18px;
+      line-height: 24px;
+      letter-spacing: 0.05px;
+      font-weight: 600;
+    }
+  }
+
+  .tabs {
+    :global {
+      .ant-tabs-nav {
+        margin-bottom: 16px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .ant-tabs-nav-list {
+        flex-wrap: nowrap;
+      }
+
+      .ant-tabs-tab {
+        font-size: 13px;
+        line-height: 18px;
+        padding: 10px 8px;
+        white-space: nowrap;
+        min-width: fit-content;
+      }
+
+      .ant-tabs-tab + .ant-tabs-tab {
+        margin-left: 16px;
+      }
+
+      .ant-tabs-ink-bar {
+        height: 2px;
+      }
+    }
+
+    .badge {
+      width: 22px;
+      height: 20px;
+      font-size: 11px;
+      line-height: 18px;
+      margin-left: 6px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+  }
+
+  .appointmentsList {
+    gap: 14px;
+  }
+
+  .emptyState {
+    padding: 28px 12px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+}
+
