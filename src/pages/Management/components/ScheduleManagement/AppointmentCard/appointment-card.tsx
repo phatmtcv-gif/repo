@@ -13,6 +13,7 @@ interface AppointmentCardProps {
   appointment: AppointmentResponse;
   onAccept?: (appointment: AppointmentResponse) => void;
   onReject?: (appointment: AppointmentResponse) => void;
+  onConfirmDone?: (appointment: AppointmentResponse) => void;
   isLoading?: boolean;
 }
 
@@ -69,7 +70,13 @@ const getNotesPreview = (notes: string | null | undefined, maxLength = 50): stri
   return notes.length > maxLength ? notes.substring(0, maxLength) : notes;
 };
 
-export default function AppointmentCard({ appointment, onAccept, onReject, isLoading = false }: AppointmentCardProps) {
+export default function AppointmentCard({
+  appointment,
+  onAccept,
+  onReject,
+  onConfirmDone,
+  isLoading = false
+}: AppointmentCardProps) {
   // Memoized computed values - must be before early return
   const appointmentStatus = useMemo(() => getAppointmentStatus(appointment), [appointment]);
   const isOnline = useMemo(() => appointment?.appointment_type === 'online', [appointment?.appointment_type]);
@@ -107,6 +114,17 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
     return '';
   }, [isRejected, appointment?.reason_reject]);
 
+  // Get rejection status text based on reject_by field
+  const rejectionStatusText = useMemo(() => {
+    if (!isRejected) return '';
+    const rejectBy = appointment?.reject_by;
+    if (rejectBy === 'patient') {
+      return 'Bệnh nhân từ chối';
+    }
+    // Default to doctor rejection
+    return 'Bác sĩ từ chối';
+  }, [isRejected, appointment?.reject_by]);
+
   // Memoized handlers
   const handleAccept = useCallback(() => {
     if (appointment && onAccept) {
@@ -125,6 +143,12 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
       window.open(linkOnline, '_blank', 'noopener,noreferrer');
     }
   }, [linkOnline]);
+
+  const handleConfirmDone = useCallback(() => {
+    if (appointment && onConfirmDone) {
+      onConfirmDone(appointment);
+    }
+  }, [appointment, onConfirmDone]);
 
   // Safety check for appointment
   if (!appointment) {
@@ -172,7 +196,7 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
           </div>
           {isRejected && (
             <div className={styles.rejectionContainer}>
-              <div className={styles.rejectionStatus}>Bác sĩ từ chối</div>
+              <div className={styles.rejectionStatus}>{rejectionStatusText}</div>
               {rejectionReason?.trim() && <div className={styles.rejectionReason}>{rejectionReason}</div>}
             </div>
           )}
@@ -202,9 +226,25 @@ export default function AppointmentCard({ appointment, onAccept, onReject, isLoa
                 </Button>
               </>
             ) : appointmentStatus === 'approved' && hasMeetLink && !isRejected ? (
-              // Approved online/both appointments: Show "Enter appointment" button (has meet link)
-              <Button variant='filled' block className={styles.enterBtn} onClick={handleEnterAppointment}>
-                Vào phòng khám
+              // Approved online/both appointments: Show "Enter appointment" and "Confirm done" buttons
+              <>
+                <Button
+                  variant='outlined'
+                  block
+                  className={styles.confirmDoneBtn}
+                  onClick={handleConfirmDone}
+                  disabled={isLoading}
+                >
+                  Xác nhận đã khám
+                </Button>
+                <Button variant='filled' block className={styles.enterBtn} onClick={handleEnterAppointment}>
+                  Vào phòng khám
+                </Button>
+              </>
+            ) : appointmentStatus === 'completed' ? (
+              // Completed appointments: Show "Đã khám" button
+              <Button variant='outlined' block disabled className={styles.doneBtn}>
+                Đã khám
               </Button>
             ) : null}
           </div>

@@ -62,6 +62,14 @@ export interface AppointmentResponse {
   reason_reject?: string;
   phone?: string;
   patient_id?: number;
+  // Optional fields for doctor info (if API returns them)
+  doctor_name?: string;
+  doctor_avatar?: string;
+  doctor_title?: string;
+  // Optional field to determine who rejected the appointment
+  reject_by?: 'doctor' | 'patient';
+  // Optional field for clinic address
+  clinic_address?: string;
 }
 
 type Slot = {
@@ -114,6 +122,7 @@ export interface AppointmentCountData {
   online: number;
   onsite: number;
   rejected: number;
+  completed?: number;
 }
 
 export interface Prescription {

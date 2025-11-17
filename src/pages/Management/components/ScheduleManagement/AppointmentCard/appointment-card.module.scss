@@ -176,12 +176,44 @@
   background-color: #0050ff;
 }
 
+.confirmDoneBtn {
+  color: $text-primary;
+  border: $border-textfield-outline;
+  background-color: transparent;
+
+  &:disabled,
+  &.ant-btn-disabled {
+    color: $text-disabled !important;
+    border-color: #919eab33 !important;
+    background-color: transparent !important;
+    cursor: not-allowed;
+    opacity: 1 !important;
+    pointer-events: none;
+  }
+}
+
 .cancelBtn {
   color: $text-disabled;
   border: $border-textfield-outline;
   background-color: transparent;
 
   // Maintain same styling when disabled (for rejected status)
+  &:disabled,
+  &.ant-btn-disabled {
+    color: $text-disabled !important;
+    border-color: #919eab33 !important;
+    background-color: transparent !important;
+    cursor: not-allowed;
+    opacity: 1 !important;
+    pointer-events: none;
+  }
+}
+
+.doneBtn {
+  color: $text-disabled;
+  border: $border-textfield-outline;
+  background-color: transparent;
+
   &:disabled,
   &.ant-btn-disabled {
     color: $text-disabled !important;

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ListMenuKeys } from '@/utils';
 
 import styles from './Management.module.scss';
+import AppointmentSchedule from './components/AppointmentSchedule/AppointmentSchedule';
 import MedicationManagement from './components/MedicationManagement/MedicationManagement';
 import PrescriptionTreatment from './components/PrescriptionTreatment/PrescriptionTreatment';
 import ProfileInfo from './components/ProfileInfo/ProfileInfo';
@@ -23,6 +24,9 @@ export default function Management() {
 
       case ListMenuKeys.DRUG_MANAGEMENT:
         return <MedicationManagement />;
+
+      case ListMenuKeys.BOOKING_INFO:
+        return <AppointmentSchedule />;
 
       case ListMenuKeys.ACCOUNT_INFO:
         return <ProfileInfo />;

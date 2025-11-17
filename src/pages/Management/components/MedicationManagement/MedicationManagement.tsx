@@ -135,8 +135,8 @@ export default function MedicationManagement() {
       return {};
     }
     return {
-      from_date: dateRange[0].format('YYYY-MM-DD'),
-      to_date: dateRange[1].format('YYYY-MM-DD')
+      from_date: dateRange[0].format('DD-MM-YYYY'),
+      to_date: dateRange[1].format('DD-MM-YYYY')
     };
   }, [dateRange]);
 
