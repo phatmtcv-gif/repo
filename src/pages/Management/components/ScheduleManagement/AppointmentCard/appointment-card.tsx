@@ -235,7 +235,7 @@ export default function AppointmentCard({
                   onClick={handleConfirmDone}
                   disabled={isLoading}
                 >
-                  Xác nhận đã khám
+                  Đóng phiên khám
                 </Button>
                 <Button variant='filled' block className={styles.enterBtn} onClick={handleEnterAppointment}>
                   Vào phòng khám

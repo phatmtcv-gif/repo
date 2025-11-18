@@ -63,7 +63,7 @@ export default function ConfirmDoneAppointmentModal({
     <Modal
       title={
         <div className={styles.titleContainer}>
-          <span className={styles.titleText}>Xác nhận đã khám</span>
+          <span className={styles.titleText}>Đóng phiên khám</span>
         </div>
       }
       open={open}
@@ -98,12 +98,9 @@ export default function ConfirmDoneAppointmentModal({
         </div>
 
         <div className={styles.confirmationMessageBox}>
-          <p className={styles.confirmationMessage}>
-            Bạn có chắc chắn muốn xác nhận đã khám cho lịch hẹn này?
-          </p>
+          <p className={styles.confirmationMessage}>Bạn có chắc chắn muốn xác nhận đã khám cho lịch hẹn này?</p>
         </div>
       </div>
     </Modal>
   );
 }
-

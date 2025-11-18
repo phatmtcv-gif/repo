@@ -57,6 +57,21 @@ export interface UseAppointmentsOptions {
   };
 }
 
+const buildFilterQueryString = (params: Record<string, unknown>) => {
+  const queryString = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      if (Array.isArray(value)) {
+        queryString.append(key, value.join(','));
+      } else {
+        queryString.append(key, String(value));
+      }
+    }
+  });
+
+  return queryString.toString();
+};
+
 /**
  * Hook to fetch paginated list of appointments with infinite scroll support
  *
@@ -93,27 +108,15 @@ export const useAppointments = ({
   // Build a stable, memoized query string for filters (without page)
   const filterQS = useMemo(() => {
     const params: Record<string, unknown> = {
-      limit
+      limit,
+      booking_day,
+      status,
+      mode,
+      doctor_id,
+      patient_id
     };
 
-    if (booking_day) params.booking_day = booking_day;
-    if (status !== undefined) params.status = status;
-    if (mode !== undefined) params.mode = mode;
-    if (doctor_id !== undefined) params.doctor_id = doctor_id;
-    if (patient_id !== undefined) params.patient_id = patient_id;
-
-    const queryString = new URLSearchParams();
-    Object.entries(params).forEach(([key, value]) => {
-      if (value !== undefined && value !== null && value !== '') {
-        if (Array.isArray(value)) {
-          queryString.append(key, value.join(','));
-        } else {
-          queryString.append(key, String(value));
-        }
-      }
-    });
-
-    return queryString.toString();
+    return buildFilterQueryString(params);
   }, [limit, booking_day, status, mode, doctor_id, patient_id]);
 
   // SWR getKey: returns null when we should stop loading
@@ -208,6 +211,85 @@ export const useAppointments = ({
     loadMore,
     refreshAll,
     mutateItem
+  };
+};
+
+/**
+ * Hook to fetch patient appointments via /api/v1/patient/appointments endpoint
+ */
+export const usePatientAppointments = ({ limit = 10, booking_day, status, mode, swr }: UseAppointmentsOptions = {}) => {
+  const getApi = UseGetAPI();
+
+  const filterQS = useMemo(() => {
+    const params: Record<string, unknown> = {
+      limit,
+      booking_day,
+      status,
+      mode
+    };
+
+    return buildFilterQueryString(params);
+  }, [limit, booking_day, status, mode]);
+
+  const getKey: SWRInfiniteKeyLoader = useCallback(
+    (pageIndex, previousPageData: AppointmentsListResponse | null) => {
+      if (previousPageData && previousPageData.data?.result?.length === 0) {
+        return null;
+      }
+      const qs = new URLSearchParams(filterQS);
+      qs.set('page', String(pageIndex + 1));
+      return `${API_ENDPOINTS.LIST_PATIENT_APPOINTMENTS}?${qs.toString()}`;
+    },
+    [filterQS]
+  );
+
+  const { data, error, isLoading, size, setSize, mutate, isValidating } = useSWRInfinite<AppointmentsListResponse>(
+    getKey,
+    (url: string) => getApi<AppointmentsListResponse>(url),
+    {
+      revalidateOnFocus: swr?.revalidateOnFocus ?? false,
+      revalidateIfStale: swr?.revalidateIfStale ?? false,
+      revalidateOnReconnect: swr?.revalidateOnReconnect ?? true,
+      revalidateFirstPage: false,
+      dedupingInterval: 2000
+    }
+  );
+
+  const items: AppointmentResponse[] = useMemo(
+    () => (data ? data.flatMap((page) => page?.data?.result ?? []) : []),
+    [data]
+  );
+
+  const isEmpty = data?.[0]?.data?.result?.length === 0;
+  const isLoadingInitial = isLoading && !data;
+  const isLoadingMore = isLoadingInitial || (size > 0 && data && typeof data[size - 1] === 'undefined');
+  const isReachingEnd = isEmpty || (data?.[data.length - 1]?.data?.result?.length ?? 0) < limit;
+
+  useEffect(() => {
+    setSize(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterQS]);
+
+  const loadMore = useCallback(() => {
+    if (!isReachingEnd && !isValidating) {
+      setSize((prevSize) => prevSize + 1);
+    }
+  }, [isReachingEnd, isValidating, setSize]);
+
+  const refreshAll = () => mutate();
+
+  return {
+    items,
+    pages: data,
+    error,
+    isLoading: isLoadingInitial,
+    isValidating,
+    isLoadingMore,
+    isReachingEnd,
+    pageCount: size,
+    setPageCount: setSize,
+    loadMore,
+    refreshAll
   };
 };
 
