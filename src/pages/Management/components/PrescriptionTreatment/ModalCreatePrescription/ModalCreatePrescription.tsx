@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { IconPlus, IconTrash02 } from '@/assets/Icons';
 import { Button, Modal, Select } from '@/components/ui';
-import { messageSuccess, useDoctorCreatePrescription } from '@/hooks';
+import { messageError, messageSuccess, useDoctorCreatePrescription } from '@/hooks';
 import { useAppointments } from '@/hooks';
 import { AppointmentResponse, PrescriptionParams } from '@/types/book-appointment';
 import { AppointmentStatus } from '@/types/book-appointment';
@@ -43,10 +43,10 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
   const [medicines, setMedicines] = useState<Medicine[]>([
     {
       id: '1',
-      name: 'Paracetamol 500mg',
-      quantity: 20,
-      unit: 'Viên',
-      usage: 'Uống 1 viên 1 lần, 2 lần 1 ngày'
+      name: '',
+      quantity: 0,
+      unit: '',
+      usage: ''
     }
   ]);
 
@@ -155,27 +155,87 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
 
   const { createPrescription, isLoading } = useDoctorCreatePrescription();
 
+  const validateMedicines = (): boolean => {
+    if (!medicines || medicines.length === 0) {
+      messageError('Vui lòng thêm ít nhất một loại thuốc');
+      return false;
+    }
+
+    const invalidMedicines = medicines.filter(
+      (medicine) =>
+        !medicine.name?.trim() ||
+        !medicine.quantity ||
+        medicine.quantity <= 0 ||
+        !medicine.unit?.trim() ||
+        !medicine.usage?.trim()
+    );
+
+    if (invalidMedicines.length > 0) {
+      messageError('Vui lòng điền đầy đủ thông tin cho tất cả các loại thuốc (tên, số lượng, đơn vị, cách dùng)');
+      return false;
+    }
+
+    return true;
+  };
+
   const handleCreatePrescription = async () => {
-    const formData = form.getFieldsValue();
-    const prescriptionParams: PrescriptionParams = {
-      appointment_id: selectedPatient?.id || 0,
-      diagnosis: formData.diagnosis || '',
-      items: medicines.map((medicine) => ({
-        drug_name: medicine.name,
-        quantity: medicine.quantity,
-        unit: medicine.unit,
-        dosage: medicine.usage
-      })),
-      notes: formData.notes || ''
-    };
-    const response = await createPrescription(prescriptionParams);
-    if (response.data?.id) {
-      messageSuccess('Tạo đơn thuốc thành công');
-      form.resetFields();
-      setSelectedPatient(null);
-      setPatientSearch('');
-      navigate(ROUTES.PHARMACY_SELECT + `?prescription_id=${response.data?.id}`);
-      onClose();
+    try {
+      // Validate form fields
+      await form.validateFields();
+
+      // Validate patient selection
+      if (!selectedPatient || !selectedPatient.id) {
+        messageError('Vui lòng chọn bệnh nhân');
+        form.setFields([{ name: 'patientId', errors: ['Vui lòng chọn bệnh nhân'] }]);
+        return;
+      }
+
+      // Validate diagnosis
+      const formData = form.getFieldsValue();
+      if (!formData.diagnosis || !formData.diagnosis.trim()) {
+        messageError('Vui lòng nhập chẩn đoán bệnh án');
+        form.setFields([{ name: 'diagnosis', errors: ['Vui lòng nhập chẩn đoán bệnh án'] }]);
+        return;
+      }
+
+      // Validate medicines
+      if (!validateMedicines()) {
+        return;
+      }
+
+      const prescriptionParams: PrescriptionParams = {
+        appointment_id: selectedPatient.id,
+        diagnosis: formData.diagnosis.trim(),
+        items: medicines.map((medicine) => ({
+          drug_name: medicine.name.trim(),
+          quantity: medicine.quantity,
+          unit: medicine.unit.trim(),
+          dosage: medicine.usage.trim()
+        })),
+        notes: formData.notes || ''
+      };
+
+      const response = await createPrescription(prescriptionParams);
+      if (response.data?.id) {
+        messageSuccess('Tạo đơn thuốc thành công');
+        form.resetFields();
+        setSelectedPatient(null);
+        setPatientSearch('');
+        setMedicines([
+          {
+            id: '1',
+            name: '',
+            quantity: 0,
+            unit: '',
+            usage: ''
+          }
+        ]);
+        navigate(ROUTES.PHARMACY_SELECT + `?prescription_id=${response.data?.id}`);
+        onClose();
+      }
+    } catch (error) {
+      // Form validation errors are handled by Ant Design Form
+      console.error('Validation error:', error);
     }
   };
 
@@ -238,7 +298,15 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
         form.resetFields();
         setSelectedPatient(null);
         setPatientSearch('');
-        setMedicines([]);
+        setMedicines([
+          {
+            id: '1',
+            name: '',
+            quantity: 0,
+            unit: '',
+            usage: ''
+          }
+        ]);
         setDropdownOpen(false);
         onClose();
       }}
@@ -252,7 +320,13 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     >
       <Form form={form} className={styles.form}>
         <div className={styles.headerSection}>
-          <Form.Item label='Tên bệnh nhân' name='patientId' layout='horizontal' className={styles.formItem}>
+          <Form.Item
+            label='Tên bệnh nhân'
+            name='patientId'
+            layout='horizontal'
+            className={styles.formItem}
+            rules={[{ required: true, message: 'Vui lòng chọn bệnh nhân' }]}
+          >
             <Select
               mode='tags'
               className={styles.select}
@@ -311,7 +385,16 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
           </Form.Item>
         </div>
 
-        <Form.Item name='diagnosis' label='Chẩn đoán bệnh án' layout='vertical' className={styles.diagnosisItem}>
+        <Form.Item
+          name='diagnosis'
+          label='Chẩn đoán bệnh án'
+          layout='vertical'
+          className={styles.diagnosisItem}
+          rules={[
+            { required: true, message: 'Vui lòng nhập chẩn đoán bệnh án' },
+            { whitespace: true, message: 'Chẩn đoán bệnh án không được để trống' }
+          ]}
+        >
           <Input.TextArea
             placeholder='Nhập chẩn đoán bệnh án'
             autoSize={{ minRows: 1, maxRows: 5 }}

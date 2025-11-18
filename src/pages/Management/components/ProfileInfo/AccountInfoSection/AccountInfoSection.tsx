@@ -25,7 +25,9 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
         full_name: meInfo.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile).full_name || '',
         phone: meInfo.phone,
         email: meInfo.email,
-        birthday: meInfo.birthday ? dayjs(meInfo.birthday, DATE_FORMATS.DATE_ONLY) : undefined,
+        birthday: meInfo.birthday
+          ? dayjs(meInfo.birthday, meInfo.role === ROLES.PATIENT ? DATE_FORMATS.DATE_ONLY : DATE_FORMATS.MONTH_DAY_YEAR)
+          : undefined,
         address: meInfo.address,
         gender: meInfo.gender
       });
@@ -59,10 +61,10 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
         <div className={styles.row}>
           <Form.Item name='birthday' label='Năm sinh' className={styles.formItem}>
             <DatePicker
+              format={DATE_FORMATS.DATE_ONLY || DATE_FORMATS.MONTH_DAY_YEAR}
               placeholder='Nhập ngày sinh của bạn'
               size='large'
               style={{ width: '100%' }}
-              format={DATE_FORMATS.DATE_ONLY}
             />
           </Form.Item>
 

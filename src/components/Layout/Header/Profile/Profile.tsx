@@ -1,4 +1,4 @@
-import { Avatar, Badge, Dropdown } from 'antd';
+import { Avatar, Dropdown } from 'antd';
 import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
@@ -158,7 +158,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
     <div className={styles.profileContainer}>
       <div className={styles.notification}>
         <IconBell02 />
-        <Badge className={styles.badge} count={1} />
+        {/* <Badge className={styles.badge} count={1} /> */}
       </div>
       <Dropdown
         className={styles.dropdown}
