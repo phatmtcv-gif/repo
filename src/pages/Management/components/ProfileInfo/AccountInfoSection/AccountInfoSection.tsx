@@ -42,16 +42,20 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
         <div className={styles.row}>
           <Form.Item
             name='full_name'
-            label='Họ và tên *'
+            label={meInfo?.role === ROLES.PHARMACY ? 'Tên nhà thuốc' : 'Họ và tên'}
             className={styles.formItem}
-            rules={[{ required: true, message: 'Vui lòng nhập họ và tên' }]}
+            rules={
+              meInfo?.role === ROLES.PHARMACY
+                ? [{ required: true, message: 'Vui lòng nhập tên nhà thuốc' }]
+                : [{ required: true, message: 'Vui lòng nhập họ và tên' }]
+            }
           >
             <Input placeholder='Nguyễn Thị Cẩm Tú' size='large' />
           </Form.Item>
 
           <Form.Item
             name='phone'
-            label='Số điện thoại *'
+            label='Số điện thoại'
             className={styles.formItem}
             rules={[{ required: true, message: 'Vui lòng nhập số điện thoại' }]}
           >
