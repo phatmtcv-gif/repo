@@ -30,6 +30,7 @@ export const API_ENDPOINTS = {
   DOCTOR_BY_ID: '/api/v1/doctors/:id',
   BOOK_APPOINTMENT: '/api/v1/appointments',
   LIST_APPOINTMENTS: '/api/v1/appointments',
+  LIST_PATIENT_APPOINTMENTS: '/api/v1/patient/appointments',
   UPDATE_APPOINTMENT: '/api/v1/appointments/:id',
   PATIENT_UPDATE_APPOINTMENT: '/api/v1/patient/appointments/:id',
   APPOINTMENT_COUNT: '/api/v1/appointments/count',

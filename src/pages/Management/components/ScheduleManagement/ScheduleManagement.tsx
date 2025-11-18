@@ -32,7 +32,7 @@ export default function AppointmentManager() {
         return { mode: 'online', status: 'new' };
       case 'rejected':
       case 'approved':
-        // case 'completed':
+      case 'completed':
         // Other tabs filter by status
         return { status: tab };
       default:
@@ -233,15 +233,15 @@ export default function AppointmentManager() {
           Từ chối <span className={`${styles.badge} ${styles.rejected}`}>{tabCounts.rejected}</span>
         </span>
       )
+    },
+    {
+      key: 'completed',
+      label: (
+        <span>
+          Đã Khám <span className={`${styles.badge} ${styles.completed}`}>{tabCounts.completed}</span>
+        </span>
+      )
     }
-    // {
-    //   key: 'completed',
-    //   label: (
-    //     <span>
-    //       Đã Khám <span className={`${styles.badge} ${styles.completed}`}>{tabCounts.completed}</span>
-    //     </span>
-    //   )
-    // }
   ];
 
   return (

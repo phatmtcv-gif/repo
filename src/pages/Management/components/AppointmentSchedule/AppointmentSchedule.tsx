@@ -1,8 +1,7 @@
 import { Layout, Spin, Tabs } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { useMeAtom } from '@/atoms';
-import { messageSuccess, useAppointmentCounts, useAppointments, useCancelPatientAppointment } from '@/hooks';
+import { messageSuccess, useAppointmentCounts, useCancelPatientAppointment, usePatientAppointments } from '@/hooks';
 
 import styles from './AppointmentSchedule.module.scss';
 import CancelAppointmentModal from './CancelAppointmentModal/CancelAppointmentModal';
@@ -12,45 +11,32 @@ export default function AppointmentSchedule() {
   const [activeTab, setActiveTab] = useState('all');
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const selectedAppointmentIdRef = useRef<number | null>(null);
-  const { meInfo } = useMeAtom();
   const isFirstMount = useRef(true);
   const { cancelAppointment, isLoading: isCancelling } = useCancelPatientAppointment();
 
-  // Get patient_id from meInfo
-  const patientId = useMemo(() => {
-    return meInfo?.id || null;
-  }, [meInfo]);
-
   // Map tab keys to API filter parameters
-  const getTabFilters = useCallback(
-    (tab: string) => {
-      const baseFilters: { limit: number; patient_id?: number; status?: string } = {
-        limit: 10
-      };
+  const getTabFilters = useCallback((tab: string) => {
+    const baseFilters: { limit: number; status?: string } = {
+      limit: 10
+    };
 
-      if (patientId) {
-        baseFilters.patient_id = patientId;
-      }
-
-      switch (tab) {
-        case 'approved':
-          return { ...baseFilters, status: 'approved' };
-        case 'rejected':
-          return { ...baseFilters, status: 'rejected' };
-        case 'completed':
-          return { ...baseFilters, status: 'completed' };
-        case 'all':
-        default:
-          return baseFilters;
-      }
-    },
-    [patientId]
-  );
+    switch (tab) {
+      case 'approved':
+        return { ...baseFilters, status: 'approved' };
+      case 'rejected':
+        return { ...baseFilters, status: 'rejected' };
+      case 'completed':
+        return { ...baseFilters, status: 'completed' };
+      case 'all':
+      default:
+        return baseFilters;
+    }
+  }, []);
 
   const tabFilters = useMemo(() => getTabFilters(activeTab), [activeTab, getTabFilters]);
 
   // Fetch appointments filtered by active tab with infinite scroll
-  const { items, isLoading, isLoadingMore, loadMore, refreshAll } = useAppointments(tabFilters);
+  const { items, isLoading, isLoadingMore, loadMore, refreshAll } = usePatientAppointments(tabFilters);
 
   // Fetch appointment counts from API
   const { counts: tabCounts, refetch: refetchCounts } = useAppointmentCounts();
@@ -147,7 +133,7 @@ export default function AppointmentSchedule() {
           Từ chối <span className={`${styles.badge} ${styles.rejected}`}>{tabCounts.rejected}</span>
         </span>
       )
-    },
+    }
     // {
     //   key: 'completed',
     //   label: (

@@ -6,7 +6,6 @@ import { useCallback, useMemo } from 'react';
 
 import { IconGoogleMeet, IconMarkerPin02 } from '@/assets/Icons';
 import { Button } from '@/components/ui';
-import { useGetDoctorById } from '@/hooks';
 import { AppointmentResponse } from '@/types/book-appointment';
 
 import { MoreOutlined } from '@ant-design/icons';
@@ -77,25 +76,14 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
   const isApproved = appointmentStatus === 'approved';
   const isDone = appointmentStatus === 'completed';
 
-  // Fetch doctor info if needed
-  const { data: doctorData } = useGetDoctorById(appointment?.doctor_id || null);
-
-  // Get doctor info - try from appointment first, then from fetched data
+  // Get doctor info from appointment data
   const doctorName = useMemo(() => {
-    // Check if appointment has doctor info directly
-    if (appointment?.doctor_name) {
-      return appointment.doctor_name;
-    }
-    // Otherwise use fetched doctor data
-    return doctorData?.data?.full_name || 'Bác sĩ';
-  }, [appointment, doctorData]);
+    return appointment?.doctor_name || 'Bác sĩ';
+  }, [appointment?.doctor_name]);
 
   const doctorAvatar = useMemo(() => {
-    if (appointment?.doctor_avatar) {
-      return appointment.doctor_avatar;
-    }
-    return doctorData?.data?.avatar || doctorData?.data?.image || '';
-  }, [appointment, doctorData]);
+    return appointment?.doctor_avatar || '';
+  }, [appointment?.doctor_avatar]);
 
   const doctorTitle = useMemo(() => {
     // For now, we'll use a placeholder or fetch from doctor profile
