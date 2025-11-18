@@ -77,7 +77,8 @@ export default function ProfileInfo() {
           email: values.email || '',
           full_name: values.full_name || '',
           gender: values.gender || 'male',
-          pharmacy_name: values.pharmacy_name || ''
+          pharmacy_name: values.pharmacy_name || '',
+          pharmacy_representative: values.pharmacy_representative || ''
         };
 
         await updatePharmacyProfile(updateParams);

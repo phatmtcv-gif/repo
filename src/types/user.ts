@@ -167,6 +167,7 @@ export interface UpdatePharmacyProfileParams {
   full_name?: string;
   gender?: 'male' | 'female';
   pharmacy_name?: string;
+  pharmacy_representative?: string;
 }
 
 export interface Slot {

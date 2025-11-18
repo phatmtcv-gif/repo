@@ -71,7 +71,9 @@ export const useResetPassword = () => {
     API_ENDPOINTS.RESET_PASSWORD,
     async (url: string, { arg }: { arg: ResetPasswordParams }) => {
       const { reset_token, ...body } = arg;
-      const headers = reset_token ? { Authorization: `Bearer ${reset_token}` } : undefined;
+      const headers = reset_token
+        ? { Authorization: `Bearer ${reset_token}`, 'Content-Type': 'application/json' }
+        : undefined;
       return putJSON<ResponseBacSiOi<null>>(url, body, { headers });
     }
   );

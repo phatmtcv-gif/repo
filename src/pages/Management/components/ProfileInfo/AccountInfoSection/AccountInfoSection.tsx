@@ -29,7 +29,8 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
           ? dayjs(meInfo.birthday, meInfo.role === ROLES.PATIENT ? DATE_FORMATS.DATE_ONLY : DATE_FORMATS.MONTH_DAY_YEAR)
           : undefined,
         address: meInfo.address,
-        gender: meInfo.gender
+        gender: meInfo.gender,
+        pharmacy_representative: meInfo.role === ROLES.PHARMACY ? meInfo.pharmacy_representative : undefined
       });
     }
   }, [meInfo, form]);
@@ -59,14 +60,27 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
         </div>
 
         <div className={styles.row}>
-          <Form.Item name='birthday' label='Năm sinh' className={styles.formItem}>
-            <DatePicker
-              format={DATE_FORMATS.DATE_ONLY || DATE_FORMATS.MONTH_DAY_YEAR}
-              placeholder='Nhập ngày sinh của bạn'
-              size='large'
-              style={{ width: '100%' }}
-            />
-          </Form.Item>
+          {meInfo?.role !== ROLES.PHARMACY && (
+            <Form.Item name='birthday' label='Năm sinh' className={styles.formItem}>
+              <DatePicker
+                format={DATE_FORMATS.DATE_ONLY || DATE_FORMATS.MONTH_DAY_YEAR}
+                placeholder='Nhập ngày sinh của bạn'
+                size='large'
+                style={{ width: '100%' }}
+              />
+            </Form.Item>
+          )}
+
+          {meInfo?.role === ROLES.PHARMACY && (
+            <Form.Item
+              name='pharmacy_representative'
+              label='Người đại diện'
+              className={styles.formItem}
+              rules={[{ required: true, message: 'Vui lòng nhập người đại diện' }]}
+            >
+              <Input placeholder='Nhập người đại diện của bạn' size='large' />
+            </Form.Item>
+          )}
 
           <Form.Item
             name='email'
@@ -82,12 +96,14 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
           <Input.TextArea placeholder='Nhập địa chỉ của bạn' rows={3} />
         </Form.Item>
 
-        <Form.Item name='gender' label='Giới tính' className={styles.genderGroup}>
-          <Radio.Group>
-            <Radio value='male'>Nam</Radio>
-            <Radio value='female'>Nữ</Radio>
-          </Radio.Group>
-        </Form.Item>
+        {meInfo?.role !== ROLES.PHARMACY && (
+          <Form.Item name='gender' label='Giới tính' className={styles.genderGroup}>
+            <Radio.Group>
+              <Radio value='male'>Nam</Radio>
+              <Radio value='female'>Nữ</Radio>
+            </Radio.Group>
+          </Form.Item>
+        )}
       </div>
     </div>
   );
