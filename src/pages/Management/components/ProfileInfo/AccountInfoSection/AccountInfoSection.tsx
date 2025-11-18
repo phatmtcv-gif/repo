@@ -21,7 +21,8 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
   useEffect(() => {
     if (meInfo) {
       form.setFieldsValue({
-        fullName: meInfo.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile).full_name || '',
+        avatar: meInfo?.avatar,
+        full_name: meInfo.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile).full_name || '',
         phone: meInfo.phone,
         email: meInfo.email,
         birthday: meInfo.birthday ? dayjs(meInfo.birthday, DATE_FORMATS.DATE_ONLY) : undefined,
@@ -37,7 +38,7 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
         <h3 className={styles.title}>Thông tin cá nhân</h3>
         <div className={styles.row}>
           <Form.Item
-            name='fullName'
+            name='full_name'
             label='Họ và tên *'
             className={styles.formItem}
             rules={[{ required: true, message: 'Vui lòng nhập họ và tên' }]}

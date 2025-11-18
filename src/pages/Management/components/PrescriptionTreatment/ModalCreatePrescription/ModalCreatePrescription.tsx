@@ -97,6 +97,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
           value={record.quantity}
           onChange={(e) => handleMedicineChange(record.id, 'quantity', Number(e.target.value))}
           placeholder='VD: 4'
+          min={1}
         />
       )
     },
@@ -130,6 +131,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
           value={record.usage}
           onChange={(e) => handleMedicineChange(record.id, 'usage', e.target.value)}
           placeholder='Nhập cách dùng'
+          type='text'
         />
       )
     },
@@ -169,6 +171,9 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     const response = await createPrescription(prescriptionParams);
     if (response.data?.id) {
       messageSuccess('Tạo đơn thuốc thành công');
+      form.resetFields();
+      setSelectedPatient(null);
+      setPatientSearch('');
       navigate(ROUTES.PHARMACY_SELECT + `?prescription_id=${response.data?.id}`);
       onClose();
     }
@@ -229,7 +234,14 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     <Modal
       title='Tạo đơn thuốc'
       open={open}
-      onCancel={onClose}
+      onCancel={() => {
+        form.resetFields();
+        setSelectedPatient(null);
+        setPatientSearch('');
+        setMedicines([]);
+        setDropdownOpen(false);
+        onClose();
+      }}
       width={800}
       footer={true}
       className={styles.ModalCreatePrescription}

@@ -5,6 +5,7 @@ export const STORAGE_TOKEN = 'access_token';
 export const STORAGE_REFRESH_TOKEN = 'refresh_token';
 export const STORAGE_TOKEN_EXPIRY = 'access_token_expiry';
 export const STORAGE_REMEMBER_ME = 'remember_me_data';
+export const STORAGE_FORGOT_PASSWORD_ROLE = 'forgot_password_role';
 
 //API
 export const BASE_API_URL = import.meta.env.VITE_BASE_API_URL;
@@ -93,3 +94,4 @@ export const AppointmentTypes = {
 // Storage
 export const STORAGE_PATIENT_LAT = 'patient_lat';
 export const STORAGE_PATIENT_LNG = 'patient_lng';
+export const STORAGE_LOCATION_HISTORY = 'location_history';

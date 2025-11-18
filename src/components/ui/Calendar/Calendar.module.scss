@@ -11,6 +11,10 @@
     .ant-picker-panel {
       border: none;
     }
+
+    .ant-picker-cell-disabled::before {
+      background: transparent;
+    }
   }
 }
 

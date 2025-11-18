@@ -36,6 +36,7 @@ export interface VerifyOTPParams {
 
 export interface ResetPasswordParams {
   new_password: string;
+  reset_token?: string;
 }
 
 export interface LoginDataResponse {
@@ -90,6 +91,7 @@ export interface DoctorProfile {
 
 export interface PharmacyProfile {
   id?: number;
+  avatar?: string;
   role?: Extract<Role, 'pharmacy'>;
   pharmacy_name?: string;
   pharmacy_representative?: string;
@@ -123,6 +125,7 @@ export interface PatientProfile {
   birthday: string;
   email: string;
   gender: 'male' | 'female';
+  avatar?: string;
 }
 
 export type Profile = DoctorProfile | PharmacyProfile | PatientProfile;
@@ -148,6 +151,7 @@ export interface UpdatePatientProfileParams {
   email?: string;
   full_name?: string;
   gender?: 'male' | 'female';
+  avatar?: string;
 }
 
 export interface UpdatePharmacyProfileParams {
@@ -190,3 +194,4 @@ export type PatientProfileUpdateResponse = ResponseBacSiOi<PatientProfile>;
 export type ListDoctorsResponse = ResponseBacSiOi<{ pagination: Pagination; result: DoctorProfile[] }>;
 export type DoctorAvailableSlotsResponse = ResponseBacSiOi<Slot[]>;
 export type ListPharmaciesResponse = ResponseBacSiOi<{ pagination: Pagination; result: PharmacyProfile[] }>;
+export type VerifyOTPResponse = ResponseBacSiOi<{ reset_token: string; expires_in: number }>;

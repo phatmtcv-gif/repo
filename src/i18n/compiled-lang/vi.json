@@ -118,5 +118,8 @@
   "upload_in_progress": "Đang tải ...",
   "upload_failed_title": "Tải lên thất bại",
   "upload_error_title": "Lỗi tải lên",
-  "update_certificate_menu": "Cập nhật chứng chỉ"
+  "update_certificate_menu": "Cập nhật chứng chỉ",
+  "location_history_title": "Vị trí của tôi",
+  "list_doctors_empty_title": "Không tìm thấy bác sĩ",
+  "list_doctors_empty_message": "Chúng tôi không tìm thấy bác sĩ nào phù hợp với tiêu chí tìm kiếm của bạn. Vui lòng thử điều chỉnh vị trí hoặc bộ lọc khoảng cách."
 }

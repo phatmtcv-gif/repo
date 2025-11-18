@@ -1,18 +1,18 @@
 import { Dropdown, Form, Spin } from 'antd';
 import type { MenuProps } from 'antd';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import GooglePlacesAutocomplete from 'react-google-autocomplete';
 import { useIntl } from 'react-intl';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { IconChevronLeft, IconFilterOutlined } from '@/assets/Icons';
+import { IconChevronLeft, IconDoctor, IconFilterOutlined } from '@/assets/Icons';
 import { Button } from '@/components/ui';
-import { useGetListDoctors } from '@/hooks';
+import { useDebounce, useGetListDoctors } from '@/hooks';
 import { DoctorProfile } from '@/types/user';
-import { ROUTES, getLocalStorage } from '@/utils';
-import { GOOGLE_MAPS_API_KEY, STORAGE_PATIENT_LAT, STORAGE_PATIENT_LNG } from '@/utils/constants';
+import { ROUTES } from '@/utils';
+import { GOOGLE_MAPS_API_KEY } from '@/utils/constants';
 
-import { DoctorCard } from '../components';
+import { DoctorCard, LocationHistoryDropdown, addToLocationHistory } from '../components';
 import styles from './ListDoctors.module.scss';
 
 const distanceOptions = [
@@ -30,31 +30,35 @@ const distanceOptions = [
 
 export default function DoctorList() {
   const { formatMessage } = useIntl();
-  const [selectedDistance, setSelectedDistance] = useState(distanceOptions[9]);
-  const [patientAddress, setPatientAddress] = useState('');
   const [form] = Form.useForm();
   const navigate = useNavigate();
   const location = useLocation();
 
+  const searchInputWrapperRef = useRef<HTMLDivElement>(null);
+
+  const [selectedDistance, setSelectedDistance] = useState(distanceOptions[9]);
+  const [patientAddress, setPatientAddress] = useState('');
+  const debouncedPatientAddress = useDebounce(patientAddress, 500);
   const [page, setPage] = useState(1);
   const [doctors, setDoctors] = useState<DoctorProfile[]>([]);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [showLocationHistory, setShowLocationHistory] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
+  const [patientLatLng, setPatientLatLng] = useState<{ lat: number; lng: number } | null>(null);
 
   const queryParams = new URLSearchParams(location.search);
   const specialtyIdParam = queryParams.get('dept');
   const specialtyId = specialtyIdParam ? Number(specialtyIdParam) : undefined;
-  const patientLat = getLocalStorage<number>(STORAGE_PATIENT_LAT, 0);
-  const patientLng = getLocalStorage<number>(STORAGE_PATIENT_LNG, 0);
 
   const { data, isLoading } = useGetListDoctors({
     page: page,
     limit: 10,
     specialty_id: specialtyId,
     radius: selectedDistance.value,
-    patient_address: patientAddress,
-    patient_lat: patientAddress ? undefined : patientLat,
-    patient_lng: patientAddress ? undefined : patientLng
+    patient_address: debouncedPatientAddress,
+    patient_lat: patientLatLng?.lat,
+    patient_lng: patientLatLng?.lng
   });
 
   useEffect(() => {
@@ -103,6 +107,84 @@ export default function DoctorList() {
     }
   }));
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.value === '') {
+      setPatientAddress('');
+      setIsTyping(false);
+      setShowLocationHistory(true);
+      setPatientLatLng(null);
+    } else {
+      setIsTyping(true);
+      setShowLocationHistory(false);
+      setPatientAddress(e.target.value);
+    }
+  };
+
+  const handleLocationSelect = (address: string) => {
+    setPatientAddress(address);
+    setPatientLatLng(null);
+    form.setFieldsValue({ address });
+    addToLocationHistory(address);
+    setShowLocationHistory(false);
+    setIsTyping(false);
+  };
+
+  useEffect(() => {
+    const findInput = () => {
+      return searchInputWrapperRef.current?.querySelector('input');
+    };
+
+    let inputElement = findInput();
+    if (!inputElement) {
+      const timeoutId = setTimeout(() => {
+        inputElement = findInput();
+        if (inputElement) {
+          setupEventListeners(inputElement);
+        }
+      }, 100);
+      return () => clearTimeout(timeoutId);
+    }
+
+    const setupEventListeners = (element: HTMLInputElement) => {
+      const handleFocus = () => {
+        if (!isTyping) {
+          setShowLocationHistory(true);
+        }
+      };
+
+      const handleBlur = () => {
+        setTimeout(() => {
+          if (!searchInputWrapperRef.current?.contains(document.activeElement)) {
+            setShowLocationHistory(false);
+          }
+        }, 200);
+      };
+
+      element.addEventListener('focus', handleFocus);
+      element.addEventListener('blur', handleBlur);
+
+      return () => {
+        element.removeEventListener('focus', handleFocus);
+        element.removeEventListener('blur', handleBlur);
+      };
+    };
+
+    return setupEventListeners(inputElement);
+  }, [isTyping]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchInputWrapperRef.current && !searchInputWrapperRef.current.contains(event.target as Node)) {
+        setShowLocationHistory(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -122,24 +204,41 @@ export default function DoctorList() {
 
         <Form form={form} className={styles.searchBar}>
           <Form.Item name='address' className={styles.searchInput}>
-            <GooglePlacesAutocomplete
-              apiKey={GOOGLE_MAPS_API_KEY}
-              style={{ width: '100%', height: '40px', padding: '8px 12px' }}
-              onPlaceSelected={(place) => {
-                setPatientAddress(place.formatted_address || '');
-                form.setFieldsValue({ address: place.formatted_address });
-              }}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                if (e.target.value === '') setPatientAddress('');
-              }}
-              options={{
-                types: ['geocode'],
-                componentRestrictions: { country: 'vn' }
-              }}
-              placeholder={formatMessage({ id: 'list_doctors_search_placeholder' })}
-              className={styles.searchInput}
-              defaultValue={form.getFieldValue('address')}
-            />
+            <div ref={searchInputWrapperRef} className={styles.searchInputWrapper}>
+              <GooglePlacesAutocomplete
+                apiKey={GOOGLE_MAPS_API_KEY}
+                style={{ width: '100%', height: '40px', padding: '8px 12px' }}
+                onPlaceSelected={(place) => {
+                  const address = place.formatted_address || '';
+                  setPatientAddress(address);
+                  form.setFieldsValue({ address });
+                  addToLocationHistory(address);
+                  setIsTyping(false);
+                  setShowLocationHistory(false);
+                }}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                  handleInputChange(e);
+                }}
+                options={{
+                  types: ['geocode'],
+                  componentRestrictions: { country: 'vn' }
+                }}
+                placeholder={formatMessage({ id: 'list_doctors_search_placeholder' })}
+                className={styles.searchInput}
+                defaultValue={form.getFieldValue('address')}
+                value={patientAddress}
+              />
+              {showLocationHistory && !patientAddress && !isTyping && (
+                <LocationHistoryDropdown
+                  onSelect={handleLocationSelect}
+                  onClose={() => setShowLocationHistory(false)}
+                  onSelectCurrentLocation={(lat, lng) => {
+                    setPatientLatLng({ lat, lng });
+                    setPatientAddress('Vị trí của tôi');
+                  }}
+                />
+              )}
+            </div>
           </Form.Item>
           <Dropdown menu={{ items: menuItems }} trigger={['click']} placement='bottomRight'>
             <Button variant='outlined' icon={<IconFilterOutlined />} className={styles.filterButton}>
@@ -150,17 +249,29 @@ export default function DoctorList() {
       </div>
 
       <div className={styles.doctorList}>
-        {doctors.map((doctor) => (
-          <DoctorCard key={doctor.id} doctor={doctor} />
-        ))}
-        {(loading || isLoading) && (
-          <div style={{ textAlign: 'center', padding: '20px' }}>
-            <Spin size='large' />
+        {doctors.length === 0 && !isLoading && !loading ? (
+          <div className={styles.emptyState}>
+            <div className={styles.emptyStateIcon}>
+              <IconDoctor />
+            </div>
+            <h3 className={styles.emptyStateTitle}>{formatMessage({ id: 'list_doctors_empty_title' })}</h3>
+            <p className={styles.emptyStateMessage}>{formatMessage({ id: 'list_doctors_empty_message' })}</p>
           </div>
-        )}
+        ) : (
+          <>
+            {doctors.map((doctor) => (
+              <DoctorCard key={doctor.id} doctor={doctor} />
+            ))}
+            {(loading || isLoading) && (
+              <div style={{ textAlign: 'center', padding: '20px' }}>
+                <Spin size='large' />
+              </div>
+            )}
 
-        {!hasMore && doctors.length > 0 && (
-          <div style={{ textAlign: 'center', padding: '20px', color: '#999' }}>No more doctors to load.</div>
+            {!hasMore && doctors.length > 0 && (
+              <div style={{ textAlign: 'center', padding: '20px', color: '#999' }}>No more doctors to load.</div>
+            )}
+          </>
         )}
       </div>
     </div>

@@ -5,5 +5,6 @@ import Certificate from './certificate.png';
 import Confetti from './confetti.png';
 import Doctor from './doctor.jpg';
 import doctorHoldingStethoscopeImg from './doctorHoldingStethoscope.jpg';
+import HeartImg from './heart.png';
 
-export { BacSiOiLogoImg, doctorHoldingStethoscopeImg, Doctor, Certificate, Confetti, BgUploadFile, IconZalo };
+export { BacSiOiLogoImg, doctorHoldingStethoscopeImg, Doctor, Certificate, Confetti, BgUploadFile, IconZalo, HeartImg };

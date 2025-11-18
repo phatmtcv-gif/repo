@@ -19,7 +19,9 @@ export class HttpError extends Error {
 const PATHS_TO_SKIP_REFRESH = [
   '/api/v1/auth/refresh',
   '/api/v1/auth/login',
-  '/api/v1/auth/register'
+  '/api/v1/auth/register',
+  '/api/v1/auth/password',
+  '/api/v1/auth/otp'
   // Add more paths here as needed
 ] as const;
 
@@ -103,7 +105,12 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   }
 
   if (response.ok) {
-    return (await response[responseType]()) as T;
+    // add response status code to the response
+    const responseData = await response[responseType]();
+    return {
+      ...responseData,
+      status: response.status
+    } as T;
   }
 
   throw new HttpError(response);

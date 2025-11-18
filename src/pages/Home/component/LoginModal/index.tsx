@@ -8,7 +8,15 @@ import Input from '@/components/ui/Input';
 import Button from '@/components/ui/button/button';
 import { useLogin } from '@/hooks';
 import { Role } from '@/types/user';
-import { MODAL_TYPES, ROLES, STORAGE_REMEMBER_ME, getLocalStorage, removeLocalStorage, setLocalStorage } from '@/utils';
+import {
+  MODAL_TYPES,
+  ROLES,
+  STORAGE_FORGOT_PASSWORD_ROLE,
+  STORAGE_REMEMBER_ME,
+  getLocalStorage,
+  removeLocalStorage,
+  setLocalStorage
+} from '@/utils';
 import type { RememberMeData } from '@/utils/storage';
 
 import RegisterTabs from '../RegisterModal/RegisterTabs';
@@ -81,6 +89,7 @@ export default function LoginModal(): React.ReactElement {
   };
 
   const handleForgotPassword = () => {
+    setLocalStorage(STORAGE_FORGOT_PASSWORD_ROLE, role);
     openModal(MODAL_TYPES.RESET_PASSWORD_MODAL);
   };
 
