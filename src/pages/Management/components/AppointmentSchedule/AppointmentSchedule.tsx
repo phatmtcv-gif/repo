@@ -148,14 +148,14 @@ export default function AppointmentSchedule() {
         </span>
       )
     },
-    {
-      key: 'completed',
-      label: (
-        <span>
-          Đã khám <span className={`${styles.badge} ${styles.completed}`}>{tabCounts.completed}</span>
-        </span>
-      )
-    }
+    // {
+    //   key: 'completed',
+    //   label: (
+    //     <span>
+    //       Đã khám <span className={`${styles.badge} ${styles.completed}`}>{tabCounts.completed}</span>
+    //     </span>
+    //   )
+    // }
   ];
 
   return (
