@@ -225,7 +225,7 @@ export default function AppointmentCard({
                   Chấp nhận
                 </Button>
               </>
-            ) : appointmentStatus === 'approved' && hasMeetLink && !isRejected ? (
+            ) : appointmentStatus === 'approved' ? (
               // Approved online/both appointments: Show "Enter appointment" and "Confirm done" buttons
               <>
                 <Button
@@ -237,9 +237,11 @@ export default function AppointmentCard({
                 >
                   Đóng phiên khám
                 </Button>
-                <Button variant='filled' block className={styles.enterBtn} onClick={handleEnterAppointment}>
-                  Vào phòng khám
-                </Button>
+                {hasMeetLink && !isRejected && (
+                  <Button variant='filled' block className={styles.enterBtn} onClick={handleEnterAppointment}>
+                    Vào phòng khám
+                  </Button>
+                )}
               </>
             ) : appointmentStatus === 'completed' ? (
               // Completed appointments: Show "Đã khám" button
