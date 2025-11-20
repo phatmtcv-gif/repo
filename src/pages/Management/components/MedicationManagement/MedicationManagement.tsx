@@ -3,6 +3,7 @@
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 import 'dayjs/locale/vi';
+import updateLocale from 'dayjs/plugin/updateLocale';
 
 import { DatePicker, Input, Layout, Select, Table, Tag } from 'antd';
 import locale from 'antd/es/date-picker/locale/vi_VN';
@@ -23,6 +24,49 @@ import styles from './MedicationManagement.module.scss';
 const { RangePicker } = DatePicker;
 
 const cx = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(' ');
+
+dayjs.extend(updateLocale);
+
+dayjs.updateLocale('vi', {
+  months: [
+    'Tháng 1',
+    'Tháng 2',
+    'Tháng 3',
+    'Tháng 4',
+    'Tháng 5',
+    'Tháng 6',
+    'Tháng 7',
+    'Tháng 8',
+    'Tháng 9',
+    'Tháng 10',
+    'Tháng 11',
+    'Tháng 12'
+  ],
+  monthsShort: [
+    'Thg 1',
+    'Thg 2',
+    'Thg 3',
+    'Thg 4',
+    'Thg 5',
+    'Thg 6',
+    'Thg 7',
+    'Thg 8',
+    'Thg 9',
+    'Thg 10',
+    'Thg 11',
+    'Thg 12'
+  ]
+});
+
+const viFullMonthLocale: typeof locale = {
+  ...locale,
+  lang: {
+    ...locale.lang,
+    // Header format của panel: dùng full month name + year
+    // MMMM -> "Tháng 11" (theo dayjs locale vi)
+    monthFormat: 'MMMM'
+  }
+};
 
 const areRangesEqual = (
   rangeA: [Dayjs | null, Dayjs | null] | null,
@@ -173,7 +217,7 @@ export default function MedicationManagement() {
   });
 
   // Fetch prescription counts from API
-  const { total, preparing, completed, cancelled, refetch: refetchCounts } = usePrescriptionCount(dateRangeParams);
+  const { total, preparing, completed, cancelled, refetch: refetchCounts } = usePrescriptionCount();
 
   const location = useLocation();
   const hasRefreshedRef = useRef(false);
@@ -453,7 +497,7 @@ export default function MedicationManagement() {
                 const wrapper = document.querySelector(`.${styles.dateRangeFilterWrapper}`) as HTMLElement;
                 return wrapper || document.body;
               }}
-              locale={locale}
+              locale={viFullMonthLocale}
               format={(value) => formatDateRangeValue(value)}
               className={styles.dateRangePicker}
               popupClassName={styles.customRangePicker}
