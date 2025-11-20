@@ -11,7 +11,8 @@ export enum AppointmentStatus {
   REJECTED = 'rejected',
   DONE = 'done',
   ONLINE = 'online',
-  CLINIC = 'clinic'
+  CLINIC = 'clinic',
+  COMPLETED = 'completed'
 }
 
 /**
