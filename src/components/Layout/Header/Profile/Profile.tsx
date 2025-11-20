@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   IconBell02,
   IconCalendar,
+  IconClock,
   IconFileCheck02,
   IconFileSearch02,
   IconLogout01,
@@ -85,13 +86,19 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
       case ROLES.DOCTOR:
         return (
           <>
-            <div className={styles.menuTile}>Thông tin Bác sĩ</div>
             {!isVerified && (
-              <div className={styles.menuItem} onClick={handleUpdateCertificate}>
-                <IconWarning />
-                <span>{formatMessage({ id: 'update_certificate_menu' })}</span>
+              <div
+                className={styles.menuItem}
+                style={{ backgroundColor: '#FFAB0014' }}
+                onClick={handleUpdateCertificate}
+              >
+                <IconClock type='primary' />
+                <span style={{ fontSize: '12px', fontWeight: 400, color: '#B76E00' }}>
+                  {'Hồ sơ của bạn đang chờ phê duyệt'}
+                </span>
               </div>
             )}
+            <div className={styles.menuTile}>Thông tin Bác sĩ</div>
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
               <IconUserCircle />
               <span>{formatMessage({ id: 'account_info_menu' })}</span>
@@ -158,7 +165,6 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
     <div className={styles.profileContainer}>
       <div className={styles.notification}>
         <IconBell02 />
-        {/* <Badge className={styles.badge} count={1} /> */}
       </div>
       <Dropdown
         className={styles.dropdown}
@@ -171,11 +177,6 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
       >
         <div className={styles.avatarWrapper}>
           <Avatar className={styles.avatar}>{name?.charAt?.(0)?.toUpperCase?.()}</Avatar>
-          {!isVerified && (role === ROLES.DOCTOR || role === ROLES.PHARMACY) && (
-            <div className={styles.warningBadge}>
-              <IconWarning width={20} height={20} />
-            </div>
-          )}
         </div>
       </Dropdown>
     </div>
