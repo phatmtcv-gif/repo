@@ -64,7 +64,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
   const { items: appointments } = useAppointments({
     limit: 100,
     status: AppointmentStatus.COMPLETED,
-    is_prescribed: false
+    is_prescribe: false
   });
 
   const handleDeleteMedicine = (id: string) => {

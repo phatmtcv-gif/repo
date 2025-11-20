@@ -50,7 +50,7 @@ export interface UseAppointmentsOptions {
   /**
    * Filter by prescription status (whether the appointment already has a prescription)
    */
-  is_prescribed?: boolean;
+  is_prescribe?: boolean;
   /**
    * SWR config overrides
    */
@@ -105,7 +105,7 @@ export const useAppointments = ({
   mode,
   doctor_id,
   patient_id,
-  is_prescribed,
+  is_prescribe,
   swr
 }: UseAppointmentsOptions = {}) => {
   const getApi = UseGetAPI();
@@ -119,11 +119,11 @@ export const useAppointments = ({
       mode,
       doctor_id,
       patient_id,
-      is_prescribed
+      is_prescribe
     };
 
     return buildFilterQueryString(params);
-  }, [limit, booking_day, status, mode, doctor_id, patient_id, is_prescribed]);
+  }, [limit, booking_day, status, mode, doctor_id, patient_id, is_prescribe]);
 
   // SWR getKey: returns null when we should stop loading
   const getKey: SWRInfiniteKeyLoader = useCallback(
