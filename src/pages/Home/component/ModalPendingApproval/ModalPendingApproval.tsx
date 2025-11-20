@@ -1,0 +1,92 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import { PendingApprovalImg, SuccessApprovalImg } from '@/assets/images';
+import { useGetModalAtom } from '@/atoms/ModalAtom';
+import Modal from '@/components/ui/Modal/Modal';
+import Button from '@/components/ui/button/button';
+import { ListMenuKeys, MODAL_TYPES } from '@/utils/constants';
+import { ROUTES } from '@/utils/pathRoutes';
+
+import styles from './ModalPendingApproval.module.scss';
+
+const ModalPendingApproval = () => {
+  const { isVisibleModal, closeModal } = useGetModalAtom();
+  const navigate = useNavigate();
+  const isPendingApproval = isVisibleModal === MODAL_TYPES.PENDING_APPROVAL_MODAL;
+  const isApproved = isVisibleModal === MODAL_TYPES.APPROVED_APPROVAL_MODAL;
+  const isVisible = isPendingApproval || isApproved;
+
+  const handleHomeClick = () => {
+    closeModal();
+    if (!isApproved) {
+      navigate(ROUTES.HOME);
+    } else {
+      navigate(`${ROUTES.MANAGEMENT}?selected_key=${ListMenuKeys.SCHEDULE_MANAGEMENT}&is_approved=true`);
+    }
+  };
+
+  const renderTitle = () => {
+    if (isPendingApproval) {
+      return 'Cảm ơn bạn đã đăng ký trở thành bác sĩ trên BácsĩƠi.';
+    }
+    return 'Tài khoản của bạn đã được xác minh thành công!';
+  };
+
+  const renderDescription = () => {
+    if (isPendingApproval) {
+      return 'Trong lúc chờ duyệt, bạn vẫn có thể sử dụng tiếp Bác Sĩ Ơi.';
+    }
+    return 'Chào mừng bạn đến với BácsĩOi.Hãy bắt đầu hành nghề và kích hoạt tài khoản bằng cách tạo lịch hẹn đầu tiên.';
+  };
+
+  const renderButtonText = () => {
+    if (isPendingApproval) {
+      return 'Trang chủ';
+    }
+    return 'Tạo lịch hẹn đầu tiên';
+  };
+
+  return (
+    <Modal
+      className={styles.modal}
+      open={isVisible}
+      onCancel={closeModal}
+      footer={null}
+      centered
+      width={466}
+      height={409}
+      destroyOnClose
+      maskClosable={false}
+      onClose={closeModal}
+    >
+      <div className={styles.imageContainer}>
+        <img
+          src={isPendingApproval ? PendingApprovalImg : SuccessApprovalImg}
+          alt='Pending Approval or Success Approval'
+          className={styles.headerImage}
+        />
+      </div>
+      <div className={styles.modalContent}>
+        <div className={styles.content}>
+          <h2 className={styles.title}>{renderTitle()}</h2>
+          <p className={styles.description}>{renderDescription()}</p>
+          <div className={styles.actions}>
+            <Button
+              className={styles.button}
+              variant={isPendingApproval ? 'outlined' : 'filled'}
+              buttonSize='large'
+              block
+              onClick={handleHomeClick}
+              style={isApproved ? { color: 'white' } : {}}
+            >
+              {renderButtonText()}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Modal>
+  );
+};
+
+export default ModalPendingApproval;

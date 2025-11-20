@@ -1,5 +1,5 @@
 import { Layout } from 'antd';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { IconMenu03 } from '@/assets/Icons';
@@ -8,8 +8,9 @@ import { Button } from '@/components/ui';
 import { useGetMe } from '@/hooks';
 import { DoctorOnboardingModal, LoginModal, PharmacyOnboardingModal, RegisterModal } from '@/pages/Home/component';
 import ForgotPassword from '@/pages/Home/component/ForgotPassword';
+import ModalPendingApproval from '@/pages/Home/component/ModalPendingApproval';
 import { Role } from '@/types/user';
-import { MODAL_TYPES } from '@/utils';
+import { MODAL_TYPES, ROLES, STORAGE_IS_APPROVED, getLocalStorage, setLocalStorage } from '@/utils';
 
 import styles from './Header.module.scss';
 import Logo from './Logo/Logo';
@@ -44,6 +45,17 @@ const Header: React.FC = () => {
     }
   }, [meInfo]);
 
+  const isVerified = getLocalStorage(STORAGE_IS_APPROVED, false);
+
+  useEffect(() => {
+    if (meInfo?.is_verified === false) {
+      openModal(MODAL_TYPES.PENDING_APPROVAL_MODAL);
+    } else if (meInfo?.is_verified === true && meInfo?.role === ROLES.DOCTOR && !isVerified) {
+      setLocalStorage(STORAGE_IS_APPROVED, true);
+      openModal(MODAL_TYPES.APPROVED_APPROVAL_MODAL);
+    }
+  }, [meInfo?.is_verified, openModal, meInfo?.role]);
+
   return (
     <AntHeader className={styles.header}>
       <div className={styles.container}>
@@ -75,6 +87,7 @@ const Header: React.FC = () => {
         <DoctorOnboardingModal open={isVisibleDoctorModal} onClose={closeModal} />
         <PharmacyOnboardingModal open={isVisiblePharmacyModal} onClose={closeModal} />
         <ForgotPassword />
+        <ModalPendingApproval />
       </div>
       <SideMenu open={openSideMenu} onClose={() => setOpenSideMenu(false)} />
     </AntHeader>

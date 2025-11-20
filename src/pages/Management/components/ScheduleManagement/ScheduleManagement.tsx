@@ -68,6 +68,15 @@ export default function AppointmentManager() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
 
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const isApproved = urlParams.get('is_approved');
+
+    if (isApproved) {
+      openModal(MODAL_TYPES.APPOINTMENT_MODAL);
+    }
+  }, []);
+
   // Handle accept appointment - open confirmation modal
   const handleAccept = useCallback(
     (appointment: AppointmentResponse) => {
