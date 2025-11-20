@@ -182,6 +182,7 @@ export default function AppointmentSchedule() {
         onClose={handleCloseCancelModal}
         onConfirm={handleConfirmCancel}
         isLoading={isCancelling}
+        appointment={items.find((item) => item.id === selectedAppointmentIdRef.current) || null}
       />
     </Layout.Content>
   );

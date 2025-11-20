@@ -14,13 +14,35 @@ import { Pagination } from '@/components/ui';
 import { usePrescriptionCount, usePrescriptions } from '@/hooks/services';
 import { useDebounce } from '@/hooks/utils';
 import { PrescriptionResponse, PrescriptionStatus } from '@/types/prescription';
-import { ROUTES } from '@/utils';
+import { ROUTES, useAsyncState } from '@/utils';
 
 import { DownOutlined, SearchOutlined } from '@ant-design/icons';
 
 import styles from './MedicationManagement.module.scss';
 
 const { RangePicker } = DatePicker;
+
+const cx = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(' ');
+
+const areRangesEqual = (
+  rangeA: [Dayjs | null, Dayjs | null] | null,
+  rangeB: [Dayjs | null, Dayjs | null] | null
+): boolean => {
+  if (!rangeA || !rangeB) return false;
+  const [startA, endA] = rangeA;
+  const [startB, endB] = rangeB;
+  if (!startA || !endA || !startB || !endB) return false;
+  return startA.isSame(startB, 'day') && endA.isSame(endB, 'day');
+};
+
+const normalizeRangeOrder = (range: [Dayjs | null, Dayjs | null] | null): [Dayjs | null, Dayjs | null] | null => {
+  if (!range || !range[0] || !range[1]) return range;
+  const [start, end] = range;
+  if (start.isAfter(end)) {
+    return [end, start];
+  }
+  return [start, end];
+};
 
 // Set dayjs locale to Vietnamese
 dayjs.locale('vi');
@@ -108,7 +130,7 @@ export default function MedicationManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [dateRange, setDateRange] = useState<[Dayjs | null, Dayjs | null] | null>([dayjs(), dayjs()]);
+  const [dateRange, setDateRange] = useAsyncState<[Dayjs | null, Dayjs | null] | null>([dayjs(), dayjs()]);
   const [tempDateRange, setTempDateRange] = useState<[Dayjs | null, Dayjs | null] | null>([dayjs(), dayjs()]);
   const [pickerOpen, setPickerOpen] = useState(false);
   const allowCloseRef = useRef(false);
@@ -130,15 +152,17 @@ export default function MedicationManagement() {
   }, [debouncedSearchQuery]);
 
   // Format date range for API (YYYY-MM-DD format)
+  const normalizedDateRange = useMemo(() => normalizeRangeOrder(dateRange ?? null), [dateRange]);
+
   const dateRangeParams = useMemo(() => {
-    if (!dateRange || !dateRange[0] || !dateRange[1]) {
+    if (!normalizedDateRange || !normalizedDateRange[0] || !normalizedDateRange[1]) {
       return {};
     }
     return {
-      from_date: dateRange[0].format('DD-MM-YYYY'),
-      to_date: dateRange[1].format('DD-MM-YYYY')
+      from_date: normalizedDateRange[0].format('DD-MM-YYYY'),
+      to_date: normalizedDateRange[1].format('DD-MM-YYYY')
     };
-  }, [dateRange]);
+  }, [normalizedDateRange]);
 
   // Use API hook with pagination
   const { items, pagination, isLoading, loadMore, isReachingEnd, refreshAll } = usePrescriptions({
@@ -149,7 +173,7 @@ export default function MedicationManagement() {
   });
 
   // Fetch prescription counts from API
-  const { total, preparing, completed, cancelled, refetch: refetchCounts } = usePrescriptionCount();
+  const { total, preparing, completed, cancelled, refetch: refetchCounts } = usePrescriptionCount(dateRangeParams);
 
   const location = useLocation();
   const hasRefreshedRef = useRef(false);
@@ -206,6 +230,71 @@ export default function MedicationManagement() {
     if (neededForPage > totalLoaded && !isReachingEnd && items.length > 0) {
       loadMore();
     }
+  };
+
+  const activeRange = pickerOpen ? tempDateRange : dateRange;
+
+  const handleCalendarChange = (dates: [Dayjs | null, Dayjs | null] | null) => {
+    if (!dates || (!dates[0] && !dates[1])) {
+      setTempDateRange(null);
+      return;
+    }
+
+    const [start, end] = dates;
+
+    if (start && !end) {
+      setTempDateRange([start, null]);
+      return;
+    }
+
+    if (start && end) {
+      setTempDateRange(normalizeRangeOrder([start, end]));
+    }
+  };
+
+  const renderDateCell = (current: Dayjs) => {
+    let [start, end] = activeRange || [];
+    if (start && end && start.isAfter(end)) {
+      [start, end] = [end, start];
+    }
+    const hasEnd = Boolean(end);
+
+    const isStart = Boolean(start && current.isSame(start, 'day'));
+    const isEnd = Boolean(end && current.isSame(end, 'day'));
+    const isSameDaySelection = Boolean(start && end && start.isSame(end, 'day'));
+    const hasStart = Boolean(start);
+    const isSingleDay = Boolean(hasStart && (!hasEnd || isSameDaySelection)) && isStart;
+    const isInRange =
+      Boolean(start && end) &&
+      !isSameDaySelection &&
+      current.isAfter(start as Dayjs, 'day') &&
+      current.isBefore(end as Dayjs, 'day');
+    const isMultiDayRange = Boolean(start && end && !isSameDaySelection);
+
+    const isRangeDay = !isSingleDay && (isStart || isEnd || isInRange);
+
+    const wrapperClassName = cx(
+      styles.calendarCellWrapper,
+      isRangeDay && styles.rangeCell,
+      isInRange && styles.rangeCellMiddle,
+      isStart && isMultiDayRange && styles.rangeCellStart,
+      isEnd && isMultiDayRange && styles.rangeCellEnd,
+      isSingleDay && styles.singleDayWrapper
+    );
+
+    const cellClassName = cx(
+      styles.calendarCell,
+      isSingleDay && styles.singleDayCell,
+      isStart && isMultiDayRange && styles.rangeEdgeCellStart,
+      isEnd && isMultiDayRange && styles.rangeEdgeCellEnd,
+      current.isSame(dayjs(), 'day') && styles.todayCell
+    );
+
+    return (
+      <div className={wrapperClassName}>
+        <div className={cellClassName}>{current.date()}</div>
+      </div>
+    );
   };
 
   const columns = [
@@ -337,9 +426,17 @@ export default function MedicationManagement() {
           }}
         />
         <div className={styles.dateRangeFilterWrapper}>
-          <div className={styles.customDateInput} onClick={() => setPickerOpen(true)}>
+          <div
+            className={styles.customDateInput}
+            onClick={() => {
+              setTempDateRange(normalizedDateRange);
+              setPickerOpen(true);
+            }}
+          >
             <span className={styles.dateInputText}>
-              {dateRange && dateRange[0] && dateRange[1] ? formatDateRangeDisplay(dateRange) : 'Từ ngày - Đến ngày'}
+              {normalizedDateRange && normalizedDateRange[0] && normalizedDateRange[1]
+                ? formatDateRangeDisplay(normalizedDateRange)
+                : 'Từ ngày - Đến ngày'}
             </span>
             <IconCalendar />
           </div>
@@ -347,28 +444,11 @@ export default function MedicationManagement() {
             <RangePicker
               value={pickerOpen ? tempDateRange : dateRange}
               onChange={(dates) => {
-                // Only update tempDateRange, don't handle open/close
                 setTempDateRange(dates);
               }}
-              onOpenChange={(open) => {
-                // Don't handle open/close here - only controlled by CTA buttons
-                // When opening, initialize tempDateRange with current confirmed value
-                if (open) {
-                  setTempDateRange(dateRange);
-                  allowCloseRef.current = false;
-                } else {
-                  // Prevent auto-close, keep picker open unless explicitly allowed by CTA buttons
-                  if (!allowCloseRef.current) {
-                    // Force it to stay open
-                    setTimeout(() => {
-                      if (!allowCloseRef.current) {
-                        setPickerOpen(true);
-                      }
-                    }, 0);
-                  }
-                }
-              }}
+              onCalendarChange={handleCalendarChange}
               open={pickerOpen}
+              dateRender={renderDateCell}
               getPopupContainer={() => {
                 const wrapper = document.querySelector(`.${styles.dateRangeFilterWrapper}`) as HTMLElement;
                 return wrapper || document.body;
@@ -376,23 +456,25 @@ export default function MedicationManagement() {
               locale={locale}
               format={(value) => formatDateRangeValue(value)}
               className={styles.dateRangePicker}
+              popupClassName={styles.customRangePicker}
               placeholder={['Từ ngày', 'Đến ngày']}
               defaultValue={[dayjs(), dayjs()]}
               allowClear
               suffixIcon={null}
+              // nextIcon={null}
               renderExtraFooter={() => (
                 <div className={styles.pickerFooter}>
                   <button
                     className={styles.todayButton}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      e.preventDefault();
+                    onClick={() => {
                       // Hôm nay: Set current day and close
                       const today = dayjs();
                       const todayRange: [Dayjs, Dayjs] = [today, today];
-                      setTempDateRange(todayRange);
+                      setTempDateRange(() => [...todayRange]);
                       setDateRange(todayRange);
                       setCurrentPage(1);
+                      refreshAll();
+                      refetchCounts();
                       // Allow close and close picker
                       allowCloseRef.current = true;
                       setPickerOpen(false);
@@ -403,12 +485,10 @@ export default function MedicationManagement() {
                   <div className={styles.footerActions}>
                     <button
                       className={styles.cancelButton}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        e.preventDefault();
+                      onClick={() => {
                         // Huỷ: Close date picker and keep current data (dateRange unchanged)
                         // Reset tempDateRange to current dateRange
-                        setTempDateRange(dateRange);
+                        setTempDateRange(normalizedDateRange);
                         allowCloseRef.current = true;
                         setPickerOpen(false);
                       }}
@@ -417,13 +497,21 @@ export default function MedicationManagement() {
                     </button>
                     <button
                       className={styles.confirmButton}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        e.preventDefault();
+                      onClick={() => {
                         // Xác nhận: Submit selected date and close
-                        if (tempDateRange && tempDateRange[0] && tempDateRange[1]) {
-                          setDateRange(tempDateRange);
-                          setCurrentPage(1);
+                        const normalizedTempRange = normalizeRangeOrder(tempDateRange);
+                        if (normalizedTempRange && normalizedTempRange[0] && normalizedTempRange[1]) {
+                          const hasChanges = !areRangesEqual(normalizedTempRange, normalizedDateRange);
+                          if (hasChanges) {
+                            setDateRange(normalizedTempRange);
+                          } else {
+                            console.log('normalizedTempRange');
+                            setDateRange(normalizedTempRange, () => {
+                              setCurrentPage(1);
+                              refreshAll();
+                              refetchCounts();
+                            });
+                          }
                         }
                         // Allow close and close picker
                         allowCloseRef.current = true;

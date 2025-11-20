@@ -317,17 +317,17 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
             </>
           )}
 
-          {isRejected && (
+          {isRejected ? (
             <div className={styles.rejectionContainer}>
               <div className={styles.rejectionTitle}>{rejectionTitle}</div>
-              {rejectionReason && (
+              {rejectionReason ? (
                 <div className={styles.rejectionReasonWrapper}>
                   <div className={styles.rejectionReasonLabel}>Lý do:</div>
                   <div className={styles.rejectionReason}>{rejectionReason}</div>
                 </div>
-              )}
+              ) : null}
             </div>
-          )}
+          ) : null}
 
           {!isRejected && <div className={styles.actions}>{renderButton()}</div>}
         </div>

@@ -1,3 +1,5 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+
 export function buildQuery(params: Record<string, unknown>): string {
   const searchParams = new URLSearchParams();
 
@@ -58,4 +60,34 @@ export const getGenderVietnamese = (gender: string | undefined | null): string =
   if (lowerGender === 'male') return 'Nam';
   if (lowerGender === 'female') return 'Nữ';
   return gender; // Return as-is if already in Vietnamese or unknown value
+};
+
+export const useAsyncState = <T>(initialState?: T) => {
+  const [state, setState] = useState<T | undefined>(initialState);
+  const resolveState = useRef<() => void | undefined>(null);
+  const isMounted = useRef(false);
+
+  useEffect(() => {
+    isMounted.current = true;
+
+    return () => {
+      isMounted.current = false;
+      resolveState.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (resolveState.current) {
+      resolveState.current?.();
+    }
+  }, [state]);
+
+  const setAsyncState = useCallback((newState?: T, cb?: () => void) => {
+    if (cb) {
+      resolveState.current = cb;
+    }
+    setState(newState);
+  }, []);
+
+  return [state, setAsyncState] as const;
 };
