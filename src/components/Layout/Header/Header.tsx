@@ -54,7 +54,7 @@ const Header: React.FC = () => {
       setLocalStorage(STORAGE_IS_APPROVED, true);
       openModal(MODAL_TYPES.APPROVED_APPROVAL_MODAL);
     }
-  }, [meInfo?.is_verified, openModal, meInfo?.role]);
+  }, [meInfo?.is_verified, openModal, meInfo?.role, isVerified]);
 
   return (
     <AntHeader className={styles.header}>
