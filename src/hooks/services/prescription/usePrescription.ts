@@ -183,7 +183,7 @@ export const usePrescriptions = ({
 
   // Reset pages to 1 when filters change (SWR will automatically refetch when key changes)
   useEffect(() => {
-    console.log('filterQS', filterQS);
+    // console.log('filterQS', filterQS);
     setSize(1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterQS]);
