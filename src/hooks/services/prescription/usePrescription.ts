@@ -155,12 +155,12 @@ export const usePrescriptions = ({
     mutate: mutateSWR,
     isValidating
   } = useSWRInfinite<PrescriptionsListResponse>(getKey, (url: string) => getApi<PrescriptionsListResponse>(url), {
-    revalidateOnFocus: swr?.revalidateOnFocus ?? true,
+    revalidateOnFocus: swr?.revalidateOnFocus ?? false,
     revalidateIfStale: swr?.revalidateIfStale ?? false,
-    revalidateOnReconnect: swr?.revalidateOnReconnect ?? true,
-    revalidateFirstPage: swr?.revalidateFirstPage ?? true,
-    // Deduplicate requests to prevent refetching same pages
-    dedupingInterval: 2000
+    revalidateOnReconnect: swr?.revalidateOnReconnect ?? false,
+    revalidateFirstPage: swr?.revalidateFirstPage ?? false,
+    // Disable caching - always fetch fresh data
+    dedupingInterval: 0
   });
 
   // Flatten items from all pages
@@ -183,6 +183,7 @@ export const usePrescriptions = ({
 
   // Reset pages to 1 when filters change (SWR will automatically refetch when key changes)
   useEffect(() => {
+    console.log('filterQS', filterQS);
     setSize(1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterQS]);
@@ -401,12 +402,41 @@ export const useUpdateDrugPrices = () => {
  *
  * @example
  * const { total, preparing, completed, isLoading, refetch } = usePrescriptionCount();
+ * const { total, preparing, completed, isLoading, refetch } = usePrescriptionCount({ from_date: '01-01-2024', to_date: '31-01-2024' });
  */
-export const usePrescriptionCount = () => {
+export const usePrescriptionCount = ({ from_date, to_date }: { from_date?: string; to_date?: string } = {}) => {
   const getApi = UseGetAPI();
 
+  // Build query string with date parameters
+  const queryString = useMemo(() => {
+    const params: Record<string, unknown> = {};
+
+    if (from_date !== undefined && from_date !== null && from_date !== '') {
+      params.from_date = from_date;
+    }
+
+    if (to_date !== undefined && to_date !== null && to_date !== '') {
+      params.to_date = to_date;
+    }
+
+    const query = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        query.append(key, String(value));
+      }
+    });
+
+    return query.toString();
+  }, [from_date, to_date]);
+
+  // Build the API endpoint with query string
+  const endpoint = useMemo(() => {
+    const baseUrl = API_ENDPOINTS.PRESCRIPTION_COUNT;
+    return queryString ? `${baseUrl}?${queryString}` : baseUrl;
+  }, [queryString]);
+
   const { data, error, isLoading, mutate } = useSWR<PrescriptionCountResponse>(
-    API_ENDPOINTS.PRESCRIPTION_COUNT,
+    endpoint,
     getApi,
     {
       revalidateOnFocus: false,

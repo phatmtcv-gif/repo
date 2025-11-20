@@ -358,46 +358,162 @@
     color: #212b36;
   }
 
-  // Make sure the popup panel is visible
-  :global(.ant-picker-dropdown-hidden) {
-    display: none !important;
-  }
-
-  // Ensure selected dates are visible in calendar
   :global {
-    .ant-picker-cell-selected .ant-picker-cell-inner {
-      background: #1890ff !important;
-      color: #fff !important;
-      border-color: #1890ff !important;
-      font-weight: 600 !important;
+    .ant-picker-dropdown-hidden {
+      display: none !important;
     }
 
-    .ant-picker-cell-in-range {
-      background: #e6f4ff !important;
-
-      .ant-picker-cell-inner {
-        background: transparent !important;
-      }
-    }
-
+    .ant-picker-cell-in-view .ant-picker-cell-inner,
     .ant-picker-cell-range-start .ant-picker-cell-inner,
-    .ant-picker-cell-range-end .ant-picker-cell-inner {
-      background: #1890ff !important;
-      color: #fff !important;
-      border-color: #1890ff !important;
-      font-weight: 600 !important;
-    }
-
-    .ant-picker-cell-today .ant-picker-cell-inner {
-      border-color: #1890ff !important;
+    .ant-picker-cell-range-end .ant-picker-cell-inner,
+    .ant-picker-cell-in-range .ant-picker-cell-inner,
+    .ant-picker-cell-selected .ant-picker-cell-inner {
+      background: transparent !important;
+      color: #212b36 !important;
+      border-color: transparent !important;
       font-weight: 500 !important;
     }
 
     .ant-picker-cell:hover .ant-picker-cell-inner {
-      background: #f0f7ff !important;
+      background: transparent !important;
+    }
+
+    .ant-picker-cell:not(.ant-picker-cell-in-view) {
+      visibility: hidden;
+      pointer-events: none;
     }
   }
 }
+
+.customRangePicker {
+  :global {
+    .ant-picker-panel-container {
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
+    }
+
+    .ant-picker-cell {
+      padding: 6px 0;
+    }
+
+    .ant-picker-cell:not(.ant-picker-cell-in-view) {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .ant-picker-header-super-next-btn {
+      display: none !important;
+    }
+
+    .ant-picker-header-super-prev-btn {
+      display: none !important;
+    }
+  }
+}
+
+.calendarCellWrapper {
+  position: relative;
+  width: 36px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2px;
+}
+
+.rangeCell {
+  &::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    border-radius: 999px;
+    background: #e7efff;
+    z-index: 0;
+    left: 0;
+    right: 0;
+  }
+}
+
+.rangeCellStart::before {
+  left: 18px;
+  right: -6px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.rangeCellEnd::before {
+  left: -6px;
+  right: 18px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.rangeCellMiddle::before {
+  left: -6px;
+  right: -6px;
+}
+
+.singleDayWrapper {
+  width: 32px;
+  margin: 0;
+}
+
+.singleDayWrapper::before {
+  display: none;
+}
+
+.calendarCell {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #212b36;
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.singleDayCell {
+  background: #1c59ff;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(28, 89, 255, 0.25);
+}
+
+.rangeEdgeCellStart,
+.rangeEdgeCellEnd {
+  background: #1c59ff;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(28, 89, 255, 0.25);
+}
+
+.rangeEdgeCellStart {
+  border-top-left-radius: 999px;
+  border-bottom-left-radius: 999px;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.rangeEdgeCellEnd {
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.todayCell {
+  border: 1px solid #1c59ff;
+}
+
+.calendarCellWrapper:not(.rangeCell):hover .calendarCell:not(.singleDayCell),
+.rangeCell:hover .calendarCell:not(.rangeEdgeCellStart):not(.rangeEdgeCellEnd) {
+  background: rgba(28, 89, 255, 0.08);
+}
+
 
 .pickerFooter {
   display: flex;
@@ -410,10 +526,10 @@
 
 .todayButton {
   padding: 6px 16px;
-  border: 1px solid #40a9ff;
+  border: 1px solid #0050FF;
   background-color: #fff;
-  color: #1890ff;
-  border-radius: 4px;
+  color: #0050FF;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
@@ -440,7 +556,7 @@
   border: 1px solid #d9d9d9;
   background-color: #fff;
   color: #212b36;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
@@ -458,10 +574,10 @@
 
 .confirmButton {
   padding: 6px 16px;
-  border: 1px solid #1890ff;
-  background-color: #1890ff;
+  border: 1px solid #0050FF;;
+  background-color: #0050FF;;
   color: #fff;
-  border-radius: 4px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
