@@ -1,6 +1,6 @@
 import { Form, Input, Popconfirm, Table } from 'antd';
 import type React from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { IconPlus, IconTrash02 } from '@/assets/Icons';
@@ -61,11 +61,19 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     setMedicines([...medicines, newMedicine]);
   };
 
-  const { items: appointments } = useAppointments({
+  const { items: appointments, refreshAll } = useAppointments({
     limit: 100,
     status: AppointmentStatus.COMPLETED,
     is_prescribe: false
   });
+
+  // Refetch appointments when modal opens
+  useEffect(() => {
+    if (open) {
+      refreshAll();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   const handleDeleteMedicine = (id: string) => {
     setMedicines(medicines.filter((med) => med.id !== id));
