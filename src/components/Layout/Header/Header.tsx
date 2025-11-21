@@ -48,9 +48,13 @@ const Header: React.FC = () => {
   const isVerified = getLocalStorage(STORAGE_IS_APPROVED, false);
 
   useEffect(() => {
-    if (meInfo?.is_verified === false) {
+    if (meInfo?.is_verified === false && (meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY)) {
       openModal(MODAL_TYPES.PENDING_APPROVAL_MODAL);
-    } else if (meInfo?.is_verified === true && meInfo?.role === ROLES.DOCTOR && !isVerified) {
+    } else if (
+      meInfo?.is_verified === true &&
+      (meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY) &&
+      !isVerified
+    ) {
       setLocalStorage(STORAGE_IS_APPROVED, true);
       openModal(MODAL_TYPES.APPROVED_APPROVAL_MODAL);
     }
