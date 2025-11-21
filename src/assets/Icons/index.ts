@@ -46,3 +46,4 @@ export { default as IconTarget02 } from './icon_target_02';
 export { default as IconPhone } from './icon_phone';
 export { default as IconNavigationPointer01 } from './icon_navigation_pointer_01';
 export { default as IconMyLocation } from './icon_my_location';
+export { default as IconEdit05 } from './icon_edit_05';
