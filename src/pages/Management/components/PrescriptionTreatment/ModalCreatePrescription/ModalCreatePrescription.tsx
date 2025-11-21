@@ -64,7 +64,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
   const { items: appointments, refreshAll } = useAppointments({
     limit: 100,
     status: AppointmentStatus.COMPLETED,
-    is_prescribe: false
+    is_prescribed: false
   });
 
   // Refetch appointments when modal opens
