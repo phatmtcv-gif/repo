@@ -1,5 +1,5 @@
-import { Avatar, Dropdown } from 'antd';
-import React, { useState } from 'react';
+import { Avatar, Badge, Dropdown } from 'antd';
+import React, { useCallback, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 
@@ -16,10 +16,11 @@ import {
 } from '@/assets/Icons';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import { Tag } from '@/components/ui';
-import { useLogout } from '@/hooks';
+import { useLogout, useNotificationCount } from '@/hooks';
 import { Role } from '@/types/user';
 import { ListMenuKeys, MODAL_TYPES, ROLES, ROLE_LABELS, ROUTES } from '@/utils';
 
+import NotificationDropdown, { NotificationDropdownRef } from './NotificationDropdown/NotificationDropdown';
 import styles from './Profile.module.scss';
 
 interface ProfileProps {
@@ -30,11 +31,14 @@ interface ProfileProps {
 
 export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [notificationDropdownOpen, setNotificationDropdownOpen] = useState(false);
+  const notificationDropdownRef = useRef<NotificationDropdownRef>(null);
   const navigate = useNavigate();
 
   const { formatMessage } = useIntl();
   const { logout } = useLogout();
   const { openModal } = useGetModalAtom();
+  const { unread } = useNotificationCount();
 
   const handleMenuItemClick = (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => {
     setDropdownOpen(false);
@@ -161,14 +165,48 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
     </div>
   );
 
+  const notificationContent = useCallback(
+    () => (
+      <NotificationDropdown
+        ref={notificationDropdownRef}
+        open={notificationDropdownOpen}
+        role={role}
+        onClose={() => setNotificationDropdownOpen(false)}
+      />
+    ),
+    [notificationDropdownOpen, role]
+  );
+
+  const handleNotificationDropdownChange = useCallback((open: boolean) => {
+    setNotificationDropdownOpen(open);
+    if (open) {
+      // Refresh first page when dropdown opens
+      notificationDropdownRef.current?.refreshFirstPage();
+    }
+  }, []);
+
   return (
     <div className={styles.profileContainer}>
-      <div className={styles.notification}>
-        <IconBell02 />
-      </div>
+      <Dropdown
+        className={styles.notificationDropdown}
+        popupRender={() => notificationContent()}
+        placement='bottomRight'
+        trigger={['click']}
+        arrow={false}
+        open={notificationDropdownOpen}
+        destroyOnHidden={false}
+        // destroyOnHidden={true}
+        onOpenChange={handleNotificationDropdownChange}
+      >
+        <div className={`${styles.notification} ${unread >= 100 ? styles.notificationLarge : ''}`}>
+          <Badge count={unread > 0 ? unread : 0} size='small' style={{ right: 0, marginTop: 0 }}>
+            <IconBell02 />
+          </Badge>
+        </div>
+      </Dropdown>
       <Dropdown
         className={styles.dropdown}
-        dropdownRender={() => menuContent}
+        popupRender={() => menuContent}
         placement='bottomRight'
         trigger={['click']}
         arrow={false}

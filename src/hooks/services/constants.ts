@@ -47,5 +47,9 @@ export const API_ENDPOINTS = {
   DELETE_REVIEW: '/api/v1/reviews/:id',
   // Pharmacy
   PHARMACIES: '/api/v1/pharmacies',
-  ASSIGN_PRESCRIPTION_TO_PHARMACY: '/api/v1/prescriptions/:id/pharmacy'
+  ASSIGN_PRESCRIPTION_TO_PHARMACY: '/api/v1/prescriptions/:id/pharmacy',
+  // Notifications
+  NOTIFICATIONS: '/api/v1/notifications',
+  NOTIFICATIONS_COUNT: '/api/v1/notifications/count',
+  NOTIFICATIONS_READ: '/api/v1/notifications/read'
 } as const;
