@@ -1,5 +1,3 @@
-'use client';
-
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 import 'dayjs/locale/vi';
@@ -62,8 +60,6 @@ const viFullMonthLocale: typeof locale = {
   ...locale,
   lang: {
     ...locale.lang,
-    // Header format của panel: dùng full month name + year
-    // MMMM -> "Tháng 11" (theo dayjs locale vi)
     monthFormat: 'MMMM'
   }
 };
@@ -88,16 +84,13 @@ const normalizeRangeOrder = (range: [Dayjs | null, Dayjs | null] | null): [Dayjs
   return [start, end];
 };
 
-// Set dayjs locale to Vietnamese
 dayjs.locale('vi');
 
-// Helper function to format prescription ID
 const formatPrescriptionId = (id: number | undefined | null): string => {
   const numId = id || 0;
   return `DT-${numId}`;
 };
 
-// Helper function to format date range display
 const formatDateRangeValue = (date: Dayjs | null): string => {
   if (!date) return '';
   const today = dayjs();
@@ -108,7 +101,6 @@ const formatDateRangeValue = (date: Dayjs | null): string => {
   return date.format('DD/MM/YYYY');
 };
 
-// Helper function to format date range for display
 const formatDateRangeDisplay = (dates: [Dayjs | null, Dayjs | null] | null): string => {
   if (!dates || !dates[0] || !dates[1]) {
     return '';
@@ -119,18 +111,15 @@ const formatDateRangeDisplay = (dates: [Dayjs | null, Dayjs | null] | null): str
   const isEndToday = endDate.isSame(today, 'day');
   const isSameDay = startDate.isSame(endDate, 'day');
 
-  // If both dates are today and the same day, show single date format
   if (isStartToday && isEndToday && isSameDay) {
     return formatDateRangeValue(startDate);
   }
 
-  // Otherwise show range format
   const startFormatted = formatDateRangeValue(startDate);
   const endFormatted = formatDateRangeValue(endDate);
   return `${startFormatted} - ${endFormatted}`;
 };
 
-// Helper function to format date
 const formatDate = (dateString: string | undefined | null): string => {
   if (!dateString) return '--';
   const date = new Date(dateString);
@@ -141,7 +130,6 @@ const formatDate = (dateString: string | undefined | null): string => {
   return `${day}/${month}/${year}`;
 };
 
-// Helper to get status as enum
 const getStatus = (status?: string): PrescriptionStatus => {
   const normalized = (status || 'assigned').toLowerCase();
   switch (normalized) {
@@ -180,22 +168,18 @@ export default function MedicationManagement() {
   const allowCloseRef = useRef(false);
   const pageSize = 20;
 
-  // Debounce search query to avoid excessive API calls (500ms delay)
   const debouncedSearchQuery = useDebounce(searchQuery, 500);
 
-  // Parse search query: if it's a number, treat it as prescription_id
   const prescriptionId = useMemo(() => {
     const trimmed = debouncedSearchQuery.trim();
     if (!trimmed) return undefined;
     const num = Number(trimmed);
-    // Check if it's a valid number and not NaN
     if (!isNaN(num) && isFinite(num) && num > 0) {
       return num;
     }
     return undefined;
   }, [debouncedSearchQuery]);
 
-  // Format date range for API (YYYY-MM-DD format)
   const normalizedDateRange = useMemo(() => normalizeRangeOrder(dateRange ?? null), [dateRange]);
 
   const dateRangeParams = useMemo(() => {
@@ -208,7 +192,6 @@ export default function MedicationManagement() {
     };
   }, [normalizedDateRange]);
 
-  // Use API hook with pagination
   const { items, pagination, isLoading, loadMore, isReachingEnd, refreshAll } = usePrescriptions({
     limit: pageSize,
     ...(statusFilter !== 'all' && { status: statusFilter }),
@@ -216,35 +199,26 @@ export default function MedicationManagement() {
     ...dateRangeParams
   });
 
-  // Fetch prescription counts from API
   const { total, preparing, completed, cancelled, refetch: refetchCounts } = usePrescriptionCount();
 
   const location = useLocation();
   const hasRefreshedRef = useRef(false);
 
-  // Refresh list when navigating back from detail page (only once)
   useEffect(() => {
-    // Check if we're coming from a prescription detail page
     const isFromDetailPage = location.state?.fromDetail === true;
 
     if (isFromDetailPage && !hasRefreshedRef.current) {
       hasRefreshedRef.current = true;
       refreshAll();
       refetchCounts();
-      // Reset after a short delay to allow refresh on next navigation
       setTimeout(() => {
         hasRefreshedRef.current = false;
       }, 1000);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.state]);
 
-  // Filter by search query (client-side for other fields when not using prescription_id)
   const filteredMedications = useMemo(() => {
-    // If using prescription_id search, API already filtered, return items as-is
     if (prescriptionId) return items;
-
-    // Otherwise, filter client-side for other fields
     if (!debouncedSearchQuery.trim()) return items;
     const query = debouncedSearchQuery.toLowerCase();
     return items.filter(
@@ -256,19 +230,14 @@ export default function MedicationManagement() {
     );
   }, [items, debouncedSearchQuery, prescriptionId]);
 
-  // Calculate pagination for current page
   const paginatedData = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     const end = start + pageSize;
     return filteredMedications.slice(start, end);
   }, [filteredMedications, currentPage, pageSize]);
 
-  // Handle page change
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    // Load more data if needed (for infinite scroll approach)
-    // For traditional pagination, we'd need to refetch with new page
-    // For now, using client-side pagination of loaded data
     const totalLoaded = items.length;
     const neededForPage = page * pageSize;
     if (neededForPage > totalLoaded && !isReachingEnd && items.length > 0) {
@@ -463,10 +432,9 @@ export default function MedicationManagement() {
           prefix={<SearchOutlined />}
           className={styles.searchInput}
           value={searchQuery}
-          // style={{ height: '48px' }}
           onChange={(e) => {
             setSearchQuery(e.target.value);
-            setCurrentPage(1); // Reset to first page on search
+            setCurrentPage(1);
           }}
         />
         <div className={styles.dateRangeFilterWrapper}>
@@ -511,7 +479,6 @@ export default function MedicationManagement() {
                   <button
                     className={styles.todayButton}
                     onClick={() => {
-                      // Hôm nay: Set current day and close
                       const today = dayjs();
                       const todayRange: [Dayjs, Dayjs] = [today, today];
                       setTempDateRange(() => [...todayRange]);
@@ -519,7 +486,6 @@ export default function MedicationManagement() {
                       setCurrentPage(1);
                       refreshAll();
                       refetchCounts();
-                      // Allow close and close picker
                       allowCloseRef.current = true;
                       setPickerOpen(false);
                     }}
@@ -530,8 +496,6 @@ export default function MedicationManagement() {
                     <button
                       className={styles.cancelButton}
                       onClick={() => {
-                        // Huỷ: Close date picker and keep current data (dateRange unchanged)
-                        // Reset tempDateRange to current dateRange
                         setTempDateRange(normalizedDateRange);
                         allowCloseRef.current = true;
                         setPickerOpen(false);
@@ -542,7 +506,6 @@ export default function MedicationManagement() {
                     <button
                       className={styles.confirmButton}
                       onClick={() => {
-                        // Xác nhận: Submit selected date and close
                         const normalizedTempRange = normalizeRangeOrder(tempDateRange);
                         if (normalizedTempRange && normalizedTempRange[0] && normalizedTempRange[1]) {
                           const hasChanges = !areRangesEqual(normalizedTempRange, normalizedDateRange);
@@ -557,7 +520,6 @@ export default function MedicationManagement() {
                             });
                           }
                         }
-                        // Allow close and close picker
                         allowCloseRef.current = true;
                         setPickerOpen(false);
                       }}

@@ -251,3 +251,31 @@ export const useDoctorCreatePrescription = () => {
     isMutating
   };
 };
+
+export const useUpdateDoctorPrescription = ({ prescriptionId }: { prescriptionId: number }) => {
+  const putJSON = UsePutJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<PrescriptionDetailResponse, Error, string, PrescriptionParams>(
+    prescriptionId ? API_ENDPOINTS.PRESCRIPTION_BY_ID.replace(':id', prescriptionId.toString()) : '',
+    async (url: string, { arg }) => {
+      return putJSON<PrescriptionDetailResponse>(url, arg);
+    }
+  );
+
+  const updatePrescription = async (params: PrescriptionParams): Promise<PrescriptionDetailResponse> => {
+    const res = await originalTrigger(params);
+
+    return res;
+  };
+
+  return {
+    updatePrescription,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
+  };
+};

@@ -1,8 +1,6 @@
 import { toast } from 'react-toastify';
 
-import { IconCheckCircle, IconHexagon } from '@/assets/Icons';
-
-import { BugOutlined } from '@ant-design/icons';
+import { IconCheckCircle, IconHexagon, IconTriangle } from '@/assets/Icons';
 
 const messageDestroy = (): void => {
   toast.dismiss();
@@ -26,7 +24,7 @@ const messageSuccess: MessageFunction = (title = '', desc = '') => {
       icon: <IconCheckCircle />,
       position: 'top-right',
       hideProgressBar: true,
-      closeButton: true
+      closeButton: false
     }
   );
 };
@@ -47,7 +45,7 @@ const messageWarning: MessageFunction = (title = '', desc = '') => {
       icon: <IconHexagon />,
       position: 'top-right',
       hideProgressBar: true,
-      closeButton: true
+      closeButton: false
     }
   );
 };
@@ -65,11 +63,11 @@ const messageError: MessageFunction = (title = '', desc = '') => {
       draggable: false,
       progress: undefined,
       theme: 'light',
-      icon: <BugOutlined />,
+      icon: <IconTriangle />,
       position: 'top-right',
       toastId: 'error-message',
       hideProgressBar: true,
-      closeButton: true
+      closeButton: false
     }
   );
 };

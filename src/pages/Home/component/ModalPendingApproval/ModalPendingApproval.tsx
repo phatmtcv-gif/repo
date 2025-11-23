@@ -2,16 +2,18 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { PendingApprovalImg, SuccessApprovalImg } from '@/assets/images';
+import { useMeAtom } from '@/atoms';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import Modal from '@/components/ui/Modal/Modal';
 import Button from '@/components/ui/button/button';
-import { ListMenuKeys, MODAL_TYPES } from '@/utils/constants';
+import { ListMenuKeys, MODAL_TYPES, ROLES } from '@/utils/constants';
 import { ROUTES } from '@/utils/pathRoutes';
 
 import styles from './ModalPendingApproval.module.scss';
 
 const ModalPendingApproval = () => {
   const { isVisibleModal, closeModal } = useGetModalAtom();
+  const { meInfo } = useMeAtom();
   const navigate = useNavigate();
   const isPendingApproval = isVisibleModal === MODAL_TYPES.PENDING_APPROVAL_MODAL;
   const isApproved = isVisibleModal === MODAL_TYPES.APPROVED_APPROVAL_MODAL;
@@ -22,13 +24,17 @@ const ModalPendingApproval = () => {
     if (!isApproved) {
       navigate(ROUTES.HOME);
     } else {
-      navigate(`${ROUTES.MANAGEMENT}?selected_key=${ListMenuKeys.SCHEDULE_MANAGEMENT}&is_approved=true`);
+      if (meInfo?.role === ROLES.DOCTOR) {
+        navigate(`${ROUTES.MANAGEMENT}?selected_key=${ListMenuKeys.SCHEDULE_MANAGEMENT}&is_approved=true`);
+      } else {
+        navigate(ROUTES.HOME);
+      }
     }
   };
 
   const renderTitle = () => {
     if (isPendingApproval) {
-      return 'Cảm ơn bạn đã đăng ký trở thành bác sĩ trên BácsĩƠi.';
+      return `Cảm ơn bạn đã đăng ký trở thành ${meInfo?.role === ROLES.DOCTOR ? 'bác sĩ' : 'pharmacy'} trên BácsĩƠi.`;
     }
     return 'Tài khoản của bạn đã được xác minh thành công!';
   };
@@ -37,7 +43,7 @@ const ModalPendingApproval = () => {
     if (isPendingApproval) {
       return 'Trong lúc chờ duyệt, bạn vẫn có thể sử dụng tiếp Bác Sĩ Ơi.';
     }
-    return 'Chào mừng bạn đến với BácsĩOi.Hãy bắt đầu hành nghề và kích hoạt tài khoản bằng cách tạo lịch hẹn đầu tiên.';
+    return `${meInfo?.role === ROLES.DOCTOR ? 'Chào mừng bạn đến với Bác Sĩ Ơi.Hãy bắt đầu hành nghề và kích hoạt tài khoản bằng cách tạo lịch hẹn đầu tiên.' : 'Chào mừng bạn đến với Bác Sĩ Ơi.'}`;
   };
 
   const renderButtonText = () => {
