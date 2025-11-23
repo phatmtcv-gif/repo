@@ -92,17 +92,17 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
             key: ListMenuKeys.BOOKING_INFO,
             icon: <IconCalendarCheck02 type='secondary' />,
             label: 'Lịch khám'
-          },
-          {
-            key: ListMenuKeys.HISTORY,
-            icon: <IconFile width={24} height={24} />,
-            label: 'Số sức khoẻ'
-          },
-          {
-            key: ListMenuKeys.PRESCRIPTIONS,
-            icon: <IconFileCheck02 type='secondary' width={24} height={24} />,
-            label: 'Đơn thuốc'
           }
+          // {
+          //   key: ListMenuKeys.HISTORY,
+          //   icon: <IconFile width={24} height={24} />,
+          //   label: 'Số sức khoẻ'
+          // },
+          // {
+          //   key: ListMenuKeys.PRESCRIPTIONS,
+          //   icon: <IconFileCheck02 type='secondary' width={24} height={24} />,
+          //   label: 'Đơn thuốc'
+          // }
         ];
     }
   };
