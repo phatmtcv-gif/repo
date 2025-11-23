@@ -86,9 +86,15 @@
     display: flex;
     flex-direction: row;
     align-items: flex-start;
+    justify-content: space-between;
     padding: 0;
     flex-wrap: nowrap;
     gap: 16px;
+
+    &::after,
+    &::before {
+      display: none;
+    }
   }
 }
 
@@ -100,6 +106,7 @@
   align-items: flex-start;
   gap: 16px;
   margin-bottom: 12px;
+  flex: 1;
 }
 
 .reviewerName {

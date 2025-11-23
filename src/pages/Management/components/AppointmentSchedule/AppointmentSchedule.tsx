@@ -1,7 +1,7 @@
 import { Layout, Spin, Tabs } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { messageSuccess, useAppointmentCounts, useCancelPatientAppointment, usePatientAppointments } from '@/hooks';
+import { messageWarning, useAppointmentCounts, useCancelPatientAppointment, usePatientAppointments } from '@/hooks';
 
 import styles from './AppointmentSchedule.module.scss';
 import CancelAppointmentModal from './CancelAppointmentModal/CancelAppointmentModal';
@@ -97,7 +97,7 @@ export default function AppointmentSchedule() {
         setIsCancelModalOpen(false);
         selectedAppointmentIdRef.current = null;
         // Show success toast
-        messageSuccess('Huỷ lịch hẹn thành công', 'Lịch hẹn đã được huỷ thành công.');
+        messageWarning('Huỷ lịch hẹn thành công', 'Lịch hẹn đã được huỷ thành công.');
         // Refresh appointments and counts
         refreshAll();
         refetchCounts();

@@ -2,7 +2,7 @@ import { Menu as MenuAntd } from 'antd';
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { IconCalendarCheck02, IconFile, IconFileCheck02, IconUserCircle } from '@/assets/Icons';
+import { IconCalendarCheck02, IconFileCheck02, IconUserCircle } from '@/assets/Icons';
 import { useMeAtom } from '@/atoms';
 import { Tag } from '@/components/ui';
 import { DoctorProfile } from '@/types/user';
@@ -92,17 +92,17 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
             key: ListMenuKeys.BOOKING_INFO,
             icon: <IconCalendarCheck02 type='secondary' />,
             label: 'Lịch khám'
-          },
-          {
-            key: ListMenuKeys.HISTORY,
-            icon: <IconFile width={24} height={24} />,
-            label: 'Số sức khoẻ'
-          },
-          {
-            key: ListMenuKeys.PRESCRIPTIONS,
-            icon: <IconFileCheck02 type='secondary' width={24} height={24} />,
-            label: 'Đơn thuốc'
           }
+          // {
+          //   key: ListMenuKeys.HISTORY,
+          //   icon: <IconFile width={24} height={24} />,
+          //   label: 'Số sức khoẻ'
+          // },
+          // {
+          //   key: ListMenuKeys.PRESCRIPTIONS,
+          //   icon: <IconFileCheck02 type='secondary' width={24} height={24} />,
+          //   label: 'Đơn thuốc'
+          // }
         ];
     }
   };

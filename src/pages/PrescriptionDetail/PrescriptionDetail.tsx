@@ -95,7 +95,6 @@ export default function PrescriptionDetailContent() {
   // Update local state when API data changes
   useEffect(() => {
     if (apiPrescription) {
-      console.log('apiPrescription', apiPrescription.status);
       setData(() => apiPrescription);
     }
   }, [apiPrescription]);

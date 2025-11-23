@@ -1,5 +1,6 @@
-import { Avatar, Divider, Input, Select, Spin, Tag } from 'antd';
+import { Avatar, Divider, Dropdown, Input, Select, Spin, Tag } from 'antd';
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import {
   IconChevronDown,
@@ -16,29 +17,31 @@ import { useDebounce } from '@/hooks/utils';
 import { PrescriptionResponse } from '@/types/prescription';
 import { MODAL_TYPES } from '@/utils/constants';
 import { formatDate } from '@/utils/datetime';
+import { ROUTES } from '@/utils/pathRoutes';
 import { getGenderVietnamese } from '@/utils/utils';
+
+import { MoreOutlined } from '@ant-design/icons';
 
 import ModalCreatePrescription from './ModalCreatePrescription/ModalCreatePrescription';
 import styles from './PrescriptionTreatment.module.scss';
 
 export default function PrescriptionTreatment() {
+  const navigate = useNavigate();
   const [searchText, setSearchText] = useState('');
   const [province, setProvince] = useState<string>('all');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 9;
+  const [selectedPrescriptionId, setSelectedPrescriptionId] = useState<number | null>(null);
 
   const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
 
-  // Debounce search query to avoid excessive API calls
   const debouncedSearchQuery = useDebounce(searchText, 500);
 
-  // Extract patient_name from search query
   const patientName = useMemo(() => {
     const trimmed = debouncedSearchQuery.trim();
     return trimmed || undefined;
   }, [debouncedSearchQuery]);
 
-  // Memoize hook options to prevent unnecessary resets
   const prescriptionOptions = useMemo(() => {
     const options: {
       limit: number;
@@ -58,29 +61,32 @@ export default function PrescriptionTreatment() {
     return options;
   }, [itemsPerPage, patientName, province]);
 
-  // Use API hook with pagination
   const { items, pagination, isLoading, loadMore, isReachingEnd } = usePrescriptions(prescriptionOptions);
 
-  // API already filters by patient_name, so use items directly
   const filteredPrescriptions = items;
 
-  // Calculate pagination for current page
   const paginatedPrescriptions = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
     const end = start + itemsPerPage;
     return filteredPrescriptions.slice(start, end);
   }, [filteredPrescriptions, currentPage, itemsPerPage]);
 
-  // Handle page change
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    // Load more data if needed (for infinite scroll approach)
-    // Only load more if we need data beyond what's currently loaded
     const totalLoaded = items.length;
     const neededForPage = page * itemsPerPage;
     if (neededForPage > totalLoaded && !isReachingEnd && items.length > 0) {
       loadMore();
     }
+  };
+
+  const handleViewPrescription = (prescriptionId: number) => {
+    setSelectedPrescriptionId(prescriptionId);
+    openModal(MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL);
+  };
+
+  const handleUpdatePrescription = (prescriptionId: number) => {
+    navigate(ROUTES.PHARMACY_SELECT + `?prescription_id=${prescriptionId}`);
   };
 
   return (
@@ -146,11 +152,36 @@ export default function PrescriptionTreatment() {
               return (
                 <div key={prescription.id} className={styles.card}>
                   <div className={styles.cardHeader}>
-                    <Avatar src={avatarUrl} size={48} className={styles.avatar} />
-                    <div className={styles.patientInfo}>
-                      <Tag className={styles.tag}>Người khám bệnh</Tag>
-                      <h3 className={styles.patientName}>{patientName}</h3>
+                    <div className={styles.patientInfoContainer}>
+                      <Avatar src={avatarUrl} size={48} className={styles.avatar} />
+                      <div className={styles.patientInfo}>
+                        <Tag className={styles.tag}>Người khám bệnh</Tag>
+                        <h3 className={styles.patientName}>{patientName}</h3>
+                      </div>
                     </div>
+                    <Dropdown
+                      menu={{
+                        items: [
+                          {
+                            label: 'Xem chi tiết',
+                            key: 'view',
+                            onClick: () => handleViewPrescription(prescription.id)
+                          },
+                          {
+                            label: 'Cập nhật nhà thuốc',
+                            key: 'update',
+                            onClick: () => handleUpdatePrescription(prescription.id),
+                            disabled: Boolean(prescription.pharmacy_id)
+                          }
+                        ]
+                      }}
+                      trigger={['click']}
+                      placement='bottomRight'
+                    >
+                      <button className={styles.ellipsisBtn} type='button'>
+                        <MoreOutlined />
+                      </button>
+                    </Dropdown>
                   </div>
 
                   <div className={styles.condition}>
@@ -202,7 +233,12 @@ export default function PrescriptionTreatment() {
       )}
       <ModalCreatePrescription
         open={isVisibleModal === MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL}
-        onClose={() => closeModal()}
+        onClose={() => {
+          closeModal();
+          setSelectedPrescriptionId(null);
+        }}
+        isUpdate={Boolean(selectedPrescriptionId)}
+        prescriptionId={selectedPrescriptionId}
       />
     </div>
   );
