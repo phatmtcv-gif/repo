@@ -43,4 +43,3 @@ const IconCancelled: React.FC<IconCancelledProps> = ({ width = 56, height = 56, 
 };
 
 export default IconCancelled;
-

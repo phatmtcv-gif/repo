@@ -5,6 +5,7 @@ import { ListMenuKeys } from '@/utils';
 
 import styles from './Management.module.scss';
 import AppointmentSchedule from './components/AppointmentSchedule/AppointmentSchedule';
+import BlogManagement from './components/BlogManagement/BlogManagement';
 import MedicationManagement from './components/MedicationManagement/MedicationManagement';
 import PrescriptionTreatment from './components/PrescriptionTreatment/PrescriptionTreatment';
 import ProfileInfo from './components/ProfileInfo/ProfileInfo';
@@ -30,6 +31,9 @@ export default function Management() {
 
       case ListMenuKeys.ACCOUNT_INFO:
         return <ProfileInfo />;
+
+      case ListMenuKeys.BLOG_MANAGEMENT:
+        return <BlogManagement />;
     }
   };
 

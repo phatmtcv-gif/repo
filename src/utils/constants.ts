@@ -78,7 +78,8 @@ export const ListMenuKeys = {
   SCHEDULE_MANAGEMENT: 'schedule_management',
   TREATMENT: 'treatment',
   DRUG_MANAGEMENT: 'drug_management',
-  LOGOUT: 'logout'
+  LOGOUT: 'logout',
+  BLOG_MANAGEMENT: 'blog_management'
 } as const;
 
 export const SuccessPageTypes = {
