@@ -1,0 +1,99 @@
+.editorContainer {
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.quillEditor {
+  :global(.ql-container) {
+    min-height: 300px;
+    font-size: 14px;
+    line-height: 1.5;
+    border: none;
+  }
+
+  :global(.ql-editor) {
+    min-height: 300px;
+    padding: 12px;
+    color: #000;
+
+    p {
+      margin: 0 0 8px 0;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 16px 0 8px 0;
+      font-weight: 600;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    h1 {
+      font-size: 24px;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    ul,
+    ol {
+      margin: 8px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    blockquote {
+      margin: 8px 0;
+      padding-left: 16px;
+      border-left: 4px solid #d9d9d9;
+      color: #666;
+    }
+
+    a {
+      color: #1890ff;
+      text-decoration: underline;
+
+      &:hover {
+        color: #40a9ff;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 8px 0;
+      border-radius: 4px;
+    }
+  }
+
+  :global(.ql-toolbar) {
+    border-bottom: 1px solid #f0f0f0;
+    background: #fafafa;
+    padding: 8px;
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  :global(.ql-snow) {
+    border: none;
+  }
+}
+

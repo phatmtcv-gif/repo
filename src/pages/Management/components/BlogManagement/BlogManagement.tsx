@@ -11,7 +11,7 @@ import { Blog, CreateBlogParams, UpdateBlogParams } from '@/types/article';
 import { DeleteOutlined, EditOutlined, PlusOutlined, SearchOutlined } from '@ant-design/icons';
 
 import styles from './BlogManagement.module.scss';
-import LexicalEditor from './LexicalEditor';
+import ReactQuillEditor from './ReactQuillEditor';
 
 const { TextArea } = Input;
 
@@ -276,7 +276,7 @@ const BlogManagement = () => {
 
           <Form.Item name='content' label='Nội dung' rules={[{ required: true, message: 'Vui lòng nhập nội dung' }]}>
             <div className={styles.editorWrapper}>
-              <LexicalEditor
+              <ReactQuillEditor
                 initialHtml={editorContent}
                 onChange={(html) => {
                   setEditorContent(html);
