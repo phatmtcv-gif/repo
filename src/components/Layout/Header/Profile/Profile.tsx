@@ -17,6 +17,7 @@ import {
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import { Tag } from '@/components/ui';
 import { useLogout, useNotificationCount } from '@/hooks';
+import { useIsMobile } from '@/hooks/utils';
 import { Role } from '@/types/user';
 import { ListMenuKeys, MODAL_TYPES, ROLES, ROLE_LABELS, ROUTES } from '@/utils';
 
@@ -27,9 +28,10 @@ interface ProfileProps {
   name: string;
   role: Role;
   isVerified?: boolean;
+  avatarUrl?: string;
 }
 
-export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true }) => {
+export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true, avatarUrl }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [notificationDropdownOpen, setNotificationDropdownOpen] = useState(false);
   const notificationDropdownRef = useRef<NotificationDropdownRef>(null);
@@ -39,6 +41,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
   const { logout } = useLogout();
   const { openModal } = useGetModalAtom();
   const { unread } = useNotificationCount();
+  const isMobile = useIsMobile();
 
   const handleMenuItemClick = (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => {
     setDropdownOpen(false);
@@ -155,7 +158,9 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
   const menuContent = (
     <div className={styles.userMenu}>
       <div className={styles.header}>
-        <Avatar className={styles.avatar}>{name?.charAt?.(0)?.toUpperCase?.()}</Avatar>
+        <Avatar className={styles.avatar} src={avatarUrl ? avatarUrl : undefined}>
+          {name?.charAt?.(0)?.toUpperCase?.()}
+        </Avatar>
         <div>
           <div className={styles.name}>{name}</div>
           <Tag className={`${styles.role} ${styles[role]}`}>{ROLE_LABELS[role]}</Tag>
@@ -185,25 +190,48 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
     }
   }, []);
 
+  const handleNotificationClick = () => {
+    if (isMobile) {
+      navigate(ROUTES.NOTIFICATIONS);
+      return;
+    }
+    setNotificationDropdownOpen((prev) => !prev);
+  };
+
+  console.log(avatarUrl);
+
   return (
     <div className={styles.profileContainer}>
-      <Dropdown
-        className={styles.notificationDropdown}
-        popupRender={() => notificationContent()}
-        placement='bottomRight'
-        trigger={['click']}
-        arrow={false}
-        open={notificationDropdownOpen}
-        destroyOnHidden={false}
-        // destroyOnHidden={true}
-        onOpenChange={handleNotificationDropdownChange}
-      >
-        <div className={`${styles.notification} ${unread >= 100 ? styles.notificationLarge : ''}`}>
+      {!isMobile ? (
+        <Dropdown
+          className={styles.notificationDropdown}
+          popupRender={() => notificationContent()}
+          placement='bottomRight'
+          trigger={['click']}
+          arrow={false}
+          open={notificationDropdownOpen}
+          destroyOnHidden={false}
+          onOpenChange={handleNotificationDropdownChange}
+        >
+          <div className={`${styles.notification} ${unread >= 100 ? styles.notificationLarge : ''}`}>
+            <Badge count={unread > 0 ? unread : 0} size='small' style={{ right: 0, marginTop: 0 }}>
+              <IconBell02 />
+            </Badge>
+          </div>
+        </Dropdown>
+      ) : (
+        <button
+          type='button'
+          className={`${styles.notification} ${styles.notificationButton} ${
+            unread >= 100 ? styles.notificationLarge : ''
+          }`}
+          onClick={handleNotificationClick}
+        >
           <Badge count={unread > 0 ? unread : 0} size='small' style={{ right: 0, marginTop: 0 }}>
             <IconBell02 />
           </Badge>
-        </div>
-      </Dropdown>
+        </button>
+      )}
       <Dropdown
         className={styles.dropdown}
         popupRender={() => menuContent}
@@ -214,7 +242,9 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
         onOpenChange={setDropdownOpen}
       >
         <div className={styles.avatarWrapper}>
-          <Avatar className={styles.avatar}>{name?.charAt?.(0)?.toUpperCase?.()}</Avatar>
+          <Avatar className={styles.avatar} src={avatarUrl ? avatarUrl : undefined}>
+            {name?.charAt?.(0)?.toUpperCase?.()}
+          </Avatar>
         </div>
       </Dropdown>
     </div>

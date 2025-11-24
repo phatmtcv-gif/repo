@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 
 import useSWR from 'swr';
 import useSWRInfinite, { SWRInfiniteKeyLoader } from 'swr/infinite';
@@ -28,6 +28,11 @@ export interface UseNotificationsOptions {
     revalidateIfStale?: boolean;
     revalidateOnReconnect?: boolean;
   };
+  /**
+   * If true, avoid reusing SWR cache between different hook instances
+   * by adding a unique cache-buster query param per hook instance.
+   */
+  disableCache?: boolean;
 }
 
 /**
@@ -39,8 +44,16 @@ export interface UseNotificationsOptions {
  *   enabled: true
  * });
  */
-export const useNotifications = ({ limit = 20, enabled = true, swr }: UseNotificationsOptions = {}) => {
+export const useNotifications = ({
+  limit = 20,
+  enabled = true,
+  swr,
+  disableCache = false
+}: UseNotificationsOptions = {}) => {
   const getApi = UseGetAPI();
+
+  // Unique id per hook instance when cache is disabled
+  const cacheBusterRef = useRef<string | undefined>(disableCache ? Date.now().toString() : undefined);
 
   // SWR getKey: returns null when we should stop loading
   const getKey: SWRInfiniteKeyLoader = useCallback(
@@ -58,6 +71,9 @@ export const useNotifications = ({ limit = 20, enabled = true, swr }: UseNotific
       const qs = new URLSearchParams();
       qs.set('page', String(pageIndex + 1)); // 1-based pages on the API
       qs.set('limit', String(limit));
+      if (cacheBusterRef.current) {
+        qs.set('cb', cacheBusterRef.current);
+      }
       return `${API_ENDPOINTS.NOTIFICATIONS}?${qs.toString()}`;
     },
     [enabled, limit]
@@ -130,24 +146,27 @@ export const useNotifications = ({ limit = 20, enabled = true, swr }: UseNotific
   );
 
   // Optimistic all-items updater
-  const mutateAllItems = useCallback((patch: Partial<NotificationItem>) => {
-    mutate(
-      (current) => {
-        if (!current) return current;
-        return current.map((page) => {
-          if (!page?.data?.results) return page;
-          return {
-            ...page,
-            data: {
-              ...page.data,
-              results: page.data.results.map((it) => ({ ...it, ...patch }))
-            }
-          };
-        });
-      },
-      { revalidate: false }
-    );
-  }, [mutate]);
+  const mutateAllItems = useCallback(
+    (patch: Partial<NotificationItem>) => {
+      mutate(
+        (current) => {
+          if (!current) return current;
+          return current.map((page) => {
+            if (!page?.data?.results) return page;
+            return {
+              ...page,
+              data: {
+                ...page.data,
+                results: page.data.results.map((it) => ({ ...it, ...patch }))
+              }
+            };
+          });
+        },
+        { revalidate: false }
+      );
+    },
+    [mutate]
+  );
 
   return {
     items,

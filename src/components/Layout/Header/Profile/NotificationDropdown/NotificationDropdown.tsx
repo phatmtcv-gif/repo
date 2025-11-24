@@ -32,6 +32,7 @@ const NotificationDropdown = forwardRef<NotificationDropdownRef, NotificationDro
     const [isMarkingAllAsRead, setIsMarkingAllAsRead] = useState(false);
     const prevOpenRef = useRef(open);
     const sentinelRef = useRef<HTMLDivElement>(null);
+    const listRef = useRef<HTMLDivElement>(null);
     const { items, isLoading, isLoadingMore, isReachingEnd, loadMore, refreshFirstPage, mutateItem, mutateAllItems } =
       useNotifications({
         limit: 10,
@@ -77,7 +78,8 @@ const NotificationDropdown = forwardRef<NotificationDropdownRef, NotificationDro
       if (!enabled || !open) return;
 
       const sentinel = sentinelRef.current;
-      if (!sentinel) return;
+      const root = listRef.current;
+      if (!sentinel || !root) return;
 
       const observer = new IntersectionObserver(
         (entries) => {
@@ -87,7 +89,7 @@ const NotificationDropdown = forwardRef<NotificationDropdownRef, NotificationDro
           }
         },
         {
-          root: null,
+          root,
           rootMargin: '0px',
           threshold: 0.1
         }
@@ -98,7 +100,7 @@ const NotificationDropdown = forwardRef<NotificationDropdownRef, NotificationDro
       return () => {
         observer.disconnect();
       };
-    }, [enabled, open, isReachingEnd, isLoadingMore, loadMore]);
+    }, [enabled, open, isReachingEnd, isLoadingMore, loadMore, items.length]);
 
     const handleNotificationClick = async (notification: NotificationItem) => {
       // Mark as read if not already read
@@ -201,7 +203,7 @@ const NotificationDropdown = forwardRef<NotificationDropdownRef, NotificationDro
             </button>
           </div>
         )}
-        <div className={styles.notificationList}>
+        <div ref={listRef} className={styles.notificationList}>
           {isLoading && items.length === 0 ? (
             <div className={styles.loadingContainer}>{renderSkeleton()}</div>
           ) : showEmptyState ? (

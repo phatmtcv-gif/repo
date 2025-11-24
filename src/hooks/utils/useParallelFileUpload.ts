@@ -119,7 +119,7 @@ export function useParallelFileUpload({
       try {
         // Step 1: Get presigned URL
         updateProgress(id, { status: 'uploading', progress: 0 });
-
+        console.log('uploadSingleFile', file.name);
         const signRequest: UploadSignRequest = {
           file_name: file.name,
           size: file.size

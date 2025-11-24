@@ -38,11 +38,19 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
   return (
     <div className={styles.section}>
       <div className={styles.formContainer}>
-        <h3 className={styles.title}>Thông tin cá nhân</h3>
+        <h3 className={styles.title}>
+          {meInfo?.role === ROLES.PHARMACY ? 'Thông tin nhà thuốc' : 'Thông tin cá nhân'}
+        </h3>
         <div className={styles.row}>
           <Form.Item
             name='full_name'
-            label={meInfo?.role === ROLES.PHARMACY ? 'Tên nhà thuốc' : 'Họ và tên'}
+            label={
+              <span>
+                {meInfo?.role === ROLES.PHARMACY ? 'Tên nhà thuốc' : 'Họ và tên'}{' '}
+                <span style={{ color: 'red' }}>*</span>
+              </span>
+            }
+            required={false}
             className={styles.formItem}
             rules={
               meInfo?.role === ROLES.PHARMACY
@@ -55,7 +63,12 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
 
           <Form.Item
             name='phone'
-            label='Số điện thoại'
+            label={
+              <span>
+                Số điện thoại <span style={{ color: 'red' }}>*</span>
+              </span>
+            }
+            required={false}
             className={styles.formItem}
             rules={[{ required: true, message: 'Vui lòng nhập số điện thoại' }]}
           >
@@ -78,7 +91,12 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
           {meInfo?.role === ROLES.PHARMACY && (
             <Form.Item
               name='pharmacy_representative'
-              label='Người đại diện'
+              label={
+                <span>
+                  Người đại diện <span style={{ color: 'red' }}>*</span>
+                </span>
+              }
+              required={false}
               className={styles.formItem}
               rules={[{ required: true, message: 'Vui lòng nhập người đại diện' }]}
             >
