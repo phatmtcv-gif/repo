@@ -1,7 +1,8 @@
 import { Card, Tag, Typography } from 'antd';
+import { Link } from 'react-router-dom';
 import type { FC } from 'react';
 
-import type { Article } from '../../../../types/article';
+import type { Article } from '../../../../types/news';
 import styles from './ArticleCard.module.scss';
 
 export interface ArticleCardProps {
@@ -17,9 +18,11 @@ export const ArticleCard: FC<ArticleCardProps> = ({ article }) => {
         className={styles.cardInner}
         hoverable
         cover={
-          <div className={styles.coverWrapper}>
-            <img className={styles.coverImage} src={article.imageUrl} alt={article.title} />
-          </div>
+          <Link to={article.href} className={styles.coverLink}>
+            <div className={styles.coverWrapper}>
+              <img className={styles.coverImage} src={article.imageUrl} alt={article.title} />
+            </div>
+          </Link>
         }
       >
         {article.category ? (
@@ -28,9 +31,9 @@ export const ArticleCard: FC<ArticleCardProps> = ({ article }) => {
           </div>
         ) : null}
         <h3 id={`article-title-${article.id}`} className={styles.title}>
-          <a href={article.href} aria-label={article.title} className={styles.titleLink}>
+          <Link to={article.href} aria-label={article.title} className={styles.titleLink}>
             {article.title}
-          </a>
+          </Link>
         </h3>
         <Paragraph className={styles.excerpt}>{article.excerpt}</Paragraph>
       </Card>

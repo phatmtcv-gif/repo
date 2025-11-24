@@ -47,7 +47,6 @@ export default function ReactQuillEditor({ initialHtml, onChange, placeholder }:
 
     const range = quill.getSelection(true);
     quill.insertEmbed(range.index, 'image', src, 'user');
-    // Set alt text as a data attribute if needed
     quill.setSelection(range.index + 1);
     const imgElement = quill.root.querySelector(`img[src="${src}"]`) as HTMLImageElement;
     if (imgElement) {
@@ -88,10 +87,10 @@ export default function ReactQuillEditor({ initialHtml, onChange, placeholder }:
 
       await uploadFiles(filesToUpload);
     } catch {
-      // Error handled by onError callback
+      messageError('Lỗi', 'Không thể tải lên hình ảnh');
     }
 
-    return false; // Prevent default upload
+    return false;
   };
 
   const openImageModal = () => {
@@ -132,7 +131,16 @@ export default function ReactQuillEditor({ initialHtml, onChange, placeholder }:
       quill.root.innerHTML = initialHtml;
     }
 
-    // Handle content changes
+    return () => {
+      quillInstanceRef.current = null;
+      isInitializedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const quill = quillInstanceRef.current;
+    if (!quill) return;
+
     const handleTextChange = () => {
       const html = quill.root.innerHTML;
       onChange(html);
@@ -143,10 +151,8 @@ export default function ReactQuillEditor({ initialHtml, onChange, placeholder }:
     return () => {
       quill.off('text-change', handleTextChange);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [onChange]);
 
-  // Update content when initialHtml changes
   useEffect(() => {
     const quill = quillInstanceRef.current;
     if (!quill || !initialHtml) return;

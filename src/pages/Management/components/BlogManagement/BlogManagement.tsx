@@ -1,12 +1,18 @@
 import dayjs from 'dayjs';
 
-import { Button, Form, Input, Layout, Popconfirm, Select, Space, Table, Tag } from 'antd';
+import { Button, Form, Input, Layout, Popconfirm, Select, Space, Switch, Table, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 
 import { Modal } from '@/components/ui';
-import { useBlog, useBlogs, useCreateBlog, useDeleteBlog, useUpdateBlog } from '@/hooks/services';
-import { messageError, messageSuccess } from '@/hooks/utils';
-import { Blog, CreateBlogParams, UpdateBlogParams } from '@/types/article';
+import {
+  useCreateNews,
+  useDeleteNews,
+  useGetListNews,
+  useGetNewsById,
+  useUpdateNews
+} from '@/hooks/services/news/useNews';
+import { messageError, messageSuccess, useDebounce } from '@/hooks/utils';
+import { CreateNewsParams, News } from '@/types/news';
 
 import { DeleteOutlined, EditOutlined, PlusOutlined, SearchOutlined } from '@ant-design/icons';
 
@@ -15,70 +21,96 @@ import ReactQuillEditor from './ReactQuillEditor';
 
 const { TextArea } = Input;
 
-interface BlogFormValues {
+// Helper function to generate slug from title
+const generateSlug = (title: string): string => {
+  return title
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // Remove diacritics
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+};
+
+interface NewsFormValues {
   title: string;
-  excerpt: string;
+  short_description: string;
   content: string;
-  category: string;
+  category_id: number;
   status: 'draft' | 'published';
-  image_url: string;
+  thumbnail_image: string;
+  slug: string;
+  tags: string[];
+  visibility: boolean;
 }
 
 const BlogManagement = () => {
-  const [form] = Form.useForm<BlogFormValues>();
+  const [form] = Form.useForm<NewsFormValues>();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingBlog, setEditingBlog] = useState<Blog | null>(null);
+  const [editingNews, setEditingNews] = useState<News | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [currentPage, setCurrentPage] = useState(1);
   const [editorContent, setEditorContent] = useState('');
   const pageSize = 10;
 
-  const { blogs, pagination, isLoading, refetch } = useBlogs({
+  const debouncedSearchQuery = useDebounce(searchQuery, 500);
+
+  const {
+    data: newsData,
+    isLoading,
+    refetchListNews
+  } = useGetListNews({
     page: currentPage,
     limit: pageSize,
-    search: searchQuery || undefined,
+    search_keyword: debouncedSearchQuery || undefined,
     status: statusFilter !== 'all' ? statusFilter : undefined
   });
 
-  const { createBlog, isLoading: isCreating } = useCreateBlog();
-  const { updateBlog, isLoading: isUpdating } = useUpdateBlog();
-  const { deleteBlog, isLoading: isDeleting } = useDeleteBlog();
+  const newsList = newsData?.data?.result || [];
+  const pagination = newsData?.data?.pagination;
 
-  // Fetch blog detail when editing
-  const { blog: blogDetail } = useBlog(editingBlog?.id);
+  const { createNews, isLoading: isCreating } = useCreateNews();
+  const { updateNews, isLoading: isUpdating } = useUpdateNews();
+  const { deleteNews, isLoading: isDeleting } = useDeleteNews();
+
+  // Fetch news detail when editing
+  const { data: newsDetailData, isLoading: isLoadingDetail } = useGetNewsById(editingNews?.id || 0);
+  const newsDetail = newsDetailData?.data;
 
   useEffect(() => {
-    if (blogDetail && editingBlog) {
+    if (newsDetail && editingNews) {
       form.setFieldsValue({
-        title: blogDetail.title,
-        excerpt: blogDetail.excerpt || '',
-        content: blogDetail.content,
-        category: blogDetail.category || '',
-        status: blogDetail.status || 'draft',
-        image_url: blogDetail.image_url || ''
+        title: newsDetail.title,
+        short_description: newsDetail.short_description || '',
+        content: newsDetail.content,
+        category_id: newsDetail.category?.id || 0,
+        status: (newsDetail.status as 'draft' | 'published') || 'draft',
+        thumbnail_image: newsDetail.thumbnail_image || '',
+        slug: newsDetail.slug || '',
+        tags: newsDetail.tags || [],
+        visibility: newsDetail.visibility ?? true
       });
-      setEditorContent(blogDetail.content);
+      setEditorContent(newsDetail.content);
     }
-  }, [blogDetail, editingBlog, form]);
+  }, [newsDetail, editingNews, form]);
 
   const handleCreate = () => {
-    setEditingBlog(null);
+    setEditingNews(null);
     form.resetFields();
     setEditorContent('');
     setIsModalOpen(true);
   };
 
-  const handleEdit = (blog: Blog) => {
-    setEditingBlog(blog);
+  const handleEdit = (news: News) => {
+    setEditingNews(news);
     setIsModalOpen(true);
   };
 
   const handleDelete = async (id: number) => {
     try {
-      await deleteBlog(id);
+      await deleteNews({ id });
       messageSuccess('Thành công', 'Đã xóa bài viết');
-      refetch();
+      refetchListNews();
     } catch {
       messageError('Lỗi', 'Không thể xóa bài viết');
     }
@@ -94,41 +126,48 @@ const BlogManagement = () => {
         return;
       }
 
-      const blogData: CreateBlogParams = {
+      if (!values.category_id || values.category_id === 0) {
+        messageError('Lỗi', 'Vui lòng chọn danh mục');
+        return;
+      }
+
+      // Generate slug from title if not provided
+      const slug = values.slug || generateSlug(values.title);
+
+      const newsData: CreateNewsParams = {
         title: values.title,
         content: content,
-        excerpt: values.excerpt,
-        category: values.category,
+        short_description: values.short_description || '',
+        category_id: Number(values.category_id),
         status: values.status,
-        image_url: values.image_url
+        thumbnail_image: values.thumbnail_image || '',
+        slug: slug,
+        tags: values.tags || [],
+        visibility: values.visibility ?? true
       };
 
-      if (editingBlog) {
-        const updateData: UpdateBlogParams = {
-          ...blogData,
-          id: editingBlog.id
-        };
-        await updateBlog(updateData);
+      if (editingNews) {
+        await updateNews({ id: editingNews.id, params: newsData });
         messageSuccess('Thành công', 'Đã cập nhật bài viết');
       } else {
-        await createBlog(blogData);
+        await createNews(newsData);
         messageSuccess('Thành công', 'Đã tạo bài viết mới');
       }
 
       setIsModalOpen(false);
-      setEditingBlog(null);
+      setEditingNews(null);
       form.resetFields();
       setEditorContent('');
-      refetch();
+      refetchListNews();
     } catch (error) {
-      console.error('Error submitting blog:', error);
-      messageError('Lỗi', editingBlog ? 'Không thể cập nhật bài viết' : 'Không thể tạo bài viết');
+      console.error('Error submitting news:', error);
+      messageError('Lỗi', editingNews ? 'Không thể cập nhật bài viết' : 'Không thể tạo bài viết');
     }
   };
 
   const handleCancel = () => {
     setIsModalOpen(false);
-    setEditingBlog(null);
+    setEditingNews(null);
     form.resetFields();
     setEditorContent('');
   };
@@ -151,7 +190,22 @@ const BlogManagement = () => {
       dataIndex: 'category',
       key: 'category',
       width: 150,
-      render: (category: string) => category || '--'
+      render: (category: News['category']) => category?.name || '--'
+    },
+    {
+      title: 'Tags',
+      dataIndex: 'tags',
+      key: 'tags',
+      width: 200,
+      render: (tags: string[]) => (
+        <Space size={[0, 8]} wrap>
+          {tags && tags.length > 0 ? (
+            tags.slice(0, 3).map((tag, index) => <Tag key={index}>{tag}</Tag>)
+          ) : (
+            <span>--</span>
+          )}
+        </Space>
+      )
     },
     {
       title: 'Trạng thái',
@@ -163,6 +217,13 @@ const BlogManagement = () => {
         const label = status === 'published' ? 'Đã xuất bản' : 'Bản nháp';
         return <Tag color={color}>{label}</Tag>;
       }
+    },
+    {
+      title: 'Hiển thị',
+      dataIndex: 'visibility',
+      key: 'visibility',
+      width: 100,
+      render: (visibility: boolean) => <Tag color={visibility ? 'green' : 'red'}>{visibility ? 'Có' : 'Không'}</Tag>
     },
     {
       title: 'Ngày tạo',
@@ -182,7 +243,7 @@ const BlogManagement = () => {
       title: 'Hành động',
       key: 'action',
       width: 150,
-      render: (_: unknown, record: Blog) => (
+      render: (_: unknown, record: News) => (
         <Space size='middle'>
           <Button type='link' icon={<EditOutlined />} onClick={() => handleEdit(record)} style={{ padding: 0 }}>
             Sửa
@@ -241,8 +302,8 @@ const BlogManagement = () => {
       <div className={styles.tableContainer}>
         <Table
           columns={columns}
-          dataSource={blogs.map((blog) => ({ ...blog, key: blog.id }))}
-          loading={isLoading}
+          dataSource={newsList.map((news) => ({ ...news, key: news.id }))}
+          loading={isLoading || isLoadingDetail}
           pagination={{
             current: currentPage,
             pageSize: pageSize,
@@ -250,16 +311,16 @@ const BlogManagement = () => {
             onChange: (page) => setCurrentPage(page),
             showSizeChanger: false
           }}
-          scroll={{ x: 1000 }}
+          scroll={{ x: 1200 }}
         />
       </div>
 
       <Modal
-        title={editingBlog ? 'Chỉnh sửa bài viết' : 'Tạo bài viết mới'}
+        title={editingNews ? 'Chỉnh sửa bài viết' : 'Tạo bài viết mới'}
         open={isModalOpen}
         onCancel={handleCancel}
         onOk={handleSubmit}
-        okText={editingBlog ? 'Cập nhật' : 'Tạo mới'}
+        okText={editingNews ? 'Cập nhật' : 'Tạo mới'}
         cancelText='Hủy'
         width={900}
         confirmLoading={isCreating || isUpdating}
@@ -267,10 +328,21 @@ const BlogManagement = () => {
       >
         <Form form={form} layout='vertical' className={styles.form}>
           <Form.Item name='title' label='Tiêu đề' rules={[{ required: true, message: 'Vui lòng nhập tiêu đề' }]}>
-            <Input placeholder='Nhập tiêu đề bài viết' />
+            <Input
+              placeholder='Nhập tiêu đề bài viết'
+              onChange={(e) => {
+                // Auto-generate slug from title
+                const slug = generateSlug(e.target.value);
+                form.setFieldsValue({ slug });
+              }}
+            />
           </Form.Item>
 
-          <Form.Item name='excerpt' label='Mô tả ngắn'>
+          <Form.Item name='slug' label='Slug' rules={[{ required: true, message: 'Vui lòng nhập slug' }]}>
+            <Input placeholder='Slug sẽ được tự động tạo từ tiêu đề' />
+          </Form.Item>
+
+          <Form.Item name='short_description' label='Mô tả ngắn'>
             <TextArea rows={3} placeholder='Nhập mô tả ngắn về bài viết' maxLength={500} showCount />
           </Form.Item>
 
@@ -288,8 +360,13 @@ const BlogManagement = () => {
           </Form.Item>
 
           <div className={styles.formRow}>
-            <Form.Item name='category' label='Danh mục' className={styles.formItemHalf}>
-              <Input placeholder='Nhập danh mục' />
+            <Form.Item
+              name='category_id'
+              label='Danh mục'
+              className={styles.formItemHalf}
+              rules={[{ required: true, message: 'Vui lòng nhập ID danh mục' }]}
+            >
+              <Input type='number' placeholder='Nhập ID danh mục' min={1} />
             </Form.Item>
 
             <Form.Item name='status' label='Trạng thái' className={styles.formItemHalf} initialValue='draft'>
@@ -302,8 +379,23 @@ const BlogManagement = () => {
             </Form.Item>
           </div>
 
-          <Form.Item name='image_url' label='URL hình ảnh'>
-            <Input placeholder='Nhập URL hình ảnh' />
+          <div className={styles.formRow}>
+            <Form.Item name='thumbnail_image' label='URL hình ảnh' className={styles.formItemHalf}>
+              <Input placeholder='Nhập URL hình ảnh' />
+            </Form.Item>
+
+            <Form.Item name='visibility' label='Hiển thị' className={styles.formItemHalf} initialValue={true}>
+              <Switch checkedChildren='Có' unCheckedChildren='Không' />
+            </Form.Item>
+          </div>
+
+          <Form.Item name='tags' label='Tags'>
+            <Select
+              mode='tags'
+              placeholder='Nhập tags và nhấn Enter'
+              tokenSeparators={[',']}
+              style={{ width: '100%' }}
+            />
           </Form.Item>
         </Form>
       </Modal>
