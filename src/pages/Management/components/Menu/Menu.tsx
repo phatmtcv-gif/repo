@@ -60,6 +60,11 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
                 label: 'Quản lý đơn thuốc'
               }
             ]
+          },
+          {
+            key: ListMenuKeys.BLOG_MANAGEMENT,
+            icon: <IconFileCheck02 type='secondary' width={24} height={24} />,
+            label: 'Quản lý bài viết'
           }
         ];
       case ROLES.PHARMACY:

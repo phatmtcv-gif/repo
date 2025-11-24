@@ -196,17 +196,17 @@
 
   // Checked state - two-tone blue design
   :global(.ant-radio-checked .ant-radio-inner) {
-    border-color: #2331F2;
+    border-color: #2331f2;
     background-color: #fff;
-    
+
     &::after {
-      background-color: #2331F2;
+      background-color: #2331f2;
       transform: scale(0.5);
     }
   }
 
   :global(.ant-radio:hover .ant-radio-inner) {
-    border-color: #2331F2;
+    border-color: #2331f2;
   }
 
   :global(.ant-radio-input:focus + .ant-radio-inner) {
@@ -244,4 +244,3 @@
     box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1);
   }
 }
-

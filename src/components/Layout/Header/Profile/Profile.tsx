@@ -189,13 +189,11 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
     <div className={styles.profileContainer}>
       <Dropdown
         className={styles.notificationDropdown}
-        popupRender={() => notificationContent()}
+        dropdownRender={() => notificationContent()}
         placement='bottomRight'
         trigger={['click']}
         arrow={false}
         open={notificationDropdownOpen}
-        destroyOnHidden={false}
-        // destroyOnHidden={true}
         onOpenChange={handleNotificationDropdownChange}
       >
         <div className={`${styles.notification} ${unread >= 100 ? styles.notificationLarge : ''}`}>
@@ -206,7 +204,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true 
       </Dropdown>
       <Dropdown
         className={styles.dropdown}
-        popupRender={() => menuContent}
+        dropdownRender={() => menuContent}
         placement='bottomRight'
         trigger={['click']}
         arrow={false}

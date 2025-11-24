@@ -11,6 +11,7 @@ export const ROUTES = {
   ACCESS_DENIED: '/access-denied',
   TEST_PRESIGNED_UPLOAD: '/test-presigned-upload',
   FIND_PHARMACIES: '/nhathuoc',
-  MEDICAL_INFO: '/medical-info',
+  MEDICAL_INFO: '/thong-tin-y-te',
+  NEWS_DETAIL: '/thong-tin-y-te/:slug',
   PHARMACY_SELECT: '/pharmacy-select'
 };

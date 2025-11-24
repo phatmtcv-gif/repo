@@ -1,0 +1,61 @@
+.container {
+  padding: 24px;
+  background: #fff;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.searchInput {
+  flex: 1;
+  max-width: 400px;
+}
+
+.statusFilter {
+  min-width: 200px;
+}
+
+.tableContainer {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.modal {
+  :global(.ant-modal-body) {
+    padding: 24px;
+  }
+}
+
+.form {
+  .formRow {
+    display: flex;
+    gap: 16px;
+  }
+
+  .formItemHalf {
+    flex: 1;
+  }
+
+  .editorWrapper {
+    min-height: 300px;
+  }
+}
