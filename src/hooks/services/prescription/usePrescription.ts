@@ -435,14 +435,10 @@ export const usePrescriptionCount = ({ from_date, to_date }: { from_date?: strin
     return queryString ? `${baseUrl}?${queryString}` : baseUrl;
   }, [queryString]);
 
-  const { data, error, isLoading, mutate } = useSWR<PrescriptionCountResponse>(
-    endpoint,
-    getApi,
-    {
-      revalidateOnFocus: false,
-      revalidateOnReconnect: true
-    }
-  );
+  const { data, error, isLoading, mutate } = useSWR<PrescriptionCountResponse>(endpoint, getApi, {
+    revalidateOnFocus: false,
+    revalidateOnReconnect: true
+  });
 
   // Extract counts from API response with fallback to 0
   const counts = useMemo(() => {

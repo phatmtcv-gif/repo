@@ -5,7 +5,13 @@ import { useNavigate } from 'react-router-dom';
 
 import { IconPlus, IconTrash02 } from '@/assets/Icons';
 import { Button, Modal, Select } from '@/components/ui';
-import { messageError, messageSuccess, useDoctorCreatePrescription } from '@/hooks';
+import {
+  messageError,
+  messageSuccess,
+  useDoctorCreatePrescription,
+  usePrescription,
+  useUpdateDoctorPrescription
+} from '@/hooks';
 import { useAppointments } from '@/hooks';
 import { AppointmentResponse, PrescriptionParams } from '@/types/book-appointment';
 import { AppointmentStatus } from '@/types/book-appointment';
@@ -26,6 +32,8 @@ interface Medicine {
 interface PrescriptionModalProps {
   open: boolean;
   onClose: () => void;
+  isUpdate?: boolean;
+  prescriptionId?: number | null;
 }
 
 interface PatientOption {
@@ -34,7 +42,7 @@ interface PatientOption {
   patient: AppointmentResponse;
 }
 
-export default function ModalCreatePrescription({ open, onClose }: PrescriptionModalProps) {
+export default function ModalCreatePrescription({ open, onClose, isUpdate, prescriptionId }: PrescriptionModalProps) {
   const navigate = useNavigate();
   const [form] = Form.useForm();
   const [selectedPatient, setSelectedPatient] = useState<AppointmentResponse | null>(null);
@@ -49,6 +57,8 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
       usage: ''
     }
   ]);
+
+  const { prescription: prescriptionData } = usePrescription(prescriptionId);
 
   const handleAddMedicine = () => {
     const newMedicine: Medicine = {
@@ -67,13 +77,33 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
     is_prescribed: false
   });
 
-  // Refetch appointments when modal opens
   useEffect(() => {
     if (open) {
       refreshAll();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  useEffect(() => {
+    if (prescriptionId && isUpdate && prescriptionData) {
+      setSelectedPatient(
+        appointments.find((p) => p.patient_id?.toString() === prescriptionData?.patient.id.toString()) || null
+      );
+      form.setFieldsValue({ patientId: prescriptionData?.patient.full_name || '' });
+      form.setFieldsValue({
+        diagnosis: prescriptionData?.diagnosis,
+        notes: prescriptionData?.notes
+      });
+      setMedicines(
+        prescriptionData?.items.map((item) => ({
+          id: item.drug_id?.toString() || '',
+          name: item.drug_name || '',
+          quantity: item.quantity || 0,
+          unit: item.unit || '',
+          usage: item.dosage || ''
+        })) || []
+      );
+    }
+  }, [prescriptionId, isUpdate, prescriptionData, appointments]);
 
   const handleDeleteMedicine = (id: string) => {
     setMedicines(medicines.filter((med) => med.id !== id));
@@ -166,6 +196,9 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
   ];
 
   const { createPrescription, isLoading } = useDoctorCreatePrescription();
+  const { updatePrescription: updateDoctorPrescription, isLoading: isUpdating } = useUpdateDoctorPrescription({
+    prescriptionId: prescriptionId as number
+  });
 
   const validateMedicines = (): boolean => {
     if (!medicines || medicines.length === 0) {
@@ -192,17 +225,14 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
 
   const handleCreatePrescription = async () => {
     try {
-      // Validate form fields
       await form.validateFields();
 
-      // Validate patient selection
-      if (!selectedPatient || !selectedPatient.id) {
+      if ((!selectedPatient || !selectedPatient.id) && !isUpdate) {
         messageError('Vui lòng chọn bệnh nhân');
         form.setFields([{ name: 'patientId', errors: ['Vui lòng chọn bệnh nhân'] }]);
         return;
       }
 
-      // Validate diagnosis
       const formData = form.getFieldsValue();
       if (!formData.diagnosis || !formData.diagnosis.trim()) {
         messageError('Vui lòng nhập chẩn đoán bệnh án');
@@ -210,13 +240,12 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
         return;
       }
 
-      // Validate medicines
       if (!validateMedicines()) {
         return;
       }
 
       const prescriptionParams: PrescriptionParams = {
-        appointment_id: selectedPatient.id,
+        appointment_id: selectedPatient?.id,
         diagnosis: formData.diagnosis.trim(),
         items: medicines.map((medicine) => ({
           drug_name: medicine.name.trim(),
@@ -227,9 +256,11 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
         notes: formData.notes || ''
       };
 
-      const response = await createPrescription(prescriptionParams);
+      const response = isUpdate
+        ? await updateDoctorPrescription(prescriptionParams)
+        : await createPrescription(prescriptionParams);
       if (response.data?.id) {
-        messageSuccess('Tạo đơn thuốc thành công');
+        messageSuccess(isUpdate ? 'Cập nhật đơn thuốc thành công' : 'Tạo đơn thuốc thành công');
         form.resetFields();
         setSelectedPatient(null);
         setPatientSearch('');
@@ -242,11 +273,17 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
             usage: ''
           }
         ]);
-        navigate(ROUTES.PHARMACY_SELECT + `?prescription_id=${response.data?.id}`);
-        onClose();
+        if (isUpdate) {
+          if (!response.data?.pharmacy_id) {
+            navigate(ROUTES.PHARMACY_SELECT + `?prescription_id=${response.data?.id}`);
+          }
+          onClose();
+        } else {
+          navigate(ROUTES.PHARMACY_SELECT + `?prescription_id=${response.data?.id}`);
+          onClose();
+        }
       }
     } catch (error) {
-      // Form validation errors are handled by Ant Design Form
       console.error('Validation error:', error);
     }
   };
@@ -304,7 +341,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
 
   return (
     <Modal
-      title='Tạo đơn thuốc'
+      title={isUpdate ? 'Cập nhật đơn thuốc' : 'Tạo đơn thuốc'}
       open={open}
       onCancel={() => {
         form.resetFields();
@@ -325,10 +362,10 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
       width={800}
       footer={true}
       className={styles.ModalCreatePrescription}
-      okText='Tạo đơn thuốc'
+      okText={isUpdate ? 'Cập nhật đơn thuốc' : 'Tạo đơn thuốc'}
       onOk={handleCreatePrescription}
       cancelText='Huỷ'
-      confirmLoading={isLoading}
+      confirmLoading={isLoading || isUpdating}
     >
       <Form form={form} className={styles.form}>
         <div className={styles.headerSection}>
@@ -344,6 +381,7 @@ export default function ModalCreatePrescription({ open, onClose }: PrescriptionM
               className={styles.select}
               placeholder='Chọn bệnh nhân'
               showSearch
+              disabled={isUpdate}
               open={dropdownOpen}
               onDropdownVisibleChange={setDropdownOpen}
               searchValue={patientSearch}

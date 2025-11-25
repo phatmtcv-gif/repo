@@ -170,7 +170,7 @@ export interface Appointment {
 }
 
 export interface PrescriptionParams {
-  appointment_id: number;
+  appointment_id?: number;
   diagnosis: string;
   items: PrescriptionItem[];
   notes: string;

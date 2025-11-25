@@ -234,7 +234,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
       )}
       <Dropdown
         className={styles.dropdown}
-        popupRender={() => menuContent}
+        dropdownRender={() => menuContent}
         placement='bottomRight'
         trigger={['click']}
         arrow={false}

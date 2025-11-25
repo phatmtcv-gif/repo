@@ -2,7 +2,7 @@ import { Menu as MenuAntd } from 'antd';
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { IconCalendarCheck02, IconFile, IconFileCheck02, IconUserCircle } from '@/assets/Icons';
+import { IconCalendarCheck02, IconFileCheck02, IconUserCircle } from '@/assets/Icons';
 import { useMeAtom } from '@/atoms';
 import { Tag } from '@/components/ui';
 import { DoctorProfile } from '@/types/user';
@@ -60,6 +60,11 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
                 label: 'Quản lý đơn thuốc'
               }
             ]
+          },
+          {
+            key: ListMenuKeys.BLOG_MANAGEMENT,
+            icon: <IconFileCheck02 type='secondary' width={24} height={24} />,
+            label: 'Quản lý bài viết'
           }
         ];
       case ROLES.PHARMACY:

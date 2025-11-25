@@ -514,7 +514,6 @@
   background: rgba(28, 89, 255, 0.08);
 }
 
-
 .pickerFooter {
   display: flex;
   justify-content: space-between;
@@ -526,9 +525,9 @@
 
 .todayButton {
   padding: 6px 16px;
-  border: 1px solid #0050FF;
+  border: 1px solid #0050ff;
   background-color: #fff;
-  color: #0050FF;
+  color: #0050ff;
   border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
@@ -574,8 +573,8 @@
 
 .confirmButton {
   padding: 6px 16px;
-  border: 1px solid #0050FF;;
-  background-color: #0050FF;;
+  border: 1px solid #0050ff;
+  background-color: #0050ff;
   color: #fff;
   border-radius: 10px;
   cursor: pointer;
@@ -823,12 +822,12 @@
   }
 
   .ant-picker-panels,
-.ant-picker-dropdown .ant-picker-panels,
-.ant-picker-dropdown .ant-picker-panel-container .ant-picker-panels,
-[class*="ant-picker-panels"] {
-display: block !important;
-width: 100% !important;
-}
+  .ant-picker-dropdown .ant-picker-panels,
+  .ant-picker-dropdown .ant-picker-panel-container .ant-picker-panels,
+  [class*='ant-picker-panels'] {
+    display: block !important;
+    width: 100% !important;
+  }
 }
 
 .prescriptionCell {
@@ -997,5 +996,3 @@ width: 100% !important;
     }
   }
 }
-
-

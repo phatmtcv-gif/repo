@@ -82,7 +82,7 @@
     font-size: 14px;
     line-height: 19px;
     letter-spacing: -0.15px;
-    color: #2331F2;
+    color: #2331f2;
   }
 }
 
@@ -310,8 +310,8 @@
 }
 
 .pendingBtn {
-  background-color: #E3F2FD;
-  color: #2331F2;
+  background-color: #e3f2fd;
+  color: #2331f2;
   border: none;
   font-weight: 600;
   flex: 1;
@@ -321,8 +321,8 @@
 
   &:disabled,
   &.ant-btn-disabled {
-    background-color: #E3F2FD !important;
-    color: #2331F2 !important;
+    background-color: #e3f2fd !important;
+    color: #2331f2 !important;
     border: none !important;
     cursor: not-allowed;
     opacity: 1 !important;
@@ -338,7 +338,7 @@
   max-width: 36px !important;
   max-height: 36px !important;
   border-radius: 8px;
-  background-color: #F5F5F5;
+  background-color: #f5f5f5;
   border: 1px solid #212b36;
   display: flex;
   align-items: center;
@@ -348,7 +348,7 @@
   box-sizing: border-box;
 
   &:hover {
-    background-color: #E0E0E0;
+    background-color: #e0e0e0;
   }
 
   &:disabled {
@@ -996,7 +996,6 @@
       font-size: 13px;
       line-height: 17px;
       word-break: break-word;
-      
     }
   }
 
@@ -1034,4 +1033,3 @@
     max-height: 36px !important;
   }
 }
-

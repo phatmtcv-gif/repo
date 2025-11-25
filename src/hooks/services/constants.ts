@@ -51,5 +51,12 @@ export const API_ENDPOINTS = {
   // Notifications
   NOTIFICATIONS: '/api/v1/notifications',
   NOTIFICATIONS_COUNT: '/api/v1/notifications/count',
-  NOTIFICATIONS_READ: '/api/v1/notifications/read'
+  NOTIFICATIONS_READ: '/api/v1/notifications/read',
+  // News
+  NEWS: '/api/v1/news',
+  NEWS_SLUG: '/api/v1/news/slug/:slug',
+  NEWS_BY_ID: '/api/v1/news/:id',
+  NEWS_ARCHIVE: '/api/v1/news/:id/archive',
+  NEWS_PUBLISH: '/api/v1/news/:id/publish',
+  NEWS_STATUS: '/api/v1/news/:id/status'
 } as const;

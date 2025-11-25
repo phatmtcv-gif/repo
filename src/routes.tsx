@@ -14,6 +14,7 @@ const Management = lazy(() => import('pages/Management'));
 const NotFoundPage = lazy(() => import('pages/NotFoundPage'));
 const FindPharmacies = lazy(() => import('@/pages/Pharmacies/FindPharmacies'));
 const MedicalInfo = lazy(() => import('@/pages/MedicalInfo'));
+const NewsDetail = lazy(() => import('@/pages/MedicalInfo/NewsDetailPage'));
 const PrescriptionDetail = lazy(() => import('@/pages/PrescriptionDetail/PrescriptionDetailPage'));
 const NotificationsPage = lazy(() => import('@/pages/Notifications/NotificationsPage'));
 
@@ -77,6 +78,10 @@ const routes = [
       {
         path: ROUTES.MEDICAL_INFO,
         element: <MedicalInfo />
+      },
+      {
+        path: ROUTES.NEWS_DETAIL,
+        element: <NewsDetail />
       },
       {
         path: ROUTES.PHARMACY_SELECT,

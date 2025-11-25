@@ -34,7 +34,7 @@ export default function LocationList({ locations }: LocationListProps) {
           </div>
 
           <Button type='primary' block className={styles.directionsButton}>
-            Directions
+            Chỉ đường
           </Button>
         </div>
       ))}

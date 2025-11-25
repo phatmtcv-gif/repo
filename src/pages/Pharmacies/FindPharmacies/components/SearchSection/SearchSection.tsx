@@ -50,10 +50,10 @@ export default function SearchSection({
         <div className={styles.searchContainer}>
           <div className={styles.sidebar}>
             <div className={styles.searchBox}>
-              <label className={styles.label}>Search Location</label>
+              <label className={styles.label}>Tìm địa chỉ</label>
               <div className={styles.inputGroup}>
                 <Input
-                  placeholder='Enter a Location'
+                  placeholder='Nhập địa chỉ'
                   value={selectedLocation}
                   onChange={(e) => setSelectedLocation(e.target.value)}
                   className={styles.input}
@@ -68,7 +68,7 @@ export default function SearchSection({
             </div>
 
             <div className={styles.distanceBox}>
-              <label className={styles.label}>Distance</label>
+              <label className={styles.label}>Khoảng cách</label>
               <Select
                 value={distance}
                 onChange={setDistance}
@@ -82,7 +82,7 @@ export default function SearchSection({
               />
             </div>
 
-            <div className={styles.shopCount}>Number Of Shops: {mockLocations.length}</div>
+            <div className={styles.shopCount}>Số lượng nhà thuốc: {mockLocations.length}</div>
 
             <LocationList locations={mockLocations} />
           </div>

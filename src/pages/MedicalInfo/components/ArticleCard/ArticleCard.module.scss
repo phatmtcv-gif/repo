@@ -28,6 +28,12 @@
   height: 100%;
 }
 
+.coverLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .coverWrapper {
   position: relative;
   width: 100%;
@@ -79,6 +85,11 @@
 
 .titleLink {
   color: inherit;
+  text-decoration: none;
+  
+  &:hover {
+    color: $color-primary;
+  }
 }
 
 .excerpt {

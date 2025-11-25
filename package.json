@@ -26,6 +26,7 @@
     "firebase": "^11.6.0",
     "jotai": "^2.12.2",
     "query-string": "^9.3.1",
+    "quill": "^2.0.3",
     "rc-menu": "^9.12.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
