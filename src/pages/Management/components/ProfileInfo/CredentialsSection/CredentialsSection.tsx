@@ -72,7 +72,7 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
           required={false}
           rules={[{ required: true, message: 'Vui lòng nhập nơi công tác' }]}
         >
-          <Input.TextArea placeholder='VD: Bệnh Viện Đại Học Y Dược TP.HCM' rows={3} />
+          <Input placeholder='VD: Bệnh Viện Đại Học Y Dược TP.HCM' size='large' />
         </Form.Item>
 
         <Form.Item
@@ -85,7 +85,7 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
           required={false}
           rules={[{ required: true, message: 'Vui lòng nhập địa chỉ công tác' }]}
         >
-          <Input.TextArea placeholder='Nhập địa chỉ nơi bạn công tác' rows={3} />
+          <Input placeholder='Nhập địa chỉ nơi bạn công tác' size='large' />
         </Form.Item>
       </div>
     </div>

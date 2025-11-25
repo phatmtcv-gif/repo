@@ -4,6 +4,7 @@ import { DatePicker, Form, Input } from 'antd';
 import type { FormInstance } from 'antd';
 import { useEffect } from 'react';
 
+import { IconBirthdate } from '@/assets/Icons';
 import { useMeAtom } from '@/atoms';
 import { Radio } from '@/components/ui';
 import { DoctorProfile } from '@/types/user';
@@ -83,6 +84,7 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
                 format={DATE_FORMATS.DATE_ONLY || DATE_FORMATS.MONTH_DAY_YEAR}
                 placeholder='Nhập ngày sinh của bạn'
                 size='large'
+                suffixIcon={<IconBirthdate />}
                 style={{ width: '100%' }}
               />
             </Form.Item>
@@ -115,7 +117,7 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
         </div>
 
         <Form.Item name='address' label='Địa chỉ' rules={[{ required: false }]}>
-          <Input.TextArea placeholder='Nhập địa chỉ của bạn' rows={3} />
+          <Input placeholder='Nhập địa chỉ của bạn' size='large' />
         </Form.Item>
 
         {meInfo?.role !== ROLES.PHARMACY && (

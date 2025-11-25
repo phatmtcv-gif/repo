@@ -76,7 +76,7 @@ export default function ProfileSidebar({ form, avatarInitial, name, onAvatarChan
           // Custom avatar style using img to match design
           <img src={avatarUrl} alt={name || 'Avatar'} className={styles.avatarImage} />
         ) : (
-          <Avatar size={128} shape='circle' src={avatarUrl}>
+          <Avatar size={129.12} shape='circle' src={avatarUrl}>
             {name?.charAt(0)?.toUpperCase()}
           </Avatar>
         )}
