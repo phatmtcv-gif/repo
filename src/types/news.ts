@@ -51,7 +51,7 @@ export type ListNewsResponse = ResponseBacSiOi<{
 }>;
 
 export interface CreateNewsParams {
-  category_id: number;
+  category_id?: number;
   content: string;
   short_description: string;
   slug: string;

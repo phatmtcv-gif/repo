@@ -97,3 +97,111 @@
   }
 }
 
+// Responsive styles
+@media (max-width: $screen-lg) {
+  .quillEditor {
+    :global(.ql-container) {
+      min-height: 280px;
+      font-size: 14px;
+    }
+
+    :global(.ql-editor) {
+      min-height: 280px;
+      padding: 10px;
+
+      h1 {
+        font-size: 22px;
+      }
+
+      h2 {
+        font-size: 19px;
+      }
+
+      h3 {
+        font-size: 17px;
+      }
+    }
+
+    :global(.ql-toolbar) {
+      padding: 6px;
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .quillEditor {
+    :global(.ql-container) {
+      min-height: 250px;
+      font-size: 13px;
+    }
+
+    :global(.ql-editor) {
+      min-height: 250px;
+      padding: 8px;
+
+      h1 {
+        font-size: 20px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      h3 {
+        font-size: 16px;
+      }
+
+      ul,
+      ol {
+        padding-left: 20px;
+      }
+    }
+
+    :global(.ql-toolbar) {
+      padding: 4px;
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .editorContainer {
+    border-radius: 2px;
+  }
+
+  .quillEditor {
+    :global(.ql-container) {
+      min-height: 200px;
+      font-size: 12px;
+    }
+
+    :global(.ql-editor) {
+      min-height: 200px;
+      padding: 6px;
+
+      h1 {
+        font-size: 18px;
+      }
+
+      h2 {
+        font-size: 16px;
+      }
+
+      h3 {
+        font-size: 14px;
+      }
+
+      ul,
+      ol {
+        padding-left: 16px;
+      }
+
+      blockquote {
+        padding-left: 12px;
+      }
+    }
+
+    :global(.ql-toolbar) {
+      padding: 4px;
+    }
+  }
+}

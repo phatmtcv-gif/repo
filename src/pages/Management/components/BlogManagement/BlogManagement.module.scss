@@ -1,6 +1,6 @@
 .container {
-  padding: 24px;
-  background: #fff;
+  padding: $space-xl $space-lg;
+  background-color: $grey-200;
   min-height: 100vh;
 }
 
@@ -8,47 +8,71 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: $space-lg;
 }
 
 .title {
   font-size: 24px;
   font-weight: 600;
   margin: 0;
-  color: #1a1a1a;
+  color: $text-primary;
+  line-height: 31px;
+  letter-spacing: 0.15px;
 }
 
 .filters {
   display: flex;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: $space-md;
+  margin-bottom: $space-lg;
+  background-color: $color-bg;
+  padding: $space-sm;
+  border-radius: $radius-1;
+}
+
+@media (max-width: $screen-sm) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: $space-md;
+  }
 }
 
 .searchInput {
   flex: 1;
   max-width: 400px;
+
+  @media (max-width: $screen-sm) {
+    max-width: 100%;
+    width: 100%;
+  }
 }
 
 .statusFilter {
   min-width: 200px;
+
+  @media (max-width: $screen-sm) {
+    width: 100%;
+    min-width: auto;
+  }
 }
 
 .tableContainer {
-  background: #fff;
-  border-radius: 8px;
+  background-color: $color-bg;
+  border-radius: $radius-1;
+  box-shadow: $shadow-card2;
   overflow: hidden;
 }
 
 .modal {
   :global(.ant-modal-body) {
-    padding: 24px;
+    padding: $space-lg;
   }
 }
 
 .form {
   .formRow {
     display: flex;
-    gap: 16px;
+    gap: $space-md;
   }
 
   .formItemHalf {
@@ -57,5 +81,248 @@
 
   .editorWrapper {
     min-height: 300px;
+  }
+
+  .thumbnailContainer {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  .thumbnailPreview {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    border: 1px solid rgba(145, 158, 171, 0.2);
+    border-radius: $radius-1;
+    overflow: hidden;
+    background-color: $grey-200;
+  }
+
+  .thumbnailImage {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    max-height: 200px;
+  }
+
+  .removeThumbnailBtn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    z-index: 1;
+
+    &:hover {
+      background-color: #ef4444;
+      color: white;
+      border-color: #ef4444;
+    }
+  }
+
+  .thumbnailInputs {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  .thumbnailDivider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: $space-xs 0;
+    color: rgba(145, 158, 171, 0.8);
+    font-size: 12px;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid rgba(145, 158, 171, 0.2);
+    }
+
+    span {
+      padding: 0 $space-sm;
+    }
+  }
+}
+
+// Responsive styles
+@media (max-width: $screen-lg) {
+  .container {
+    padding: $space-lg $space-md;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: $space-md;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .modal {
+    :global(.ant-modal) {
+      max-width: 90vw;
+    }
+  }
+
+  .form {
+    .formRow {
+      flex-wrap: wrap;
+    }
+
+    .formItemHalf {
+      min-width: 100%;
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .container {
+    padding: $space-md $space-sm;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-md;
+  }
+
+  .title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .filters {
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  .searchInput {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .statusFilter {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .tableContainer {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal {
+    :global(.ant-modal) {
+      width: 95vw !important;
+      max-width: 95vw;
+      margin: $space-sm;
+    }
+
+    :global(.ant-modal-body) {
+      padding: $space-md;
+    }
+  }
+
+  .form {
+    .formRow {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .formItemHalf {
+      width: 100%;
+      margin-bottom: $space-md;
+    }
+
+    .editorWrapper {
+      min-height: 250px;
+    }
+
+    .thumbnailContainer {
+      width: 100%;
+    }
+
+    .thumbnailPreview {
+      max-width: 100%;
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .container {
+    padding: $space-sm;
+  }
+
+  .header {
+    margin-bottom: $space-md;
+  }
+
+  .title {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .filters {
+    padding: $space-xs;
+    gap: $space-xs;
+  }
+
+  .tableContainer {
+    border-radius: $radius-1;
+  }
+
+  .modal {
+    :global(.ant-modal) {
+      width: 100vw !important;
+      max-width: 100vw;
+      margin: 0;
+      top: 0;
+      padding-bottom: 0;
+    }
+
+    :global(.ant-modal-content) {
+      border-radius: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    :global(.ant-modal-body) {
+      padding: $space-sm;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    :global(.ant-modal-header) {
+      padding: $space-sm $space-md;
+    }
+
+    :global(.ant-modal-footer) {
+      padding: $space-sm $space-md;
+    }
+  }
+
+  .form {
+    .editorWrapper {
+      min-height: 200px;
+    }
+
+    .thumbnailPreview {
+      max-height: 150px;
+    }
+
+    .thumbnailInputs {
+      gap: $space-xs;
+    }
   }
 }

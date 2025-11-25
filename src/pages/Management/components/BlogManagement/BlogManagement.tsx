@@ -1,9 +1,20 @@
 import dayjs from 'dayjs';
 
-import { Button, Form, Input, Layout, Popconfirm, Select, Space, Switch, Table, Tag } from 'antd';
+import {
+  Button as AntdButton,
+  Input as AntdInput,
+  Select as AntdSelect,
+  Form,
+  Layout,
+  Popconfirm,
+  Space,
+  Switch,
+  Table,
+  Upload
+} from 'antd';
 import { useEffect, useState } from 'react';
 
-import { Modal } from '@/components/ui';
+import { Button, Input, Modal, Select, Tag } from '@/components/ui';
 import {
   useCreateNews,
   useDeleteNews,
@@ -11,15 +22,16 @@ import {
   useGetNewsById,
   useUpdateNews
 } from '@/hooks/services/news/useNews';
-import { messageError, messageSuccess, useDebounce } from '@/hooks/utils';
+import { messageError, messageSuccess, useDebounce, useParallelFileUpload } from '@/hooks/utils';
 import { CreateNewsParams, News } from '@/types/news';
+import { UploadFileWithId } from '@/types/upload';
 
-import { DeleteOutlined, EditOutlined, PlusOutlined, SearchOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, PlusOutlined, SearchOutlined, UploadOutlined } from '@ant-design/icons';
 
 import styles from './BlogManagement.module.scss';
 import ReactQuillEditor from './ReactQuillEditor';
 
-const { TextArea } = Input;
+const { TextArea } = AntdInput;
 
 // Helper function to generate slug from title
 const generateSlug = (title: string): string => {
@@ -35,7 +47,6 @@ interface NewsFormValues {
   title: string;
   short_description: string;
   content: string;
-  category_id: number;
   status: 'draft' | 'published';
   thumbnail_image: string;
   slug: string;
@@ -51,6 +62,8 @@ const BlogManagement = () => {
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [currentPage, setCurrentPage] = useState(1);
   const [editorContent, setEditorContent] = useState('');
+  const [thumbnailImageUrl, setThumbnailImageUrl] = useState<string>('');
+  const [isUploadingThumbnail, setIsUploadingThumbnail] = useState(false);
   const pageSize = 10;
 
   const debouncedSearchQuery = useDebounce(searchQuery, 500);
@@ -73,24 +86,42 @@ const BlogManagement = () => {
   const { updateNews, isLoading: isUpdating } = useUpdateNews();
   const { deleteNews, isLoading: isDeleting } = useDeleteNews();
 
+  // Thumbnail image upload
+  const { uploadFiles: uploadThumbnailFiles } = useParallelFileUpload({
+    onComplete: (results) => {
+      const successResult = results.find((r) => r.status === 'completed' && r.uploadedUrl);
+      if (successResult?.uploadedUrl) {
+        setThumbnailImageUrl(successResult.uploadedUrl);
+        form.setFieldsValue({ thumbnail_image: successResult.uploadedUrl });
+        messageSuccess('Thành công', 'Đã tải lên hình ảnh');
+      }
+      setIsUploadingThumbnail(false);
+    },
+    onError: (error) => {
+      messageError('Lỗi', error || 'Không thể tải lên hình ảnh');
+      setIsUploadingThumbnail(false);
+    }
+  });
+
   // Fetch news detail when editing
   const { data: newsDetailData, isLoading: isLoadingDetail } = useGetNewsById(editingNews?.id || 0);
   const newsDetail = newsDetailData?.data;
 
   useEffect(() => {
     if (newsDetail && editingNews) {
+      const thumbnailUrl = newsDetail.thumbnail_image || '';
       form.setFieldsValue({
         title: newsDetail.title,
         short_description: newsDetail.short_description || '',
         content: newsDetail.content,
-        category_id: newsDetail.category?.id || 0,
         status: (newsDetail.status as 'draft' | 'published') || 'draft',
-        thumbnail_image: newsDetail.thumbnail_image || '',
+        thumbnail_image: thumbnailUrl,
         slug: newsDetail.slug || '',
         tags: newsDetail.tags || [],
         visibility: newsDetail.visibility ?? true
       });
       setEditorContent(newsDetail.content);
+      setThumbnailImageUrl(thumbnailUrl);
     }
   }, [newsDetail, editingNews, form]);
 
@@ -98,6 +129,7 @@ const BlogManagement = () => {
     setEditingNews(null);
     form.resetFields();
     setEditorContent('');
+    setThumbnailImageUrl('');
     setIsModalOpen(true);
   };
 
@@ -126,11 +158,6 @@ const BlogManagement = () => {
         return;
       }
 
-      if (!values.category_id || values.category_id === 0) {
-        messageError('Lỗi', 'Vui lòng chọn danh mục');
-        return;
-      }
-
       // Generate slug from title if not provided
       const slug = values.slug || generateSlug(values.title);
 
@@ -138,7 +165,6 @@ const BlogManagement = () => {
         title: values.title,
         content: content,
         short_description: values.short_description || '',
-        category_id: Number(values.category_id),
         status: values.status,
         thumbnail_image: values.thumbnail_image || '',
         slug: slug,
@@ -158,6 +184,7 @@ const BlogManagement = () => {
       setEditingNews(null);
       form.resetFields();
       setEditorContent('');
+      setThumbnailImageUrl('');
       refetchListNews();
     } catch (error) {
       console.error('Error submitting news:', error);
@@ -170,6 +197,45 @@ const BlogManagement = () => {
     setEditingNews(null);
     form.resetFields();
     setEditorContent('');
+    setThumbnailImageUrl('');
+  };
+
+  const handleThumbnailFileUpload = async (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      messageError('Lỗi', 'Vui lòng chọn file hình ảnh');
+      return false;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      messageError('Lỗi', 'Kích thước file không được vượt quá 10MB');
+      return false;
+    }
+
+    setIsUploadingThumbnail(true);
+    try {
+      const filesToUpload: UploadFileWithId[] = [
+        {
+          id: `thumbnail-${Date.now()}`,
+          file,
+          category: 'others'
+        }
+      ];
+      await uploadThumbnailFiles(filesToUpload);
+    } catch {
+      setIsUploadingThumbnail(false);
+    }
+
+    return false;
+  };
+
+  const handleThumbnailUrlChange = (url: string) => {
+    setThumbnailImageUrl(url);
+    form.setFieldsValue({ thumbnail_image: url });
+  };
+
+  const handleRemoveThumbnail = () => {
+    setThumbnailImageUrl('');
+    form.setFieldsValue({ thumbnail_image: '' });
   };
 
   const formatDate = (dateString?: string) => {
@@ -245,7 +311,13 @@ const BlogManagement = () => {
       width: 150,
       render: (_: unknown, record: News) => (
         <Space size='middle'>
-          <Button type='link' icon={<EditOutlined />} onClick={() => handleEdit(record)} style={{ padding: 0 }}>
+          <Button
+            variant='outlined'
+            buttonSize='small'
+            icon={<EditOutlined />}
+            onClick={() => handleEdit(record)}
+            style={{ padding: 0 }}
+          >
             Sửa
           </Button>
           <Popconfirm
@@ -256,7 +328,13 @@ const BlogManagement = () => {
             cancelText='Hủy'
             okButtonProps={{ danger: true }}
           >
-            <Button type='link' danger icon={<DeleteOutlined />} loading={isDeleting} style={{ padding: 0 }}>
+            <Button
+              variant='outlined'
+              buttonSize='small'
+              icon={<DeleteOutlined />}
+              loading={isDeleting}
+              style={{ padding: 0, borderColor: 'red', color: 'red' }}
+            >
               Xóa
             </Button>
           </Popconfirm>
@@ -269,7 +347,7 @@ const BlogManagement = () => {
     <Layout.Content className={styles.container}>
       <div className={styles.header}>
         <h1 className={styles.title}>Quản lý bài viết</h1>
-        <Button type='primary' icon={<PlusOutlined />} onClick={handleCreate}>
+        <Button style={{ width: 'auto' }} variant='outlined' icon={<PlusOutlined />} onClick={handleCreate}>
           Tạo bài viết mới
         </Button>
       </div>
@@ -277,7 +355,7 @@ const BlogManagement = () => {
       <div className={styles.filters}>
         <Input
           placeholder='Tìm kiếm bài viết...'
-          prefix={<SearchOutlined />}
+          leftIcon={<SearchOutlined />}
           value={searchQuery}
           onChange={(e) => {
             setSearchQuery(e.target.value);
@@ -360,15 +438,6 @@ const BlogManagement = () => {
           </Form.Item>
 
           <div className={styles.formRow}>
-            <Form.Item
-              name='category_id'
-              label='Danh mục'
-              className={styles.formItemHalf}
-              rules={[{ required: true, message: 'Vui lòng nhập ID danh mục' }]}
-            >
-              <Input type='number' placeholder='Nhập ID danh mục' min={1} />
-            </Form.Item>
-
             <Form.Item name='status' label='Trạng thái' className={styles.formItemHalf} initialValue='draft'>
               <Select
                 options={[
@@ -377,20 +446,61 @@ const BlogManagement = () => {
                 ]}
               />
             </Form.Item>
-          </div>
-
-          <div className={styles.formRow}>
-            <Form.Item name='thumbnail_image' label='URL hình ảnh' className={styles.formItemHalf}>
-              <Input placeholder='Nhập URL hình ảnh' />
-            </Form.Item>
-
             <Form.Item name='visibility' label='Hiển thị' className={styles.formItemHalf} initialValue={true}>
               <Switch checkedChildren='Có' unCheckedChildren='Không' />
             </Form.Item>
           </div>
 
+          <div className={styles.formRow}>
+            <Form.Item name='thumbnail_image' label='Hình ảnh đại diện' className={styles.formItemHalf}>
+              <div className={styles.thumbnailContainer}>
+                {thumbnailImageUrl && (
+                  <div className={styles.thumbnailPreview}>
+                    <img src={thumbnailImageUrl} alt='Thumbnail preview' className={styles.thumbnailImage} />
+                    <AntdButton
+                      type='text'
+                      danger
+                      size='small'
+                      onClick={handleRemoveThumbnail}
+                      className={styles.removeThumbnailBtn}
+                    >
+                      Xóa
+                    </AntdButton>
+                  </div>
+                )}
+                <div className={styles.thumbnailInputs}>
+                  <Input
+                    placeholder='Nhập URL hình ảnh'
+                    value={thumbnailImageUrl}
+                    onChange={(e) => handleThumbnailUrlChange(e.target.value)}
+                    style={{ marginBottom: 8 }}
+                  />
+                  <div className={styles.thumbnailDivider}>
+                    <span>Hoặc</span>
+                  </div>
+                  <Upload
+                    beforeUpload={handleThumbnailFileUpload}
+                    showUploadList={false}
+                    accept='image/*'
+                    maxCount={1}
+                    disabled={isUploadingThumbnail}
+                  >
+                    <Button
+                      icon={<UploadOutlined />}
+                      loading={isUploadingThumbnail}
+                      style={{ width: '100%' }}
+                      variant='outlined'
+                    >
+                      Tải lên từ máy tính
+                    </Button>
+                  </Upload>
+                </div>
+              </div>
+            </Form.Item>
+          </div>
+
           <Form.Item name='tags' label='Tags'>
-            <Select
+            <AntdSelect
               mode='tags'
               placeholder='Nhập tags và nhấn Enter'
               tokenSeparators={[',']}
