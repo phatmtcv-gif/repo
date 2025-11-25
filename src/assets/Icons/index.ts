@@ -50,3 +50,4 @@ export { default as IconEdit05 } from './icon_edit_05';
 export { default as IconCheckCircle } from './icon_check_circle';
 export { default as IconHexagon } from './icon_hexagon';
 export { default as IconTriangle } from './icon_triangle';
+export { default as IconBirthdate } from './icon_birthdate';

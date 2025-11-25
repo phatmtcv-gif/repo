@@ -151,6 +151,12 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
     return isPdf ? <FilePdfOutlined className={styles.iconPdf} /> : <FileImageOutlined className={styles.iconImage} />;
   };
 
+  const getDisplayFileName = (name?: string) => {
+    if (!name) return '';
+    // Remove leading numeric prefix followed by underscore, e.g. "1764002456_Screenshot.png" -> "Screenshot.png"
+    return decodeURIComponent(name.replace(/^\d+_/, ''));
+  };
+
   const handleFileChange = useCallback(
     async (fileList: UploadFile[], category: UploadCategory) => {
       const currentFileIds = fileList.map((file) => `${category}-${file.uid}`);
@@ -222,7 +228,7 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
       <div className={styles.fileRow}>
         <div className={styles.fileInfo}>
           {getFileIcon(file)}
-          <span className={styles.fileName}>{file.name}</span>
+          <span className={styles.fileName}>{getDisplayFileName(file.name)}</span>
         </div>
         <div className={styles.fileActions}>
           {isVerified && <Tag color='green'>Đã xác thực</Tag>}
@@ -238,7 +244,7 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
 
       {meInfo?.role === ROLES.PHARMACY && (
         <div className={styles.documentGroup}>
-          <label className={styles.label}>Giấy phép Kinh doanh *</label>
+          <label className={styles.label}>Giấy phép Kinh doanh </label>
           <div className={styles.uploadArea}>
             <Upload.Dragger
               maxCount={1}
@@ -273,16 +279,16 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
 
       <div className={styles.documentGroup}>
         <label className={styles.label}>
-          {meInfo?.role === ROLES.DOCTOR
-            ? 'Giấy chứng nhận đủ điều kiện hành nghề *'
-            : 'Giấy chứng nhận đủ điều kiện hành nghề được *'}
+          <strong>
+            {meInfo?.role === ROLES.DOCTOR ? 'Chứng chỉ hành nghề' : 'Giấy chứng nhận đủ điều kiện hành nghề dược'}
+          </strong>
         </label>
         <div className={styles.uploadArea}>
           <Upload.Dragger
             maxCount={5}
             accept='.jpg,.png,.jpeg'
             className={styles.uploader}
-            fileList={certifications}
+            fileList={certifications?.map((it) => ({ ...it, name: getDisplayFileName(it.name) }))}
             onChange={(info) =>
               handleFileChange(info.fileList, meInfo?.role === ROLES.DOCTOR ? 'license' : 'pharmacyPracticeCert')
             }
@@ -292,9 +298,9 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
             <p className={styles.hint}>Hỗ trợ JPG, PNG</p>
           </Upload.Dragger>
         </div>
-        {certifications.length > 0 && (
+        {certifications?.length > 0 && (
           <div className={styles.fileList}>
-            {certifications.map((file) => (
+            {certifications?.map((file) => (
               <FileRow
                 key={file.uid}
                 file={file}
@@ -312,7 +318,7 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
 
       {meInfo?.role === ROLES.PHARMACY && (
         <div className={styles.documentGroup}>
-          <label className={styles.label}>Giấy chứng nhận phân phối thuốc *</label>
+          <label className={styles.label}>Giấy chứng nhận phân phối thuốc</label>
           <div className={styles.uploadArea}>
             <Upload.Dragger
               maxCount={1}
@@ -347,14 +353,14 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
 
       <div className={styles.documentGroup}>
         <label className={styles.label}>
-          {meInfo?.role === ROLES.DOCTOR ? 'Giấy chứng nhận khác *' : 'Giấy chứng nhận thuốc tốt *'}
+          <strong>{meInfo?.role === ROLES.DOCTOR ? 'Hồ sơ chuyên môn khác' : 'Giấy chứng nhận thuốc tốt'}</strong>
         </label>
         <div className={styles.uploadArea}>
           <Upload.Dragger
             maxCount={5}
             accept='.jpg,.png,.jpeg'
             className={styles.uploader}
-            fileList={goodsPractice}
+            fileList={goodsPractice?.map((it) => ({ ...it, name: getDisplayFileName(it.name) }))}
             onChange={(info) =>
               handleFileChange(info.fileList, meInfo?.role === ROLES.DOCTOR ? 'goodDrugCert' : 'goodDrugCert')
             }

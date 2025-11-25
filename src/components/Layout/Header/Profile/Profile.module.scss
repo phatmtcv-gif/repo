@@ -58,16 +58,28 @@
   }
 }
 
+.notificationButton {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
 .avatarContainer {
   position: relative;
   display: inline-block;
+}
+
+.avatarWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .avatar {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  vertical-align: unset;
+  vertical-align: middle;
 }
 
 .warningBadge {

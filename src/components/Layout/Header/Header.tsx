@@ -74,7 +74,12 @@ const Header: React.FC = () => {
 
         {meInfo?.id ? (
           <div className={styles.profile}>
-            <Profile role={meInfo?.role as Role} name={name || ''} isVerified={meInfo?.is_verified} />
+            <Profile
+              role={meInfo?.role as Role}
+              name={name || ''}
+              isVerified={meInfo?.is_verified}
+              avatarUrl={meInfo?.avatar ?? ''}
+            />
           </div>
         ) : (
           <div className={styles.auth}>

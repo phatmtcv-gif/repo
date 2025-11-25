@@ -35,7 +35,12 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
         <div className={styles.row}>
           <Form.Item
             name='specialization'
-            label='Chuyên khoa *'
+            label={
+              <span>
+                Chuyên khoa <span style={{ color: 'red' }}>*</span>
+              </span>
+            }
+            required={false}
             className={styles.formItem}
             rules={[{ required: true, message: 'Vui lòng chọn chuyên khoa' }]}
           >
@@ -44,7 +49,12 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
 
           <Form.Item
             name='yearsExperience'
-            label='Năm kinh nghiệm *'
+            label={
+              <span>
+                Năm kinh nghiệm <span style={{ color: 'red' }}>*</span>
+              </span>
+            }
+            required={false}
             className={styles.formItem}
             rules={[{ required: true, message: 'Vui lòng nhập năm kinh nghiệm' }]}
           >
@@ -54,14 +64,28 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
 
         <Form.Item
           name='hospital'
-          label='Nơi công tác *'
+          label={
+            <span>
+              Nơi công tác <span style={{ color: 'red' }}>*</span>
+            </span>
+          }
+          required={false}
           rules={[{ required: true, message: 'Vui lòng nhập nơi công tác' }]}
         >
-          <Input.TextArea placeholder='VD: Bệnh Viện Đại Học Y Dược TP.HCM' rows={3} />
+          <Input placeholder='VD: Bệnh Viện Đại Học Y Dược TP.HCM' size='large' />
         </Form.Item>
 
-        <Form.Item name='address_hospital' label='Địa chỉ công tác *' rules={[{ required: true }]}>
-          <Input.TextArea placeholder='Nhập địa chỉ nơi bạn công tác' rows={3} />
+        <Form.Item
+          name='address_hospital'
+          label={
+            <span>
+              Địa chỉ công tác <span style={{ color: 'red' }}>*</span>
+            </span>
+          }
+          required={false}
+          rules={[{ required: true, message: 'Vui lòng nhập địa chỉ công tác' }]}
+        >
+          <Input placeholder='Nhập địa chỉ nơi bạn công tác' size='large' />
         </Form.Item>
       </div>
     </div>
