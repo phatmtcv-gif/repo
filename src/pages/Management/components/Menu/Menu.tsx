@@ -63,7 +63,7 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
           },
           {
             key: ListMenuKeys.BLOG_MANAGEMENT,
-            icon: <IconFileCheck02 type='secondary' width={24} height={24} />,
+            icon: <IconCalendarCheck02 type='secondary' />,
             label: 'Quản lý bài viết'
           }
         ];

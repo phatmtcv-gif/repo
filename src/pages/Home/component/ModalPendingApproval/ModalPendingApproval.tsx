@@ -64,7 +64,6 @@ const ModalPendingApproval = () => {
       height={409}
       destroyOnClose
       maskClosable={false}
-      onClose={closeModal}
     >
       <div className={styles.imageContainer}>
         <img

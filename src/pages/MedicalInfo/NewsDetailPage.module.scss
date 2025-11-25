@@ -13,6 +13,11 @@
   margin-bottom: $space-md;
 }
 
+.breadcrumb {
+  font-size: 14px;
+  color: $color-muted;
+}
+
 .backButton {
   margin-bottom: $space-lg;
   padding: 0;
@@ -29,6 +34,9 @@
 
 .article {
   background: #fff;
+  padding: $space-xl;
+  border-radius: $radius-lg;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
 }
 
 .categoryWrap {
@@ -170,6 +178,10 @@
     padding: $space-xl $space-md;
   }
   
+  .article {
+    padding: $space-lg;
+  }
+  
   .title {
     font-size: 28px;
   }
@@ -178,6 +190,14 @@
 @media (max-width: $screen-md) {
   .content {
     padding: $space-lg $space-sm;
+  }
+
+  .article {
+    padding: $space-lg $space-md;
+  }
+
+  .backButton {
+    font-size: 14px;
   }
   
   .title {
@@ -191,6 +211,43 @@
   .meta {
     flex-direction: column;
     gap: $space-sm;
+  }
+
+  .tags {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .content {
+    padding: $space-md $space-xs;
+  }
+
+  .article {
+    padding: $space-md $space-sm;
+  }
+
+  .backButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .excerpt {
+    font-size: 15px;
+  }
+
+  .meta {
+    font-size: 13px;
+  }
+
+  .tags {
+    font-size: 13px;
+    gap: $space-xs;
   }
 }
 
