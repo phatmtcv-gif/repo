@@ -199,7 +199,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
                       onClick={() => handleSelectedTimeSlot(`${slot.start_min}-${slot.end_min}`)}
                     >
                       {handleRenderTime(slot.start_min)} - {handleRenderTime(slot.end_min)}
-                      {!slot.is_available && <div className={styles.disabledText}>Có người đặt</div>}
+                      {/* {!slot.is_available && <div className={styles.disabledText}>Có người đặt</div>} */}
                     </Button>
                   ))
                 ) : (

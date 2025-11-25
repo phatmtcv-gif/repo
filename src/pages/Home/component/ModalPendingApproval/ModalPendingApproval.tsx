@@ -34,7 +34,7 @@ const ModalPendingApproval = () => {
 
   const renderTitle = () => {
     if (isPendingApproval) {
-      return `Cảm ơn bạn đã đăng ký trở thành ${meInfo?.role === ROLES.DOCTOR ? 'bác sĩ' : 'pharmacy'} trên BácsĩƠi.`;
+      return `Cảm ơn bạn đã đăng ký trở thành ${meInfo?.role === ROLES.DOCTOR ? 'bác sĩ' : 'nhà thuốc'} trên BácsĩƠi.`;
     }
     return 'Tài khoản của bạn đã được xác minh thành công!';
   };
