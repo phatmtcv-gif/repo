@@ -326,15 +326,17 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
     return (
       <div className={styles.selectedPatient} onClick={(e) => e.stopPropagation()}>
         <span className={styles.selectedPatientName}>{patient.patient_name}</span>
-        <span className={styles.selectedPatientPhoneBadge}>{patient.phone}</span>
-        <span className={styles.selectedPatientAppointment}>
-          {formatDate(patient.created_at, DATE_FORMATS.DATE_TIME_WITHOUT_SECONDS)}
-        </span>
-        {onClose && (
-          <span className={styles.tagClose} onClick={onClose}>
-            ×
+        <div className={styles.selectedPatientMetaContainer}>
+          <span className={styles.selectedPatientPhoneBadge}>{patient.phone}</span>
+          <span className={styles.selectedPatientAppointment}>
+            {formatDate(patient.created_at, DATE_FORMATS.DATE_TIME_WITHOUT_SECONDS)}
           </span>
-        )}
+          {onClose && (
+            <span className={styles.tagClose} onClick={onClose}>
+              ×
+            </span>
+          )}
+        </div>
       </div>
     );
   };
@@ -377,14 +379,14 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
             rules={[{ required: true, message: 'Vui lòng chọn bệnh nhân' }]}
           >
             <Select
-              mode='tags'
+              mode='multiple'
               className={styles.select}
               placeholder='Chọn bệnh nhân'
               showSearch
               disabled={isUpdate}
               open={dropdownOpen}
               onDropdownVisibleChange={setDropdownOpen}
-              searchValue={patientSearch}
+              // searchValue={patientSearch}
               onSearch={setPatientSearch}
               value={selectedPatient ? [selectedPatient.id] : []}
               onChange={(values) => {
@@ -404,8 +406,10 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
                 }
               }}
               maxTagCount={1}
-              options={patientOptions.map((p) => ({ value: p.value, label: p.label }))}
-              optionRender={(option: unknown) => renderPatientOption(option as PatientOption)}
+              options={patientOptions.filter((p) => p.value).map((p) => ({ value: p.value, label: p.label }))}
+              optionRender={(option: unknown) => {
+                return renderPatientOption(option as PatientOption);
+              }}
               tagRender={tagRender}
               dropdownRender={(menu) => (
                 <>
