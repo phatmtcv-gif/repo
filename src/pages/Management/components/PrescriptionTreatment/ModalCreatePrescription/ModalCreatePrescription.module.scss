@@ -98,7 +98,13 @@
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    width: 100%;
+    justify-content: space-between;
+    width: 400px;
+
+    .selectedPatientMetaContainer {
+      display: flex;
+      gap: 8px;
+    }
 
     .selectedPatientName {
       font-size: 14px;
@@ -124,12 +130,10 @@
     }
 
     .tagClose {
-      margin-left: 4px;
       cursor: pointer;
       color: #6b7280;
       font-size: 16px;
       line-height: 1;
-      padding: 0 4px;
       border-radius: 2px;
       transition: all 0.2s;
 
@@ -540,6 +544,7 @@
 
     .selectedPatient {
       gap: 4px;
+      width: 100%;
 
       .selectedPatientName {
         font-size: 13px;

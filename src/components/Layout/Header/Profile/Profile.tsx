@@ -118,6 +118,10 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
               <IconFileCheck02 />
               <span>{formatMessage({ id: 'prescribe_treat_menu' })}</span>
             </div>
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.BLOG_MANAGEMENT)}>
+              <IconCalendar />
+              <span>Quản lý bài viết</span>
+            </div>
             <div className={styles.menuItem} onClick={handleLogoutClick}>
               <IconLogout01 />
               <span>{formatMessage({ id: 'logout_menu' })}</span>
