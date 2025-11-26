@@ -78,7 +78,7 @@ const NewsDetailPage: FC = () => {
         <meta property='og:title' content={news.title} />
         <meta property='og:description' content={news.short_description || news.title} />
         <meta property='og:url' content={getAbsoluteUrl(`${ROUTES.MEDICAL_INFO}/${news.slug}`)} />
-        {news.thumbnail_image && <meta property='og:image' content={getAbsoluteUrl(news.thumbnail_image)} />}
+        {news.thumbnail_image && <meta property='og:image' content={news.thumbnail_image} />}
         {news.category?.name && <meta property='article:section' content={news.category.name} />}
         {news.tags?.map((tag) => (
           <meta key={tag} property='article:tag' content={tag} />
@@ -87,7 +87,7 @@ const NewsDetailPage: FC = () => {
         <meta name='twitter:card' content='summary_large_image' />
         <meta name='twitter:title' content={news.title} />
         <meta name='twitter:description' content={news.short_description || news.title} />
-        {news.thumbnail_image && <meta name='twitter:image' content={getAbsoluteUrl(news.thumbnail_image)} />}
+        {news.thumbnail_image && <meta name='twitter:image' content={news.thumbnail_image} />}
       </Helmet>
 
       <div className={styles.layout}>
