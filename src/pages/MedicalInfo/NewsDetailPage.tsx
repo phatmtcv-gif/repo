@@ -62,9 +62,7 @@ const NewsDetailPage: FC = () => {
   };
 
   const getAbsoluteUrl = (path: string) => {
-    if (typeof window === 'undefined') return path;
-    const base = window.location.origin;
-    return `${base}${path.startsWith('/') ? path : `/${path}`}`;
+    return path;
   };
 
   return (
