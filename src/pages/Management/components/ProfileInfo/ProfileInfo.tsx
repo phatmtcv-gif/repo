@@ -66,10 +66,11 @@ export default function ProfileInfo() {
         messageSuccess('Cập nhật thành công', 'Thông tin bác sĩ đã được cập nhật');
       } else if (meInfo?.role === ROLES.PHARMACY) {
         const updateParams: UpdatePharmacyProfileParams = {
-          business_license: values.businessLicense || [],
-          cert_of_eligibility_pharmacy: values.certifications || [],
-          cert_drug_distribution: values.distributionCert || [],
-          cert_good_medicine: values.goodsPractice || [],
+          business_license: values.business_license || meInfo.business_license || [],
+          cert_of_eligibility_pharmacy:
+            values.cert_of_eligibility_pharmacy || meInfo.cert_of_eligibility_pharmacy || [],
+          cert_drug_distribution: values.cert_drug_distribution || meInfo.cert_drug_distribution || [],
+          cert_good_medicine: values.cert_good_medicine || meInfo.cert_good_medicine || [],
           address: values.address || meInfo.address || '',
           address_hospital: values.address_hospital || '',
           avatar: values.avatar || '',

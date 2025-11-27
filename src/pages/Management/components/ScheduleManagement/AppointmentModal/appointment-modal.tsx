@@ -124,12 +124,12 @@ export default function AppointmentModal({ open, onClose }: AppointmentModalProp
 
   return (
     <Modal
-      title='Tạo lịch hẹn'
+      title='Tạo lịch làm việc'
       open={open}
       onCancel={onClose}
       width={700}
       className={styles.appointmentModal}
-      okText='Tạo lịch hẹn'
+      okText='Tạo lịch làm việc'
       cancelText='Huỷ'
       onOk={handleCreate}
     >

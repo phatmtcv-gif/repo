@@ -263,7 +263,7 @@ export default function AppointmentManager() {
           icon={<IconPlus />}
           className={styles.createBtn}
         >
-          Tạo lịch hẹn
+          Tạo lịch làm việc
         </Button>
       </div>
 

@@ -167,7 +167,6 @@ export const useAppointments = ({
   // Reset pages to 1 when filters change
   useEffect(() => {
     setSize(1);
-    // console.log('aaaaa');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterQS]);
 
