@@ -11,7 +11,6 @@ export default function useApiGlobalError() {
   const handleAPIGlobalError = useCallback(
     (error: ResponseBacSiOi<null>) => {
       messageError(error.message || 'An error occurred');
-      console.log('error', error);
 
       switch (error?.reason) {
         case 'ERR_AUTH':

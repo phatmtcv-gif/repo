@@ -202,8 +202,6 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
     setNotificationDropdownOpen((prev) => !prev);
   };
 
-  console.log(avatarUrl);
-
   return (
     <div className={styles.profileContainer}>
       {!isMobile ? (

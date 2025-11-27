@@ -67,7 +67,6 @@ export default function ProfileSidebar({ form, avatarInitial, name, onAvatarChan
     },
     [uploadFiles]
   );
-  console.log(meInfo);
 
   return (
     <div className={styles.sidebar}>

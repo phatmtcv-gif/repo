@@ -512,7 +512,6 @@ export default function MedicationManagement() {
                           if (hasChanges) {
                             setDateRange(normalizedTempRange);
                           } else {
-                            console.log('normalizedTempRange');
                             setDateRange(normalizedTempRange, () => {
                               setCurrentPage(1);
                               refreshAll();

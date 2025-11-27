@@ -1,11 +1,11 @@
-import { Button, Tag, Upload, UploadFile } from 'antd';
+import { Button, Form, Tag, Upload, UploadFile } from 'antd';
 import type { FormInstance } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useMeAtom } from '@/atoms';
 import { messageError } from '@/hooks/utils/message';
 import { useParallelFileUpload } from '@/hooks/utils/useParallelFileUpload';
-import type { UploadCategory, UploadFileWithId } from '@/types/upload';
+import type { UploadCategory, UploadFileWithId, UploadProgress } from '@/types/upload';
 import { ROLES } from '@/utils';
 
 import { DeleteOutlined, FileImageOutlined, FilePdfOutlined } from '@ant-design/icons';
@@ -86,20 +86,46 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
         setDistributionCert(distCertFiles);
         setGoodsPractice(goodsFiles);
         form.setFieldsValue({
-          businessLicense: pharmacyInfo.business_license || [],
-          certifications: pharmacyInfo.cert_of_eligibility_pharmacy || [],
-          distributionCert: pharmacyInfo.cert_drug_distribution || [],
-          goodsPractice: pharmacyInfo.cert_good_medicine || []
+          business_license: pharmacyInfo.business_license || [],
+          cert_of_eligibility_pharmacy: pharmacyInfo.cert_of_eligibility_pharmacy || [],
+          cert_drug_distribution: pharmacyInfo.cert_drug_distribution || [],
+          cert_good_medicine: pharmacyInfo.cert_good_medicine || []
         });
       }
     }
   }, [meInfo, form]);
 
+  const getFieldNameFromCategory = useCallback(
+    (category: UploadCategory): string => {
+      switch (category) {
+        case 'businessLicense':
+          // Pharmacy: business_license
+          return 'business_license';
+        case 'pharmacyPracticeCert':
+          // Pharmacy: cert_of_eligibility_pharmacy
+          return 'cert_of_eligibility_pharmacy';
+        case 'drugDistributionCert':
+          // Pharmacy: cert_drug_distribution
+          return 'cert_drug_distribution';
+        case 'goodDrugCert':
+          // Doctor: other_certificate, Pharmacy: cert_good_medicine
+          return meInfo?.role === ROLES.DOCTOR ? 'other_certificate' : 'cert_good_medicine';
+        case 'license':
+          // Doctor: certificate
+          return 'certificate';
+        case 'others':
+        default:
+          return category;
+      }
+    },
+    [meInfo?.role]
+  );
+
   const uploadCallbacks = useMemo(
     () => ({
       onProgress: () => {},
       onOverallProgress: () => {},
-      onComplete: (results) => {
+      onComplete: (results: UploadProgress[]) => {
         const errorCount = results.filter((r) => r.status === 'error').length;
 
         const newUploadedFiles = results.filter((r) => r.status === 'completed').map((r) => r.fileId);
@@ -108,26 +134,12 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
         // Update form with uploaded URLs
         results.forEach((result) => {
           if (result.status === 'completed' && result.uploadedUrl) {
-            const category = result.fileId.split('-')[0];
-            const currentUrls =
-              form.getFieldValue(
-                category === 'businessLicense'
-                  ? 'businessLicense'
-                  : category === 'pharmacyPracticeCert'
-                    ? 'certifications'
-                    : category === 'drugDistributionCert'
-                      ? 'distributionCert'
-                      : category === 'goodDrugCert'
-                        ? 'goodsPractice'
-                        : category === 'license'
-                          ? 'certificate'
-                          : 'other_certificate'
-              ) || [];
+            const category = result.fileId.split('-')[0] as UploadCategory;
+            const fieldName = getFieldNameFromCategory(category);
+            const currentUrls = form.getFieldValue(fieldName) || [];
 
             if (!currentUrls.includes(result.uploadedUrl)) {
-              form.setFieldsValue({
-                [category]: [...currentUrls, result.uploadedUrl]
-              });
+              form.setFieldValue(fieldName, [...currentUrls, result.uploadedUrl]);
               onDocumentChange?.();
             }
           }
@@ -141,7 +153,7 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
         messageError('Lỗi tải lên', error);
       }
     }),
-    [form, onDocumentChange]
+    [form, getFieldNameFromCategory, onDocumentChange]
   );
 
   const { uploadFiles } = useParallelFileUpload(uploadCallbacks);
@@ -200,12 +212,7 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
         }
       } else {
         // Clear URLs when files are removed
-        const fieldName =
-          category === 'pharmacyPracticeCert'
-            ? 'certificate'
-            : category === 'goodDrugCert'
-              ? 'other_certificate'
-              : category;
+        const fieldName = getFieldNameFromCategory(category);
         form.setFieldsValue({ [fieldName]: [] });
         onDocumentChange?.();
         if (category === 'businessLicense') {
@@ -219,7 +226,7 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
         }
       }
     },
-    [uploadFiles, form, onDocumentChange]
+    [uploadFiles, form, onDocumentChange, getFieldNameFromCategory]
   );
 
   const FileRow = ({ file, onDelete }: { file: UploadFile; onDelete: () => void }) => {
@@ -240,6 +247,34 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
 
   return (
     <div className={styles.section}>
+      {/* Hidden fields to register document arrays in the form */}
+      {meInfo?.role === ROLES.DOCTOR && (
+        <>
+          <Form.Item name='certificate' hidden noStyle>
+            <input type='hidden' />
+          </Form.Item>
+          <Form.Item name='other_certificate' hidden noStyle>
+            <input type='hidden' />
+          </Form.Item>
+        </>
+      )}
+
+      {meInfo?.role === ROLES.PHARMACY && (
+        <>
+          <Form.Item name='business_license' hidden noStyle>
+            <input type='hidden' />
+          </Form.Item>
+          <Form.Item name='cert_of_eligibility_pharmacy' hidden noStyle>
+            <input type='hidden' />
+          </Form.Item>
+          <Form.Item name='cert_drug_distribution' hidden noStyle>
+            <input type='hidden' />
+          </Form.Item>
+          <Form.Item name='cert_good_medicine' hidden noStyle>
+            <input type='hidden' />
+          </Form.Item>
+        </>
+      )}
       <h3 className={styles.title}>Giấy phép</h3>
 
       {meInfo?.role === ROLES.PHARMACY && (
