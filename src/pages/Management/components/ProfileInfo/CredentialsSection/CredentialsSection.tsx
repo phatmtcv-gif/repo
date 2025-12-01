@@ -48,7 +48,7 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
               suffixIcon={null}
               size='large'
               style={{ height: 54 }}
-              placeholder='Ngoài tổng quát'
+              placeholder='Ngoại tổng quát'
               options={specialties.map((specialty) => ({
                 label: specialty.name,
                 value: specialty.id
