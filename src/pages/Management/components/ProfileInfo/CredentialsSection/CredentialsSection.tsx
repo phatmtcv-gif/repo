@@ -1,4 +1,4 @@
-import { Form, Input, InputNumber } from 'antd';
+import { Form, Input, InputNumber, Select } from 'antd';
 import type { FormInstance } from 'antd';
 import { useEffect } from 'react';
 
@@ -20,7 +20,6 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
     if (meInfo && meInfo.role === ROLES.DOCTOR) {
       form.setFieldsValue({
         specialty_id: meInfo.specialty_id,
-        specialization: specialties.find((s) => s.id === meInfo.specialty_id)?.name || '',
         yearsExperience: meInfo.years_of_exp,
         hospital: meInfo.hospital || '',
         address_hospital: meInfo.address_hospital || ''
@@ -34,7 +33,7 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
         <h3 className={styles.title}>Kinh nghiệm & Chuyên khoa</h3>
         <div className={styles.row}>
           <Form.Item
-            name='specialization'
+            name='specialty_id'
             label={
               <span>
                 Chuyên khoa <span style={{ color: 'red' }}>*</span>
@@ -44,7 +43,18 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
             className={styles.formItem}
             rules={[{ required: true, message: 'Vui lòng chọn chuyên khoa' }]}
           >
-            <Input placeholder='Ngoài tổng quát' size='large' />
+            <Select
+              showSearch
+              suffixIcon={null}
+              size='large'
+              style={{ height: 54 }}
+              placeholder='Ngoài tổng quát'
+              options={specialties.map((specialty) => ({
+                label: specialty.name,
+                value: specialty.id
+              }))}
+              filterOption={(input, option) => (option?.label as string)?.toLowerCase().includes(input.toLowerCase())}
+            />
           </Form.Item>
 
           <Form.Item
