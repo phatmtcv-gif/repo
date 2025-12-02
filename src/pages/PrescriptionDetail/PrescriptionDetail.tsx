@@ -4,11 +4,13 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import { mutate } from 'swr';
 
+import { useMeAtom } from '@/atoms';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import { usePrescription, useUpdateDrugPrices, useUpdatePrescriptionStatus } from '@/hooks/services';
 import { API_ENDPOINTS } from '@/hooks/services/constants';
 import { messageError, messageSuccess } from '@/hooks/utils';
 import { PrescriptionResponse, PrescriptionStatus } from '@/types/prescription';
+import { ROLES } from '@/utils/constants';
 import { getGenderVietnamese } from '@/utils/utils';
 
 import { ArrowLeftOutlined } from '@ant-design/icons';
@@ -24,6 +26,7 @@ const { Content } = Layout;
 interface HeaderBarProps {
   code: string;
   status: PrescriptionStatus;
+  isPatient: boolean;
 }
 
 const getStatusTag = (status: PrescriptionStatus) => {
@@ -52,7 +55,7 @@ const items = [
   }
 ];
 
-function HeaderBar({ code, status }: HeaderBarProps) {
+function HeaderBar({ code, status, isPatient }: HeaderBarProps) {
   const navigate = useNavigate();
 
   return (
@@ -64,7 +67,8 @@ function HeaderBar({ code, status }: HeaderBarProps) {
           onClick={() => {
             // Invalidate prescriptions list cache to refresh when navigating back
             mutate((key) => typeof key === 'string' && key.startsWith(API_ENDPOINTS.LIST_PRESCRIPTIONS));
-            navigate('/management?selected_key=drug_management', { state: { fromDetail: true } });
+            const selectedKey = isPatient ? 'prescriptions' : 'drug_management';
+            navigate(`/management?selected_key=${selectedKey}`, { state: { fromDetail: true } });
           }}
           className={styles.backBtn}
           aria-label='Quay lại'
@@ -79,6 +83,8 @@ function HeaderBar({ code, status }: HeaderBarProps) {
 export default function PrescriptionDetailContent() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { meInfo } = useMeAtom();
+  const isPatient = meInfo?.role === ROLES.PATIENT;
   const prescriptionId = id ? parseInt(id, 10) : null;
   const { prescription: apiPrescription, isLoading, error, refetch } = usePrescription(prescriptionId);
   const { updatePrescriptionStatus } = useUpdatePrescriptionStatus();
@@ -144,10 +150,16 @@ export default function PrescriptionDetailContent() {
   }, [displayData?.status]);
 
   const handleCancelPrescription = () => {
+    if (isPatient) return;
     setCancelModalOpen(true);
   };
 
   const handleConfirmCancel = async (reason: string) => {
+    if (isPatient) {
+      message.error('Bạn không có quyền hủy đơn thuốc');
+      setCancelModalOpen(false);
+      return;
+    }
     if (!prescriptionId) {
       message.error('Không tìm thấy ID đơn thuốc');
       setCancelModalOpen(false);
@@ -173,6 +185,7 @@ export default function PrescriptionDetailContent() {
   };
 
   const handleReceivePrescription = () => {
+    if (isPatient) return;
     if (!prescriptionId) {
       message.error('Không tìm thấy ID đơn thuốc');
       return;
@@ -182,6 +195,11 @@ export default function PrescriptionDetailContent() {
   };
 
   const handleConfirmReceive = async () => {
+    if (isPatient) {
+      message.error('Bạn không có quyền nhận đơn thuốc');
+      setConfirmReceiveModalOpen(false);
+      return;
+    }
     if (!prescriptionId) {
       message.error('Không tìm thấy ID đơn thuốc');
       setConfirmReceiveModalOpen(false);
@@ -205,6 +223,7 @@ export default function PrescriptionDetailContent() {
   };
 
   const handleCompletePrescription = async () => {
+    if (isPatient) return;
     if (!prescriptionId) {
       message.error('Không tìm thấy ID đơn thuốc');
       return;
@@ -247,6 +266,11 @@ export default function PrescriptionDetailContent() {
   };
 
   const handleConfirmComplete = async () => {
+    if (isPatient) {
+      message.error('Bạn không có quyền hoàn thành đơn thuốc');
+      setConfirmCompleteModalOpen(false);
+      return;
+    }
     if (!prescriptionId) {
       message.error('Không tìm thấy ID đơn thuốc');
       setConfirmCompleteModalOpen(false);
@@ -301,6 +325,7 @@ export default function PrescriptionDetailContent() {
   };
 
   const handlePriceChange = (index: number, value: string) => {
+    if (isPatient) return;
     const status = getStatus(displayData?.status);
     const isConfirmed = status === PrescriptionStatus.CONFIRMED;
     if (!isConfirmed) return;
@@ -317,6 +342,7 @@ export default function PrescriptionDetailContent() {
   };
 
   const handlePriceBlur = (index: number, value: string) => {
+    if (isPatient) return;
     const status = getStatus(displayData?.status);
     const isConfirmed = status === PrescriptionStatus.CONFIRMED;
     if (!isConfirmed) return;
@@ -404,7 +430,7 @@ export default function PrescriptionDetailContent() {
       align: 'right' as const,
       render: (_: unknown, record: PrescriptionResponse['items'][0], index: number) => {
         const status = getStatus(displayData?.status);
-        const isConfirmed = status === PrescriptionStatus.CONFIRMED;
+        const isConfirmed = status === PrescriptionStatus.CONFIRMED && !isPatient;
 
         // Get the current display value (formatted)
         // Show placeholder if price is 0, null, or undefined
@@ -445,7 +471,15 @@ export default function PrescriptionDetailContent() {
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}>
           <div>
             <p>Không thể tải thông tin đơn thuốc</p>
-            <Button onClick={() => navigate('/management?selected_key=drug_management')}>Quay lại</Button>
+            <Button
+              onClick={() =>
+                navigate(`/management?selected_key=${isPatient ? 'prescriptions' : 'drug_management'}`, {
+                  state: { fromDetail: true }
+                })
+              }
+            >
+              Quay lại
+            </Button>
           </div>
         </div>
       </Content>
@@ -457,7 +491,7 @@ export default function PrescriptionDetailContent() {
 
   return (
     <Content className={styles.page}>
-      <HeaderBar code={prescriptionCode} status={currentStatusEnum} />
+      <HeaderBar code={prescriptionCode} status={currentStatusEnum} isPatient={isPatient} />
 
       {currentStatusEnum !== PrescriptionStatus.CANCELLED && (
         <div className={styles.stepsWrap}>
@@ -482,7 +516,7 @@ export default function PrescriptionDetailContent() {
             <AppLogo />
           </div>
           <div className={styles.headerActions}>
-            {currentStatusEnum === PrescriptionStatus.ASSIGNED && (
+            {!isPatient && currentStatusEnum === PrescriptionStatus.ASSIGNED && (
               <>
                 <Button
                   type='default'
@@ -508,7 +542,7 @@ export default function PrescriptionDetailContent() {
                 </Button>
               </>
             )}
-            {currentStatusEnum === PrescriptionStatus.CONFIRMED && (
+            {!isPatient && currentStatusEnum === PrescriptionStatus.CONFIRMED && (
               <Button
                 type='primary'
                 onClick={handleCompletePrescription}
@@ -579,7 +613,7 @@ export default function PrescriptionDetailContent() {
         <div className={styles.mobileCards}>
           {(displayData?.items || []).map((item, index) => {
             const status = getStatus(displayData?.status);
-            const isConfirmed = status === PrescriptionStatus.CONFIRMED;
+            const isConfirmed = status === PrescriptionStatus.CONFIRMED && !isPatient;
             const price = item?.price;
             const shouldShowPlaceholder = price === null || price === undefined || price === 0;
             const currentValue = shouldShowPlaceholder ? '' : formatNumber(price);

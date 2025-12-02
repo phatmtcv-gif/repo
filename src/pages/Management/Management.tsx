@@ -7,6 +7,7 @@ import styles from './Management.module.scss';
 import AppointmentSchedule from './components/AppointmentSchedule/AppointmentSchedule';
 import BlogManagement from './components/BlogManagement/BlogManagement';
 import MedicationManagement from './components/MedicationManagement/MedicationManagement';
+import PatientPrescriptions from './components/PatientPrescriptions/PatientPrescriptions';
 import PrescriptionTreatment from './components/PrescriptionTreatment/PrescriptionTreatment';
 import ProfileInfo from './components/ProfileInfo/ProfileInfo';
 import ScheduleManagement from './components/ScheduleManagement/ScheduleManagement';
@@ -28,6 +29,9 @@ export default function Management() {
 
       case ListMenuKeys.BOOKING_INFO:
         return <AppointmentSchedule />;
+
+      case ListMenuKeys.PRESCRIPTIONS:
+        return <PatientPrescriptions />;
 
       case ListMenuKeys.ACCOUNT_INFO:
         return <ProfileInfo />;
