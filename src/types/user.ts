@@ -87,6 +87,7 @@ export interface DoctorProfile {
   email: string;
   gender: 'male' | 'female';
   address_hospital: string;
+  education?: IProfileEducation[];
 }
 
 export interface PharmacyProfile {
@@ -130,6 +131,11 @@ export interface PatientProfile {
 
 export type Profile = DoctorProfile | PharmacyProfile | PatientProfile;
 
+export interface IProfileEducation {
+  title?: string;
+  description?: string;
+  time?: string; //example: 2005 - 2011
+}
 export interface UpdateDoctorProfileParams {
   specialty_id: number;
   years_of_exp: number;
@@ -143,6 +149,7 @@ export interface UpdateDoctorProfileParams {
   full_name?: string;
   gender?: 'male' | 'female';
   hospital?: string;
+  education: IProfileEducation[];
 }
 
 export interface UpdatePatientProfileParams {

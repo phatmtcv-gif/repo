@@ -352,7 +352,7 @@ export default function MedicationManagement() {
       }
     },
     {
-      title: 'Status',
+      title: 'Trạng thái',
       key: 'status',
       width: 120,
       render: (_: unknown, record: PrescriptionResponse) => getStatusTag(getStatus(record?.status))

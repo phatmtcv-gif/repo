@@ -19,6 +19,7 @@ import { DATE_FORMATS, ROLES } from '@/utils';
 import AccountInfoSection from './AccountInfoSection/AccountInfoSection';
 import CredentialsSection from './CredentialsSection/CredentialsSection';
 import DocumentsSection from './DocumentSection/DocumentsSection';
+import EducationSection from './EducationSection/EducationSection';
 import styles from './ProfileInfo.module.scss';
 import ProfileSidebar from './ProfileSidebar/ProfileSidebar';
 
@@ -59,7 +60,15 @@ export default function ProfileInfo() {
           email: values.email || meInfo.email || '',
           full_name: values.full_name || meInfo.full_name || '',
           gender: values.gender || meInfo.gender || 'male',
-          hospital: values.hospital || meInfo.hospital || ''
+          hospital: values.hospital || meInfo.hospital || '',
+          education:
+            (values.education || []).map(
+              (item: { title: string; description: string; time?: string; from_year?: string; to_year?: string }) => ({
+                title: item.title,
+                description: item.description,
+                time: item.time || (item.from_year && item.to_year ? `${item.from_year} - ${item.to_year}` : '')
+              })
+            ) || []
         };
 
         await updateDoctorProfile(updateParams);
@@ -133,6 +142,7 @@ export default function ProfileInfo() {
 
           <main className={styles.main}>
             <AccountInfoSection form={form} />
+            {meInfo?.role === ROLES.DOCTOR && <EducationSection form={form} />}
             {meInfo?.role === ROLES.DOCTOR && <CredentialsSection form={form} />}
             {(meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY) && (
               <DocumentsSection form={form} onDocumentChange={() => setIsFormDirty(true)} />

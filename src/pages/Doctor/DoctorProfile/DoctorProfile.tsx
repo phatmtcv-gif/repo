@@ -1,7 +1,6 @@
 import { useIntl } from 'react-intl';
 import { useParams } from 'react-router-dom';
 
-import { Certificate } from '@/assets/images';
 import { useGetModalAtom } from '@/atoms';
 import { useGetDoctorById } from '@/hooks';
 import { MODAL_TYPES } from '@/utils';
@@ -13,46 +12,6 @@ import EducationSection from './components/EducationSection/EducationSection';
 import MakeAppointmentModal from './components/MakeAppointmentModal';
 import ReviewsSection from './components/ReviewsSection/ReviewsSection';
 
-const education = [
-  {
-    school: 'Đại học Y Dược TP. Hồ Chí Minh',
-    degree: 'Bằng cấp: Bác sĩ Da khoa',
-    years: '2005 - 2011'
-  },
-  {
-    school: 'Bệnh viện Chợ Rẫy - Chương trình Bác sĩ Nội trú',
-    degree: 'Chuyên ngành: Nội khoa tổng quát',
-    years: '2011 - 2014'
-  },
-  {
-    school: 'Đại học Y Hà Nội - Sau đại học',
-    degree: 'Văn bằng: Thạc sĩ Y học, chuyên ngành Di ứng - Miễn dịch lâm sàng',
-    years: '2014 - 2016'
-  },
-  {
-    school: 'Đại học Y Dược TP. Hồ Chí Minh',
-    degree: 'Bác sĩ Chuyên khoa I (CKI) - Da liễu',
-    years: '2016 - 2018'
-  }
-];
-
-const certificates = [
-  {
-    title: 'Certificate MBA tại Stanford University',
-    years: '2012-2014',
-    image: Certificate
-  },
-  {
-    title: 'Certificate MBA tại Stanford University',
-    years: '2012-2014',
-    image: Certificate
-  },
-  {
-    title: 'Certificate MBA tại Stanford University',
-    years: '2012-2014',
-    image: Certificate
-  }
-];
 const DoctorProfile = () => {
   const { formatMessage } = useIntl();
   const { isVisibleModal, closeModal } = useGetModalAtom();
@@ -75,8 +34,10 @@ const DoctorProfile = () => {
         </div>
 
         <div className={styles.rightSection}>
-          <EducationSection education={education} />
-          <CertificatesSection certificates={certificates} />
+          <EducationSection education={data?.data?.education} />
+          <CertificatesSection
+            certificates={[...(data?.data?.certificate || []), ...(data?.data?.other_certificate || [])]}
+          />
         </div>
       </div>
       <MakeAppointmentModal
