@@ -136,6 +136,10 @@
   gap: 16px;
 }
 
+.appointmentButton {
+  min-width: unset;
+}
+
 .exitButton {
   color: $text-primary;
   border: $border-textfield-outline;

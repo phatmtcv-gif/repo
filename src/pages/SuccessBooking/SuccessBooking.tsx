@@ -3,7 +3,8 @@ import dayjs from 'dayjs';
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { ROUTES, SuccessPageTypes } from '@/utils';
+import { useMeAtom } from '@/atoms';
+import { ListMenuKeys, ROLES, ROUTES, SuccessPageTypes } from '@/utils';
 
 import styles from './SuccessBooking.module.scss';
 import SuccessModal from './components/SuccessModal';
@@ -50,6 +51,13 @@ const modals = [
 const SuccessBooking = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
+  const { meInfo } = useMeAtom();
+
+  const isPatientBookingSuccess = state?.type === SuccessPageTypes.BOOKING && meInfo?.role === ROLES.PATIENT;
+
+  const handleGoToPatientAppointments = () => {
+    navigate(`${ROUTES.MANAGEMENT}?selected_key=${ListMenuKeys.BOOKING_INFO}`);
+  };
 
   const formatAppointmentDate = (dateString: string | null | undefined): string => {
     if (!dateString || typeof dateString !== 'string') {
@@ -91,6 +99,7 @@ const SuccessBooking = () => {
       <SuccessModal
         {...modals[modals.findIndex((modal) => modal.type === state?.type)]}
         {...renderMoreInfo()}
+        onViewAppointments={isPatientBookingSuccess ? handleGoToPatientAppointments : undefined}
         onExit={() => {
           navigate(ROUTES.HOME);
         }}

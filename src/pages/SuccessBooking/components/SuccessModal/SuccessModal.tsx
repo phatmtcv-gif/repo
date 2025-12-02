@@ -19,6 +19,7 @@ export interface SuccessModalProps {
   };
   onExit?: () => void;
   onReturnHome?: () => void;
+  onViewAppointments?: () => void;
   className?: string;
 }
 
@@ -29,8 +30,8 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
   subtitleBold,
   infoBox,
   timeSlot,
-  onExit,
   onReturnHome,
+  onViewAppointments,
   className
 }) => {
   return (
@@ -85,9 +86,20 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
       {infoBox && <div className={styles.infoBox} dangerouslySetInnerHTML={{ __html: infoBox }}></div>}
 
       <div className={styles.actions}>
-        <Button block variant='outlined' size='large' className={styles.homeButton} onClick={onReturnHome}>
+        <Button block variant='outlined' buttonSize='large' className={styles.homeButton} onClick={onReturnHome}>
           Quay về trang chủ
         </Button>
+        {onViewAppointments && (
+          <Button
+            block
+            variant='filled'
+            buttonSize='large'
+            className={styles.appointmentButton}
+            onClick={onViewAppointments}
+          >
+            Xem lịch khám
+          </Button>
+        )}
       </div>
     </div>
   );
