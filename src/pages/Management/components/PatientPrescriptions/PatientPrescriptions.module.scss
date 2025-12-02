@@ -1,0 +1,277 @@
+.container {
+  padding: 32px 40px;
+  background-color: $grey-200;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .title {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 31px;
+    letter-spacing: 0.15px;
+    color: $text-primary;
+  }
+}
+
+.loadingWrapper {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px 0;
+  color: #999;
+}
+
+.cardsGrid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+
+  .card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    flex: 1 1 calc(33.333% - 16px);
+    min-width: 280px;
+    max-width: 400px;
+  }
+
+  .cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .patientInfoContainer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .avatar {
+    border-radius: 12px;
+    border: $border-textfield-outline;
+  }
+
+  .patientInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .tag {
+    background-color: #47ebe4;
+    color: #212b36;
+    border-radius: 12px;
+    padding: 0 6px;
+    border: none;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    text-align: center;
+  }
+
+  .patientName {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    color: #1c252e;
+  }
+
+  .subText {
+    font-size: 13px;
+    color: #637381;
+  }
+
+  .detailButton {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid #212b36;
+    background-color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: #f5f5f5;
+    }
+  }
+
+  .condition {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 8px;
+
+    svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+  }
+
+  .description {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.15px;
+    color: #212b36;
+    word-wrap: break-word;
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
+
+  .dateContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8px 0 16px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+
+  .dateLabel {
+    color: #919eab;
+  }
+
+  .dateValue {
+    color: #212b36;
+  }
+
+  .footer {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .footerItem {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 136px;
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+@media (max-width: $screen-lg) {
+  .container {
+    padding: 24px 32px;
+  }
+
+  .cardsGrid {
+    gap: 20px;
+
+    .card {
+      flex: 1 1 calc(50% - 10px);
+      min-width: 280px;
+      max-width: 400px;
+      padding: 20px;
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .container {
+    padding: 20px 24px;
+  }
+
+  .header {
+    margin-bottom: 16px;
+
+    .title {
+      font-size: 20px;
+    }
+  }
+
+  .cardsGrid {
+    gap: 16px;
+
+    .card {
+      flex: 1 1 100%;
+      min-width: 100%;
+      width: 100%;
+    }
+
+    .footerItem {
+      min-width: 120px;
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .container {
+    padding: 12px 16px;
+  }
+
+  .header {
+    gap: 12px;
+    margin-bottom: 12px;
+
+    .title {
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+
+  .cardsGrid {
+    gap: 12px;
+
+    .card {
+      flex: 1 1 100%;
+      min-width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .cardHeader {
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .patientName {
+      font-size: 15px;
+    }
+
+    .description {
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .dateContainer {
+      font-size: 11px;
+      margin: 6px 0 12px;
+    }
+
+    .footer {
+      gap: 8px;
+    }
+
+    .footerItem {
+      min-width: 100px;
+      font-size: 13px;
+    }
+  }
+
+  .pagination {
+    padding: 12px 0;
+  }
+}

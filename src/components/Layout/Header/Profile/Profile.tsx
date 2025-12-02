@@ -75,10 +75,10 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
               <IconCalendar />
               <span>{formatMessage({ id: 'appointment_info_menu' })}</span>
             </div>
-            <div className={styles.menuItem}>
+            {/* <div className={styles.menuItem}>
               <IconCalendar />
               <span>{formatMessage({ id: 'medical_history_menu' })}</span>
-            </div>
+            </div> */}
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.PRESCRIPTIONS)}>
               <IconMedicine />
               <span>{formatMessage({ id: 'prescription_menu' })}</span>
