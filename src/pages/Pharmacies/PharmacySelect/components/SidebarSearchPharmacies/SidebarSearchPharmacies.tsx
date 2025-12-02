@@ -1,5 +1,5 @@
 import { Card } from 'antd';
-import React, { useState } from 'react';
+import React from 'react';
 
 import {
   IconFileMedicine,
@@ -23,17 +23,18 @@ interface SidebarSearchPharmaciesProps {
   setOpenConfirm: (open: boolean) => void;
   pharmacies: PharmacyProfile[];
   prescriptionDetail: PrescriptionResponse | null;
+  searchAddress: string;
+  setSearchAddress: (value: string) => void;
 }
 
 const SidebarSearchPharmacies = ({
   setSelectedPharmacy,
   setOpenConfirm,
   pharmacies,
-  prescriptionDetail
+  prescriptionDetail,
+  searchAddress,
+  setSearchAddress
 }: SidebarSearchPharmaciesProps) => {
-  const [search, setSearch] = useState('');
-
-  const filteredPharmacies = pharmacies.filter((p) => p.pharmacy_name?.toLowerCase().includes(search.toLowerCase()));
   return (
     <div className={styles.sidebar}>
       <div className={styles.header}>
@@ -55,14 +56,14 @@ const SidebarSearchPharmacies = ({
       <Input
         prefix={<IconSearch color='text/secondary' />}
         placeholder='Nhập địa chỉ nhà thuốc'
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
+        value={searchAddress}
+        onChange={(e) => setSearchAddress(e.target.value)}
         className={styles.search}
       />
 
       <div className={styles.list}>
-        <h4 className={styles.listTitle}>Nhà thuốc (10)</h4>
-        {filteredPharmacies.map((pharmacy) => (
+        <h4 className={styles.listTitle}>Nhà thuốc ({pharmacies.length})</h4>
+        {pharmacies.map((pharmacy) => (
           <Card key={pharmacy.id} className={styles.card}>
             <div className={styles.cardHeader}>
               <img src={BacSiOiLogoImg} alt='icon' className={styles.icon} />
