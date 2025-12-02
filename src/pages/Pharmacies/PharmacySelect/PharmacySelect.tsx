@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { messageSuccess, useAssignPrescriptionToPharmacy, useListPharmacies } from '@/hooks';
+import { messageSuccess, useAssignPrescriptionToPharmacy, useDebounce, useListPharmacies } from '@/hooks';
 import { usePrescription } from '@/hooks/services/prescription/usePrescription';
 import { PrescriptionResponse } from '@/types/prescription';
 import { PharmacyProfile } from '@/types/user';
@@ -25,18 +25,23 @@ const PharmacySelect: React.FC = () => {
   const [prescriptionDetail, setPrescriptionDetail] = useState<PrescriptionResponse | null>(null);
   const [selectedPharmacy, setSelectedPharmacy] = useState<PharmacyProfile | null>(null);
   const [pharmacies, setPharmacies] = useState<PharmacyProfile[]>([]);
+  const [searchAddress, setSearchAddress] = useState('');
+  const debouncedSearchAddress = useDebounce(searchAddress, 500);
 
   const { prescription: prescriptionData } = usePrescription(prescriptionId ? parseInt(prescriptionId, 10) : null);
   const { data: pharmaciesData } = useListPharmacies({
     limit: 10,
     page: 1,
-    patient_address: prescriptionDetail?.patient.address || ''
+    patient_address: debouncedSearchAddress
   });
   const { assignPrescriptionToPharmacy } = useAssignPrescriptionToPharmacy();
 
   useEffect(() => {
     if (prescriptionData?.id) {
       setPrescriptionDetail(prescriptionData);
+      if (prescriptionData.patient?.address) {
+        setSearchAddress(prescriptionData.patient.address);
+      }
     }
   }, [prescriptionData]);
 
@@ -71,6 +76,8 @@ const PharmacySelect: React.FC = () => {
           setSelectedPharmacy={setSelectedPharmacy}
           setOpenConfirm={setOpenConfirm}
           pharmacies={pharmacies}
+          searchAddress={searchAddress}
+          setSearchAddress={setSearchAddress}
           prescriptionDetail={prescriptionDetail}
         />
         <MapComponent className={styles.mapContainer} />
