@@ -32,34 +32,43 @@
 
 .cardsGrid {
   display: flex;
-  gap: 24px;
+  gap: 16px;
   flex-wrap: wrap;
 
   .card {
     background-color: #ffffff;
     border-radius: 16px;
-    padding: 24px;
+    padding: 10px;
     flex: 1 1 calc(33.333% - 16px);
-    min-width: 280px;
-    max-width: 400px;
+    min-width: 349px;
+    max-width: 360px;
   }
 
   .cardHeader {
+    position: relative;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 12px;
+    align-items: flex-start;
+    background-color: #f9f9f9;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 12px;
+    margin-bottom: 10px;
   }
 
   .patientInfoContainer {
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
   }
 
   .avatar {
+    width: 61px;
+    height: 61px;
     border-radius: 12px;
+    overflow: hidden;
+    object-fit: contain;
     border: $border-textfield-outline;
   }
 
@@ -67,102 +76,90 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 5px;
   }
 
   .tag {
-    background-color: #47ebe4;
-    color: #212b36;
+    background-color: $primary-main;
+    color: $primary-contrast-text;
     border-radius: 12px;
-    padding: 0 6px;
-    border: none;
-    font-weight: 600;
+    padding: 0 12px;
     font-size: 10px;
-    line-height: 16px;
-    letter-spacing: 0px;
-    text-align: center;
+  }
+
+  .doctorName {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    color: #1c252e;
+    margin: 0;
   }
 
   .patientName {
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 24px;
-    color: #1c252e;
-  }
-
-  .subText {
-    font-size: 13px;
+    font-weight: 700;
+    font-size: 10px;
+    line-height: 15px;
+    letter-spacing: 0px;
     color: #637381;
   }
 
   .detailButton {
-    padding: 8px 16px;
-    border-radius: 8px;
-    border: 1px solid #212b36;
+    width: 64px;
+    height: 20px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    border-radius: 12px;
+    border: $border-textfield-outline;
     background-color: #ffffff;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    white-space: nowrap;
-
-    &:hover {
-      background-color: #f5f5f5;
-    }
-  }
-
-  .condition {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    margin-top: 8px;
-
-    svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-  }
-
-  .description {
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 19px;
-    letter-spacing: -0.15px;
-    color: #212b36;
-    word-wrap: break-word;
-    word-break: break-word;
-    white-space: pre-wrap;
-  }
-
-  .dateContainer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 8px 0 16px;
     font-size: 12px;
     font-weight: 400;
-    line-height: 18px;
-  }
-
-  .dateLabel {
-    color: #919eab;
-  }
-
-  .dateValue {
+    cursor: pointer;
+    white-space: nowrap;
     color: #212b36;
+    transition: all 0.3s;
+
+    &:hover {
+      border-color: $primary-main;
+      color: $primary-main;
+    }
   }
 
-  .footer {
-    display: flex;
-    gap: 12px;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-
-  .footerItem {
+  .infoRow {
     display: flex;
     align-items: center;
-    gap: 4px;
-    min-width: 136px;
+    gap: 6px;
+    margin-bottom: 6px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    svg {
+      // flex-shrink: 0;
+      // margin-top: 2px;
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .infoLabel {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #637381;
+    min-width: 120px;
+    flex-shrink: 0;
+  }
+
+  .infoValue {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #637381;
+    word-wrap: break-word;
+    word-break: break-word;
+    flex: 1;
   }
 }
 
@@ -178,13 +175,12 @@
   }
 
   .cardsGrid {
-    gap: 20px;
+    gap: 16px;
 
     .card {
-      flex: 1 1 calc(50% - 10px);
-      min-width: 280px;
-      max-width: 400px;
-      padding: 20px;
+      flex: 1 1 calc(50% - 8px);
+      min-width: 320px;
+      max-width: 100%;
     }
   }
 }
@@ -195,36 +191,70 @@
   }
 
   .header {
-    margin-bottom: 16px;
+    margin-bottom: 20px;
 
     .title {
       font-size: 20px;
+      line-height: 28px;
     }
   }
 
   .cardsGrid {
-    gap: 16px;
+    gap: 12px;
 
     .card {
       flex: 1 1 100%;
       min-width: 100%;
-      width: 100%;
+      max-width: 100%;
+      padding: 12px;
     }
 
-    .footerItem {
-      min-width: 120px;
+    .cardHeader {
+      padding: 10px;
+      margin-bottom: 12px;
     }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+    }
+
+    .doctorName {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .infoLabel {
+      min-width: 110px;
+      font-size: 11px;
+      line-height: 20px;
+    }
+
+    .infoValue {
+      font-size: 11px;
+      line-height: 20px;
+    }
+
+    .infoRow {
+      svg {
+        width: 11px;
+        height: 11px;
+      }
+    }
+  }
+
+  .pagination {
+    padding: 12px 0;
   }
 }
 
 @media (max-width: $screen-sm) {
   .container {
-    padding: 12px 16px;
+    padding: 16px;
   }
 
   .header {
-    gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 
     .title {
       font-size: 18px;
@@ -238,36 +268,67 @@
     .card {
       flex: 1 1 100%;
       min-width: 100%;
-      padding: 16px;
+      padding: 12px;
       border-radius: 12px;
     }
 
     .cardHeader {
-      gap: 12px;
-      margin-bottom: 8px;
+      padding: 8px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .patientName {
-      font-size: 15px;
-    }
-
-    .description {
-      font-size: 13px;
-      line-height: 18px;
-    }
-
-    .dateContainer {
-      font-size: 11px;
-      margin: 6px 0 12px;
-    }
-
-    .footer {
+    .patientInfoContainer {
       gap: 8px;
     }
 
-    .footerItem {
+    .avatar {
+      width: 48px;
+      height: 48px;
+    }
+
+    .tag {
+      font-size: 9px;
+      padding: 0 10px;
+    }
+
+    .doctorName {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .patientName {
+      font-size: 9px;
+      line-height: 14px;
+    }
+
+    .detailButton {
+      width: 60px;
+      height: 18px;
+      font-size: 11px;
+      right: 8px;
+      top: 8px;
+    }
+
+    .infoRow {
+      gap: 5px;
+      margin-bottom: 8px;
+
+      svg {
+        width: 10px;
+        height: 10px;
+      }
+    }
+
+    .infoLabel {
       min-width: 100px;
-      font-size: 13px;
+      font-size: 10px;
+      line-height: 18px;
+    }
+
+    .infoValue {
+      font-size: 10px;
+      line-height: 18px;
     }
   }
 
