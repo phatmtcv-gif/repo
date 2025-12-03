@@ -47,7 +47,8 @@ export function DoctorOnboardingCard({ onComplete, onNextStep, reset }: DoctorOn
         specialty_id: formData.specialty_id,
         years_of_exp: formData.years_of_exp,
         certificate: uploadedUrls.license,
-        other_certificate: uploadedUrls.others
+        other_certificate: uploadedUrls.others,
+        education: []
       });
 
       messageSuccess(formatMessage({ id: 'submit_profile_success' }));

@@ -51,3 +51,6 @@ export { default as IconCheckCircle } from './icon_check_circle';
 export { default as IconHexagon } from './icon_hexagon';
 export { default as IconTriangle } from './icon_triangle';
 export { default as IconBirthdate } from './icon_birthdate';
+export { default as IconFile07 } from './icon_file_07';
+export { default as IconCalendarDate } from './icon_calendar_date';
+export { default as IconUser02 } from './icon_user_02';
