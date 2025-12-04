@@ -54,3 +54,6 @@ export { default as IconBirthdate } from './icon_birthdate';
 export { default as IconFile07 } from './icon_file_07';
 export { default as IconCalendarDate } from './icon_calendar_date';
 export { default as IconUser02 } from './icon_user_02';
+export { default as IconMedicalCross } from './icon_medical_cross';
+export { default as IconPackage } from './icon_package';
+export { default as IconBookmarkCheck } from './icon_bookmark_check';
