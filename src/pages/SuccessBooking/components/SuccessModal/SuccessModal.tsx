@@ -86,18 +86,19 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
       {infoBox && <div className={styles.infoBox} dangerouslySetInnerHTML={{ __html: infoBox }}></div>}
 
       <div className={styles.actions}>
-        <Button block variant='outlined' buttonSize='large' className={styles.homeButton} onClick={onReturnHome}>
-          Quay về trang chủ
-        </Button>
-        {onViewAppointments && (
+        {onViewAppointments ? (
           <Button
             block
-            variant='filled'
+            variant='outlined'
             buttonSize='large'
             className={styles.appointmentButton}
             onClick={onViewAppointments}
           >
             Xem lịch khám
+          </Button>
+        ) : (
+          <Button block variant='outlined' buttonSize='large' className={styles.homeButton} onClick={onReturnHome}>
+            Quay về trang chủ
           </Button>
         )}
       </div>

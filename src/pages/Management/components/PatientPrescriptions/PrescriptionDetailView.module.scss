@@ -1,0 +1,729 @@
+.container {
+  min-height: 100vh;
+  padding: 40px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  background-color: #f4f6f8;
+}
+
+.header {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+
+  .title {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 31px;
+    letter-spacing: 0.15px;
+    color: $text-primary;
+  }
+}
+
+.loadingWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 0;
+  min-height: 400px;
+}
+
+.errorWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  gap: 16px;
+  color: #999;
+  min-height: 400px;
+}
+
+.codeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: $border-textfield-outline;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.codeInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.codeText {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 34px;
+  letter-spacing: 0.15px;
+  color: $text-primary;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border-color: #e5e8eb;
+  color: $text-primary;
+  font-size: 13px;
+}
+
+.stepsWrap {
+  width: 100%;
+  max-width: 1040px;
+  align-items: center;
+  justify-content: center;
+  justify-items: center;
+  margin-bottom: 24px;
+  display: flex;
+}
+
+.stepsCustom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepItem {
+  position: relative;
+  width: 184px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  &:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    top: 33px;
+    left: -57px;
+    width: 116px;
+    height: 6px;
+    background-color: #e4e8f0;
+    border-radius: 12px;
+  }
+}
+
+.stepIconWrapper {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #dfe3e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+.stepIconWrapperActive {
+  background-color: #2331f2;
+}
+
+.stepLabel {
+  margin-top: 23px;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26.01px;
+  letter-spacing: -0.12px;
+  color: #919eab;
+}
+
+.stepLabelActive {
+  color: $text-primary;
+}
+
+.mainCard {
+  width: 100%;
+  max-width: 1040px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0px 0px 2px 0px #919eab33;
+  padding: 16px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  :global(.mark) {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 16px;
+}
+
+.infoSection {
+  display: flex;
+  flex-direction: column;
+
+  &:last-child {
+    padding-left: 48px;
+  }
+
+  &:first-child {
+    padding-right: 24px;
+  }
+}
+
+.sectionTitle {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.15px;
+  color: $text-primary;
+  margin-bottom: 8px;
+}
+
+.infoContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.label {
+  min-width: 94px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: -0.15px;
+  color: #637381;
+  display: inline-flex;
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: $text-primary;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.diagnosisSection {
+  background-color: #f4f6f8;
+  border-radius: 8px;
+  padding: 10px 12px 42px;
+  margin-bottom: 16px;
+}
+
+.diagnosisText {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+  color: #637381;
+}
+
+.table {
+  margin-top: 16px;
+
+  :global {
+    .ant-table {
+      font-size: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .ant-table-thead > tr > th {
+      background: #2331f229;
+      font-weight: 600;
+      color: #637381;
+      font-size: 14px;
+      border-bottom: 1px solid #e5e8eb;
+      padding: 12px 16px;
+    }
+
+    .ant-table-thead > tr:first-child > th:first-child {
+      border-top-left-radius: 12px;
+    }
+
+    .ant-table-thead > tr:first-child > th:last-child {
+      border-top-right-radius: 12px;
+    }
+
+    .ant-table-tbody > tr > td {
+      border-bottom: 1px solid #e5e8eb;
+      padding: 12px 16px;
+      vertical-align: middle;
+      font-size: 12px;
+      font-weight: 400;
+      color: #212b36;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background-color: #f4f6f8;
+    }
+  }
+}
+
+.dosageContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.dosageText {
+  font-size: 14px;
+  line-height: 22px;
+  color: $text-primary;
+}
+
+.notesText {
+  font-size: 13px;
+  line-height: 20px;
+  color: #637381;
+  margin-top: 4px;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+.totalRowItem {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100px;
+  height: 30px;
+  border: $border-textfield-outline;
+  border-radius: 8px;
+  padding: 0 12px;
+  float: right;
+}
+
+.totalLabel {
+  font-size: 15px;
+  font-weight: 700;
+  color: $text-primary;
+  text-align: left;
+}
+
+.sum {
+  font-size: 15px;
+  font-weight: 700;
+  color: #b71d18;
+  text-align: right;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 24px 0 0 0;
+  margin-top: 16px;
+  border-top: 1px solid #e5e8eb;
+}
+
+.backButton {
+  height: 48px;
+  padding: 0 48px;
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #2331f2;
+  border-color: #2331f2;
+  color: #ffffff;
+  border-radius: 8px;
+
+  &:hover {
+    background-color: #0038b2;
+    border-color: #0038b2;
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .container {
+    padding: 32px 20px 40px;
+  }
+
+  .stepItem {
+    width: 160px;
+
+    &:not(:first-child)::before {
+      left: -50px;
+      width: 100px;
+    }
+  }
+
+  .stepIconWrapper {
+    width: 60px;
+    height: 60px;
+
+    svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  .stepLabel {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .infoSection {
+    &:last-child {
+      padding-left: 32px;
+    }
+
+    &:first-child {
+      padding-right: 16px;
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .container {
+    padding: 24px 16px 32px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+
+    .title {
+      font-size: 20px;
+      line-height: 26px;
+    }
+  }
+
+  .stepsWrap {
+    margin-bottom: 20px;
+  }
+
+  .stepItem {
+    width: 140px;
+
+    &:not(:first-child)::before {
+      top: 28px;
+      left: -45px;
+      width: 90px;
+      height: 4px;
+    }
+  }
+
+  .stepIconWrapper {
+    width: 50px;
+    height: 50px;
+
+    svg {
+      width: 25px;
+      height: 25px;
+    }
+  }
+
+  .stepLabel {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .mainCard {
+    padding: 12px;
+  }
+
+  .codeText {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .infoSection {
+    &:last-child {
+      padding-left: 0;
+      padding-top: 16px;
+      border-top: 1px solid #e5e8eb;
+    }
+
+    &:first-child {
+      padding-right: 0;
+    }
+  }
+
+  .sectionTitle {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .label {
+    min-width: 110px;
+    font-size: 13px;
+  }
+
+  .value {
+    font-size: 13px;
+  }
+
+  .diagnosisSection {
+    padding: 8px 10px 32px;
+  }
+
+  .diagnosisText {
+    font-size: 14px;
+  }
+
+  .table {
+    :global {
+      .ant-table-thead > tr > th {
+        font-size: 13px;
+        padding: 10px 12px;
+      }
+
+      .ant-table-tbody > tr > td {
+        font-size: 12px;
+        padding: 10px 12px;
+      }
+    }
+  }
+
+  .totalLabel,
+  .sum {
+    font-size: 14px;
+  }
+
+  .backButton {
+    height: 44px;
+    padding: 0 32px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .container {
+    padding: 20px 12px 24px;
+  }
+
+  .header {
+    margin-bottom: 16px;
+
+    .title {
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+
+  .stepsWrap {
+    margin-bottom: 16px;
+    overflow-x: auto;
+    padding: 0 8px;
+  }
+
+  .stepsCustom {
+    min-width: 360px;
+  }
+
+  .stepItem {
+    width: 110px;
+
+    &:not(:first-child)::before {
+      top: 22px;
+      left: -35px;
+      width: 70px;
+      height: 3px;
+    }
+  }
+
+  .stepIconWrapper {
+    width: 44px;
+    height: 44px;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .stepLabel {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .mainCard {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .codeRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .codeInfo {
+    flex-wrap: wrap;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .codeText {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .infoGrid {
+    gap: 12px;
+  }
+
+  .infoSection {
+    &:last-child {
+      padding-top: 12px;
+    }
+  }
+
+  .sectionTitle {
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 6px;
+  }
+
+  .infoContent {
+    gap: 4px;
+  }
+
+  .infoRow {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+  }
+
+  .label {
+    min-width: auto;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .value {
+    font-size: 13px;
+    line-height: 20px;
+    text-align: left;
+  }
+
+  .diagnosisSection {
+    padding: 8px 10px 24px;
+    margin-bottom: 12px;
+  }
+
+  .diagnosisText {
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .table {
+    margin-top: 12px;
+
+    :global {
+      .ant-table {
+        font-size: 12px;
+      }
+
+      .ant-table-thead > tr > th {
+        font-size: 12px;
+        padding: 8px 8px;
+      }
+
+      .ant-table-tbody > tr > td {
+        font-size: 11px;
+        padding: 8px 8px;
+      }
+    }
+  }
+
+  .dosageText {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .notesText {
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .totalRow {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .totalRowItem {
+    width: 90px;
+    height: 28px;
+    padding: 0 8px;
+  }
+
+  .totalLabel {
+    font-size: 14px;
+  }
+
+  .sum {
+    font-size: 14px;
+  }
+
+  .footer {
+    padding: 16px 0 0 0;
+    margin-top: 12px;
+  }
+
+  .backButton {
+    width: 100%;
+    height: 40px;
+    padding: 0 24px;
+    font-size: 14px;
+  }
+}
