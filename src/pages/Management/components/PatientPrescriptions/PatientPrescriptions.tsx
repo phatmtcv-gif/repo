@@ -1,21 +1,21 @@
 import { Avatar, Spin } from 'antd';
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 import { IconCalendarDate, IconFile07, IconMarkerPin01, IconMedicine, IconUser02 } from '@/assets/Icons';
 import { Pagination, Tag } from '@/components/ui';
 import { usePrescriptions } from '@/hooks/services';
 import { PrescriptionResponse } from '@/types/prescription';
 import { formatDateTime } from '@/utils/datetime';
-import { ROUTES } from '@/utils/pathRoutes';
 
 import styles from './PatientPrescriptions.module.scss';
+import PrescriptionDetailView from './PrescriptionDetailView';
 
 const ITEMS_PER_PAGE = 9;
 
 const PatientPrescriptions = () => {
-  const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState(1);
+  const [showDetail, setShowDetail] = useState(false);
+  const [selectedPrescriptionId, setSelectedPrescriptionId] = useState<number | null>(null);
 
   const prescriptionOptions = useMemo(
     () => ({
@@ -43,9 +43,21 @@ const PatientPrescriptions = () => {
   };
 
   const handleViewDetail = (prescriptionId: number) => {
-    navigate(`${ROUTES.PRESCRIPTION_DETAIL.replace(':id', String(prescriptionId))}?selected_key=prescriptions`);
+    setSelectedPrescriptionId(prescriptionId);
+    setShowDetail(true);
   };
 
+  const handleBackToList = () => {
+    setShowDetail(false);
+    setSelectedPrescriptionId(null);
+  };
+
+  // Show detail view if a prescription is selected
+  if (showDetail && selectedPrescriptionId) {
+    return <PrescriptionDetailView prescriptionId={selectedPrescriptionId} onBack={handleBackToList} />;
+  }
+
+  // Show list view
   return (
     <div className={styles.container}>
       <div className={styles.header}>

@@ -43,7 +43,8 @@ const modals = [
       time: '12:00 - 13:00',
       date: '09 Tháng 10, 2025'
     },
-    infoBox: 'Hệ thống đã gửi lịch hẹn của bạn tới Bác sĩ. Hãy chờ Bác sĩ xác nhận lịch hẹn.',
+    infoBox:
+      '<p>Hệ thống đã gửi lịch hẹn của bạn tới Bác sĩ. Lịch hẹn sẽ được gửi qua <b>Zalo, SMS & Email</b>. của bạn khi Bác Sĩ xác nhận lịch hẹn</p>',
     type: SuccessPageTypes.BOOKING
   }
 ];
