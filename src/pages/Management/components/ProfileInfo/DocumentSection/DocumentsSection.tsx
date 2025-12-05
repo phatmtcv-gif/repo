@@ -99,19 +99,14 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
     (category: UploadCategory): string => {
       switch (category) {
         case 'businessLicense':
-          // Pharmacy: business_license
           return 'business_license';
         case 'pharmacyPracticeCert':
-          // Pharmacy: cert_of_eligibility_pharmacy
           return 'cert_of_eligibility_pharmacy';
         case 'drugDistributionCert':
-          // Pharmacy: cert_drug_distribution
           return 'cert_drug_distribution';
         case 'goodDrugCert':
-          // Doctor: other_certificate, Pharmacy: cert_good_medicine
           return meInfo?.role === ROLES.DOCTOR ? 'other_certificate' : 'cert_good_medicine';
         case 'license':
-          // Doctor: certificate
           return 'certificate';
         case 'others':
         default:
@@ -131,7 +126,6 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
         const newUploadedFiles = results.filter((r) => r.status === 'completed').map((r) => r.fileId);
         newUploadedFiles.forEach((fileId) => uploadedFilesRef.current.add(fileId));
 
-        // Update form with uploaded URLs
         results.forEach((result) => {
           if (result.status === 'completed' && result.uploadedUrl) {
             const category = result.fileId.split('-')[0] as UploadCategory;
@@ -165,12 +159,13 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
 
   const getDisplayFileName = (name?: string) => {
     if (!name) return '';
-    // Remove leading numeric prefix followed by underscore, e.g. "1764002456_Screenshot.png" -> "Screenshot.png"
     return decodeURIComponent(name.replace(/^\d+_/, ''));
   };
 
   const handleFileChange = useCallback(
     async (fileList: UploadFile[], category: UploadCategory) => {
+      const fieldName = getFieldNameFromCategory(category);
+
       const currentFileIds = fileList.map((file) => `${category}-${file.uid}`);
       uploadedFilesRef.current.forEach((fileId) => {
         if (!currentFileIds.includes(fileId)) {
@@ -178,51 +173,50 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
         }
       });
 
-      if (fileList.length > 0) {
-        const filesToUpload: UploadFileWithId[] = fileList
-          .filter((file) => file.originFileObj)
-          .map((file) => ({
-            id: `${category}-${file.uid}`,
-            file: file.originFileObj as File,
-            category:
-              category === 'pharmacyPracticeCert'
-                ? 'license'
-                : category === 'goodDrugCert'
-                  ? 'goodDrugCert'
-                  : (category as UploadCategory)
-          }))
-          .filter((fileWithId) => !uploadedFilesRef.current.has(fileWithId.id));
+      const currentUrls = fileList.filter((file) => file.url).map((file) => file.url as string);
 
-        if (filesToUpload.length > 0) {
-          try {
-            await uploadFiles(filesToUpload);
-          } catch {
-            // Error handled by message system
-          }
-        }
+      const previousUrls = form.getFieldValue(fieldName) || [];
 
-        if (category === 'businessLicense') {
-          setBusinessLicense(fileList);
-        } else if (category === 'pharmacyPracticeCert' || category === 'license') {
-          setCertifications(fileList);
-        } else if (category === 'drugDistributionCert') {
-          setDistributionCert(fileList);
-        } else {
-          setGoodsPractice(fileList);
-        }
+      if (category === 'businessLicense') {
+        setBusinessLicense(fileList);
+      } else if (category === 'pharmacyPracticeCert' || category === 'license') {
+        setCertifications(fileList);
+      } else if (category === 'drugDistributionCert') {
+        setDistributionCert(fileList);
       } else {
-        // Clear URLs when files are removed
-        const fieldName = getFieldNameFromCategory(category);
-        form.setFieldsValue({ [fieldName]: [] });
+        setGoodsPractice(fileList);
+      }
+
+      const filesToUpload: UploadFileWithId[] = fileList
+        .filter((file) => file.originFileObj)
+        .map((file) => ({
+          id: `${category}-${file.uid}`,
+          file: file.originFileObj as File,
+          category:
+            category === 'pharmacyPracticeCert'
+              ? 'license'
+              : category === 'goodDrugCert'
+                ? 'goodDrugCert'
+                : (category as UploadCategory)
+        }))
+        .filter((fileWithId) => !uploadedFilesRef.current.has(fileWithId.id));
+
+      const hasNewFiles = filesToUpload.length > 0;
+
+      const hasDeletedFiles =
+        previousUrls.length !== currentUrls.length || previousUrls.some((url: string) => !currentUrls.includes(url));
+
+      if (hasDeletedFiles) {
+        form.setFieldsValue({ [fieldName]: currentUrls });
         onDocumentChange?.();
-        if (category === 'businessLicense') {
-          setBusinessLicense([]);
-        } else if (category === 'pharmacyPracticeCert' || category === 'license') {
-          setCertifications([]);
-        } else if (category === 'drugDistributionCert') {
-          setDistributionCert([]);
-        } else {
-          setGoodsPractice([]);
+      }
+
+      if (hasNewFiles) {
+        onDocumentChange?.();
+        try {
+          await uploadFiles(filesToUpload);
+        } catch {
+          // Error handled by message system
         }
       }
     },
@@ -247,7 +241,6 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
 
   return (
     <div className={styles.section}>
-      {/* Hidden fields to register document arrays in the form */}
       {meInfo?.role === ROLES.DOCTOR && (
         <>
           <Form.Item name='certificate' hidden noStyle>
