@@ -21,12 +21,14 @@ export default function AppointmentSchedule() {
     };
 
     switch (tab) {
-      case 'approved':
+      case 'upcoming':
         return { ...baseFilters, status: 'approved' };
-      case 'rejected':
-        return { ...baseFilters, status: 'rejected' };
+      case 'pending':
+        return { ...baseFilters, status: 'new' };
       case 'completed':
         return { ...baseFilters, status: 'completed' };
+      case 'rejected':
+        return { ...baseFilters, status: 'rejected' };
       case 'all':
       default:
         return baseFilters;
@@ -68,10 +70,14 @@ export default function AppointmentSchedule() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [handleScroll]);
 
-  // Calculate counts for "all" tab
+  // Calculate counts for tabs
   const allCount = useMemo(() => {
-    return (tabCounts.approved || 0) + (tabCounts.rejected || 0);
+    return (
+      (tabCounts.approved || 0) + (tabCounts.rejected || 0) + (tabCounts.completed || 0) + (tabCounts.pending || 0)
+    );
   }, [tabCounts]);
+
+  const pendingCount = tabCounts.pending || 0;
 
   // Handle cancel appointment
   const handleCancelClick = useCallback((appointmentId: number) => {
@@ -119,10 +125,26 @@ export default function AppointmentSchedule() {
       )
     },
     {
-      key: 'approved',
+      key: 'upcoming',
       label: (
         <span>
-          Đã duyệt <span className={`${styles.badge} ${styles.approved}`}>{tabCounts.approved}</span>
+          Sắp diễn ra <span className={`${styles.badge} ${styles.upcoming}`}>{tabCounts.approved || 0}</span>
+        </span>
+      )
+    },
+    {
+      key: 'pending',
+      label: (
+        <span>
+          Chờ phản hồi <span className={`${styles.badge} ${styles.pending}`}>{pendingCount}</span>
+        </span>
+      )
+    },
+    {
+      key: 'completed',
+      label: (
+        <span>
+          Hoàn tất <span className={`${styles.badge} ${styles.completed}`}>{tabCounts.completed || 0}</span>
         </span>
       )
     },
@@ -130,18 +152,10 @@ export default function AppointmentSchedule() {
       key: 'rejected',
       label: (
         <span>
-          Từ chối <span className={`${styles.badge} ${styles.rejected}`}>{tabCounts.rejected}</span>
+          Đã hủy <span className={`${styles.badge} ${styles.rejected}`}>{tabCounts.rejected || 0}</span>
         </span>
       )
     }
-    // {
-    //   key: 'completed',
-    //   label: (
-    //     <span>
-    //       Đã khám <span className={`${styles.badge} ${styles.completed}`}>{tabCounts.completed}</span>
-    //     </span>
-    //   )
-    // }
   ];
 
   return (

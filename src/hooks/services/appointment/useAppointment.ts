@@ -389,7 +389,8 @@ export const useAppointmentCounts = () => {
         online: 0,
         offline: 0,
         rejected: 0,
-        completed: 0
+        completed: 0,
+        pending: 0
       };
     }
 
@@ -398,7 +399,8 @@ export const useAppointmentCounts = () => {
       online: apiCounts.online ?? 0,
       offline: apiCounts.onsite ?? 0, // Map onsite to offline
       rejected: apiCounts.rejected ?? 0,
-      completed: apiCounts.completed ?? 0
+      completed: apiCounts.completed ?? 0,
+      pending: apiCounts.new ?? 0 // Pending appointments have status 'new'
     };
   }, [data]);
 

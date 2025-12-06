@@ -72,19 +72,24 @@
     color: $text-secondary;
   }
 
-  .approved {
+  .upcoming {
     background-color: $success-16;
     color: $success-dark;
+  }
+
+  .pending {
+    background-color: #ffab0029; // Light orange/yellow
+    color: #b76e00; // Dark orange/brown
+  }
+
+  .completed {
+    background-color: #0050ff29; // Light blue
+    color: #0038b2; // Dark blue
   }
 
   .rejected {
     background-color: $error-16;
     color: $error-dark;
-  }
-
-  .completed {
-    background-color: $success-16;
-    color: $success-dark;
   }
 }
 

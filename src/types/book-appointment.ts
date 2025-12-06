@@ -124,6 +124,8 @@ export interface AppointmentCountData {
   onsite: number;
   rejected: number;
   completed?: number;
+  pending?: number;
+  new?: number; // Pending appointments (status = 'new')
 }
 
 export interface Prescription {

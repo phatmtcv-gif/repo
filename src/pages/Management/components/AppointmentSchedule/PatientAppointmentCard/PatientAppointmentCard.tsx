@@ -105,6 +105,11 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
     [appointment?.start_time, appointment?.end_time]
   );
   const dateStr = useMemo(() => formatBookingDate(appointment?.booking_day), [appointment?.booking_day]);
+  const mobileDateStr = useMemo(() => {
+    if (!appointment?.booking_day) return '';
+    const date = dayjs(appointment.booking_day, 'DD-MM-YYYY');
+    return date.isValid() ? date.format('DD/MM/YYYY') : appointment.booking_day;
+  }, [appointment?.booking_day]);
 
   const pathology = useMemo(
     () => appointment?.specialty_sub_name || appointment?.initial_description || 'Không có',
@@ -118,22 +123,19 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
 
   const priceFormatted = useMemo(() => `${formatPrice(appointment?.price || 0)} đ/lần`, [appointment?.price]);
 
-  const rejectionReason = useMemo(() => {
-    if (isRejected) {
-      return appointment?.reason_reject || '';
-    }
-    return '';
-  }, [isRejected, appointment?.reason_reject]);
-
-  const rejectionTitle = useMemo(() => {
+  const rejectionMessage = useMemo(() => {
     if (!isRejected) return '';
     const rejectBy = appointment?.reject_by;
+    const reason = appointment?.reason_reject || '';
+
     if (rejectBy === 'doctor') {
-      return 'Bác sĩ từ chối lịch khám';
+      return reason
+        ? `Bác sĩ từ chối khám bệnh vì ${reason}`
+        : 'Bác sĩ từ chối khám bệnh vì cảm thấy Khách hàng chưa phù hợp. Giờ khám hơi kết cho bác sĩ.';
     }
     // Default to patient rejection
-    return 'Bệnh nhân từ chối lịch khám';
-  }, [isRejected, appointment?.reject_by]);
+    return reason ? `Bệnh nhân huỷ lịch hẹn vì ${reason}` : 'Bệnh nhân huỷ lịch hẹn';
+  }, [isRejected, appointment?.reject_by, appointment?.reason_reject]);
 
   // Format doctor name with title
   const doctorDisplayName = useMemo(() => {
@@ -142,6 +144,15 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
     }
     return doctorName;
   }, [doctorName, doctorTitle]);
+
+  // Get status badge text
+  const statusBadgeText = useMemo(() => {
+    if (isPending) return 'Chờ phản hồi';
+    if (isApproved) return 'Đã đồng ý';
+    if (isDone) return 'Hoàn tất';
+    if (isRejected) return 'Đã hủy';
+    return '';
+  }, [isPending, isApproved, isDone, isRejected]);
 
   // Handlers
   const handleEnterAppointment = useCallback(() => {
@@ -198,7 +209,7 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
       return (
         <div className={styles.pendingButtonContainer}>
           <Button variant='outlined' disabled className={styles.pendingBtn}>
-            Đang chờ bác sĩ duyệt lịch khám
+            Vào khám với Bác Sĩ
           </Button>
           <Dropdown menu={{ items: menuItems }} trigger={['click']} placement='bottomRight'>
             <button className={styles.ellipsisBtn} type='button'>
@@ -214,7 +225,7 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
         return (
           <div className={styles.approvedButtonContainer}>
             <Button variant='filled' className={styles.enterBtn} onClick={handleEnterAppointment}>
-              Đã duyệt - vào khám với Bác Sĩ
+              Vào khám với Bác Sĩ
             </Button>
             <Dropdown menu={{ items: menuItems }} trigger={['click']} placement='bottomRight'>
               <button className={styles.ellipsisBtn} type='button'>
@@ -240,18 +251,8 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
     }
 
     if (isDone) {
-      return (
-        <div className={styles.approvedButtonContainer}>
-          <Button variant='outlined' block disabled className={styles.doneBtn}>
-            Đã khám
-          </Button>
-          <Dropdown menu={{ items: menuItems }} trigger={['click']} placement='bottomRight' disabled>
-            <button className={styles.ellipsisBtn} type='button' disabled>
-              <MoreOutlined />
-            </button>
-          </Dropdown>
-        </div>
-      );
+      // Hide all buttons when status is completed
+      return null;
     }
 
     if (isRejected) {
@@ -266,70 +267,88 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
     <div className={styles.card}>
       <div className={styles.cardContent}>
         <div className={styles.doctorInfo}>
-          <img src={doctorAvatar} alt={doctorName} className={styles.avatar} />
-          <h3 className={styles.doctorName}>{doctorDisplayName}</h3>
+          <div className={styles.doctorInfoHeader}>
+            <img src={doctorAvatar} alt={doctorName} className={styles.avatar} />
+            <h3 className={styles.doctorName}>{doctorDisplayName}</h3>
+
+            <div className={styles.mobileTopSection}>
+              {statusBadgeText && (
+                <div className={styles.statusBadge} data-status={appointmentStatus}>
+                  {statusBadgeText}
+                </div>
+              )}
+              <div className={styles.timeSection}>
+                <div className={styles.date}>{mobileDateStr}</div>
+                <div className={styles.time}>{timeStr}</div>
+              </div>
+            </div>
+          </div>
+
           <div className={styles.doctorDetails}>
             <h3 className={styles.doctorNameDesktop}>{doctorDisplayName}</h3>
+            <div className={styles.formType}>
+              <span className={styles.formTypeLabel}>Hình thức</span>
+              <div className={styles.formTypeValue}>
+                {isOnline ? <IconGoogleMeet /> : <IconMarkerPin02 />}
+                <span>{isOnline ? 'Online qua Google Meet' : 'Tại phòng khám'}</span>
+              </div>
+            </div>
             <div className={styles.condition}>
-              <span className={styles.conditionLabel}>Bệnh lý</span>
-              <span className={styles.conditionValue}>{pathology}</span>
+              <span className={styles.conditionLabel}>Chi phí</span>
+              <span className={styles.conditionValue}>{priceFormatted}</span>
             </div>
             <div className={styles.fee}>
-              <span className={styles.feeLabel}>Chi phí thăm khám</span>
-              <span className={styles.feeValue}>{priceFormatted}</span>
+              <span className={styles.feeLabel}>Bệnh lý</span>
+              <span className={styles.feeValue}>{pathology}</span>
             </div>
             <div className={styles.message}>
               <span className={styles.messageLabel}>Lời nhắn cho bác sĩ</span>
               <p className={styles.messageValue}>{message}</p>
             </div>
+            {isRejected && (
+              <div className={styles.rejectionReason}>
+                <span className={styles.rejectionReasonLabel}>Lý do hủy</span>
+                <span className={styles.rejectionReasonValue}>{rejectionMessage}</span>
+              </div>
+            )}
           </div>
         </div>
 
-        <div className={styles.appointmentDetails} data-status={isRejected ? 'rejected' : undefined}>
-          {!isRejected && (
-            <>
-              <div className={styles.detailsInfo}>
+        <div
+          className={styles.appointmentDetails}
+          data-status={isRejected ? 'rejected' : undefined}
+          data-online={isOnline ? 'online' : undefined}
+        >
+          <div className={styles.appointmentInfoContainer}>
+            <div className={styles.appointmentInfoGroup}>
+              <div className={`${styles.topSection} ${styles.desktopTopSection}`}>
                 <div className={styles.timeSection}>
-                  <div className={styles.label}>Thời gian đặt lịch khám</div>
-                  <div className={styles.timeDateContainer}>
-                    <div className={styles.time}>{timeStr}</div>
-                    <div className={styles.date}>{dateStr}</div>
-                  </div>
+                  <div className={styles.time}>{timeStr}</div>
+                  <div className={styles.date}>{dateStr}</div>
                 </div>
-
-                <div className={styles.statusSection}>
-                  {isOnline ? <IconGoogleMeet /> : <IconMarkerPin02 />}
-                  <div className={styles.status}>
-                    <div className={styles.label}>Hình thức</div>
-                    <span>{isOnline ? 'Online - Google Meet' : 'Tại phòng khám'}</span>
+                {statusBadgeText && (
+                  <div className={styles.statusBadge} data-status={appointmentStatus}>
+                    {statusBadgeText}
                   </div>
-                </div>
+                )}
               </div>
 
-              {!isOnline && clinicAddress && (
+              {!isRejected && !isOnline && clinicAddress && (
                 <div className={styles.addressSection}>
                   <div className={styles.addressLabel}>Địa chỉ phòng khám:</div>
                   <div className={styles.addressValue}>{clinicAddress}</div>
                 </div>
               )}
 
-              <div className={styles.statusText}>Trạng thái</div>
-            </>
-          )}
-
-          {isRejected ? (
-            <div className={styles.rejectionContainer}>
-              <div className={styles.rejectionTitle}>{rejectionTitle}</div>
-              {rejectionReason ? (
-                <div className={styles.rejectionReasonWrapper}>
-                  <div className={styles.rejectionReasonLabel}>Lý do:</div>
-                  <div className={styles.rejectionReason}>{rejectionReason}</div>
+              {isRejected && (
+                <div className={styles.rejectionContainer}>
+                  <div className={styles.rejectionMessage}>{rejectionMessage}</div>
                 </div>
-              ) : null}
+              )}
             </div>
-          ) : null}
 
-          {!isRejected && <div className={styles.actions}>{renderButton()}</div>}
+            {!isRejected && <div className={styles.actions}>{renderButton()}</div>}
+          </div>
         </div>
       </div>
     </div>
