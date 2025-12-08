@@ -1,0 +1,464 @@
+.sidebar {
+  position: absolute;
+  top: 32px;
+  left: 48px;
+  bottom: 42px;
+  width: 368px;
+  background: #fff;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+  border-radius: 16px;
+  border: $border-textfield-outline;
+
+  .header {
+    .title {
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 34px;
+      letter-spacing: 0.15px;
+      color: $text-primary;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: -0.15px;
+      color: $text-secondary;
+      margin-bottom: 16px;
+    }
+  }
+
+  .search {
+    margin-bottom: 24px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .list {
+    overflow-y: auto;
+    flex: 1;
+
+    .listTitle {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: -0.15px;
+      color: #000000;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      border-radius: 16px;
+      border: $border-textfield-outline;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: $primary-main;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      &.selected {
+        border-color: $primary-main;
+        background-color: rgba($primary-main, 0.04);
+      }
+
+      :global {
+        .ant-card-body {
+          padding: 16px;
+        }
+      }
+
+      .cardHeader {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .pharmacyName {
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 22px;
+        letter-spacing: -0.43px;
+        color: #000000;
+        margin-bottom: 3px;
+      }
+
+      .tag {
+        background-color: #df5a53;
+        color: #ffffff;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 10px;
+        line-height: 16px;
+        letter-spacing: 0px;
+        text-align: center;
+      }
+
+      .icon {
+        width: 45px;
+        height: 45px;
+      }
+
+      .address,
+      .phone {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .address {
+        margin: 16px 0;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 22px;
+        letter-spacing: -0.15px;
+        color: #1c252e;
+      }
+
+      .phone {
+        margin-bottom: 24px;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 22px;
+        letter-spacing: -0.15px;
+        color: #1c252e;
+      }
+
+      .buttonsContainer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .mapBtn {
+        width: 100%;
+        border: $border-textfield-outline;
+        color: #212b36;
+
+        span {
+          display: inline-flex;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-xl) {
+  .sidebar {
+    width: 320px;
+    left: 32px;
+    padding: 20px 14px;
+
+    .header {
+      .title {
+        font-size: 22px;
+        line-height: 30px;
+        margin-bottom: 6px;
+      }
+
+      .desc {
+        font-size: 13px;
+        line-height: 20px;
+        margin-bottom: 14px;
+      }
+    }
+
+    .search {
+      margin-bottom: 20px;
+    }
+
+    .list {
+      .card {
+        :global {
+          .ant-card-body {
+            padding: 14px;
+          }
+        }
+
+        .pharmacyName {
+          font-size: 15px;
+          line-height: 20px;
+        }
+
+        .address,
+        .phone {
+          font-size: 13px;
+          line-height: 20px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .sidebar {
+    width: 300px;
+    left: 24px;
+    top: 24px;
+    bottom: 32px;
+    padding: 18px 12px;
+
+    .header {
+      .title {
+        font-size: 20px;
+        line-height: 28px;
+        margin-bottom: 6px;
+      }
+
+      .desc {
+        font-size: 12px;
+        line-height: 18px;
+        margin-bottom: 12px;
+      }
+    }
+
+    .search {
+      margin-bottom: 18px;
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .list {
+      .listTitle {
+        font-size: 13px;
+        line-height: 20px;
+        margin-bottom: 10px;
+      }
+
+      .card {
+        margin-bottom: 10px;
+
+        :global {
+          .ant-card-body {
+            padding: 12px;
+          }
+        }
+
+        .cardHeader {
+          gap: 10px;
+        }
+
+        .pharmacyName {
+          font-size: 14px;
+          line-height: 20px;
+          margin-bottom: 2px;
+        }
+
+        .icon {
+          width: 40px;
+          height: 40px;
+        }
+
+        .address {
+          margin: 12px 0;
+          font-size: 12px;
+          line-height: 18px;
+          gap: 10px;
+        }
+
+        .phone {
+          margin-bottom: 18px;
+          font-size: 12px;
+          line-height: 18px;
+          gap: 10px;
+        }
+
+        .buttonsContainer {
+          gap: 6px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    padding: 16px 12px;
+
+    .header {
+      .title {
+        font-size: 18px;
+        line-height: 24px;
+        margin-bottom: 6px;
+      }
+
+      .desc {
+        font-size: 12px;
+        line-height: 18px;
+        margin-bottom: 12px;
+      }
+    }
+
+    .search {
+      margin-bottom: 16px;
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .list {
+      .listTitle {
+        font-size: 13px;
+        line-height: 18px;
+        margin-bottom: 10px;
+      }
+
+      .card {
+        margin-bottom: 10px;
+        border-radius: 12px;
+
+        :global {
+          .ant-card-body {
+            padding: 12px;
+          }
+        }
+
+        .cardHeader {
+          gap: 10px;
+        }
+
+        .pharmacyName {
+          font-size: 14px;
+          line-height: 18px;
+        }
+
+        .icon {
+          width: 36px;
+          height: 36px;
+        }
+
+        .address {
+          margin: 10px 0;
+          font-size: 12px;
+          line-height: 18px;
+          gap: 8px;
+        }
+
+        .phone {
+          margin-bottom: 16px;
+          font-size: 12px;
+          line-height: 18px;
+          gap: 8px;
+        }
+
+        .buttonsContainer {
+          gap: 8px;
+
+          .mapBtn {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .sidebar {
+    padding: 14px 10px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+
+    .header {
+      .title {
+        font-size: 16px;
+        line-height: 22px;
+        margin-bottom: 4px;
+      }
+
+      .desc {
+        font-size: 11px;
+        line-height: 16px;
+        margin-bottom: 10px;
+      }
+    }
+
+    .search {
+      margin-bottom: 14px;
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    .list {
+      .listTitle {
+        font-size: 12px;
+        line-height: 16px;
+        margin-bottom: 8px;
+      }
+
+      .card {
+        margin-bottom: 8px;
+        border-radius: 10px;
+
+        :global {
+          .ant-card-body {
+            padding: 10px;
+          }
+        }
+
+        .cardHeader {
+          gap: 8px;
+        }
+
+        .pharmacyName {
+          font-size: 13px;
+          line-height: 18px;
+        }
+
+        .tag {
+          font-size: 9px;
+          line-height: 14px;
+          padding: 2px 6px;
+        }
+
+        .icon {
+          width: 32px;
+          height: 32px;
+        }
+
+        .address {
+          margin: 8px 0;
+          font-size: 11px;
+          line-height: 16px;
+          gap: 6px;
+        }
+
+        .phone {
+          margin-bottom: 12px;
+          font-size: 11px;
+          line-height: 16px;
+          gap: 6px;
+        }
+
+        .buttonsContainer {
+          gap: 6px;
+        }
+      }
+    }
+  }
+}

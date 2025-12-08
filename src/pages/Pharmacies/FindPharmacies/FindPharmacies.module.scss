@@ -1,0 +1,60 @@
+.container {
+  display: flex;
+  position: relative;
+}
+
+.mapContainer {
+  height: calc(100vh - $header-height-lg);
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: $screen-xl) {
+  .container {
+    flex-direction: column;
+  }
+
+  .mapContainer {
+    height: calc(100vh - $header-height-md);
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .container {
+    flex-direction: column;
+  }
+
+  .mapContainer {
+    height: calc(100vh - $header-height-md);
+  }
+}
+
+@media (max-width: $screen-md) {
+  .container {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .mapContainer {
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .container {
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .mapContainer {
+    height: 350px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+}

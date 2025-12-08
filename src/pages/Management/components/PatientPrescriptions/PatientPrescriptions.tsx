@@ -94,7 +94,7 @@ const PatientPrescriptions = () => {
                       <Avatar src={avatarUrl} size={61} className={styles.avatar} />
                       <div className={styles.patientInfo}>
                         <Tag className={styles.tag}>Bác sĩ kê đơn</Tag>
-                        <h3 className={styles.doctorName}>{doctorName}</h3>
+                        <h3 className={styles.doctorName}>PGS.BS {doctorName}</h3>
                         <p className={styles.patientName}>Bệnh nhân {patientName}</p>
                       </div>
                     </div>
