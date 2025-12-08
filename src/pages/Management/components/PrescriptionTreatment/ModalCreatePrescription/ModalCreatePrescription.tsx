@@ -15,7 +15,7 @@ import {
 import { useAppointments } from '@/hooks';
 import { AppointmentResponse, PrescriptionParams } from '@/types/book-appointment';
 import { AppointmentStatus } from '@/types/book-appointment';
-import { DATE_FORMATS, ROUTES, formatDate } from '@/utils';
+import { DATE_FORMATS, ROUTES, SuccessPageTypes, formatDate } from '@/utils';
 
 import { SearchOutlined } from '@ant-design/icons';
 
@@ -42,12 +42,19 @@ interface PatientOption {
   patient: AppointmentResponse;
 }
 
+interface SavedFormData {
+  diagnosis: string;
+  notes?: string;
+}
+
 export default function ModalCreatePrescription({ open, onClose, isUpdate, prescriptionId }: PrescriptionModalProps) {
   const navigate = useNavigate();
   const [form] = Form.useForm();
   const [selectedPatient, setSelectedPatient] = useState<AppointmentResponse | null>(null);
   const [patientSearch, setPatientSearch] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [showSummary, setShowSummary] = useState(false);
+  const [savedFormData, setSavedFormData] = useState<SavedFormData | null>(null);
   const [medicines, setMedicines] = useState<Medicine[]>([
     {
       id: '1',
@@ -223,7 +230,7 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
     return true;
   };
 
-  const handleCreatePrescription = async () => {
+  const handleValidateAndShowSummary = async () => {
     try {
       await form.validateFields();
 
@@ -244,16 +251,38 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
         return;
       }
 
+      // Save form data before hiding the form
+      setSavedFormData({
+        diagnosis: formData.diagnosis,
+        notes: formData.notes
+      });
+
+      // Show summary view
+      setShowSummary(true);
+    } catch (error) {
+      console.error('Validation error:', error);
+    }
+  };
+
+  const handleCreatePrescription = async () => {
+    try {
+      // Use saved form data
+      if (!savedFormData || !savedFormData.diagnosis || !savedFormData.diagnosis.trim()) {
+        messageError('Vui lòng nhập chẩn đoán bệnh án');
+        setShowSummary(false);
+        return;
+      }
+
       const prescriptionParams: PrescriptionParams = {
         appointment_id: selectedPatient?.id,
-        diagnosis: formData.diagnosis.trim(),
+        diagnosis: savedFormData.diagnosis.trim(),
         items: medicines.map((medicine) => ({
           drug_name: medicine.name.trim(),
           quantity: medicine.quantity,
           unit: medicine.unit.trim(),
           dosage: medicine.usage.trim()
         })),
-        notes: formData.notes || ''
+        notes: savedFormData.notes || ''
       };
 
       const response = isUpdate
@@ -264,6 +293,8 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
         form.resetFields();
         setSelectedPatient(null);
         setPatientSearch('');
+        setShowSummary(false);
+        setSavedFormData(null);
         setMedicines([
           {
             id: '1',
@@ -273,19 +304,34 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
             usage: ''
           }
         ]);
-        if (isUpdate) {
-          if (!response.data?.pharmacy_id) {
-            navigate(ROUTES.PHARMACY_SELECT + `?prescription_id=${response.data?.id}`);
-          }
-          onClose();
+
+        // Check if prescription already has pharmacy selected
+        const hasPharmacy = response.data?.pharmacy_id || prescriptionData?.pharmacy_id;
+
+        if (hasPharmacy) {
+          // If pharmacy already selected, go to success page
+          navigate(ROUTES.SUCCESS_BOOKING);
+          navigate(ROUTES.SUCCESS_BOOKING, {
+            state: {
+              type: SuccessPageTypes.PHARMACY_PRESCRIPTION,
+              data: {
+                pharmacyName: response.data?.pharmacy_name || ''
+              }
+            }
+          });
         } else {
+          // If no pharmacy, go to pharmacy select page
           navigate(ROUTES.PHARMACY_SELECT + `?prescription_id=${response.data?.id}`);
-          onClose();
         }
+        onClose();
       }
     } catch (error) {
-      console.error('Validation error:', error);
+      console.error('Create prescription error:', error);
     }
+  };
+
+  const handleBackToEdit = () => {
+    setShowSummary(false);
   };
 
   const filteredPatients = appointments.filter(
@@ -341,146 +387,234 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
     );
   };
 
+  const summaryColumns = [
+    {
+      title: 'Tên thuốc',
+      dataIndex: 'name',
+      key: 'name',
+      render: (text: string) => <span>{text}</span>
+    },
+    {
+      title: 'Số lượng',
+      dataIndex: 'quantity',
+      key: 'quantity',
+      width: '100px',
+      render: (text: number) => <span>{text}</span>
+    },
+    {
+      title: 'Đơn vị',
+      dataIndex: 'unit',
+      key: 'unit',
+      width: '100px',
+      render: (text: string) => <span>{text}</span>
+    },
+    {
+      title: 'Cách dùng',
+      dataIndex: 'usage',
+      key: 'usage',
+      render: (text: string) => <span>{text}</span>
+    }
+  ];
+
+  const handleModalClose = () => {
+    form.resetFields();
+    setSelectedPatient(null);
+    setPatientSearch('');
+    setShowSummary(false);
+    setSavedFormData(null);
+    setMedicines([
+      {
+        id: '1',
+        name: '',
+        quantity: 0,
+        unit: '',
+        usage: ''
+      }
+    ]);
+    setDropdownOpen(false);
+    onClose();
+  };
+
   return (
     <Modal
       title={isUpdate ? 'Cập nhật đơn thuốc' : 'Tạo đơn thuốc'}
       open={open}
-      onCancel={() => {
-        form.resetFields();
-        setSelectedPatient(null);
-        setPatientSearch('');
-        setMedicines([
-          {
-            id: '1',
-            name: '',
-            quantity: 0,
-            unit: '',
-            usage: ''
-          }
-        ]);
-        setDropdownOpen(false);
-        onClose();
-      }}
+      onCancel={handleModalClose}
       width={800}
-      footer={true}
+      footer={!showSummary}
       className={styles.ModalCreatePrescription}
       okText={isUpdate ? 'Cập nhật đơn thuốc' : 'Tạo đơn thuốc'}
-      onOk={handleCreatePrescription}
+      onOk={handleValidateAndShowSummary}
       cancelText='Huỷ'
       confirmLoading={isLoading || isUpdating}
     >
-      <Form form={form} className={styles.form}>
-        <div className={styles.headerSection}>
-          <Form.Item
-            label='Tên bệnh nhân'
-            name='patientId'
-            layout='horizontal'
-            className={styles.formItem}
-            rules={[{ required: true, message: 'Vui lòng chọn bệnh nhân' }]}
-          >
-            <Select
-              mode='multiple'
-              className={styles.select}
-              placeholder='Chọn bệnh nhân'
-              showSearch
-              disabled={isUpdate}
-              open={dropdownOpen}
-              onDropdownVisibleChange={setDropdownOpen}
-              // searchValue={patientSearch}
-              onSearch={setPatientSearch}
-              value={selectedPatient ? [selectedPatient.id] : []}
-              onChange={(values) => {
-                const validValues = Array.isArray(values)
-                  ? values.filter((v) => appointments.some((p) => p.id.toString() === v))
-                  : [];
-                const lastValue = validValues.length > 0 ? validValues[validValues.length - 1] : null;
+      {!showSummary ? (
+        <Form form={form} className={styles.form}>
+          <div className={styles.headerSection}>
+            <Form.Item
+              label='Tên bệnh nhân'
+              name='patientId'
+              layout='horizontal'
+              className={styles.formItem}
+              rules={[{ required: true, message: 'Vui lòng chọn bệnh nhân' }]}
+            >
+              <Select
+                mode='multiple'
+                className={styles.select}
+                placeholder='Chọn bệnh nhân'
+                showSearch
+                disabled={isUpdate}
+                open={dropdownOpen}
+                onDropdownVisibleChange={setDropdownOpen}
+                // searchValue={patientSearch}
+                onSearch={setPatientSearch}
+                value={selectedPatient ? [selectedPatient.id] : []}
+                onChange={(values) => {
+                  const validValues = Array.isArray(values)
+                    ? values.filter((v) => appointments.some((p) => p.id.toString() === v))
+                    : [];
+                  const lastValue = validValues.length > 0 ? validValues[validValues.length - 1] : null;
 
-                if (lastValue) {
-                  const patient = appointments.find((p) => p.id.toString() === lastValue);
-                  setSelectedPatient(patient || null);
-                  form.setFieldsValue({ patientId: patient?.id.toString() || '' });
-                  setDropdownOpen(false);
-                } else {
-                  setSelectedPatient(null);
-                  form.setFieldsValue({ patientId: '' });
+                  if (lastValue) {
+                    const patient = appointments.find((p) => p.id.toString() === lastValue);
+                    setSelectedPatient(patient || null);
+                    form.setFieldsValue({ patientId: patient?.id.toString() || '' });
+                    setDropdownOpen(false);
+                  } else {
+                    setSelectedPatient(null);
+                    form.setFieldsValue({ patientId: '' });
+                  }
+                }}
+                maxTagCount={1}
+                options={patientOptions.filter((p) => p.value).map((p) => ({ value: p.value, label: p.label }))}
+                optionRender={(option: unknown) => {
+                  return renderPatientOption(option as PatientOption);
+                }}
+                tagRender={tagRender}
+                dropdownRender={(menu) => (
+                  <>
+                    <div className={styles.searchWrapper}>
+                      <SearchOutlined className={styles.searchIcon} />
+                      <Input
+                        placeholder='Tìm kiếm bệnh nhân'
+                        value={patientSearch}
+                        onChange={(e) => setPatientSearch(e.target.value)}
+                        className={styles.searchInput}
+                        onClick={(e) => e.stopPropagation()}
+                        onMouseDown={(e) => e.stopPropagation()}
+                      />
+                    </div>
+                    {menu}
+                  </>
+                )}
+                notFoundContent={
+                  patientSearch ? (
+                    <div className={styles.noResults}>Không tìm thấy bệnh nhân</div>
+                  ) : (
+                    <div className={styles.noResults}>Chưa có bệnh nhân</div>
+                  )
                 }
-              }}
-              maxTagCount={1}
-              options={patientOptions.filter((p) => p.value).map((p) => ({ value: p.value, label: p.label }))}
-              optionRender={(option: unknown) => {
-                return renderPatientOption(option as PatientOption);
-              }}
-              tagRender={tagRender}
-              dropdownRender={(menu) => (
-                <>
-                  <div className={styles.searchWrapper}>
-                    <SearchOutlined className={styles.searchIcon} />
-                    <Input
-                      placeholder='Tìm kiếm bệnh nhân'
-                      value={patientSearch}
-                      onChange={(e) => setPatientSearch(e.target.value)}
-                      className={styles.searchInput}
-                      onClick={(e) => e.stopPropagation()}
-                      onMouseDown={(e) => e.stopPropagation()}
-                    />
-                  </div>
-                  {menu}
-                </>
-              )}
-              notFoundContent={
-                patientSearch ? (
-                  <div className={styles.noResults}>Không tìm thấy bệnh nhân</div>
-                ) : (
-                  <div className={styles.noResults}>Chưa có bệnh nhân</div>
-                )
-              }
-              filterOption={false}
+                filterOption={false}
+              />
+            </Form.Item>
+          </div>
+
+          <Form.Item
+            name='diagnosis'
+            label='Chẩn đoán bệnh án'
+            layout='vertical'
+            className={styles.diagnosisItem}
+            rules={[
+              { required: true, message: 'Vui lòng nhập chẩn đoán bệnh án' },
+              { whitespace: true, message: 'Chẩn đoán bệnh án không được để trống' }
+            ]}
+          >
+            <Input.TextArea
+              placeholder='Nhập chẩn đoán bệnh án'
+              autoSize={{ minRows: 1, maxRows: 5 }}
+              className={styles.textarea}
             />
           </Form.Item>
-        </div>
 
-        <Form.Item
-          name='diagnosis'
-          label='Chẩn đoán bệnh án'
-          layout='vertical'
-          className={styles.diagnosisItem}
-          rules={[
-            { required: true, message: 'Vui lòng nhập chẩn đoán bệnh án' },
-            { whitespace: true, message: 'Chẩn đoán bệnh án không được để trống' }
-          ]}
-        >
-          <Input.TextArea
-            placeholder='Nhập chẩn đoán bệnh án'
-            autoSize={{ minRows: 1, maxRows: 5 }}
-            className={styles.textarea}
-          />
-        </Form.Item>
+          <div className={styles.medicinesButtonGroup}>
+            <Button
+              variant='outlined'
+              icon={<IconPlus type='primary' />}
+              onClick={handleAddMedicine}
+              className={styles.addButton}
+            >
+              Thêm thuốc
+            </Button>
+            <Button variant='outlined' icon={<IconPlus type='primary' />} className={styles.addButton}>
+              Thêm ghi chú
+            </Button>
+          </div>
 
-        <div className={styles.medicinesButtonGroup}>
-          <Button
-            variant='outlined'
-            icon={<IconPlus type='primary' />}
-            onClick={handleAddMedicine}
-            className={styles.addButton}
-          >
-            Thêm thuốc
-          </Button>
-          <Button variant='outlined' icon={<IconPlus type='primary' />} className={styles.addButton}>
-            Thêm ghi chú
-          </Button>
-        </div>
+          <div className={styles.tableContainer}>
+            <Table
+              dataSource={medicines}
+              columns={columns}
+              rowKey='id'
+              pagination={false}
+              bordered
+              className={styles.medicinesTable}
+            />
+          </div>
+        </Form>
+      ) : (
+        <div className={styles.summaryContainer}>
+          <div className={styles.summaryHeader}>
+            <div className={styles.summaryPatientInfo}>
+              <div className={styles.summaryLabel}>Tên bệnh nhân</div>
+              <div className={styles.summaryPatientDetails}>
+                <span className={styles.summaryPatientName}>
+                  {selectedPatient?.patient_name || prescriptionData?.patient?.full_name}
+                </span>
+                <span className={styles.summaryPatientPhone}>
+                  {selectedPatient?.phone || prescriptionData?.patient?.phone}
+                </span>
+                <span className={styles.summaryPatientTime}>
+                  {selectedPatient?.created_at
+                    ? formatDate(selectedPatient.created_at, DATE_FORMATS.DATE_TIME_WITHOUT_SECONDS)
+                    : prescriptionData?.created_at
+                      ? formatDate(prescriptionData.created_at, DATE_FORMATS.DATE_TIME_WITHOUT_SECONDS)
+                      : ''}
+                </span>
+              </div>
+            </div>
+          </div>
 
-        <div className={styles.tableContainer}>
-          <Table
-            dataSource={medicines}
-            columns={columns}
-            rowKey='id'
-            pagination={false}
-            bordered
-            className={styles.medicinesTable}
-          />
+          <div className={styles.summaryDiagnosis}>
+            <div className={styles.summaryLabel}>Chẩn đoán bệnh án</div>
+            <div className={styles.summaryDiagnosisText}>{savedFormData?.diagnosis || ''}</div>
+          </div>
+
+          <div className={styles.summaryTableContainer}>
+            <Table
+              dataSource={medicines}
+              columns={summaryColumns}
+              rowKey='id'
+              pagination={false}
+              bordered
+              className={styles.summaryTable}
+            />
+          </div>
+
+          <div className={styles.summaryActions}>
+            <Button variant='outlined' onClick={handleBackToEdit} className={styles.backButton}>
+              Chỉnh đơn
+            </Button>
+            <Button
+              variant='filled'
+              onClick={handleCreatePrescription}
+              loading={isLoading || isUpdating}
+              className={styles.findPharmacyButton}
+            >
+              {isUpdate && prescriptionData?.pharmacy_id ? 'Cập nhật đơn thuốc' : 'Tìm nhà thuốc'}
+            </Button>
+          </div>
         </div>
-      </Form>
+      )}
     </Modal>
   );
 }
