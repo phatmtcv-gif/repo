@@ -105,11 +105,11 @@
 
   .detailButton {
     width: 64px;
-    height: 20px;
+    height: 24px;
     position: absolute;
     right: 10px;
     top: 10px;
-    border-radius: 12px;
+    border-radius: 5px;
     border: $border-textfield-outline;
     background-color: #ffffff;
     font-size: 12px;
@@ -303,8 +303,8 @@
     }
 
     .detailButton {
-      width: 60px;
-      height: 18px;
+      width: 64px;
+      height: 24px;
       font-size: 11px;
       right: 8px;
       top: 8px;

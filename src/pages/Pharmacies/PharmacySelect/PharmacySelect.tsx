@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { messageSuccess, useAssignPrescriptionToPharmacy, useDebounce, useListPharmacies } from '@/hooks';
@@ -68,6 +68,29 @@ const PharmacySelect: React.FC = () => {
     }
   };
 
+  // Transform pharmacy data to map locations format
+  const mapLocations = useMemo(() => {
+    return pharmacies
+      .filter((pharmacy) => pharmacy.lat && pharmacy.lng)
+      .map((pharmacy) => ({
+        id: pharmacy.id || 0,
+        name: pharmacy.pharmacy_name || '',
+        address: pharmacy.address || '',
+        phone: pharmacy.phone || '',
+        coordinates: {
+          lat: pharmacy.lat!,
+          lng: pharmacy.lng!
+        }
+      }));
+  }, [pharmacies]);
+
+  const handleMarkerClick = (locationId: number) => {
+    const pharmacy = pharmacies.find((p) => p.id === locationId);
+    if (pharmacy) {
+      setSelectedPharmacy(pharmacy);
+    }
+  };
+
   return (
     <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
       <div className={styles.container}>
@@ -80,7 +103,12 @@ const PharmacySelect: React.FC = () => {
           setSearchAddress={setSearchAddress}
           prescriptionDetail={prescriptionDetail}
         />
-        <MapComponent className={styles.mapContainer} />
+        <MapComponent
+          className={styles.mapContainer}
+          locations={mapLocations}
+          onMarkerClick={handleMarkerClick}
+          selectedLocationId={selectedPharmacy?.id || null}
+        />
 
         {selectedPharmacy && (
           <ConfirmPharmacyModal

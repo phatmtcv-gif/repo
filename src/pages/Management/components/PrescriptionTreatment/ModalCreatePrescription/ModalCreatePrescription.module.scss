@@ -390,6 +390,135 @@
   font-size: 14px;
 }
 
+.summaryContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .summaryHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .summaryPatientInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .summaryLabel {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    color: #000000;
+  }
+
+  .summaryPatientDetails {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .summaryPatientName {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1c252e;
+  }
+
+  .summaryPatientPhone {
+    background-color: #2563eb;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .summaryPatientTime {
+    font-size: 14px;
+    color: #637381;
+  }
+
+  .summaryDiagnosis {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .summaryDiagnosisText {
+    padding: 12px;
+    background-color: #f9fafb;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 22px;
+    color: #212b36;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  .summaryTableContainer {
+    :global {
+      .ant-table-wrapper .ant-table.ant-table-bordered > .ant-table-container {
+        border: none;
+      }
+
+      .ant-table-wrapper
+        .ant-table.ant-table-bordered
+        > .ant-table-container
+        > .ant-table-content
+        > table
+        > tbody
+        > tr
+        > td {
+        border: none;
+        padding: 12px 16px;
+      }
+    }
+  }
+
+  .summaryTable {
+    font-size: 14px;
+
+    :global {
+      .ant-table-thead > tr > th {
+        background-color: #2331f229;
+        font-weight: 600;
+        color: #1f2937;
+        padding: 16px;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      .ant-table-tbody > tr > td {
+        padding: 12px 16px;
+        border-color: #e5e7eb;
+        vertical-align: middle;
+        color: #212b36;
+      }
+    }
+  }
+
+  .summaryActions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+
+    .backButton {
+      width: auto;
+      min-width: 120px;
+    }
+
+    .findPharmacyButton {
+      width: auto;
+      min-width: 140px;
+    }
+  }
+}
+
 @media (max-width: $screen-lg) {
   .ModalCreatePrescription {
     :global {
@@ -485,6 +614,38 @@
   .medicineSelect {
     :global(.ant-select-selector) {
       font-size: 12px;
+    }
+  }
+
+  .summaryContainer {
+    gap: 16px;
+
+    .summaryPatientName {
+      font-size: 15px;
+    }
+
+    .summaryPatientPhone {
+      font-size: 11px;
+      padding: 3px 10px;
+    }
+
+    .summaryPatientTime {
+      font-size: 13px;
+    }
+
+    .summaryDiagnosisText {
+      font-size: 13px;
+      padding: 10px;
+    }
+
+    .summaryActions {
+      flex-direction: column;
+      gap: 10px;
+
+      .backButton,
+      .findPharmacyButton {
+        width: 100%;
+      }
     }
   }
 }
@@ -667,5 +828,59 @@
   .noResults {
     padding: 12px;
     font-size: 13px;
+  }
+
+  .summaryContainer {
+    gap: 12px;
+
+    .summaryLabel {
+      font-size: 13px;
+    }
+
+    .summaryPatientName {
+      font-size: 14px;
+    }
+
+    .summaryPatientPhone {
+      font-size: 10px;
+      padding: 2px 8px;
+    }
+
+    .summaryPatientTime {
+      font-size: 12px;
+    }
+
+    .summaryDiagnosisText {
+      font-size: 12px;
+      line-height: 20px;
+      padding: 8px;
+    }
+
+    .summaryTable {
+      font-size: 12px;
+
+      :global {
+        .ant-table-thead > tr > th {
+          padding: 10px 12px;
+          font-size: 12px;
+        }
+
+        .ant-table-tbody > tr > td {
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+      }
+    }
+
+    .summaryActions {
+      flex-direction: column;
+      gap: 8px;
+
+      .backButton,
+      .findPharmacyButton {
+        width: 100%;
+        height: 44px;
+      }
+    }
   }
 }

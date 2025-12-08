@@ -84,166 +84,8 @@
 
 .cardsGrid {
   display: flex;
-  gap: 24px;
+  gap: 16px;
   flex-wrap: wrap;
-
-  // max-width: 1296px;
-
-  .card {
-    background-color: #ffffff;
-    border-radius: 16px;
-    padding: 24px;
-    flex: 1 1 calc(33.333% - 16px);
-    min-width: 280px;
-    max-width: 400px;
-  }
-
-  .cardHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 12px;
-  }
-
-  .patientInfoContainer {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .ellipsisBtn {
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    min-height: 36px !important;
-    max-width: 36px !important;
-    max-height: 36px !important;
-    border-radius: 8px;
-    background-color: #f5f5f5;
-    border: 1px solid #212b36;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    box-sizing: border-box;
-
-    &:hover {
-      background-color: #e0e0e0;
-    }
-
-    &:disabled {
-      // background-color: rgba(227, 242, 253, 1);
-      border-color: rgba(145, 158, 171, 0.2);
-      cursor: not-allowed;
-      opacity: 0.6;
-    }
-
-    :global {
-      .anticon {
-        font-size: 16px;
-        color: #212b36;
-      }
-    }
-  }
-
-  .avatar {
-    border-radius: 12px;
-    border: $border-textfield-outline;
-  }
-
-  .patientInfo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .tag {
-    background-color: #47ebe4;
-    color: #212b36;
-    border-radius: 12px;
-    padding: 0 6px;
-    border: none;
-    font-weight: 600;
-    font-size: 10px;
-    line-height: 16px;
-    letter-spacing: 0px;
-    text-align: center;
-  }
-
-  .patientName {
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 24px;
-    letter-spacing: 0px;
-    color: #1c252e;
-  }
-  .condition {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-
-    svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    p {
-      max-width: 263px;
-      flex: 1;
-    }
-  }
-
-  .description {
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 19px;
-    letter-spacing: -0.15px;
-    color: #212b36;
-    word-wrap: break-word;
-    word-break: break-word;
-    white-space: pre-wrap;
-  }
-
-  .dateContainer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 8px 0 16px;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 18px;
-    letter-spacing: 0px;
-  }
-  .dateLabel {
-    color: #919eab;
-  }
-  .dateValue {
-    color: #212b36;
-  }
-
-  .footer {
-    display: flex;
-    gap: 12px;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-
-  .footerItem {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-width: 136px;
-  }
-}
-
-.actions {
-  display: flex;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid #f0f0f0;
 }
 
 .pagination {
@@ -279,14 +121,7 @@
   }
 
   .cardsGrid {
-    gap: 20px;
-
-    .card {
-      flex: 1 1 calc(50% - 10px);
-      min-width: 280px;
-      max-width: 400px;
-      padding: 20px;
-    }
+    gap: 16px;
   }
 }
 
@@ -331,16 +166,6 @@
 
   .cardsGrid {
     gap: 16px;
-
-    .card {
-      flex: 1 1 100%;
-      min-width: 100%;
-      width: 100%;
-    }
-
-    .footerItem {
-      min-width: 120px;
-    }
   }
 }
 
@@ -381,46 +206,6 @@
 
   .cardsGrid {
     gap: 12px;
-
-    .card {
-      flex: 1 1 100%;
-      min-width: 100%;
-      padding: 16px;
-      border-radius: 12px;
-    }
-
-    .cardHeader {
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-
-    .patientName {
-      font-size: 15px;
-    }
-
-    .description {
-      font-size: 13px;
-      line-height: 18px;
-    }
-
-    .dateContainer {
-      font-size: 11px;
-      margin: 6px 0 12px;
-    }
-
-    .footer {
-      gap: 8px;
-    }
-
-    .footerItem {
-      min-width: 100px;
-      font-size: 13px;
-    }
-  }
-
-  .actions {
-    gap: 6px;
-    padding-top: 6px;
   }
 
   .pagination {

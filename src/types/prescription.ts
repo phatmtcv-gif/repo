@@ -60,6 +60,7 @@ export interface PrescriptionResponse {
   patient: PrescriptionPatient;
   doctor: PrescriptionDoctor;
   appointment: PrescriptionAppointment;
+  pharmacy_name?: string;
 }
 
 export interface PrescriptionsListData {

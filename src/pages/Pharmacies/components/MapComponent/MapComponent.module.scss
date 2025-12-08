@@ -12,3 +12,61 @@
     height: 300px;
   }
 }
+
+.markerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  border: 2px solid #df5a53;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    color: #df5a53;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(223, 90, 83, 0.4);
+  }
+}
+
+.markerFirst {
+  background: #df5a53;
+  border-color: #b8453f;
+
+  svg {
+    color: #ffffff;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(223, 90, 83, 0.6);
+  }
+}
+
+.markerSelected {
+  background: #4285f4;
+  border-color: #2a5fc1;
+  transform: scale(1.15);
+
+  svg {
+    color: #ffffff;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.6);
+  }
+}
