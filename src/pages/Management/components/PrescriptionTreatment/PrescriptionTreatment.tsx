@@ -6,7 +6,7 @@ import { useGetModalAtom } from '@/atoms';
 import { Button, Pagination } from '@/components/ui';
 import { usePrescriptions } from '@/hooks/services';
 import { useDebounce } from '@/hooks/utils';
-import { PrescriptionResponse } from '@/types/prescription';
+import { PrescriptionResponse, PrescriptionStatus } from '@/types/prescription';
 import { MODAL_TYPES } from '@/utils/constants';
 
 import PrescriptionCard from '../common/PrescriptionCard';
@@ -72,6 +72,15 @@ export default function PrescriptionTreatment() {
     openModal(MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL);
   };
 
+  const canUpdatePrescription = (status: string) => {
+    const nonEditableStatuses = [
+      PrescriptionStatus.CANCELLED,
+      PrescriptionStatus.CONFIRMED,
+      PrescriptionStatus.COMPLETED
+    ];
+    return !nonEditableStatuses.includes(status as PrescriptionStatus);
+  };
+
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -127,7 +136,7 @@ export default function PrescriptionTreatment() {
                 key={prescription.id}
                 prescription={prescription}
                 role='doctor'
-                onDetailClick={handleViewPrescription}
+                onDetailClick={canUpdatePrescription(prescription.status) ? handleViewPrescription : undefined}
                 buttonText='Cập nhật'
               />
             ))}

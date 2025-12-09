@@ -1,6 +1,7 @@
 import { Layout } from 'antd';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
+import { useLocation } from 'react-router-dom';
 
 import { IconMenu03 } from '@/assets/Icons';
 import { useGetModalAtom, useMeAtom } from '@/atoms';
@@ -10,7 +11,15 @@ import { DoctorOnboardingModal, LoginModal, PharmacyOnboardingModal, RegisterMod
 import ForgotPassword from '@/pages/Home/component/ForgotPassword';
 import ModalPendingApproval from '@/pages/Home/component/ModalPendingApproval';
 import { Role } from '@/types/user';
-import { MODAL_TYPES, ROLES, STORAGE_IS_APPROVED, getLocalStorage, setLocalStorage } from '@/utils';
+import {
+  MODAL_TYPES,
+  ROLES,
+  STORAGE_APPROVAL_MODAL_SHOWN,
+  STORAGE_IS_APPROVED,
+  getLocalStorage,
+  setLocalStorage
+} from '@/utils';
+import { ROUTES } from '@/utils/pathRoutes';
 
 import styles from './Header.module.scss';
 import Logo from './Logo/Logo';
@@ -23,6 +32,7 @@ const { Header: AntHeader } = Layout;
 const Header: React.FC = () => {
   const { formatMessage } = useIntl();
   const [openSideMenu, setOpenSideMenu] = useState(false);
+  const location = useLocation();
 
   const { meInfo } = useMeAtom();
   const { openModal, isVisibleModal, closeModal } = useGetModalAtom();
@@ -46,19 +56,45 @@ const Header: React.FC = () => {
   }, [meInfo]);
 
   const isVerified = getLocalStorage(STORAGE_IS_APPROVED, false);
+  const isHomePage = location.pathname === ROUTES.HOME;
 
   useEffect(() => {
-    if (meInfo?.is_verified === false && (meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY)) {
+    if (isVisibleDoctorModal || isVisiblePharmacyModal) {
+      return;
+    }
+
+    if (!isHomePage) {
+      return;
+    }
+
+    const approvalModalShown = getLocalStorage(STORAGE_APPROVAL_MODAL_SHOWN, false);
+
+    if (
+      meInfo?.is_verified === false &&
+      (meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY) &&
+      !approvalModalShown
+    ) {
+      setLocalStorage(STORAGE_APPROVAL_MODAL_SHOWN, true);
       openModal(MODAL_TYPES.PENDING_APPROVAL_MODAL);
     } else if (
       meInfo?.is_verified === true &&
       (meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY) &&
-      !isVerified
+      !isVerified &&
+      !approvalModalShown
     ) {
       setLocalStorage(STORAGE_IS_APPROVED, true);
+      setLocalStorage(STORAGE_APPROVAL_MODAL_SHOWN, true);
       openModal(MODAL_TYPES.APPROVED_APPROVAL_MODAL);
     }
-  }, [meInfo?.is_verified, openModal, meInfo?.role, isVerified]);
+  }, [
+    meInfo?.is_verified,
+    meInfo?.role,
+    openModal,
+    isVerified,
+    isHomePage,
+    isVisibleDoctorModal,
+    isVisiblePharmacyModal
+  ]);
 
   return (
     <AntHeader className={styles.header}>
