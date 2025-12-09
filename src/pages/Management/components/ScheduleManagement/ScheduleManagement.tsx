@@ -6,7 +6,7 @@ import { useGetModalAtom } from '@/atoms';
 import { Button, SpinLoading } from '@/components/ui';
 import { messageError, messageSuccess, useAppointmentCounts, useAppointments, useUpdateAppointment } from '@/hooks';
 import { AppointmentResponse, AppointmentStatus } from '@/types/book-appointment';
-import { MODAL_TYPES } from '@/utils';
+import { ListMenuKeys, MODAL_TYPES } from '@/utils';
 
 import AppointmentCard from './AppointmentCard/appointment-card';
 import AppointmentModal from './AppointmentModal/appointment-modal';
@@ -15,7 +15,11 @@ import ConfirmDoneAppointmentModal from './ConfirmDoneAppointmentModal/confirm-d
 import RejectAppointmentModal from './RejectAppointmentModal/reject-appointment-modal';
 import styles from './ScheduleManagement.module.scss';
 
-export default function AppointmentManager() {
+export default function AppointmentManager({
+  setMenuKey
+}: {
+  setMenuKey: (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => void;
+}) {
   const [activeTab, setActiveTab] = useState('approved');
   const [selectedAppointment, setSelectedAppointment] = useState<AppointmentResponse | null>(null);
   const { openModal, isVisibleModal } = useGetModalAtom();
@@ -182,11 +186,12 @@ export default function AppointmentManager() {
       messageSuccess('Xác nhận đã khám thành công', 'Lịch hẹn đã được xác nhận đã khám');
       openModal(null);
       setSelectedAppointment(null);
+      setMenuKey(ListMenuKeys.TREATMENT);
     } catch (error) {
       console.error('Failed to confirm done appointment:', error);
       messageError('Xác nhận thất bại', 'Không thể xác nhận đã khám. Vui lòng thử lại.');
     }
-  }, [selectedAppointment, updateAppointment, refreshAll, refetchCounts, openModal]);
+  }, [selectedAppointment, updateAppointment, refreshAll, refetchCounts, openModal, setMenuKey]);
 
   // Handle close confirm done modal
   const handleCloseConfirmDoneModal = useCallback(() => {

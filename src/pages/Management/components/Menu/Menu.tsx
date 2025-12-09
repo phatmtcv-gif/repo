@@ -1,5 +1,5 @@
 import { Menu as MenuAntd } from 'antd';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { IconCalendarCheck02, IconFileCheck02, IconMedicine, IconUserCircle } from '@/assets/Icons';
@@ -24,12 +24,6 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
   const selectedKey = queryParams.get('selected_key') || '';
   const { meInfo } = useMeAtom();
 
-  useEffect(() => {
-    if (selectedKey) {
-      setMenuKey(selectedKey as (typeof ListMenuKeys)[keyof typeof ListMenuKeys]);
-    }
-  }, [selectedKey]);
-
   const renderMenuItems = () => {
     switch (meInfo?.role) {
       case ROLES.DOCTOR:
@@ -42,13 +36,13 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
           {
             key: ListMenuKeys.SCHEDULE_MANAGEMENT,
             icon: <IconCalendarCheck02 type='secondary' />,
-            label: 'Quản lý lịch hẹn',
-            children: [
-              {
-                key: ListMenuKeys.SCHEDULE_MANAGEMENT,
-                label: 'Quản lý lịch hẹn'
-              }
-            ]
+            label: 'Quản lý lịch hẹn'
+            // children: [
+            //   {
+            //     key: ListMenuKeys.SCHEDULE_MANAGEMENT,
+            //     label: 'Quản lý lịch hẹn'
+            //   }
+            // ]
           },
           {
             key: ListMenuKeys.TREATMENT,
