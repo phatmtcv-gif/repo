@@ -47,7 +47,7 @@ const ModalPendingApproval = () => {
   };
 
   const renderButtonText = () => {
-    if (isPendingApproval) {
+    if (isPendingApproval || meInfo?.role === ROLES.PHARMACY) {
       return 'Trang chủ';
     }
     return 'Tạo lịch hẹn đầu tiên';
