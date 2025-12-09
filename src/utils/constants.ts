@@ -7,6 +7,7 @@ export const STORAGE_TOKEN_EXPIRY = 'access_token_expiry';
 export const STORAGE_REMEMBER_ME = 'remember_me_data';
 export const STORAGE_FORGOT_PASSWORD_ROLE = 'forgot_password_role';
 export const STORAGE_IS_APPROVED = 'is_approved';
+export const STORAGE_APPROVAL_MODAL_SHOWN = 'approval_modal_shown';
 
 //API
 export const BASE_API_URL = import.meta.env.VITE_BASE_API_URL;
