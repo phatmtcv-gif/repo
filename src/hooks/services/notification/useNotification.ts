@@ -213,7 +213,7 @@ export const useNotificationCount = ({ refreshInterval = 30000 }: UseNotificatio
       revalidateOnFocus: true,
       revalidateIfStale: true,
       revalidateOnReconnect: true,
-      refreshInterval: refreshInterval > 0 ? 10000 : undefined
+      refreshInterval: refreshInterval > 0 ? refreshInterval : undefined
     }
   );
 

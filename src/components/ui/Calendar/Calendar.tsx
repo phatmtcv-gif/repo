@@ -4,7 +4,7 @@ import 'dayjs/locale/vi';
 import localeData from 'dayjs/plugin/localeData';
 
 import { Calendar, CalendarProps } from 'antd';
-import locale from 'antd/es/date-picker/locale/en_US';
+import locale from 'antd/es/date-picker/locale/vi_VN';
 import React, { useState } from 'react';
 
 import { IconArrowDown, IconArrowLeft, IconArrowRight } from '@/assets/Icons';
@@ -13,7 +13,15 @@ import Select from '../Select/Select';
 import styles from './Calendar.module.scss';
 
 dayjs.extend(localeData);
-dayjs.locale('en');
+dayjs.locale('vi');
+
+const viLocale = {
+  ...locale,
+  lang: {
+    ...locale.lang,
+    shortWeekDays: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
+  }
+};
 
 const CalendarCustom: React.FC<CalendarProps<Dayjs>> = (props) => {
   const { className, ...rest } = props;
@@ -26,12 +34,7 @@ const CalendarCustom: React.FC<CalendarProps<Dayjs>> = (props) => {
 
   const dateCellRender = (value: Dayjs) => {
     const isSelected = selectedDate.isSame(value, 'day');
-    const isOutlined = value.date() === 8;
-    return (
-      <div className={`${styles.dateCell} ${isSelected ? styles.selected : ''} ${isOutlined ? styles.outlined : ''}`}>
-        {value.date()}
-      </div>
-    );
+    return <div className={`${styles.dateCell} ${isSelected ? styles.selected : ''}`}>{value.date()}</div>;
   };
 
   const headerRender = (config: { value: Dayjs; onChange: (date: Dayjs) => void }) => {
@@ -105,7 +108,7 @@ const CalendarCustom: React.FC<CalendarProps<Dayjs>> = (props) => {
   return (
     <Calendar
       fullscreen={false}
-      locale={locale}
+      locale={viLocale}
       headerRender={headerRender}
       fullCellRender={dateCellRender}
       onSelect={onSelect}
