@@ -1,7 +1,7 @@
 import { Avatar, Badge, Dropdown } from 'antd';
 import React, { useCallback, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import {
   IconBell02,
@@ -42,6 +42,9 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
   const { openModal } = useGetModalAtom();
   const { unread } = useNotificationCount();
   const isMobile = useIsMobile();
+  const location = useLocation();
+
+  const isManagementPage = location.pathname.includes(ROUTES.MANAGEMENT);
 
   const handleMenuItemClick = (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => {
     setDropdownOpen(false);
@@ -73,7 +76,7 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
             </div>
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.BOOKING_INFO)}>
               <IconCalendar />
-              <span>{formatMessage({ id: 'appointment_info_menu' })}</span>
+              <span>Lịch khám</span>
             </div>
             {/* <div className={styles.menuItem}>
               <IconCalendar />
@@ -234,21 +237,23 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
           </Badge>
         </button>
       )}
-      <Dropdown
-        className={styles.dropdown}
-        dropdownRender={() => menuContent}
-        placement='bottomRight'
-        trigger={['click']}
-        arrow={false}
-        open={dropdownOpen}
-        onOpenChange={setDropdownOpen}
-      >
-        <div className={styles.avatarWrapper}>
-          <Avatar className={styles.avatar} src={avatarUrl ? avatarUrl : undefined}>
-            {name?.charAt?.(0)?.toUpperCase?.()}
-          </Avatar>
-        </div>
-      </Dropdown>
+      {!isManagementPage && !isMobile && (
+        <Dropdown
+          className={styles.dropdown}
+          dropdownRender={() => menuContent}
+          placement='bottomRight'
+          trigger={['click']}
+          arrow={false}
+          open={dropdownOpen}
+          onOpenChange={setDropdownOpen}
+        >
+          <div className={styles.avatarWrapper}>
+            <Avatar className={styles.avatar} src={avatarUrl ? avatarUrl : undefined}>
+              {name?.charAt?.(0)?.toUpperCase?.()}
+            </Avatar>
+          </div>
+        </Dropdown>
+      )}
     </div>
   );
 };
