@@ -2,9 +2,10 @@ import { Menu as MenuAntd } from 'antd';
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { IconCalendarCheck02, IconFileCheck02, IconMedicine, IconUserCircle } from '@/assets/Icons';
+import { IconCalendarCheck02, IconFileCheck02, IconLogout01, IconMedicine, IconUserCircle } from '@/assets/Icons';
 import { useMeAtom } from '@/atoms';
 import { Tag } from '@/components/ui';
+import { useLogout } from '@/hooks';
 import { DoctorProfile } from '@/types/user';
 import { ListMenuKeys, ROLES, ROLE_LABELS } from '@/utils';
 
@@ -23,6 +24,7 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
   const queryParams = new URLSearchParams(location.search);
   const selectedKey = queryParams.get('selected_key') || '';
   const { meInfo } = useMeAtom();
+  const { logout } = useLogout();
 
   const renderMenuItems = () => {
     switch (meInfo?.role) {
@@ -59,6 +61,15 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
             key: ListMenuKeys.BLOG_MANAGEMENT,
             icon: <IconCalendarCheck02 type='secondary' />,
             label: 'Quản lý bài viết'
+          },
+          // <div className={styles.menuItem} onClick={handleLogoutClick}>
+          //     <IconLogout01 />
+          //     <span>{formatMessage({ id: 'logout_menu' })}</span>
+          //   </div>
+          {
+            key: ListMenuKeys.LOGOUT,
+            icon: <IconLogout01 />,
+            label: 'Đăng xuất'
           }
         ];
       case ROLES.PHARMACY:
@@ -78,6 +89,11 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
                 label: 'Quản lý đơn thuốc'
               }
             ]
+          },
+          {
+            key: ListMenuKeys.LOGOUT,
+            icon: <IconLogout01 />,
+            label: 'Đăng xuất'
           }
         ];
       case ROLES.PATIENT:
@@ -101,6 +117,11 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
             key: ListMenuKeys.PRESCRIPTIONS,
             icon: <IconMedicine width={24} height={24} />,
             label: 'Đơn thuốc'
+          },
+          {
+            key: ListMenuKeys.LOGOUT,
+            icon: <IconLogout01 />,
+            label: 'Đăng xuất'
           }
         ];
     }
@@ -108,6 +129,9 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
 
   const handleSelectMenu = (key: (typeof ListMenuKeys)[keyof typeof ListMenuKeys]) => {
     setMenuKey(key);
+    if (key === ListMenuKeys.LOGOUT) {
+      logout();
+    }
   };
 
   return (
