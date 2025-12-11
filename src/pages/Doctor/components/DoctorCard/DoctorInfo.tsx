@@ -1,7 +1,7 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
 
-import { IconBankNote, IconBriefcase, IconClock, IconHospital, IconMarkerPin01 } from '@/assets/Icons';
+import { IconBankNote, IconBriefcase, IconHospital, IconMarkerPin01 } from '@/assets/Icons';
 import { Rate, Tag } from '@/components/ui';
 import { DoctorProfile } from '@/types/user';
 
@@ -43,29 +43,31 @@ const DoctorInfo = (props: DoctorInfoProps) => {
           <span className={styles.value}>{doctor.address_clinic}</span>
         </div>
 
-        <div className={styles.detailRow}>
+        {/* <div className={styles.detailRow}>
           <div className={styles.detailItem}>
             <IconClock />
             <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_time' })}</span>
           </div>
           <span className={styles.value}>{doctor.time} giờ</span>
-        </div>
+        </div> */}
 
-        <div className={styles.detailRow}>
-          <div className={styles.detailItem}>
-            <IconBankNote />
-            <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_fee' })}</span>
+        {!isDisplayFindAddressBtn && (
+          <div className={styles.detailRow}>
+            <div className={styles.detailItem}>
+              <IconBankNote />
+              <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_fee' })}</span>
+            </div>
+            <span className={styles.value}>{formatNumber(doctor.price || 0)} đ/lần</span>
           </div>
-          <span className={styles.value}>{formatNumber(doctor.price || 0)} đ/lần</span>
-        </div>
+        )}
 
         <div className={styles.rating}>
-          {isDisplayFindAddressBtn && (
+          {/* {isDisplayFindAddressBtn && (
             <span className={styles.ratingLabel}>
               {doctor.reviews} {formatMessage({ id: 'doctor_reviews' })}
             </span>
-          )}
-          <Rate disabled defaultValue={doctor.rating} />
+          )} */}
+          {!isDisplayFindAddressBtn && <Rate disabled defaultValue={doctor.rating} />}
           {!isDisplayFindAddressBtn && <span className={styles.reviewCount}>({doctor.reviews})</span>}
         </div>
       </div>

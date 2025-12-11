@@ -4,6 +4,7 @@ import { Form } from 'antd';
 import { useEffect, useState } from 'react';
 
 import { useMeAtom } from '@/atoms';
+import PageTitle from '@/components/PageTitle/PageTitle';
 import { Button } from '@/components/ui';
 import { useUpdateDoctorProfile, useUpdatePharmacyProfile } from '@/hooks';
 import { useUpdatePatientProfile } from '@/hooks/services/patient/usePatient';
@@ -117,7 +118,7 @@ export default function ProfileInfo() {
     <div className={styles.container}>
       <Form form={form} layout='vertical' onValuesChange={handleValuesChange}>
         <header className={styles.header}>
-          <h1 className={styles.headerTitle}>Thông tin tài khoản</h1>
+          <PageTitle title='Thông tin tài khoản' />
           <Button
             variant='filled'
             disabled={!isFormDirty || isLoading}

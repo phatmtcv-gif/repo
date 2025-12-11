@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 
 import { IconChevronDown, IconSearch } from '@/assets/Icons';
 import { useGetModalAtom } from '@/atoms';
+import PageTitle from '@/components/PageTitle/PageTitle';
 import { Button, Pagination } from '@/components/ui';
 import { usePrescriptions } from '@/hooks/services';
 import { useDebounce } from '@/hooks/utils';
@@ -84,7 +85,7 @@ export default function PrescriptionTreatment() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.title}>Kê đơn và điều trị</h1>
+        <PageTitle title='Kê đơn và điều trị' />
         <Button
           variant='filled'
           className={styles.createBtn}

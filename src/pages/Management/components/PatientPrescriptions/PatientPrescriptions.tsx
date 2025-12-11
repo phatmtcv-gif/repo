@@ -2,6 +2,7 @@ import { Avatar, Spin } from 'antd';
 import { useMemo, useState } from 'react';
 
 import { IconCalendarDate, IconFile07, IconMarkerPin01, IconMedicine, IconUser02 } from '@/assets/Icons';
+import PageTitle from '@/components/PageTitle/PageTitle';
 import { Pagination, Tag } from '@/components/ui';
 import { usePrescriptions } from '@/hooks/services';
 import { PrescriptionResponse } from '@/types/prescription';
@@ -16,7 +17,6 @@ const PatientPrescriptions = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [showDetail, setShowDetail] = useState(false);
   const [selectedPrescriptionId, setSelectedPrescriptionId] = useState<number | null>(null);
-
   const prescriptionOptions = useMemo(
     () => ({
       limit: ITEMS_PER_PAGE,
@@ -60,9 +60,7 @@ const PatientPrescriptions = () => {
   // Show list view
   return (
     <div className={styles.container}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Đơn thuốc của tôi</h1>
-      </div>
+      <PageTitle title='Đơn thuốc của tôi' />
 
       {isLoading && items.length === 0 ? (
         <div className={styles.loadingWrapper}>

@@ -35,7 +35,7 @@ const modals = [
     type: SuccessPageTypes.PHARMACY_PRESCRIPTION
   },
   {
-    title: 'Đặt lịch thành công',
+    title: 'Đặt lịch khám thành công',
     subtitle: 'Bạn đã đặt lịch thành công với',
     subtitleBold: 'PGS.TS - Nguyễn Thanh Tuyên',
     timeSlot: {
@@ -44,7 +44,7 @@ const modals = [
       date: '09 Tháng 10, 2025'
     },
     infoBox:
-      '<p>Hệ thống đã gửi lịch hẹn của bạn tới Bác sĩ. Lịch hẹn sẽ được gửi qua <b>Zalo, SMS & Email</b>. của bạn khi Bác Sĩ xác nhận lịch hẹn</p>',
+      '<p>Lịch hẹn đã được gửi cho bác sĩ và sẽ được gửi cho bạn qua <b>Zalo, SMS & Email</b> khi bác sĩ phản hồi</p>',
     type: SuccessPageTypes.BOOKING
   }
 ];
