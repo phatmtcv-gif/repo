@@ -37,11 +37,10 @@ const formatBookingDate = (bookingDay: string | null | undefined): string => {
     return 'Ngày không hợp lệ';
   }
   const date = dayjs(bookingDay, 'DD-MM-YYYY');
-  if (!date.isValid()) return bookingDay;
-  return date.format('DD [tháng] MM, YYYY');
+  return date.format('DD/MM/YYYY');
 };
 
-/**
+/**re
  * Get appointment status
  */
 const getAppointmentStatus = (appointment: AppointmentResponse | null | undefined): string => {
