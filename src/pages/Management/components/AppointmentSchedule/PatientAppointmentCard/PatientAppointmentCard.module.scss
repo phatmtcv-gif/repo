@@ -98,8 +98,8 @@
     max-width: calc(100% - 160px);
 
     svg {
-      width: 20px;
-      height: 20px;
+      width: 28px;
+      height: 28px;
       flex-shrink: 0;
     }
   }
@@ -302,7 +302,6 @@
     color: #212b36;
   }
 }
-
 
 .rejectionContainer {
   display: flex;
@@ -994,13 +993,13 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 2px;
-      
+
       .date {
         font-size: 12px;
         line-height: 16px;
         color: #637381;
       }
-      
+
       .time {
         font-size: 13px;
         line-height: 18px;

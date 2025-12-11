@@ -11,7 +11,7 @@ import DoctorInfo from './DoctorInfo';
 const DoctorImg = ({ doctor }: { doctor: DoctorProfile }) => {
   return (
     <div className={styles.doctorImage}>
-      <img src={doctor?.image || DoctorImage} alt={doctor?.full_name} />
+      <img src={doctor?.avatar || DoctorImage} alt={doctor?.full_name} />
     </div>
   );
 };
