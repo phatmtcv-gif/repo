@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { IconCalendar, IconCancelled, IconCompleted, IconPreparing, IconPrescriptionTotal } from '@/assets/Icons';
+import PageTitle from '@/components/PageTitle/PageTitle';
 import { Pagination } from '@/components/ui';
 import { usePrescriptionCount, usePrescriptions } from '@/hooks/services';
 import { useDebounce } from '@/hooks/utils';
@@ -380,9 +381,7 @@ export default function MedicationManagement() {
 
   return (
     <Layout.Content className={styles.content}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Quản lý đơn thuốc</h1>
-      </div>
+      <PageTitle title='Quản lý đơn thuốc' />
 
       <div className={styles.statsContainer}>
         <div className={styles.statCard}>

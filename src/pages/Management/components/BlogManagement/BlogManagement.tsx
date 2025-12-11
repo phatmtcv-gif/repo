@@ -14,6 +14,7 @@ import {
 } from 'antd';
 import { useEffect, useState } from 'react';
 
+import PageTitle from '@/components/PageTitle/PageTitle';
 import { Button, Input, Modal, Select, Tag } from '@/components/ui';
 import {
   useCreateNews,
@@ -346,7 +347,7 @@ const BlogManagement = () => {
   return (
     <Layout.Content className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.title}>Quản lý bài viết</h1>
+        <PageTitle title='Quản lý bài viết' />
         <Button style={{ width: 'auto' }} variant='outlined' icon={<PlusOutlined />} onClick={handleCreate}>
           Tạo bài viết mới
         </Button>

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import IconPlus from '@/assets/Icons/icon_plus';
 import { useGetModalAtom } from '@/atoms';
+import PageTitle from '@/components/PageTitle/PageTitle';
 import { Button, SpinLoading } from '@/components/ui';
 import { messageError, messageSuccess, useAppointmentCounts, useAppointments, useUpdateAppointment } from '@/hooks';
 import { AppointmentResponse, AppointmentStatus } from '@/types/book-appointment';
@@ -261,7 +262,7 @@ export default function AppointmentManager({
   return (
     <Layout.Content className={styles.content}>
       <div className={styles.header}>
-        <h1 className={styles.title}>Quản lý lịch hẹn</h1>
+        <PageTitle title='Quản lý lịch hẹn' />
         <Button
           onClick={() => openModal(MODAL_TYPES.APPOINTMENT_MODAL)}
           variant='outlined'

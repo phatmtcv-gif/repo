@@ -1,6 +1,7 @@
 import { Layout, Spin, Tabs } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import PageTitle from '@/components/PageTitle/PageTitle';
 import { messageWarning, useAppointmentCounts, useCancelPatientAppointment, usePatientAppointments } from '@/hooks';
 
 import styles from './AppointmentSchedule.module.scss';
@@ -160,9 +161,7 @@ export default function AppointmentSchedule() {
 
   return (
     <Layout.Content className={styles.content}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Lịch khám</h1>
-      </div>
+      <PageTitle title='Lịch khám' />
 
       <Tabs activeKey={activeTab} onChange={setActiveTab} items={tabItems} className={styles.tabs} />
 
