@@ -73,15 +73,6 @@ export default function PrescriptionTreatment() {
     openModal(MODAL_TYPES.DOCTOR_CREATE_PRESCRIPTION_MODAL);
   };
 
-  const canUpdatePrescription = (status: string) => {
-    const nonEditableStatuses = [
-      PrescriptionStatus.CANCELLED,
-      PrescriptionStatus.CONFIRMED,
-      PrescriptionStatus.COMPLETED
-    ];
-    return !nonEditableStatuses.includes(status as PrescriptionStatus);
-  };
-
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -137,7 +128,7 @@ export default function PrescriptionTreatment() {
                 key={prescription.id}
                 prescription={prescription}
                 role='doctor'
-                onDetailClick={canUpdatePrescription(prescription.status) ? handleViewPrescription : undefined}
+                onDetailClick={prescription.status === PrescriptionStatus.NEW ? handleViewPrescription : undefined}
                 buttonText='Cập nhật'
               />
             ))}

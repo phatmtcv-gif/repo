@@ -4,6 +4,7 @@ import { ResponseBacSiOi } from './utils';
  * Prescription status values
  */
 export enum PrescriptionStatus {
+  NEW = 'new',
   ASSIGNED = 'assigned',
   CONFIRMED = 'confirmed',
   CANCELLED = 'cancelled',
