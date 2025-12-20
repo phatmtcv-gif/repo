@@ -6,7 +6,6 @@ import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import { Button } from '@/components/ui';
 import { useRegisterDoctor, useRegisterPatient, useRegisterPharmacy } from '@/hooks/services';
-import { messageSuccess } from '@/hooks/utils/message';
 import type { RegisterParams, RegisterPharmacyParams } from '@/types/user';
 import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
@@ -34,7 +33,7 @@ export interface RegisterCardProps {
 
 // Custom hook for handling registration logic
 function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProps['onSuccess']) {
-  const { openModal } = useGetModalAtom();
+  const { openModal, setRegistrationRole } = useGetModalAtom();
 
   const { registerPatient, isLoading: patientLoading } = useRegisterPatient();
   const { registerDoctor, isLoading: doctorLoading } = useRegisterDoctor();
@@ -53,8 +52,8 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
           };
 
           await registerPatient(registerData);
-          messageSuccess('Đăng ký thành công!', 'Tài khoản của bạn đã được tạo thành công');
           onSuccess?.({ ...values, role });
+          setRegistrationRole(ROLES.PATIENT);
           openModal(MODAL_TYPES.REGISTER_SUCCESS_MODAL);
         } else if (role === ROLES.DOCTOR) {
           const registerData: RegisterParams = {
@@ -64,8 +63,9 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
           };
 
           await registerDoctor(registerData);
-          messageSuccess('Đăng ký thành công!', 'Tài khoản bác sĩ của bạn đã được tạo thành công');
           onSuccess?.({ ...values, role });
+          setRegistrationRole(ROLES.DOCTOR);
+          openModal(MODAL_TYPES.REGISTER_SUCCESS_MODAL);
         } else if (role === 'pharmacy') {
           const registerData: RegisterPharmacyParams = {
             phone: values.phone,
@@ -75,15 +75,16 @@ function useRegistrationHandler(role: RegisterRole, onSuccess?: RegisterCardProp
           };
 
           await registerPharmacy(registerData);
-          messageSuccess('Đăng ký thành công!', 'Tài khoản nhà thuốc của bạn đã được tạo thành công');
           onSuccess?.({ ...values, role });
+          setRegistrationRole(ROLES.PHARMACY);
+          openModal(MODAL_TYPES.REGISTER_SUCCESS_MODAL);
         }
       } catch {
         // messageError('Đăng ký thành bại!', 'Tạo tài khoản không thành công');
         // Error handled by hooks
       }
     },
-    [role, registerPatient, registerDoctor, registerPharmacy, onSuccess, openModal]
+    [role, registerPatient, registerDoctor, registerPharmacy, onSuccess, openModal, setRegistrationRole]
   );
 
   return { handleSubmit, isLoading };
@@ -150,10 +151,12 @@ export function RegisterCard({
       aria-label={formatMessage({ id: 'register_aria_label' })}
     >
       <div className={styles.header}>
-        <div className={styles.logo}>
-          <AppLogo />
+        <div className={styles.logoTitleContainer}>
+          <div className={styles.logo}>
+            <AppLogo />
+          </div>
+          <div className={styles.title}>{formatMessage({ id: 'auth_register' })}</div>
         </div>
-        <div className={styles.title}>{formatMessage({ id: 'auth_register' })}</div>
         <p className={styles.helper}>{formatMessage({ id: 'register_description' })}</p>
         <RegisterTabs value={role} onChange={handleRoleChange} />
       </div>

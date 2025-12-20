@@ -7,9 +7,11 @@ import { IconMenu03 } from '@/assets/Icons';
 import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Button } from '@/components/ui';
 import { useGetMe } from '@/hooks';
-import { DoctorOnboardingModal, LoginModal, PharmacyOnboardingModal, RegisterModal } from '@/pages/Home/component';
+import { LoginModal, PharmacyOnboardingModal, RegisterModal } from '@/pages/Home/component';
 import ForgotPassword from '@/pages/Home/component/ForgotPassword';
 import ModalPendingApproval from '@/pages/Home/component/ModalPendingApproval';
+import { DoctorOnboardingModal } from '@/pages/Home/component/RegisterModal/DoctorOnboardingModal';
+import DoctorOnboardingSuccessModal from '@/pages/Home/component/RegisterModal/DoctorOnboardingSuccessModal';
 import { Role } from '@/types/user';
 import {
   MODAL_TYPES,
@@ -129,7 +131,8 @@ const Header: React.FC = () => {
         )}
         <RegisterModal />
         <LoginModal />
-        <DoctorOnboardingModal open={isVisibleDoctorModal} onClose={closeModal} />
+        <DoctorOnboardingModal />
+        <DoctorOnboardingSuccessModal />
         <PharmacyOnboardingModal open={isVisiblePharmacyModal} onClose={closeModal} />
         <ForgotPassword />
         <ModalPendingApproval />

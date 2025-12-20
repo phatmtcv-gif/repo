@@ -138,6 +138,7 @@ export interface IProfileEducation {
 }
 export interface UpdateDoctorProfileParams {
   specialty_id: number;
+  specialty?: { specialty_id: number; specialty_name: string; years_of_exp: number }[];
   years_of_exp: number;
   certificate: string[];
   other_certificate: string[];
