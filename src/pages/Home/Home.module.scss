@@ -9,13 +9,63 @@
   border-bottom-left-radius: 24px;
   border-bottom-right-radius: 24px;
 
+  .bannerImg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .bgroundImg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .hundredDoctorImg {
+    position: absolute;
+    left: 45%;
+    top: 10%;
+    z-index: 1;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+  }
+
+  .onethousandDoctorImg {
+    position: absolute;
+    right: 30%;
+    top: 45%;
+    z-index: 1;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+  }
+
   .heroOverlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
+    right: 30px;
+    top: 20px;
+    width: 376px;
+    height: 423px;
+    z-index: 1;
     overflow: hidden;
     border-bottom-left-radius: 24px;
     border-bottom-right-radius: 24px;
@@ -25,6 +75,28 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
+    }
+  }
+
+  .rectangleImg {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    z-index: 0;
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .safetyImg {
+    position: absolute;
+    right: 1%;
+    top: 30%;
+    z-index: 0;
+    img {
+      width: 100%;
+      height: 100%;
     }
   }
 }
@@ -41,14 +113,20 @@
 .heroText {
   position: absolute;
   margin-left: 54px;
-  top: 38%;
+  top: 25%;
 
   h2 {
-    font-weight: 700;
-    font-size: 48px;
-    line-height: 130%;
-    letter-spacing: 0.37px;
+    font-weight: 600;
+    font-size: 47.14px;
+    line-height: 64.81px;
+    letter-spacing: 0.55px;
     margin-top: 8px;
+    color: $primary-main;
+    background: linear-gradient(85.3deg, #47ebe4 -5.61%, #2331f2 27.79%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
   }
 }
 
@@ -74,7 +152,7 @@
   justify-content: center;
   padding: 24px;
   gap: 16px;
-  bottom: -68px;
+  bottom: -90px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
@@ -112,19 +190,44 @@
     max-width: 100%;
     height: 380px;
     padding: 0 24px;
+
+    .bannerImg {
+      img {
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+
+    .heroOverlay {
+      width: 300px;
+      height: 340px;
+      right: 20px;
+      top: 20px;
+    }
+
+    .hundredDoctorImg,
+    .onethousandDoctorImg,
+    .rectangleImg,
+    .safetyImg {
+      display: none;
+    }
   }
 
   .heroText {
     margin-left: 40px;
+    top: 20%;
 
     h2 {
       font-size: 42px;
+      line-height: 56px;
     }
   }
 
   .searchCard {
     max-width: 720px;
+    width: calc(100% - 48px);
     padding: 20px;
+    bottom: -80px;
   }
 
   .searchForm {
@@ -141,6 +244,13 @@
       font-size: 15px;
     }
   }
+
+  .Ellipse {
+    svg {
+      width: 100%;
+      height: auto;
+    }
+  }
 }
 
 @media (max-width: $screen-md) {
@@ -149,26 +259,40 @@
     padding: 0 16px;
     border-bottom-left-radius: 16px;
     border-bottom-right-radius: 16px;
+
+    .heroOverlay {
+      width: 200px;
+      height: 240px;
+      right: 10px;
+      top: 15px;
+    }
   }
 
   .heroText {
     margin-left: 30px;
+    top: 15%;
 
     h2 {
       font-size: 36px;
+      line-height: 48px;
+      letter-spacing: 0.3px;
     }
   }
 
   .searchHeader {
     .searchText {
       font-size: 13px;
+      line-height: 18px;
     }
   }
+
   .searchCard {
-    width: 340px;
+    width: calc(100% - 32px);
+    max-width: 500px;
     height: auto;
     padding: 18px;
-    bottom: -50%;
+    bottom: -60px;
+    gap: 14px;
   }
 
   .searchForm {
@@ -187,10 +311,11 @@
   }
 
   .Ellipse {
-    top: 10px;
+    top: 0;
 
     svg {
       width: 100%;
+      height: auto;
     }
   }
 
@@ -206,15 +331,37 @@
     padding: 0 12px;
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
+
+    .heroOverlay {
+      display: none;
+    }
+
+    .bannerImg {
+      img {
+        object-fit: cover;
+        object-position: center;
+      }
+    }
   }
 
   .heroText {
     margin-left: 20px;
+    top: 12%;
+    width: calc(100% - 40px);
 
     h2 {
-      font-size: 28px;
-      letter-spacing: 0.2px;
-      margin-top: 6px;
+      font-weight: 600;
+      font-size: 15.12px;
+      line-height: 20.79px;
+      letter-spacing: 0.17px;
+      margin-top: 0;
+    }
+  }
+
+  .heroTitle {
+    svg {
+      width: 72px;
+      height: 21px;
     }
   }
 
@@ -226,15 +373,19 @@
   }
 
   .searchCard {
-    max-width: 95%;
+    max-width: calc(100% - 24px);
+    width: 100%;
     padding: 16px;
     gap: 12px;
-    bottom: -55%;
+    bottom: -55px;
     border-radius: 12px;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .searchForm {
     gap: 10px;
+
     .select {
       height: 44px;
     }
@@ -247,5 +398,10 @@
 
   .Ellipse {
     border-bottom-left-radius: 12px;
+
+    svg {
+      width: 100%;
+      height: auto;
+    }
   }
 }

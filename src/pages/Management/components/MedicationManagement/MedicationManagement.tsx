@@ -149,6 +149,7 @@ const getStatus = (status?: string): PrescriptionStatus => {
 
 const getStatusTag = (status: PrescriptionStatus) => {
   const statusMap: Record<PrescriptionStatus, { color: string; label: string }> = {
+    [PrescriptionStatus.NEW]: { color: 'blue', label: 'Tiếp nhận' },
     [PrescriptionStatus.ASSIGNED]: { color: 'blue', label: 'Tiếp nhận' },
     [PrescriptionStatus.CONFIRMED]: { color: 'orange', label: 'Đang xử lý' },
     [PrescriptionStatus.COMPLETED]: { color: 'green', label: 'Hoàn thành' },

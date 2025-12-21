@@ -11,22 +11,28 @@ type DoctorInfoProps = {
   doctor: DoctorProfile;
   className?: string;
   isDisplayFindAddressBtn?: boolean;
+  variant?: 'default' | 'compact';
 };
 
 const DoctorInfo = (props: DoctorInfoProps) => {
-  const { doctor, className, isDisplayFindAddressBtn } = props;
+  const { doctor, className, isDisplayFindAddressBtn, variant = 'default' } = props;
   const { formatMessage, formatNumber } = useIntl();
 
+  const showRating = variant === 'compact' || !isDisplayFindAddressBtn;
+
   return (
-    <div className={`${styles.doctorInfo} ${className}`}>
+    <div className={`${styles.doctorInfo} ${variant === 'compact' ? styles.compact : ''} ${className}`}>
       <h3 className={styles.doctorName}>{doctor.full_name}</h3>
 
       <Tag className={styles.hospitalBadge}>
         <IconHospital />
-        <span>{doctor.hospital || 'Làm việc tại Bệnh Viện Đại Học Y Dược TP.HCM'}</span>
+        <span>{doctor.hospital || 'Bệnh Viện Đại Học Y Dược TP.HCM'}</span>
       </Tag>
 
-      <div className={styles.detailsGrid} style={{ paddingLeft: isDisplayFindAddressBtn ? '20px' : '' }}>
+      <div
+        className={styles.detailsGrid}
+        style={{ paddingLeft: isDisplayFindAddressBtn && variant !== 'compact' ? '20px' : '' }}
+      >
         <div className={styles.detailRow}>
           <div className={styles.detailItem}>
             <IconBriefcase />
@@ -61,15 +67,12 @@ const DoctorInfo = (props: DoctorInfoProps) => {
           </div>
         )}
 
-        <div className={styles.rating}>
-          {/* {isDisplayFindAddressBtn && (
-            <span className={styles.ratingLabel}>
-              {doctor.reviews} {formatMessage({ id: 'doctor_reviews' })}
-            </span>
-          )} */}
-          {!isDisplayFindAddressBtn && <Rate disabled defaultValue={doctor.rating} />}
-          {!isDisplayFindAddressBtn && <span className={styles.reviewCount}>({doctor.reviews})</span>}
-        </div>
+        {showRating && (
+          <div className={styles.rating}>
+            <Rate disabled defaultValue={doctor.rating || 0} />
+            <span className={styles.reviewCount}>({doctor.reviews || 0})</span>
+          </div>
+        )}
       </div>
     </div>
   );
