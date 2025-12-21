@@ -133,7 +133,7 @@ const Header: React.FC = () => {
         <LoginModal />
         <DoctorOnboardingModal />
         <DoctorOnboardingSuccessModal />
-        <PharmacyOnboardingModal open={isVisiblePharmacyModal} onClose={closeModal} />
+        <PharmacyOnboardingModal />
         <ForgotPassword />
         <ModalPendingApproval />
       </div>

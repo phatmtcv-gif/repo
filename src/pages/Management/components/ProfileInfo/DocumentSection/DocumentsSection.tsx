@@ -354,7 +354,7 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
               maxCount={1}
               accept='.pdf'
               className={styles.uploader}
-              fileList={distributionCert}
+              fileList={distributionCert?.map((it) => ({ ...it, name: getDisplayFileName(it.name) }))}
               onChange={(info) => handleFileChange(info.fileList, 'drugDistributionCert')}
               beforeUpload={() => false}
             >

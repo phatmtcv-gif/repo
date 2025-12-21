@@ -1,79 +1,81 @@
-// Placeholder implementation with mock data for provinces and districts
-// TODO: Replace with actual API calls when endpoints are ready
+// Location data hooks using actual provinces.json
+import provincesData from '@/json/provinces.json';
 
 export interface Province {
-  id: string;
   name: string;
+  code: number;
+  districts: District[];
 }
 
 export interface District {
-  id: string;
   name: string;
-  provinceId: string;
+  code: number;
+  wards: Ward[];
 }
 
-// Mock provinces data
-const MOCK_PROVINCES: Province[] = [
-  { id: 'hcm', name: 'Hồ Chí Minh' },
-  { id: 'hn', name: 'Hà Nội' },
-  { id: 'dn', name: 'Đà Nẵng' },
-  { id: 'ct', name: 'Cần Thơ' },
-  { id: 'hp', name: 'Hải Phòng' }
-];
-
-// Mock districts data
-const MOCK_DISTRICTS: District[] = [
-  // Ho Chi Minh districts
-  { id: 'hcm-q1', name: 'Quận 1', provinceId: 'hcm' },
-  { id: 'hcm-q2', name: 'Quận 2', provinceId: 'hcm' },
-  { id: 'hcm-q3', name: 'Quận 3', provinceId: 'hcm' },
-  { id: 'hcm-q10', name: 'Quận 10', provinceId: 'hcm' },
-  { id: 'hcm-tb', name: 'Quận Tân Bình', provinceId: 'hcm' },
-  
-  // Hanoi districts
-  { id: 'hn-hk', name: 'Quận Hoàn Kiếm', provinceId: 'hn' },
-  { id: 'hn-bd', name: 'Quận Ba Đình', provinceId: 'hn' },
-  { id: 'hn-dt', name: 'Quận Đống Đa', provinceId: 'hn' },
-  { id: 'hn-hm', name: 'Quận Hai Bà Trưng', provinceId: 'hn' },
-  
-  // Da Nang districts
-  { id: 'dn-hc', name: 'Quận Hải Châu', provinceId: 'dn' },
-  { id: 'dn-tk', name: 'Quận Thanh Khê', provinceId: 'dn' },
-  { id: 'dn-sn', name: 'Quận Sơn Trà', provinceId: 'dn' },
-  
-  // Can Tho districts
-  { id: 'ct-nk', name: 'Quận Ninh Kiều', provinceId: 'ct' },
-  { id: 'ct-bt', name: 'Quận Bình Thủy', provinceId: 'ct' },
-  
-  // Hai Phong districts
-  { id: 'hp-hd', name: 'Quận Hồng Bàng', provinceId: 'hp' },
-  { id: 'hp-lc', name: 'Quận Lê Chân', provinceId: 'hp' }
-];
+export interface Ward {
+  name: string;
+  code: number;
+}
 
 /**
  * Hook to fetch all provinces
  * @returns Object with provinces data and loading state
  */
 export function useProvinces() {
+  const provinces: Province[] = provincesData as Province[];
+
   return {
-    data: MOCK_PROVINCES,
+    data: provinces.map((p) => ({ name: p.name, code: p.code })),
     isLoading: false
   };
 }
 
 /**
  * Hook to fetch districts filtered by province
- * @param provinceId - The ID of the province to filter districts by
+ * @param provinceCode - The code of the province to filter districts by
  * @returns Object with districts data and loading state
  */
-export function useDistricts(provinceId?: string) {
-  // Filter districts based on provinceId
-  const filteredDistricts = provinceId 
-    ? MOCK_DISTRICTS.filter(d => d.provinceId === provinceId)
-    : [];
-    
+export function useDistricts(provinceCode?: number | string) {
+  const provinces: Province[] = provincesData as Province[];
+
+  // Convert to number if string is provided
+  const code = typeof provinceCode === 'string' ? parseInt(provinceCode, 10) : provinceCode;
+
+  // Find the province by code
+  const province = code ? provinces.find((p) => p.code === code) : null;
+
+  // Get districts from the found province
+  const districts = province?.districts || [];
+
   return {
-    data: filteredDistricts,
+    data: districts.map((d) => ({ name: d.name, code: d.code })),
+    isLoading: false
+  };
+}
+
+/**
+ * Hook to fetch wards filtered by province and district
+ * @param provinceCode - The code of the province
+ * @param districtCode - The code of the district to filter wards by
+ * @returns Object with wards data and loading state
+ */
+export function useWards(provinceCode?: number | string, districtCode?: number | string) {
+  const provinces: Province[] = provincesData as Province[];
+
+  // Convert to numbers if strings are provided
+  const pCode = typeof provinceCode === 'string' ? parseInt(provinceCode, 10) : provinceCode;
+  const dCode = typeof districtCode === 'string' ? parseInt(districtCode, 10) : districtCode;
+
+  // Find the province and district
+  const province = pCode ? provinces.find((p) => p.code === pCode) : null;
+  const district = province && dCode ? province.districts.find((d) => d.code === dCode) : null;
+
+  // Get wards from the found district
+  const wards = district?.wards || [];
+
+  return {
+    data: wards.map((w) => ({ name: w.name, code: w.code })),
     isLoading: false
   };
 }

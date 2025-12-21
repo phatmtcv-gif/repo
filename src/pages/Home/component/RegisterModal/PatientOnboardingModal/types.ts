@@ -3,15 +3,16 @@ export interface PersonalInfoData {
   gender?: 'male' | 'female';
   dateOfBirth?: string; // ISO date format: "1990-01-01"
   email?: string;
-  occupation?: string; // office_worker | worker | other
+  occupation?: string; // Vietnamese label value
 }
 
 // Step 2: Address & Emergency Contact
 export interface AddressContactData {
-  province?: string; // Province/City ID or name
-  district?: string; // District/Ward ID or name
+  province?: string; // Province/City code
+  district?: string; // District code
+  ward?: string; // Ward/Commune code
   currentAddress?: string;
-  maritalStatus?: 'married' | 'single';
+  maritalStatus?: string; // Vietnamese label value
   emergencyContactName?: string;
   emergencyContactPhone?: string;
 }
@@ -27,10 +28,10 @@ export interface PhysicalInfoData {
 
 // Step 4: Medical Conditions
 export interface MedicalConditionsData {
-  respiratoryCondition?: 'yes' | 'no' | 'rarely' | string;
-  foodDrugAllergy?: 'yes' | 'no' | 'rarely' | string;
-  digestiveCondition?: 'yes' | 'no' | 'rarely' | string;
-  headacheFrequency?: 'yes' | 'no' | 'rarely' | string;
+  respiratoryCondition?: string; // Vietnamese label value
+  foodDrugAllergy?: string; // Vietnamese label value
+  digestiveCondition?: string; // Vietnamese label value
+  headacheFrequency?: string; // Vietnamese label value
 }
 
 // Step 5: Detailed Medical Info
@@ -63,10 +64,11 @@ export interface PatientOnboardingPayload {
   occupation?: string;
 
   // Address & Contact
-  province?: string;
-  district?: string;
+  province_code?: string;
+  district_code?: string;
+  ward_code?: string;
   current_address?: string;
-  marital_status?: 'married' | 'single';
+  marital_status?: string;
   emergency_contact_name?: string;
   emergency_contact_phone?: string;
 
@@ -92,39 +94,62 @@ export interface PatientOnboardingPayload {
 }
 
 // Helper function to transform form data to API payload
-export const transformToApiPayload = (
-  formData: PatientOnboardingFormData
-): PatientOnboardingPayload => {
+export const transformToApiPayload = (formData: PatientOnboardingFormData): PatientOnboardingPayload => {
   return {
     // Personal Info (camelCase to snake_case) - only include if defined
-    ...(formData.personalInfo?.gender && { gender: formData.personalInfo.gender }),
-    ...(formData.personalInfo?.dateOfBirth && { date_of_birth: formData.personalInfo.dateOfBirth }),
-    ...(formData.personalInfo?.email && { email: formData.personalInfo.email }),
-    ...(formData.personalInfo?.occupation && { occupation: formData.personalInfo.occupation }),
+    ...(formData.personalInfo?.gender !== undefined && { gender: formData.personalInfo.gender }),
+    ...(formData.personalInfo?.dateOfBirth !== undefined && { date_of_birth: formData.personalInfo.dateOfBirth }),
+    ...(formData.personalInfo?.email !== undefined && { email: formData.personalInfo.email }),
+    ...(formData.personalInfo?.occupation !== undefined && { occupation: formData.personalInfo.occupation }),
 
-    // Address & Contact - only include if defined
-    ...(formData.addressContact?.province && { province: formData.addressContact.province }),
-    ...(formData.addressContact?.district && { district: formData.addressContact.district }),
-    ...(formData.addressContact?.currentAddress && { current_address: formData.addressContact.currentAddress }),
-    ...(formData.addressContact?.maritalStatus && { marital_status: formData.addressContact.maritalStatus }),
-    ...(formData.addressContact?.emergencyContactName && { emergency_contact_name: formData.addressContact.emergencyContactName }),
-    ...(formData.addressContact?.emergencyContactPhone && { emergency_contact_phone: formData.addressContact.emergencyContactPhone }),
+    // Address & Contact - only include if not undefined (includes 0 values)
+    ...(formData.addressContact?.province !== undefined && {
+      province_code: String(formData.addressContact.province)
+    }),
+    ...(formData.addressContact?.district !== undefined && {
+      district_code: String(formData.addressContact.district)
+    }),
+    ...(formData.addressContact?.ward !== undefined && { ward_code: String(formData.addressContact.ward) }),
+    ...(formData.addressContact?.currentAddress !== undefined && {
+      current_address: formData.addressContact.currentAddress
+    }),
+    ...(formData.addressContact?.maritalStatus !== undefined && {
+      marital_status: formData.addressContact.maritalStatus
+    }),
+    ...(formData.addressContact?.emergencyContactName !== undefined && {
+      emergency_contact_name: formData.addressContact.emergencyContactName
+    }),
+    ...(formData.addressContact?.emergencyContactPhone !== undefined && {
+      emergency_contact_phone: formData.addressContact.emergencyContactPhone
+    }),
 
-    // Physical Info - only include if defined
-    ...(formData.physicalInfo?.weight && { weight: formData.physicalInfo.weight }),
-    ...(formData.physicalInfo?.height && { height: formData.physicalInfo.height }),
-    ...(formData.physicalInfo?.bloodType && { blood_type: formData.physicalInfo.bloodType }),
-    ...(formData.physicalInfo?.bloodPressureSystolic && { blood_pressure_systolic: formData.physicalInfo.bloodPressureSystolic }),
-    ...(formData.physicalInfo?.bloodPressureDiastolic && { blood_pressure_diastolic: formData.physicalInfo.bloodPressureDiastolic }),
+    // Physical Info - only include if not undefined (includes 0 values)
+    ...(formData.physicalInfo?.weight !== undefined && { weight: formData.physicalInfo.weight }),
+    ...(formData.physicalInfo?.height !== undefined && { height: formData.physicalInfo.height }),
+    ...(formData.physicalInfo?.bloodType !== undefined && { blood_type: formData.physicalInfo.bloodType }),
+    ...(formData.physicalInfo?.bloodPressureSystolic !== undefined && {
+      blood_pressure_systolic: formData.physicalInfo.bloodPressureSystolic
+    }),
+    ...(formData.physicalInfo?.bloodPressureDiastolic !== undefined && {
+      blood_pressure_diastolic: formData.physicalInfo.bloodPressureDiastolic
+    }),
 
-    // Medical Conditions - only include if defined
-    ...(formData.medicalConditions?.respiratoryCondition && { respiratory_condition: formData.medicalConditions.respiratoryCondition }),
-    ...(formData.medicalConditions?.foodDrugAllergy && { food_drug_allergy: formData.medicalConditions.foodDrugAllergy }),
-    ...(formData.medicalConditions?.digestiveCondition && { digestive_condition: formData.medicalConditions.digestiveCondition }),
-    ...(formData.medicalConditions?.headacheFrequency && { headache_frequency: formData.medicalConditions.headacheFrequency }),
+    // Medical Conditions - only include if not undefined
+    ...(formData.medicalConditions?.respiratoryCondition !== undefined && {
+      respiratory_condition: formData.medicalConditions.respiratoryCondition
+    }),
+    ...(formData.medicalConditions?.foodDrugAllergy !== undefined && {
+      food_drug_allergy: formData.medicalConditions.foodDrugAllergy
+    }),
+    ...(formData.medicalConditions?.digestiveCondition !== undefined && {
+      digestive_condition: formData.medicalConditions.digestiveCondition
+    }),
+    ...(formData.medicalConditions?.headacheFrequency !== undefined && {
+      headache_frequency: formData.medicalConditions.headacheFrequency
+    }),
 
     // Detailed Medical
-    ...(formData.detailedMedical?.diseaseRecords && {
+    ...(formData.detailedMedical?.diseaseRecords !== undefined && {
       disease_records: formData.detailedMedical.diseaseRecords.map((record) => ({
         disease: record.disease,
         notes: record.notes,

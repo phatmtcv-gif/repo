@@ -76,6 +76,9 @@ export function PatientOnboardingModal(): React.ReactElement {
           occupation: values.personalInfo?.occupation
         },
         addressContact: {
+          province: values.addressContact?.province,
+          district: values.addressContact?.district,
+          ward: values.addressContact?.ward,
           currentAddress: values.addressContact?.currentAddress,
           maritalStatus: values.addressContact?.maritalStatus,
           emergencyContactName: values.addressContact?.emergencyContactName,
@@ -127,24 +130,28 @@ export function PatientOnboardingModal(): React.ReactElement {
   };
 
   const renderStepContent = () => {
-    switch (currentStep) {
-      case 1:
-        return <PatientPersonalInfoStep />;
-      case 2:
-        return <PatientAddressContactStep />;
-      case 3:
-        return <PatientPhysicalInfoStep />;
-      case 4:
-        return <PatientConditionsStep />;
-      case 5:
-        return (
+    return (
+      <>
+        {/* Render all steps but hide the ones not active - this preserves form values */}
+        <div style={{ display: currentStep === 1 ? 'block' : 'none' }}>
+          <PatientPersonalInfoStep />
+        </div>
+        <div style={{ display: currentStep === 2 ? 'block' : 'none' }}>
+          <PatientAddressContactStep />
+        </div>
+        <div style={{ display: currentStep === 3 ? 'block' : 'none' }}>
+          <PatientPhysicalInfoStep />
+        </div>
+        <div style={{ display: currentStep === 4 ? 'block' : 'none' }}>
+          <PatientConditionsStep />
+        </div>
+        <div style={{ display: currentStep === 5 ? 'block' : 'none' }}>
           <Form.Item name={['detailedMedical', 'diseaseRecords']} noStyle>
             <PatientDetailedMedicalStep onUploadingChange={setIsFileUploading} />
           </Form.Item>
-        );
-      default:
-        return <PatientPersonalInfoStep />;
-    }
+        </div>
+      </>
+    );
   };
 
   const getStepTitle = () => {

@@ -17,7 +17,16 @@ export default function DoctorOnboardingSuccessModal(): React.ReactElement {
   const { formatMessage } = useIntl();
   const { isVisibleModal, closeModal } = useGetModalAtom();
   const navigate = useNavigate();
-  const isVisible = isVisibleModal === MODAL_TYPES.DOCTOR_ONBOARDING_SUCCESS_MODAL;
+
+  // Check for both doctor and pharmacy success modals
+  const isDoctorSuccess = isVisibleModal === MODAL_TYPES.DOCTOR_ONBOARDING_SUCCESS_MODAL;
+  const isPharmacySuccess = isVisibleModal === MODAL_TYPES.PHARMACY_ONBOARDING_SUCCESS_MODAL;
+  const isVisible = isDoctorSuccess || isPharmacySuccess;
+
+  // Determine which message to show based on modal type
+  const mainMessage = isPharmacySuccess
+    ? formatMessage({ id: 'pharmacy_onboarding_success_message' })
+    : formatMessage({ id: 'doctor_onboarding_success_message' });
 
   const handleBackToHome = () => {
     closeModal();
@@ -47,7 +56,7 @@ export default function DoctorOnboardingSuccessModal(): React.ReactElement {
 
         <div className={styles.divider} />
 
-        <Text className={styles.mainTitle}>{formatMessage({ id: 'doctor_onboarding_success_message' })}</Text>
+        <Text className={styles.mainTitle}>{mainMessage}</Text>
 
         <div className={styles.messageBox}>
           <Text className={styles.subText}>{formatMessage({ id: 'doctor_onboarding_success_sub_message' })}</Text>

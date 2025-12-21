@@ -159,6 +159,7 @@
   "onboarding_documents_label": "Tài liệu",
   "onboarding_upload_document_button": "Tải tài liệu",
   "doctor_onboarding_title": "Hồ sơ chuyên môn",
+  "pharmacy_onboarding_title": "Hồ sơ nhà thuốc",
   "doctor_add_specialty_button": "Thêm chuyên khoa",
   "doctor_specialty_tab": "Chuyên khoa",
   "doctor_experience_years_label": "Năm kinh nghiệm",
@@ -167,6 +168,9 @@
   "doctor_other_documents_label": "Hồ sơ chuyên môn khác",
   "doctor_upload_file_button": "Upload file",
   "doctor_submit_button": "Đồng ý và cập nhật",
+  "pharmacy_documents_section_title": "Bổ sung hồ sơ chuyên môn",
+  "pharmacy_documents_required_subtitle": "Hồ sơ bắt buộc phải cung cấp",
+  "pharmacy_submit_button": "Đồng ý và cập nhật",
   "onboarding_submit_button": "Cung cấp thông tin",
   "onboarding_next_button": "Tiếp tục",
   "onboarding_back_button": "Quay lại",
@@ -178,5 +182,7 @@
   "doctor_onboarding_success_title": "Thành công!",
   "doctor_onboarding_success_message": "Bạn đã cung cấp thông tin chuyên môn và đăng ký cùng Bác Sĩ Ơi",
   "doctor_onboarding_success_sub_message": "Hệ thống sẽ kiểm tra và xác minh hồ sơ của bạn. Bạn sẽ nhận được thông báo khi quá trình duyệt hoàn tất.",
-  "doctor_onboarding_success_button": "Quay về trang chủ"
+  "doctor_onboarding_success_button": "Quay về trang chủ",
+  "pharmacy_onboarding_success_message": "Bạn đã cung cấp thông tin nhà thuốc và đăng ký cùng Bác Sĩ Ơi",
+  "onboarding_ward_label": "Phường/Xã"
 }

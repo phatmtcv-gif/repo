@@ -11,47 +11,28 @@ export function PatientPersonalInfoStep(): React.ReactElement {
 
   return (
     <>
-      <Form.Item
-        label={formatMessage({ id: 'onboarding_gender_label' })}
-        name={['personalInfo', 'gender']}
-      >
-        <Select
-          placeholder={formatMessage({ id: 'onboarding_gender_label' })}
-          options={GENDER_OPTIONS}
-          size="large"
-        />
+      <Form.Item label={formatMessage({ id: 'onboarding_gender_label' })} name={['personalInfo', 'gender']}>
+        <Select placeholder={formatMessage({ id: 'onboarding_gender_label' })} options={GENDER_OPTIONS} size='large' />
       </Form.Item>
 
-      <Form.Item
-        label={formatMessage({ id: 'onboarding_dob_label' })}
-        name={['personalInfo', 'dateOfBirth']}
-      >
+      <Form.Item label={formatMessage({ id: 'onboarding_dob_label' })} name={['personalInfo', 'dateOfBirth']}>
         <DatePicker
           placeholder={formatMessage({ id: 'onboarding_dob_label' })}
-          format="DD/MM/YYYY"
-          size="large"
+          format='DD/MM/YYYY'
+          size='large'
           style={{ width: '100%' }}
         />
       </Form.Item>
 
-      <Form.Item
-        label={formatMessage({ id: 'onboarding_email_label' })}
-        name={['personalInfo', 'email']}
-      >
-        <Input
-          placeholder={formatMessage({ id: 'onboarding_email_label' })}
-          inputSize="large"
-        />
+      <Form.Item label={formatMessage({ id: 'onboarding_email_label' })} name={['personalInfo', 'email']}>
+        <Input placeholder={formatMessage({ id: 'onboarding_email_label' })} inputSize='large' />
       </Form.Item>
 
-      <Form.Item
-        label={formatMessage({ id: 'onboarding_occupation_label' })}
-        name={['personalInfo', 'occupation']}
-      >
+      <Form.Item label={formatMessage({ id: 'onboarding_occupation_label' })} name={['personalInfo', 'occupation']}>
         <Select
           placeholder={formatMessage({ id: 'onboarding_occupation_label' })}
           options={OCCUPATION_OPTIONS}
-          size="large"
+          size='large'
         />
       </Form.Item>
     </>

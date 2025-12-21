@@ -11,7 +11,7 @@ import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
 import styles from './NewRegisterSuccessModal.module.scss';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 interface RoleContent {
   boldText: string;
@@ -59,6 +59,10 @@ export default function NewRegisterSuccessModal(): React.ReactElement {
     // If doctor, open doctor onboarding modal
     if (registerRole === ROLES.DOCTOR) {
       openModal(MODAL_TYPES.DOCTOR_ONBOARDING_MODAL);
+    }
+    // If pharmacy, open pharmacy onboarding modal
+    if (registerRole === ROLES.PHARMACY) {
+      openModal(MODAL_TYPES.PHARMACY_ONBOARDING_MODAL);
     }
   };
 

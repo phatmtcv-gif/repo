@@ -6,15 +6,15 @@ export const GENDER_OPTIONS = [
 
 // Marital status options
 export const MARITAL_STATUS_OPTIONS = [
-  { value: 'married', label: 'Đã kết hôn' },
-  { value: 'single', label: 'Độc thân' }
+  { value: 'Đã kết hôn', label: 'Đã kết hôn' },
+  { value: 'Độc thân', label: 'Độc thân' }
 ];
 
 // Occupation options
 export const OCCUPATION_OPTIONS = [
-  { value: 'office_worker', label: 'Nhân viên văn phòng' },
-  { value: 'worker', label: 'Công nhân' },
-  { value: 'other', label: 'Khác' }
+  { value: 'Nhân viên văn phòng', label: 'Nhân viên văn phòng' },
+  { value: 'Công nhân', label: 'Công nhân' },
+  { value: 'Khác', label: 'Khác' }
 ];
 
 // Blood type options
@@ -44,7 +44,7 @@ export const COMMON_CONDITIONS = [
 
 // Yes/No/Rarely options for condition questions
 export const CONDITION_FREQUENCY = [
-  { value: 'yes', label: 'Có' },
-  { value: 'no', label: 'Không' },
-  { value: 'rarely', label: 'Rất hiếm' }
+  { value: 'Có', label: 'Có' },
+  { value: 'Không', label: 'Không' },
+  { value: 'Rất hiếm', label: 'Rất hiếm' }
 ];
