@@ -1,6 +1,7 @@
 import BacSiOiLogoImg from './BacSiOi.logo.jpg';
 import HMC4Img from './HMC4.png';
 import OHVNImg from './OHVN.png';
+import OnethousandDoctorImg from './OnethousandDoctor.png';
 import RectangleImg from './Rectangle.png';
 import IconZalo from './Zalo.png';
 import bannerImg from './banner.jpg';
@@ -20,7 +21,6 @@ import noticeUsImg from './footer/noticeUs.png';
 import socialImg from './footer/social.png';
 import HeartImg from './heart.png';
 import hundredDoctorImg from './hundredDoctor.png';
-import OnethousandDoctorImg from './onethousandDoctor.png';
 import PendingApprovalImg from './pendingApproval.png';
 import safetyImg from './safety.png';
 import SuccessApprovalImg from './successApproval.png';
