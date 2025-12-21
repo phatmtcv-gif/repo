@@ -11,6 +11,15 @@ import { ROUTES } from '@/utils/pathRoutes';
 
 import styles from './DoctorOnboardingSuccessModal.module.scss';
 
+// Global flag to track if user just registered in this session
+let justRegistered = false;
+
+export const setJustRegistered = (value: boolean) => {
+  justRegistered = value;
+};
+
+export const getJustRegistered = () => justRegistered;
+
 const { Text } = Typography;
 
 export default function DoctorOnboardingSuccessModal(): React.ReactElement {
@@ -29,6 +38,8 @@ export default function DoctorOnboardingSuccessModal(): React.ReactElement {
     : formatMessage({ id: 'doctor_onboarding_success_message' });
 
   const handleBackToHome = () => {
+    // Set global flag to prevent approval modal from showing immediately after registration
+    // setJustRegistered(true);
     closeModal();
     navigate(ROUTES.HOME);
   };
