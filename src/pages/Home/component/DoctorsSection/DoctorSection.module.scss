@@ -1,0 +1,307 @@
+.doctorSection {
+  display: flex;
+  gap: 23px;
+  max-width: 1152px;
+  margin: 0 auto;
+  margin-top: 81px;
+
+  h4 {
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 44px;
+    letter-spacing: 0.37px;
+    color: #3a46ea;
+    margin-bottom: 20px;
+  }
+
+  .LeadingMedicalFacilitySection {
+    display: flex;
+    flex-direction: column;
+
+    .leadingMedicalFacilityGrid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .leadingMedicalFacilityCard {
+      h5 {
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 26px;
+        letter-spacing: -0.45px;
+        color: #000000;
+        margin-top: 10px;
+      }
+
+      .leadingMedicalFacilityImg {
+        width: 365px;
+        // height: auto;
+        aspect-ratio: 365 / 200;
+        border-radius: 16px;
+        overflow: hidden;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+      }
+    }
+
+    .leadingMedicalFacilityButton {
+      margin-top: 20px;
+
+      p {
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 26px;
+        letter-spacing: -0.45px;
+        text-align: center;
+        vertical-align: middle;
+        color: #0050ff;
+      }
+    }
+  }
+
+  .OutstandingDoctorSection {
+    flex: 1;
+
+    .outstandingDoctorGrid {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .outstandingDoctorCard {
+      max-width: 365px;
+      max-height: 218px;
+    }
+
+    .outstandingDoctorImg {
+      width: 97px;
+      height: 128px;
+    }
+
+    .outstandingDoctorButton {
+      margin-top: 55px;
+
+      p {
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 26px;
+        letter-spacing: -0.45px;
+        text-align: center;
+        vertical-align: middle;
+        color: #0050ff;
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .doctorSection {
+    padding: 0 24px;
+    margin-top: 60px;
+    gap: 20px;
+
+    h4 {
+      font-size: 28px;
+      line-height: 38px;
+      letter-spacing: 0.3px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .LeadingMedicalFacilitySection {
+      .leadingMedicalFacilityGrid {
+        gap: 24px;
+        justify-content: center;
+      }
+
+      .leadingMedicalFacilityCard {
+        .leadingMedicalFacilityImg {
+          width: 300px;
+        }
+
+        h5 {
+          font-size: 16px;
+          line-height: 24px;
+        }
+      }
+
+      .leadingMedicalFacilityButton {
+        margin-top: 18px;
+
+        p {
+          font-size: 16px;
+          line-height: 24px;
+        }
+      }
+    }
+
+    .OutstandingDoctorSection {
+      .outstandingDoctorGrid {
+        gap: 32px;
+      }
+
+      .outstandingDoctorCard {
+        max-width: 100%;
+      }
+
+      .outstandingDoctorButton {
+        margin-top: 40px;
+
+        p {
+          font-size: 16px;
+          line-height: 24px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .doctorSection {
+    flex-direction: column;
+    padding: 0 16px;
+    margin-top: 50px;
+    gap: 40px;
+
+    h4 {
+      font-size: 24px;
+      line-height: 34px;
+      letter-spacing: 0.25px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .LeadingMedicalFacilitySection {
+      width: 100%;
+
+      .leadingMedicalFacilityGrid {
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .leadingMedicalFacilityCard {
+        .leadingMedicalFacilityImg {
+          width: calc(50% - 10px);
+          min-width: 280px;
+          max-width: 320px;
+        }
+
+        h5 {
+          font-size: 15px;
+          line-height: 22px;
+          text-align: center;
+        }
+      }
+
+      .leadingMedicalFacilityButton {
+        margin-top: 16px;
+
+        p {
+          font-size: 15px;
+          line-height: 22px;
+        }
+      }
+    }
+
+    .OutstandingDoctorSection {
+      width: 100%;
+
+      .outstandingDoctorGrid {
+        gap: 28px;
+        align-items: center;
+      }
+
+      .outstandingDoctorCard {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .outstandingDoctorButton {
+        margin-top: 32px;
+
+        p {
+          font-size: 15px;
+          line-height: 22px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .doctorSection {
+    padding: 0 12px;
+    margin-top: 40px;
+    gap: 32px;
+
+    h4 {
+      font-size: 20px;
+      line-height: 28px;
+      letter-spacing: 0.2px;
+      margin-bottom: 14px;
+    }
+
+    .LeadingMedicalFacilitySection {
+      .leadingMedicalFacilityGrid {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .leadingMedicalFacilityCard {
+        width: 100%;
+        max-width: 100%;
+
+        .leadingMedicalFacilityImg {
+          width: 100%;
+          max-width: 100%;
+          aspect-ratio: 16 / 9;
+        }
+
+        h5 {
+          font-size: 14px;
+          line-height: 20px;
+          margin-top: 8px;
+        }
+      }
+
+      .leadingMedicalFacilityButton {
+        margin-top: 14px;
+
+        p {
+          font-size: 14px;
+          line-height: 20px;
+        }
+      }
+    }
+
+    .OutstandingDoctorSection {
+      .outstandingDoctorGrid {
+        gap: 24px;
+      }
+
+      .outstandingDoctorCard {
+        max-width: 100%;
+      }
+
+      .outstandingDoctorImg {
+        width: 80px;
+        height: 105px;
+      }
+
+      .outstandingDoctorButton {
+        margin-top: 24px;
+
+        p {
+          font-size: 14px;
+          line-height: 20px;
+        }
+      }
+    }
+  }
+}

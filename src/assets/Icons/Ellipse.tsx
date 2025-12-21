@@ -2,26 +2,26 @@ import React from 'react';
 
 const Ellipse = () => {
   return (
-    <svg width='911' height='371' viewBox='0 0 911 371' fill='none' xmlns='http://www.w3.org/2000/svg'>
-      <g opacity='0.5' filter='url(#filter0_f_8065_3808)'>
+    <svg width='1193' height='271' viewBox='0 0 1193 271' fill='none' xmlns='http://www.w3.org/2000/svg'>
+      <g opacity='0.5' filter='url(#filter0_f_13727_7740)'>
         <path
-          d='M731 349.999C731 405.78 548.108 450.999 322.5 450.999C96.8917 450.999 -87.5 339.28 -87.5 283.499C-87.5 39.999 44.8917 302.499 270.5 302.499C496.108 302.499 731 294.218 731 349.999Z'
-          fill='#6670FF'
+          d='M1278 350.003C1278 405.782 1011.43 451 682.593 451C353.759 451 85 339.284 85 283.504C85 40.0103 277.967 302.504 606.801 302.504C935.635 302.504 1278 294.223 1278 350.003Z'
+          fill='#67D8F4'
         />
       </g>
       <defs>
         <filter
-          id='filter0_f_8065_3808'
-          x='-267.5'
-          y='-0.0078125'
-          width='1178.5'
-          height='631.008'
+          id='filter0_f_13727_7740'
+          x='-95'
+          y='0'
+          width='1193'
+          height='271'
           filterUnits='userSpaceOnUse'
           color-interpolation-filters='sRGB'
         >
           <feFlood flood-opacity='0' result='BackgroundImageFix' />
           <feBlend mode='normal' in='SourceGraphic' in2='BackgroundImageFix' result='shape' />
-          <feGaussianBlur stdDeviation='90' result='effect1_foregroundBlur_8065_3808' />
+          <feGaussianBlur stdDeviation='90' result='effect1_foregroundBlur_13727_7740' />
         </filter>
       </defs>
     </svg>

@@ -34,6 +34,34 @@
       border-radius: $radius-1;
     }
   }
+
+  // Compact variant styles
+  &.compact {
+    :global(.ant-card-body) {
+      padding: 12px;
+    }
+
+    .cardContent {
+      gap: 12px;
+      flex-direction: row !important;
+    }
+
+    .infoSection {
+      gap: 12px;
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .doctorImage {
+      width: 97px;
+      height: 128px;
+      flex-shrink: 0;
+
+      img {
+        border-radius: 8px;
+      }
+    }
+  }
 }
 
 // Responsive adjustments

@@ -8,41 +8,65 @@ import DoctorActionSection from './DoctorActionSection';
 import styles from './DoctorCard.module.scss';
 import DoctorInfo from './DoctorInfo';
 
-const DoctorImg = ({ doctor }: { doctor: DoctorProfile }) => {
+const DoctorImg = ({ doctor, className }: { doctor: DoctorProfile; className?: string }) => {
   return (
-    <div className={styles.doctorImage}>
+    <div className={`${styles.doctorImage} ${className}`}>
       <img src={doctor?.avatar || DoctorImage} alt={doctor?.full_name} />
     </div>
   );
 };
 
-const DoctorCard = (props: { doctor: DoctorProfile; isDisplayFindAddressBtn?: boolean }) => {
-  const { doctor, isDisplayFindAddressBtn = false } = props;
+const DoctorCard = (props: {
+  doctor: DoctorProfile;
+  isDisplayFindAddressBtn?: boolean;
+  isDisplayActionBtn?: boolean;
+  className?: string;
+  doctorImgClassName?: string;
+  variant?: 'default' | 'compact';
+}) => {
+  const {
+    doctor,
+    isDisplayFindAddressBtn = false,
+    isDisplayActionBtn = true,
+    className,
+    doctorImgClassName,
+    variant = 'default'
+  } = props;
 
   const renderCardContent = () => {
+    // For compact variant, use horizontal layout even with isDisplayFindAddressBtn
+    const useColumnLayout = isDisplayFindAddressBtn && variant !== 'compact';
+
     if (isDisplayFindAddressBtn) {
       return (
-        <div className={styles.cardContent} style={{ flexDirection: 'column' }}>
+        <div className={styles.cardContent} style={{ flexDirection: useColumnLayout ? 'column' : 'row' }}>
           <div className={styles.infoSection}>
-            <DoctorImg doctor={doctor} />
-            <DoctorInfo doctor={doctor} isDisplayFindAddressBtn={isDisplayFindAddressBtn} />
+            <DoctorImg doctor={doctor} className={doctorImgClassName} />
+            <DoctorInfo doctor={doctor} isDisplayFindAddressBtn={isDisplayFindAddressBtn} variant={variant} />
           </div>
-          <DoctorActionSection doctor={doctor} isDisplayFindAddressBtn={isDisplayFindAddressBtn} />
+          {isDisplayActionBtn && (
+            <DoctorActionSection doctor={doctor} isDisplayFindAddressBtn={isDisplayFindAddressBtn} />
+          )}
         </div>
       );
     }
 
     return (
       <div className={styles.cardContent}>
-        <DoctorImg doctor={doctor} />
-        <DoctorInfo doctor={doctor} />
-        <DoctorActionSection doctor={doctor} isDisplayFindAddressBtn={isDisplayFindAddressBtn} />
+        <DoctorImg doctor={doctor} className={doctorImgClassName} />
+        <DoctorInfo doctor={doctor} variant={variant} />
+        {isDisplayActionBtn && (
+          <DoctorActionSection doctor={doctor} isDisplayFindAddressBtn={isDisplayFindAddressBtn} />
+        )}
       </div>
     );
   };
 
   return (
-    <Card key={doctor.id} className={styles.doctorCard}>
+    <Card
+      key={doctor.id}
+      className={`${styles.doctorCard} ${variant === 'compact' ? styles.compact : ''} ${className}`}
+    >
       {renderCardContent()}
     </Card>
   );

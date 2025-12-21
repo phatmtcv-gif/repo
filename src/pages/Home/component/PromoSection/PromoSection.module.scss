@@ -1,0 +1,200 @@
+.promoSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 35px;
+  margin-top: 168px;
+
+  .sectionTitle {
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 44px;
+    letter-spacing: 0.37px;
+    text-align: center;
+    color: #3a46ea;
+  }
+
+  .sectionSubtitle {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 34px;
+    letter-spacing: 0.15px;
+    text-align: center;
+    color: #212121;
+  }
+
+  .promoGrid {
+    display: flex;
+    gap: 30px;
+  }
+
+  .promoCard {
+    max-width: 365px;
+    height: 185px;
+    border-radius: 10px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .carouselPagination {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: center;
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+
+      &:hover {
+        background: #94a3b8;
+        transform: scale(1.2);
+      }
+
+      &.activeDot {
+        background: #b9b9b9;
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .promoSection {
+    padding: 0 24px;
+    margin-top: 120px;
+    gap: 28px;
+
+    .sectionTitle {
+      font-size: 28px;
+      line-height: 38px;
+      letter-spacing: 0.3px;
+    }
+
+    .sectionSubtitle {
+      font-size: 22px;
+      line-height: 30px;
+    }
+
+    .promoGrid {
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .promoCard {
+      max-width: 300px;
+      height: 160px;
+      flex: 1 1 calc(33.333% - 16px);
+      min-width: 280px;
+    }
+
+    .carouselPagination {
+      margin-top: 16px;
+      gap: 10px;
+
+      .dot {
+        width: 12px;
+        height: 12px;
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .promoSection {
+    padding: 0 16px;
+    margin-top: 80px;
+    gap: 24px;
+
+    .sectionTitle {
+      font-size: 24px;
+      line-height: 34px;
+      letter-spacing: 0.25px;
+    }
+
+    .sectionSubtitle {
+      font-size: 20px;
+      line-height: 28px;
+    }
+
+    .promoGrid {
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .promoCard {
+      max-width: 100%;
+      width: 100%;
+      max-width: 400px;
+      height: 180px;
+      flex: 1 1 calc(50% - 10px);
+      min-width: 250px;
+    }
+
+    .carouselPagination {
+      margin-top: 18px;
+      gap: 8px;
+
+      .dot {
+        width: 10px;
+        height: 10px;
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .promoSection {
+    padding: 0 12px;
+    margin-top: 60px;
+    gap: 20px;
+
+    .sectionTitle {
+      font-size: 20px;
+      line-height: 28px;
+      letter-spacing: 0.2px;
+    }
+
+    .sectionSubtitle {
+      font-size: 18px;
+      line-height: 26px;
+      letter-spacing: 0.1px;
+    }
+
+    .promoGrid {
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .promoCard {
+      max-width: 100%;
+      width: 100%;
+      height: 160px;
+      border-radius: 8px;
+    }
+
+    .carouselPagination {
+      margin-top: 16px;
+      gap: 6px;
+
+      .dot {
+        width: 8px;
+        height: 8px;
+      }
+    }
+  }
+}

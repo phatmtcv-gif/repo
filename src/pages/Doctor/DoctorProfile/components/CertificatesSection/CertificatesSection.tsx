@@ -2,8 +2,6 @@ import { Card } from 'antd';
 import React from 'react';
 import { useIntl } from 'react-intl';
 
-import { Certificate } from '@/assets/images';
-
 import styles from './CertificatesSection.module.scss';
 
 type CertificatesSectionProps = {
@@ -52,7 +50,7 @@ const CertificatesSection = ({ certificates = [] }: CertificatesSectionProps) =>
           return (
             <Card key={index} className={styles.certificateCard} hoverable onClick={() => window.open(url, '_blank')}>
               <div className={styles.certificateContent}>
-                <img src={Certificate} alt={title} className={styles.certificateImage} />
+                <img src={url} alt={title} className={styles.certificateImage} />
                 <div className={styles.certificateInfo}>
                   <h4 className={styles.certificateTitle}>{title}</h4>
                 </div>

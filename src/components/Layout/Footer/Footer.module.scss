@@ -1,0 +1,342 @@
+.footer {
+  background: linear-gradient(68.08deg, #47ebe4 8.02%, #2331f2 81.47%);
+  color: white;
+  width: 100%;
+}
+
+.footerContent {
+  // max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 60px;
+  display: flex;
+  gap: 40px;
+  justify-content: space-between;
+}
+
+.leftSection {
+  flex-shrink: 0;
+
+  .companyInfo {
+    margin-bottom: 24px;
+
+    .companyType {
+      color: #ffffff;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 14px;
+      line-height: 24px;
+      letter-spacing: 0px;
+      margin-top: 6px;
+    }
+  }
+
+  .certifications {
+    width: 218px;
+    height: 83px;
+
+    .certImage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.navigationSection {
+  max-width: 732px;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+
+  .navColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .navLink {
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 22px;
+      letter-spacing: -0.43px;
+      color: #ffffff;
+    }
+  }
+}
+
+// Right Section
+.rightSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .downloadTitle {
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 34px;
+    letter-spacing: 0.15px;
+    text-align: center;
+  }
+
+  .qrSection {
+    margin-bottom: 15px;
+    width: 270px;
+    height: 103px;
+
+    .qrCode {
+      margin-top: 10px;
+      .qrImage {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+  }
+
+  .websiteText {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: -0.15px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .searchButton {
+    width: 140px;
+    height: 40px;
+    background: white;
+    color: #2331f2;
+    border: none;
+    border-radius: 8px;
+
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+  }
+}
+
+.footerBottom {
+  background: #2b39ee;
+  padding: 16px 50px;
+
+  .bottomContent {
+    max-width: 1328px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .copyrightSection {
+      flex: 1;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: -0.15px;
+      color: #ffffff;
+    }
+
+    .socialLinks {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+
+      .socialIcon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+
+        svg {
+          display: block;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .footerContent {
+    padding: 40px 40px;
+    gap: 30px;
+  }
+
+  .navigationSection {
+    max-width: 600px;
+    gap: 20px;
+  }
+
+  .rightSection {
+    .qrSection {
+      width: 220px;
+      height: 85px;
+    }
+
+    .downloadTitle {
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+}
+
+@media (max-width: $screen-md) {
+  .footerContent {
+    flex-direction: column;
+    padding: 30px 24px;
+    gap: 30px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .leftSection {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .companyInfo {
+      text-align: center;
+    }
+
+    .certifications {
+      width: 180px;
+      height: 68px;
+    }
+  }
+
+  .navigationSection {
+    max-width: 100%;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+
+    .navColumn {
+      min-width: 150px;
+    }
+  }
+
+  .rightSection {
+    width: 100%;
+
+    .qrSection {
+      width: 200px;
+      height: 76px;
+    }
+
+    .downloadTitle {
+      font-size: 18px;
+      line-height: 26px;
+    }
+
+    .searchButton {
+      width: 120px;
+      height: 36px;
+      font-size: 14px;
+    }
+  }
+
+  .footerBottom {
+    padding: 16px 24px;
+
+    .bottomContent {
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      text-align: center;
+
+      .copyrightSection {
+        width: 100%;
+
+        .certifications {
+          width: 160px;
+          height: 60px;
+          margin: 12px auto 0;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .footerContent {
+    padding: 24px 16px;
+    gap: 24px;
+  }
+
+  .leftSection {
+    .companyInfo {
+      .companyType {
+        font-size: 12px;
+        line-height: 20px;
+      }
+    }
+
+    .certifications {
+      width: 150px;
+      height: 57px;
+    }
+  }
+
+  .navigationSection {
+    flex-direction: column;
+    gap: 20px;
+
+    .navColumn {
+      width: 100%;
+      align-items: center;
+
+      .navLink {
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+  }
+
+  .rightSection {
+    .downloadTitle {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .qrSection {
+      width: 180px;
+      height: 69px;
+    }
+
+    .websiteText {
+      font-size: 12px;
+      line-height: 18px;
+    }
+
+    .searchButton {
+      width: 100px;
+      height: 32px;
+      font-size: 12px;
+    }
+  }
+
+  .footerBottom {
+    padding: 12px 16px;
+
+    .bottomContent {
+      gap: 12px;
+
+      .copyrightSection {
+        font-size: 12px;
+        line-height: 18px;
+
+        .certifications {
+          width: 140px;
+          height: 53px;
+        }
+      }
+    }
+  }
+}
