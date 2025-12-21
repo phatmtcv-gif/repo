@@ -13,9 +13,9 @@ const IconClock = ({ type = 'secondary' }: IconClockProps) => {
         <path
           d='M10.0003 4.99935V9.99935L13.3337 11.666M18.3337 9.99935C18.3337 14.6017 14.6027 18.3327 10.0003 18.3327C5.39795 18.3327 1.66699 14.6017 1.66699 9.99935C1.66699 5.39698 5.39795 1.66602 10.0003 1.66602C14.6027 1.66602 18.3337 5.39698 18.3337 9.99935Z'
           stroke={strokeColor}
-          stroke-width='2'
-          stroke-linecap='round'
-          stroke-linejoin='round'
+          strokeWidth='2'
+          strokeLinecap='round'
+          strokeLinejoin='round'
         />
       </g>
       <defs>

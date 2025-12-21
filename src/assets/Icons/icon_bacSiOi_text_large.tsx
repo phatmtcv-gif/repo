@@ -20,8 +20,8 @@ const IconBacSiOiTextLarge = () => {
           y2='19.3125'
           gradientUnits='userSpaceOnUse'
         >
-          <stop stop-color='#2331F2' />
-          <stop offset='1' stop-color='#47EBE4' />
+          <stop stopColor='#2331F2' />
+          <stop offset='1' stopColor='#47EBE4' />
         </linearGradient>
       </defs>
     </svg>

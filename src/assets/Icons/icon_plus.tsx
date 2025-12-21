@@ -11,9 +11,9 @@ const IconPlus = ({ type = 'primary' }: IconPlusProps) => {
       <path
         d='M9.99996 4.16699V15.8337M4.16663 10.0003H15.8333'
         stroke={fillColor}
-        stroke-width='2'
-        stroke-linecap='round'
-        stroke-linejoin='round'
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
       />
     </svg>
   );
