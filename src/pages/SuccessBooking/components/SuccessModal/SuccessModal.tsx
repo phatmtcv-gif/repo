@@ -57,7 +57,7 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
             y2='11.4'
             stroke='#919EAB'
             stroke-opacity='0.2'
-            stroke-width='1.2'
+            strokeWidth='1.2'
             stroke-dasharray='6 6'
           />
           <circle cx='371' cy='12' r='12' fill='#F4F6F8' />

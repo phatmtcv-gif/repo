@@ -36,8 +36,8 @@ const IconLogoText = () => {
           y2='10.2612'
           gradientUnits='userSpaceOnUse'
         >
-          <stop offset='0.2' stop-color='#3A46EA' />
-          <stop offset='1' stop-color='#47EBE4' />
+          <stop offset='0.2' stopColor='#3A46EA' />
+          <stop offset='1' stopColor='#47EBE4' />
         </linearGradient>
       </defs>
     </svg>
