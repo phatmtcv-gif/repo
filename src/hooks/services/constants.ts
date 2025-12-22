@@ -18,6 +18,7 @@ export const API_ENDPOINTS = {
   DOCTOR_PROFILE: '/api/v1/doctor/profile',
   PHARMACY_PROFILE: '/api/v1/pharmacy/profile',
   PATIENT_PROFILE: '/api/v1/patient/profile',
+  PATIENT_MEDICAL_RECORD: '/api/v1/patient/profile/medical-record',
   // Doctors
   DOCTORS: '/api/v1/doctors',
   DOCTORS_SCHEDULE: '/api/v1/doctors/:id/schedule',
