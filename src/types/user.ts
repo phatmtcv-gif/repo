@@ -143,6 +143,7 @@ export interface IProfileEducation {
 }
 export interface UpdateDoctorProfileParams {
   specialty_id: number;
+  specialty?: { specialty_id: number; specialty_name: string; years_of_exp: number }[];
   years_of_exp: number;
   certificate: string[];
   other_certificate: string[];
@@ -171,11 +172,16 @@ export interface UpdatePatientProfileParams {
   full_name?: string;
   gender?: 'male' | 'female';
   avatar?: string;
-  address_code?: AddressCode;
-  occupation?: string;
-  marital_status?: 'single' | 'married';
+  address_code?: {
+    district_code?: number;
+    province_code?: number;
+    street_info?: string;
+    ward_code?: number;
+  };
   emergency_contact_name?: string;
   emergency_contact_phone?: string;
+  marital_status?: 'single' | 'married' | null;
+  occupation?: string;
 }
 
 export interface UpdatePharmacyProfileParams {

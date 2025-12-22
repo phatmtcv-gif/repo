@@ -4,10 +4,12 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import { MODAL_TYPES, ROLES } from '@/utils/constants';
 
+import PatientOnboardingModal from './PatientOnboardingModal';
 import RegisterCard from './RegisterCard';
 import styles from './RegisterModal.module.scss';
 import RegisterSuccessModal from './RegisterSuccessModal';
 import { RegisterRole } from './RegisterTabs';
+import { setJustRegistered } from './DoctorOnboardingSuccessModal/DoctorOnboardingSuccessModal';
 
 export interface RegisterModalProps {
   initialRole?: RegisterRole;
@@ -28,6 +30,7 @@ export function RegisterModal({ initialRole = ROLES.PATIENT }: RegisterModalProp
 
   const handleSuccess = useCallback(
     (payload: { role: RegisterRole }) => {
+      setJustRegistered(true);
       if (payload.role === 'doctor') {
         closeModal();
         openModal(MODAL_TYPES.DOCTOR_ONBOARDING_MODAL);
@@ -56,6 +59,7 @@ export function RegisterModal({ initialRole = ROLES.PATIENT }: RegisterModalProp
         <RegisterCard initialRole={initialRole} reset={resetForm} onSuccess={handleSuccess} />
       </Modal>
       <RegisterSuccessModal />
+      <PatientOnboardingModal />
     </>
   );
 }

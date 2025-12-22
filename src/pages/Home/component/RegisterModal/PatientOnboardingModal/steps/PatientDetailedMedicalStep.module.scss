@@ -1,0 +1,261 @@
+.dropdownFormItem {
+  margin-bottom: 0;
+}
+
+.diseaseRecord {
+  background-color: transparent;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.diseaseItem {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  margin-bottom: 0;
+  border-bottom: 1px solid #e5e7eb;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.label {
+  background-color: #f3f0ff;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #212b36;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid #e5e7eb;
+}
+
+.diseaseValue {
+  background-color: #ffffff;
+  padding: 12px 16px;
+  font-size: 15px;
+  color: #212b36;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.diseaseInput,
+.notesInput {
+  background-color: #ffffff;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 12px 16px !important;
+  font-size: 15px;
+  color: #212b36;
+  min-height: 48px;
+
+  &:focus,
+  &:hover {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  input {
+    padding: 0 !important;
+  }
+}
+
+.deleteButtonContainer {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+  margin-top: 0;
+  border-top: none;
+  background-color: transparent;
+}
+
+.deleteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #6b7280;
+
+  &:hover {
+    background-color: #fee;
+    color: #ef4444;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  svg {
+    font-size: 18px;
+  }
+}
+
+.uploadSection {
+  background-color: #ffffff;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  overflow: hidden;
+  min-height: 48px;
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  min-width: 0; // Allow flex items to shrink below their content size
+}
+
+.fileIcon {
+  color: #10b981;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.fileName {
+  flex: 1;
+  min-width: 0; // Critical for text truncation in flexbox
+  font-size: 14px;
+  color: #212b36;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileDelete {
+  color: #9ca3af;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  
+  &:hover {
+    color: #ef4444;
+  }
+}
+
+.uploadButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  margin: 0;
+  height: 36px;
+  background-color: transparent;
+  border: 1.5px solid #3b82f6;
+  border-radius: 8px;
+  color: #3b82f6;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: auto;
+
+  &:hover {
+    background-color: #eff6ff;
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  svg {
+    font-size: 18px;
+  }
+}
+
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  margin-bottom: 16px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+
+  span {
+    color: #6b7280;
+    font-size: 14px;
+  }
+}
+
+// Responsive Design
+@media (max-width: $screen-md) {
+  .diseaseItem {
+    grid-template-columns: 120px 1fr;
+  }
+
+  .label,
+  .diseaseValue,
+  .notesInput {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .dropdownFormItem {
+    margin-bottom: 16px !important;
+  }
+
+  .diseaseItem {
+    grid-template-columns: 100px minmax(0, 1fr); // Keep horizontal layout with smaller label width
+  }
+
+  .label {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .diseaseValue,
+  .diseaseInput,
+  .notesInput {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .uploadSection {
+    padding: 10px 12px;
+  }
+
+  .uploadButton {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+
+  .deleteButton {
+    width: 32px;
+    height: 32px;
+
+    svg {
+      font-size: 16px;
+    }
+  }
+}

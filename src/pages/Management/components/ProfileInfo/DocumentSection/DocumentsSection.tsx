@@ -26,6 +26,8 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
   const [distributionCert, setDistributionCert] = useState<UploadFile[]>([]);
   const [goodsPractice, setGoodsPractice] = useState<UploadFile[]>([]);
 
+  const isAdminVerified = meInfo?.is_verified;
+
   useEffect(() => {
     if (meInfo) {
       if (meInfo.role === ROLES.DOCTOR) {
@@ -224,7 +226,7 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
   );
 
   const FileRow = ({ file, onDelete }: { file: UploadFile; onDelete: () => void }) => {
-    const isVerified = file.status === 'done' && file.url;
+    const isVerified = file.status === 'done' && file.url && isAdminVerified;
     return (
       <div className={styles.fileRow}>
         <div className={styles.fileInfo}>
@@ -352,7 +354,7 @@ export default function DocumentsSection({ form, onDocumentChange }: DocumentsSe
               maxCount={1}
               accept='.pdf'
               className={styles.uploader}
-              fileList={distributionCert}
+              fileList={distributionCert?.map((it) => ({ ...it, name: getDisplayFileName(it.name) }))}
               onChange={(info) => handleFileChange(info.fileList, 'drugDistributionCert')}
               beforeUpload={() => false}
             >

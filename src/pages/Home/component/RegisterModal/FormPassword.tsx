@@ -29,15 +29,24 @@ export function FormPassword(): React.ReactElement {
         rules={[
           { required: true, message: formatMessage({ id: 'password_required' }) },
           { min: 8, message: formatMessage({ id: 'password_min_length' }) },
-          { max: 150, message: formatMessage({ id: 'password_max_length' }) },
           {
             validator: (_, value: string) => {
               if (!value) return Promise.resolve(); // required rule handles empty
-              // Let min/max rules handle length-specific messages
-              const allowedChars = /^[A-Za-z0-9!@#$%^&*._]+$/;
-              return allowedChars.test(value)
-                ? Promise.resolve()
-                : Promise.reject(new Error(formatMessage({ id: 'password_invalid' })));
+
+              // Only allow letters and numbers
+              const alphanumericOnly = /^[A-Za-z0-9]+$/;
+              if (!alphanumericOnly.test(value)) {
+                return Promise.reject(new Error(formatMessage({ id: 'password_alphanumeric_only' })));
+              }
+
+              // Must contain both letters and numbers
+              const hasLetter = /[A-Za-z]/.test(value);
+              const hasNumber = /[0-9]/.test(value);
+              if (!hasLetter || !hasNumber) {
+                return Promise.reject(new Error(formatMessage({ id: 'password_must_contain_letter_and_number' })));
+              }
+
+              return Promise.resolve();
             }
           }
         ]}
