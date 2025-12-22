@@ -21,6 +21,7 @@ import AccountInfoSection from './AccountInfoSection/AccountInfoSection';
 import CredentialsSection from './CredentialsSection/CredentialsSection';
 import DocumentsSection from './DocumentSection/DocumentsSection';
 import EducationSection from './EducationSection/EducationSection';
+import PatientAdditionalInfoSection from './PatientAdditionalInfoSection/PatientAdditionalInfoSection';
 import styles from './ProfileInfo.module.scss';
 import ProfileSidebar from './ProfileSidebar/ProfileSidebar';
 
@@ -101,7 +102,19 @@ export default function ProfileInfo() {
           email: values.email || '',
           full_name: values.full_name || '',
           gender: values.gender || 'male',
-          avatar: values.avatar || meInfo.avatar || ''
+          avatar: values.avatar || meInfo.avatar || '',
+          address_code: values.address_code
+            ? {
+                province_code: values.address_code.province_code,
+                district_code: values.address_code.district_code,
+                ward_code: values.address_code.ward_code,
+                street_info: values.address_code.street_info
+              }
+            : undefined,
+          occupation: values.occupation,
+          marital_status: values.marital_status,
+          emergency_contact_name: values.emergency_contact_name,
+          emergency_contact_phone: values.emergency_contact_phone
         };
         await updatePatientProfile(updateParams);
         messageSuccess('Cập nhật thành công', 'Thông tin bệnh nhân đã được cập nhật');
@@ -148,6 +161,7 @@ export default function ProfileInfo() {
             {(meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY) && (
               <DocumentsSection form={form} onDocumentChange={() => setIsFormDirty(true)} />
             )}
+            {meInfo?.role === ROLES.PATIENT && <PatientAdditionalInfoSection form={form} />}
           </main>
         </div>
       </Form>

@@ -7,6 +7,7 @@ import {
   IconBell02,
   IconCalendar,
   IconClock,
+  IconFile,
   IconFileCheck02,
   IconFileSearch02,
   IconLogout01,
@@ -78,10 +79,10 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
               <IconCalendar />
               <span>Lịch khám</span>
             </div>
-            {/* <div className={styles.menuItem}>
-              <IconCalendar />
-              <span>{formatMessage({ id: 'medical_history_menu' })}</span>
-            </div> */}
+            <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.PROFILE_MEDICAL_INFO)}>
+              <IconFile />
+              <span>Hồ sơ y tế</span>
+            </div>
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.PRESCRIPTIONS)}>
               <IconMedicine />
               <span>{formatMessage({ id: 'prescription_menu' })}</span>
