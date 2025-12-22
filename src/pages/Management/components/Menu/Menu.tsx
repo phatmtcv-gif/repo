@@ -108,12 +108,7 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
           {
             key: ListMenuKeys.ACCOUNT_INFO,
             icon: <IconUserCircle type='secondary' width={24} height={24} />,
-            label: 'Thông tin tài khoản'
-          },
-          {
-            key: ListMenuKeys.BOOKING_INFO,
-            icon: <IconCalendarCheck02 type='secondary' />,
-            label: 'Lịch khám'
+            label: 'Hồ sơ tài khoản'
           },
           {
             key: ListMenuKeys.PROFILE_MEDICAL_INFO,
@@ -121,9 +116,14 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
             label: 'Hồ sơ y tế'
           },
           {
+            key: ListMenuKeys.BOOKING_INFO,
+            icon: <IconCalendarCheck02 type='secondary' />,
+            label: 'Lịch sử khám bệnh'
+          },
+          {
             key: ListMenuKeys.PRESCRIPTIONS,
             icon: <IconMedicine width={24} height={24} />,
-            label: 'Đơn thuốc'
+            label: 'Lịch sử mua thuốc'
           },
           {
             key: ListMenuKeys.LOGOUT,
