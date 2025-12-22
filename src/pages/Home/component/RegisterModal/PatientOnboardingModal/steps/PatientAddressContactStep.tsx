@@ -44,28 +44,26 @@ export function PatientAddressContactStep(): React.ReactElement {
   return (
     <>
       {/* Province and District in 2-column Grid */}
-      <Form.Item label={formatMessage({ id: 'onboarding_address_label' })}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-          {/* Province/City Dropdown */}
-          <Form.Item name={['addressContact', 'province']} noStyle>
-            <Select
-              placeholder={formatMessage({ id: 'onboarding_province_label' })}
-              options={provinces?.map((p) => ({ label: p.name, value: p.code }))}
-              size='large'
-            />
-          </Form.Item>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+        {/* Province/City Dropdown */}
+        <Form.Item name={['addressContact', 'province']}>
+          <Select
+            placeholder={formatMessage({ id: 'onboarding_province_label' })}
+            options={provinces?.map((p) => ({ label: p.name, value: p.code }))}
+            size='large'
+          />
+        </Form.Item>
 
-          {/* District Dropdown */}
-          <Form.Item name={['addressContact', 'district']} noStyle>
-            <Select
-              placeholder={formatMessage({ id: 'onboarding_district_label' })}
-              options={districts?.map((d) => ({ label: d.name, value: d.code }))}
-              size='large'
-              disabled={!selectedProvince}
-            />
-          </Form.Item>
-        </div>
-      </Form.Item>
+        {/* District Dropdown */}
+        <Form.Item name={['addressContact', 'district']}>
+          <Select
+            placeholder={formatMessage({ id: 'onboarding_district_label' })}
+            options={districts?.map((d) => ({ label: d.name, value: d.code }))}
+            size='large'
+            disabled={!selectedProvince}
+          />
+        </Form.Item>
+      </div>
 
       {/* Ward/Commune Dropdown - Full Width */}
       <Form.Item name={['addressContact', 'ward']}>
@@ -74,12 +72,17 @@ export function PatientAddressContactStep(): React.ReactElement {
           options={wards?.map((w) => ({ label: w.name, value: w.code }))}
           size='large'
           disabled={!selectedDistrict}
+          style={{ marginTop: '8px' }}
         />
       </Form.Item>
 
       {/* Detailed Address Text Input - Full Width */}
       <Form.Item name={['addressContact', 'currentAddress']}>
-        <Input placeholder={formatMessage({ id: 'onboarding_detailed_address_label' })} inputSize='large' />
+        <Input
+          placeholder={formatMessage({ id: 'onboarding_detailed_address_label' })}
+          inputSize='large'
+          style={{ marginTop: '8px' }}
+        />
       </Form.Item>
 
       {/* Marital Status Dropdown */}

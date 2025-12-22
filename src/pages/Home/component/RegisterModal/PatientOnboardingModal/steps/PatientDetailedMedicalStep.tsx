@@ -14,6 +14,7 @@ import styles from './PatientDetailedMedicalStep.module.scss';
 
 interface DiseaseRecordState {
   id: string;
+  recordTitle: string;
   disease: string;
   notes: string;
   fileList: UploadFile[];
@@ -59,6 +60,7 @@ export function PatientDetailedMedicalStep({
     if (value && value.length > 0 && diseaseRecords.length === 0) {
       const initialRecords: DiseaseRecordState[] = value.map((record) => ({
         id: record.id,
+        recordTitle: record.recordTitle || '',
         disease: record.disease,
         notes: record.notes,
         fileList: [],
@@ -73,6 +75,7 @@ export function PatientDetailedMedicalStep({
   useEffect(() => {
     const formValue: DiseaseRecord[] = diseaseRecords.map((record) => ({
       id: record.id,
+      recordTitle: record.recordTitle,
       disease: record.disease,
       notes: record.notes,
       documents: record.uploadedUrls
@@ -86,9 +89,10 @@ export function PatientDetailedMedicalStep({
     const disease = COMMON_CONDITIONS.find((c) => c.id === diseaseId);
     if (!disease) return;
 
-    // Create new disease record
+    // Create new disease record with default record title
     const newRecord: DiseaseRecordState = {
       id: `disease-${Date.now()}`,
+      recordTitle: disease.label, // Use disease label as default record title
       disease: disease.label,
       notes: '',
       fileList: [],
@@ -219,8 +223,8 @@ export function PatientDetailedMedicalStep({
       </Form.Item>
 
       {/* Repeatable Disease Sections */}
-      {diseaseRecords.map((record) => (
-        <div key={record.id} className={styles.diseaseRecord}>
+      {diseaseRecords.map((record, index) => (
+        <div key={record.id} className={styles.diseaseRecord} style={{ marginTop: index === 0 ? '16px' : undefined }}>
           {/* Disease Name */}
           <div className={styles.diseaseItem}>
             <label className={styles.label}>{formatMessage({ id: 'onboarding_diseases_label' })}</label>
@@ -318,7 +322,7 @@ export function PatientDetailedMedicalStep({
       )}
 
       {/* Confirmation Checkbox */}
-      <Form.Item name='confirmation' valuePropName='checked'>
+      <Form.Item name='confirmation' valuePropName='checked' style={{ marginTop: '16px' }}>
         <Checkbox>{formatMessage({ id: 'legal_commitment_text' })}</Checkbox>
       </Form.Item>
     </>

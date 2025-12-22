@@ -7,9 +7,10 @@ import { useIntl } from 'react-intl';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import AppLogo from '@/components/AppLogo/AppLogo';
 import { Button } from '@/components/ui';
-import { useSubmitPatientOnboarding } from '@/hooks/services';
+import { useUpdatePatientMedicalRecord, useUpdatePatientProfile } from '@/hooks/services';
 import { messageSuccess } from '@/hooks/utils/message';
 import { MODAL_TYPES } from '@/utils/constants';
+import { DATE_FORMATS } from '@/utils/datetime';
 
 import styles from './PatientOnboardingModal.module.scss';
 import ProgressBar from './ProgressBar';
@@ -19,7 +20,7 @@ import PatientDetailedMedicalStep from './steps/PatientDetailedMedicalStep';
 import PatientPersonalInfoStep from './steps/PatientPersonalInfoStep';
 import PatientPhysicalInfoStep from './steps/PatientPhysicalInfoStep';
 import type { PatientOnboardingFormData } from './types';
-import { transformToApiPayload } from './types';
+import { transformToVietnameseApiPayload } from './types';
 
 const TOTAL_STEPS = 5;
 
@@ -32,7 +33,10 @@ export function PatientOnboardingModal(): React.ReactElement {
   const [currentStep, setCurrentStep] = useState(1);
   const [isCheckboxChecked, setIsCheckboxChecked] = useState(false);
   const [isFileUploading, setIsFileUploading] = useState(false);
-  const { submitOnboarding, isLoading } = useSubmitPatientOnboarding();
+  const { updateMedicalRecord, isLoading: isUpdatingMedicalRecord } = useUpdatePatientMedicalRecord();
+  const { updateProfile, isLoading: isUpdatingProfile } = useUpdatePatientProfile();
+
+  const isLoading = isUpdatingMedicalRecord || isUpdatingProfile;
 
   // Reset checkbox when step changes
   useEffect(() => {
@@ -102,11 +106,93 @@ export function PatientOnboardingModal(): React.ReactElement {
         }
       };
 
-      // Transform form data to API payload
-      const payload = transformToApiPayload(formattedValues);
+      // Check if there's any medical data (steps 3-5)
+      const hasMedicalData =
+        formattedValues.physicalInfo?.weight !== undefined ||
+        formattedValues.physicalInfo?.height !== undefined ||
+        formattedValues.physicalInfo?.bloodType !== undefined ||
+        formattedValues.physicalInfo?.bloodPressureSystolic !== undefined ||
+        formattedValues.physicalInfo?.bloodPressureDiastolic !== undefined ||
+        formattedValues.medicalConditions?.respiratoryCondition !== undefined ||
+        formattedValues.medicalConditions?.foodDrugAllergy !== undefined ||
+        formattedValues.medicalConditions?.digestiveCondition !== undefined ||
+        formattedValues.medicalConditions?.headacheFrequency !== undefined ||
+        (formattedValues.detailedMedical?.diseaseRecords && formattedValues.detailedMedical.diseaseRecords.length > 0);
 
-      // Submit to API
-      await submitOnboarding(payload);
+      // Update profile with basic info (steps 1-2)
+      if (
+        formattedValues.personalInfo?.gender ||
+        formattedValues.personalInfo?.dateOfBirth ||
+        formattedValues.personalInfo?.email ||
+        formattedValues.personalInfo?.occupation ||
+        formattedValues.addressContact?.currentAddress ||
+        formattedValues.addressContact?.maritalStatus ||
+        formattedValues.addressContact?.emergencyContactName ||
+        formattedValues.addressContact?.emergencyContactPhone
+      ) {
+        // Convert marital status from Vietnamese to English
+        const getEnglishMaritalStatus = (status?: string): 'single' | 'married' | undefined => {
+          if (!status) return undefined;
+          // Match common Vietnamese marital status values
+          if (status.toLowerCase().includes('độc thân') || status.toLowerCase().includes('chưa kết hôn')) {
+            return 'single';
+          }
+          if (status.toLowerCase().includes('kết hôn') || status.toLowerCase().includes('đã kết hôn')) {
+            return 'married';
+          }
+          return undefined;
+        };
+
+        // Build address_code object if any address field exists
+        const addressCode =
+          formattedValues.addressContact?.province !== undefined ||
+          formattedValues.addressContact?.district !== undefined ||
+          formattedValues.addressContact?.ward !== undefined ||
+          formattedValues.addressContact?.currentAddress !== undefined
+            ? {
+                ...(formattedValues.addressContact?.province !== undefined && {
+                  province_code: Number(formattedValues.addressContact.province)
+                }),
+                ...(formattedValues.addressContact?.district !== undefined && {
+                  district_code: Number(formattedValues.addressContact.district)
+                }),
+                ...(formattedValues.addressContact?.ward !== undefined && {
+                  ward_code: Number(formattedValues.addressContact.ward)
+                }),
+                ...(formattedValues.addressContact?.currentAddress !== undefined && {
+                  street_info: formattedValues.addressContact.currentAddress
+                })
+              }
+            : undefined;
+
+        await updateProfile({
+          ...(formattedValues.personalInfo?.gender && { gender: formattedValues.personalInfo.gender }),
+          ...(formattedValues.personalInfo?.dateOfBirth && {
+            birthday: dayjs(formattedValues.personalInfo.dateOfBirth).format(DATE_FORMATS.DATE_ONLY)
+          }),
+          ...(formattedValues.personalInfo?.email && { email: formattedValues.personalInfo.email }),
+          ...(formattedValues.personalInfo?.occupation && { occupation: formattedValues.personalInfo.occupation }),
+          ...(formattedValues.addressContact?.currentAddress && {
+            address: formattedValues.addressContact.currentAddress
+          }),
+          ...(addressCode && { address_code: addressCode }),
+          ...(formattedValues.addressContact?.maritalStatus && {
+            marital_status: getEnglishMaritalStatus(formattedValues.addressContact.maritalStatus) || null
+          }),
+          ...(formattedValues.addressContact?.emergencyContactName && {
+            emergency_contact_name: formattedValues.addressContact.emergencyContactName
+          }),
+          ...(formattedValues.addressContact?.emergencyContactPhone && {
+            emergency_contact_phone: formattedValues.addressContact.emergencyContactPhone
+          })
+        });
+      }
+
+      // Submit medical data (steps 3-5) if exists
+      if (hasMedicalData) {
+        const payload = transformToVietnameseApiPayload(formattedValues);
+        await updateMedicalRecord(payload);
+      }
 
       // Show success message
       messageSuccess(
@@ -199,7 +285,7 @@ export function PatientOnboardingModal(): React.ReactElement {
           {renderStepContent()}
 
           <div className={styles.actions}>
-            {currentStep > 1 && (
+            {currentStep > 1 && currentStep < TOTAL_STEPS && (
               <Button
                 variant='outlined'
                 buttonSize='large'

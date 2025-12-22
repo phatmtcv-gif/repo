@@ -1,3 +1,5 @@
+import { VietnamesePatientData } from '@/types/external-patient';
+
 // Step 1: Personal Info
 export interface PersonalInfoData {
   gender?: 'male' | 'female';
@@ -21,7 +23,7 @@ export interface AddressContactData {
 export interface PhysicalInfoData {
   weight?: number; // in kg
   height?: number; // in cm
-  bloodType?: 'O' | 'A' | 'B' | 'AB';
+  bloodType?: 'O+' | 'O-' | 'A+' | 'A-' | 'B+' | 'B-' | 'AB+' | 'AB-';
   bloodPressureSystolic?: number; // e.g., 120
   bloodPressureDiastolic?: number; // e.g., 80
 }
@@ -37,6 +39,7 @@ export interface MedicalConditionsData {
 // Step 5: Detailed Medical Info
 export interface DiseaseRecord {
   id: string; // unique ID for tracking
+  recordTitle?: string; // title of the medical record (ten_tieu_su_benh_an)
   disease: string; // disease name from dropdown
   notes: string; // notes for this disease
   documents: string[]; // uploaded document URLs for this disease
@@ -75,7 +78,7 @@ export interface PatientOnboardingPayload {
   // Physical Info
   weight?: number;
   height?: number;
-  blood_type?: 'O' | 'A' | 'B' | 'AB';
+  blood_type?: 'O+' | 'O-' | 'A+' | 'A-' | 'B+' | 'B-' | 'AB+' | 'AB-';
   blood_pressure_systolic?: number;
   blood_pressure_diastolic?: number;
 
@@ -93,7 +96,7 @@ export interface PatientOnboardingPayload {
   }[];
 }
 
-// Helper function to transform form data to API payload
+// Helper function to transform form data to API payload (English snake_case - OLD)
 export const transformToApiPayload = (formData: PatientOnboardingFormData): PatientOnboardingPayload => {
   return {
     // Personal Info (camelCase to snake_case) - only include if defined
@@ -156,5 +159,64 @@ export const transformToApiPayload = (formData: PatientOnboardingFormData): Pati
         document_urls: record.documents
       }))
     })
+  };
+};
+
+// Helper function to transform form data to Vietnamese API payload (NEW)
+export const transformToVietnameseApiPayload = (formData: PatientOnboardingFormData): VietnamesePatientData => {
+  // Convert gender to Vietnamese
+  return {
+    ...(formData.personalInfo?.occupation !== undefined && {
+      nghe_nghiep_hien_tai: formData.personalInfo.occupation
+    }),
+
+    // Address - nested Vietnamese format
+
+    // Contact Info - Vietnamese keys
+    ...(formData.addressContact?.maritalStatus !== undefined && {
+      tinh_trang_hon_nhan: formData.addressContact.maritalStatus
+    }),
+    ...(formData.addressContact?.emergencyContactName !== undefined && {
+      ten_nguoi_lien_lac_khan_cap: formData.addressContact.emergencyContactName
+    }),
+    ...(formData.addressContact?.emergencyContactPhone !== undefined && {
+      so_dien_thoai_nguoi_lien_lac_khan_cap: formData.addressContact.emergencyContactPhone
+    }),
+
+    // Physical Info - Vietnamese keys
+    ...(formData.physicalInfo?.weight !== undefined && { can_nang: formData.physicalInfo.weight }),
+    ...(formData.physicalInfo?.height !== undefined && { chieu_cao: formData.physicalInfo.height }),
+    ...(formData.physicalInfo?.bloodType !== undefined && { nhom_mau: formData.physicalInfo.bloodType }),
+    ...(formData.physicalInfo?.bloodPressureSystolic !== undefined && {
+      huyet_ap_cao_nhat: formData.physicalInfo.bloodPressureSystolic
+    }),
+    ...(formData.physicalInfo?.bloodPressureDiastolic !== undefined && {
+      huyet_ap_thap_nhat: formData.physicalInfo.bloodPressureDiastolic
+    }),
+
+    // Medical Conditions - Vietnamese keys
+    ...(formData.medicalConditions?.respiratoryCondition !== undefined && {
+      ban_co_mac_benh_ho_hap_khong: formData.medicalConditions.respiratoryCondition
+    }),
+    ...(formData.medicalConditions?.foodDrugAllergy !== undefined && {
+      ban_co_di_ung_voi_thuc_pham_hoac_thuoc_khong: formData.medicalConditions.foodDrugAllergy
+    }),
+    ...(formData.medicalConditions?.digestiveCondition !== undefined && {
+      ban_co_hay_mac_benh_tieu_hoa_khong: formData.medicalConditions.digestiveCondition
+    }),
+    ...(formData.medicalConditions?.headacheFrequency !== undefined && {
+      ban_co_hay_bi_dau_dau_khong: formData.medicalConditions.headacheFrequency
+    }),
+
+    // Detailed Medical - Vietnamese keys
+    ...(formData.detailedMedical?.diseaseRecords !== undefined &&
+      formData.detailedMedical.diseaseRecords.length > 0 && {
+        tieu_su_benh_an: formData.detailedMedical.diseaseRecords.map((record) => ({
+          ten_tieu_su_benh_an: record.recordTitle || record.disease, // Use recordTitle if provided, fallback to disease
+          ten_benh: record.disease,
+          ghi_chu: record.notes,
+          tai_lieu: record.documents
+        }))
+      })
   };
 };
