@@ -116,9 +116,11 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
           </Form.Item>
         </div>
 
-        <Form.Item name='address' label='Địa chỉ' rules={[{ required: false }]}>
-          <Input placeholder='Nhập địa chỉ của bạn' size='large' />
-        </Form.Item>
+        {meInfo?.role !== ROLES.PATIENT && (
+          <Form.Item name='address' label='Địa chỉ' rules={[{ required: false }]}>
+            <Input placeholder='Nhập địa chỉ của bạn' size='large' />
+          </Form.Item>
+        )}
 
         {meInfo?.role !== ROLES.PHARMACY && (
           <Form.Item name='gender' label='Giới tính' className={styles.genderGroup}>

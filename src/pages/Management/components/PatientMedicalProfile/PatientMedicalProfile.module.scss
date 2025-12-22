@@ -1,0 +1,192 @@
+.container {
+  background-color: $grey-200;
+  padding: 32px 40px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.header {
+  position: fixed;
+  width: -webkit-fill-available;
+  top: $header-height-lg;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 0;
+  background-color: $grey-200;
+  padding-right: 40px;
+
+  .btnSaveInfo {
+    width: 131px;
+  }
+}
+
+.content {
+  display: flex;
+  gap: 24px;
+  margin-top: $header-height-lg;
+  max-width: 1296px;
+  justify-content: space-between;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.45px;
+  color: #212b36;
+  margin-bottom: 24px;
+}
+
+.formContainer {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+
+  :global {
+    .ant-input,
+    .ant-input-affix-wrapper,
+    .ant-picker,
+    .ant-select-selector {
+      height: 54px;
+    }
+
+    .ant-input-number {
+      width: 100%;
+    }
+
+    .ant-input-number-input {
+      height: 54px;
+    }
+  }
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+}
+
+.formItem {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.medicalHistoryItem {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  position: relative;
+  background: #fafafa;
+}
+
+.removeButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 0;
+}
+
+.addButton {
+  margin-top: 8px;
+}
+
+@media (max-width: $screen-xl) {
+  .container {
+    padding: 28px 32px;
+  }
+
+  .header {
+    padding: 28px 0;
+    padding-right: 32px;
+  }
+
+  .content {
+    gap: 20px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .container {
+    padding: 24px 28px;
+  }
+
+  .header {
+    padding: 24px 0;
+    padding-right: 28px;
+
+    .btnSaveInfo {
+      width: 120px;
+    }
+  }
+
+  .content {
+    margin-top: $header-height-md;
+    gap: 20px;
+    flex-direction: column;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+@media (max-width: $screen-md) {
+  .container {
+    padding: 20px 24px;
+  }
+
+  .header {
+    top: $header-height-md;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    padding-right: 24px;
+
+    .btnSaveInfo {
+      width: 100%;
+      max-width: 200px;
+    }
+  }
+
+  .content {
+    margin-top: calc($header-height-md);
+    gap: 16px;
+  }
+}
+
+@media (max-width: $screen-sm) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    top: $header-height-sm;
+    padding: 16px 0;
+    padding-right: 16px;
+    gap: 12px;
+
+    .btnSaveInfo {
+      width: 100%;
+      max-width: none;
+    }
+  }
+
+  .content {
+    margin-top: calc($header-height-sm);
+    gap: 12px;
+  }
+}

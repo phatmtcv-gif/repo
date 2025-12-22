@@ -50,12 +50,20 @@ export function PatientOnboardingModal(): React.ReactElement {
     }
   }, [currentStep, form]);
 
-  const handleNext = (e?: React.MouseEvent<HTMLElement>) => {
+  const handleNext = async (e?: React.MouseEvent<HTMLElement>) => {
     e?.preventDefault();
     e?.stopPropagation();
-    // All fields are optional, no validation needed
-    if (currentStep < TOTAL_STEPS) {
-      setCurrentStep(currentStep + 1);
+
+    try {
+      // Validate current step fields before moving to next step
+      await form.validateFields();
+
+      if (currentStep < TOTAL_STEPS) {
+        setCurrentStep(currentStep + 1);
+      }
+    } catch (error) {
+      // Validation failed, don't move to next step
+      console.log('Validation failed:', error);
     }
   };
 
@@ -285,7 +293,7 @@ export function PatientOnboardingModal(): React.ReactElement {
           {renderStepContent()}
 
           <div className={styles.actions}>
-            {currentStep > 1 && currentStep < TOTAL_STEPS && (
+            {currentStep > 1 && (
               <Button
                 variant='outlined'
                 buttonSize='large'

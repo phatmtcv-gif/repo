@@ -127,6 +127,11 @@ export interface PatientProfile {
   email: string;
   gender: 'male' | 'female';
   avatar?: string;
+  address_code?: AddressCode;
+  occupation?: string;
+  marital_status?: 'single' | 'married';
+  emergency_contact_name?: string;
+  emergency_contact_phone?: string;
 }
 
 export type Profile = DoctorProfile | PharmacyProfile | PatientProfile;
@@ -153,6 +158,13 @@ export interface UpdateDoctorProfileParams {
   education: IProfileEducation[];
 }
 
+export interface AddressCode {
+  province_code?: number;
+  district_code?: number;
+  ward_code?: number;
+  street_info?: string;
+}
+
 export interface UpdatePatientProfileParams {
   address?: string;
   birthday?: string;
@@ -160,7 +172,6 @@ export interface UpdatePatientProfileParams {
   full_name?: string;
   gender?: 'male' | 'female';
   avatar?: string;
-
   address_code?: {
     district_code?: number;
     province_code?: number;
@@ -189,6 +200,39 @@ export interface UpdatePharmacyProfileParams {
   pharmacy_representative?: string;
 }
 
+export interface TieuSuBenhAn {
+  ghi_chu: string;
+  tai_lieu: string[];
+  ten_benh: string;
+  ten_tieu_su_benh_an: string;
+}
+
+export interface PatientMedicalRecord {
+  ban_co_di_ung_voi_thuc_pham_hoac_thuoc_khong?: string;
+  ban_co_hay_bi_dau_dau_khong?: string;
+  ban_co_hay_mac_benh_tieu_hoa_khong?: string;
+  ban_co_mac_benh_ho_hap_khong?: string;
+  can_nang?: number;
+  chieu_cao?: number;
+  huyet_ap_cao_nhat?: number;
+  huyet_ap_thap_nhat?: number;
+  nhom_mau?: string;
+  tieu_su_benh_an?: TieuSuBenhAn[];
+}
+
+export interface UpdatePatientMedicalRecordParams {
+  ban_co_di_ung_voi_thuc_pham_hoac_thuoc_khong?: string;
+  ban_co_hay_bi_dau_dau_khong?: string;
+  ban_co_hay_mac_benh_tieu_hoa_khong?: string;
+  ban_co_mac_benh_ho_hap_khong?: string;
+  can_nang?: number;
+  chieu_cao?: number;
+  huyet_ap_cao_nhat?: number;
+  huyet_ap_thap_nhat?: number;
+  nhom_mau?: string;
+  tieu_su_benh_an?: TieuSuBenhAn[];
+}
+
 export interface Slot {
   end_min: number;
   is_available: boolean;
@@ -215,3 +259,4 @@ export type ListDoctorsResponse = ResponseBacSiOi<{ pagination: Pagination; resu
 export type DoctorAvailableSlotsResponse = ResponseBacSiOi<Slot[]>;
 export type ListPharmaciesResponse = ResponseBacSiOi<{ pagination: Pagination; result: PharmacyProfile[] }>;
 export type VerifyOTPResponse = ResponseBacSiOi<{ reset_token: string; expires_in: number }>;
+export type PatientMedicalRecordResponse = ResponseBacSiOi<PatientMedicalRecord>;

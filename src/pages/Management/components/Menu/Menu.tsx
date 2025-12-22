@@ -2,7 +2,14 @@ import { Menu as MenuAntd } from 'antd';
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { IconCalendarCheck02, IconFileCheck02, IconLogout01, IconMedicine, IconUserCircle } from '@/assets/Icons';
+import {
+  IconCalendarCheck02,
+  IconFile,
+  IconFileCheck02,
+  IconLogout01,
+  IconMedicine,
+  IconUserCircle
+} from '@/assets/Icons';
 import { useMeAtom } from '@/atoms';
 import { Tag } from '@/components/ui';
 import { useLogout } from '@/hooks';
@@ -101,22 +108,22 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
           {
             key: ListMenuKeys.ACCOUNT_INFO,
             icon: <IconUserCircle type='secondary' width={24} height={24} />,
-            label: 'Thông tin tài khoản'
+            label: 'Hồ sơ tài khoản'
+          },
+          {
+            key: ListMenuKeys.PROFILE_MEDICAL_INFO,
+            icon: <IconFile width={24} height={24} />,
+            label: 'Hồ sơ y tế'
           },
           {
             key: ListMenuKeys.BOOKING_INFO,
             icon: <IconCalendarCheck02 type='secondary' />,
-            label: 'Lịch khám'
+            label: 'Lịch sử khám bệnh'
           },
-          // {
-          //   key: ListMenuKeys.HISTORY,
-          //   icon: <IconFile width={24} height={24} />,
-          //   label: 'Số sức khoẻ'
-          // },
           {
             key: ListMenuKeys.PRESCRIPTIONS,
             icon: <IconMedicine width={24} height={24} />,
-            label: 'Đơn thuốc'
+            label: 'Lịch sử mua thuốc'
           },
           {
             key: ListMenuKeys.LOGOUT,

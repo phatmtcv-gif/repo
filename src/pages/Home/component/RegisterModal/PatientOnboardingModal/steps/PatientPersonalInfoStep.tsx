@@ -24,7 +24,16 @@ export function PatientPersonalInfoStep(): React.ReactElement {
         />
       </Form.Item>
 
-      <Form.Item label={formatMessage({ id: 'onboarding_email_label' })} name={['personalInfo', 'email']}>
+      <Form.Item
+        label={formatMessage({ id: 'onboarding_email_label' })}
+        name={['personalInfo', 'email']}
+        rules={[
+          {
+            type: 'email',
+            message: 'Email không hợp lệ'
+          }
+        ]}
+      >
         <Input placeholder={formatMessage({ id: 'onboarding_email_label' })} inputSize='large' />
       </Form.Item>
 

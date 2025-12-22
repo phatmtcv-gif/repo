@@ -1,0 +1,53 @@
+.section {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.45px;
+  color: #212b36;
+  margin-bottom: 24px;
+}
+
+.subtitle {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.4px;
+  color: #212b36;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.formContainer {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+
+  :global {
+    .ant-input,
+    .ant-input-affix-wrapper,
+    .ant-picker,
+    .ant-select-selector {
+      height: 54px;
+    }
+  }
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+}
+
+.formItem {
+  flex: 1;
+}
+
+@media (max-width: $screen-lg) {
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

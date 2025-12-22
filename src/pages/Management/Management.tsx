@@ -8,6 +8,7 @@ import styles from './Management.module.scss';
 import AppointmentSchedule from './components/AppointmentSchedule/AppointmentSchedule';
 import BlogManagement from './components/BlogManagement/BlogManagement';
 import MedicationManagement from './components/MedicationManagement/MedicationManagement';
+import PatientMedicalProfile from './components/PatientMedicalProfile/PatientMedicalProfile';
 import PatientPrescriptions from './components/PatientPrescriptions/PatientPrescriptions';
 import PrescriptionTreatment from './components/PrescriptionTreatment/PrescriptionTreatment';
 import ProfileInfo from './components/ProfileInfo/ProfileInfo';
@@ -72,6 +73,9 @@ export default function Management() {
 
       case ListMenuKeys.ACCOUNT_INFO:
         return <ProfileInfo />;
+
+      case ListMenuKeys.PROFILE_MEDICAL_INFO:
+        return <PatientMedicalProfile />;
 
       case ListMenuKeys.BLOG_MANAGEMENT:
         return <BlogManagement />;
