@@ -1,4 +1,5 @@
 import { mutate } from 'swr';
+import useSWR from 'swr';
 import useSWRMutation from 'swr/mutation';
 
 import { UsePostJSON, UsePutJSON } from '@/hooks/api';
