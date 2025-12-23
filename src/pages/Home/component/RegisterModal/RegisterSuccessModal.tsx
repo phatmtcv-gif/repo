@@ -1,7 +1,25 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 
-import NewRegisterSuccessModal from './NewRegisterSuccessModal';
+import { BgUploadFile } from '@/assets/images';
+import { MODAL_TYPES } from '@/utils/constants';
+
+import CommonSuccessModal from '../CommonSuccessModal';
 
 export default function RegisterSuccessModal(): React.ReactElement {
-  return <NewRegisterSuccessModal />;
+  const { formatMessage } = useIntl();
+
+  return (
+    <CommonSuccessModal
+      modalType={MODAL_TYPES.REGISTER_SUCCESS_MODAL}
+      illustration={BgUploadFile}
+      illustrationAlt={formatMessage({ id: 'congratulations_alt' })}
+      title={formatMessage({ id: 'register_success_title' })}
+      buttonText={formatMessage({ id: 'close_button' })}
+      buttonVariant='outlined'
+      width={463}
+      maskClosable={false}
+      type='register'
+    />
+  );
 }

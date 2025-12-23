@@ -2,7 +2,7 @@ import React from 'react';
 import { useIntl } from 'react-intl';
 
 import { Button } from '@/components/ui';
-import { messageError, useUpdatePharmacyProfile } from '@/hooks';
+import { messageError, messageSuccess, useUpdatePharmacyProfile } from '@/hooks';
 import StepPharmacyDocuments from '@/pages/Home/component/StepPharmacyDocuments/index';
 
 import styles from './PharmacyOnboardingCard.module.scss';
@@ -51,6 +51,8 @@ export function PharmacyOnboardingCard({ onComplete, reset }: PharmacyOnboarding
         cert_good_medicine: uploadedUrls.goodDrugCert
       });
 
+      messageSuccess(formatMessage({ id: 'submit_profile_success' }));
+      await new Promise((r) => setTimeout(r, 800));
       onComplete?.();
     } catch {
       messageError('Thành bại!', 'Cập nhật thông tin không thành công');
@@ -66,7 +68,7 @@ export function PharmacyOnboardingCard({ onComplete, reset }: PharmacyOnboarding
       />
       <div className={styles.cta}>
         <Button variant='filled' block disabled={!canFinish || isUpdating} loading={isUpdating} onClick={handleFinish}>
-          {formatMessage({ id: 'pharmacy_submit_button' })}
+          {formatMessage({ id: 'complete_button' })}
         </Button>
       </div>
     </div>

@@ -310,68 +310,57 @@ export function StepPharmacyDocuments({
 
   return (
     <div>
-      {/* Section Header */}
-      <div className={styles.sectionHeader}>
-        <h3 className={styles.sectionTitle}>{formatMessage({ id: 'pharmacy_documents_section_title' })}</h3>
-        <p className={styles.sectionSubtitle}>
-          {formatMessage({ id: 'pharmacy_documents_required_subtitle' })} <span className={styles.required}>*</span>
-        </p>
-      </div>
+      <div className={styles.uploadContainer}>
+        <div className={styles.tile}>
+          <UploadGroup
+            fileList={businessLicense}
+            onChange={handleBusinessLicenseAdd}
+            onRemove={handleBusinessLicenseRemove}
+            multiple
+            label={formatMessage({ id: 'business_license_label' })}
+            hint={formatMessage({ id: 'upload_file_hint' })}
+            required
+            customStyles={{ label: { height: '32px' } }}
+          />
+        </div>
 
-      {/* Upload Section with Background */}
-      <div className={styles.uploadSection}>
-        <div className={styles.uploadContainer}>
-          <div className={styles.tile}>
-            <UploadGroup
-              fileList={businessLicense}
-              onChange={handleBusinessLicenseAdd}
-              onRemove={handleBusinessLicenseRemove}
-              multiple
-              label={formatMessage({ id: 'business_license_label' })}
-              hint={formatMessage({ id: 'upload_file_hint' })}
-              required
-              customStyles={{ label: { height: '32px' } }}
-            />
-          </div>
+        <div className={styles.tile}>
+          <UploadGroup
+            fileList={pharmacyPracticeCert}
+            onChange={handlePharmacyPracticeCertAdd}
+            onRemove={handlePharmacyPracticeCertRemove}
+            multiple
+            label={formatMessage({ id: 'pharmacy_practice_certificate_label' })}
+            hint={formatMessage({ id: 'upload_file_hint' })}
+            required
+            customStyles={{ label: { height: '32px' } }}
+          />
+        </div>
 
-          <div className={styles.tile}>
-            <UploadGroup
-              fileList={pharmacyPracticeCert}
-              onChange={handlePharmacyPracticeCertAdd}
-              onRemove={handlePharmacyPracticeCertRemove}
-              multiple
-              label={formatMessage({ id: 'pharmacy_practice_certificate_label' })}
-              hint={formatMessage({ id: 'upload_file_hint' })}
-              required
-              customStyles={{ label: { height: '32px' } }}
-            />
-          </div>
+        <div className={styles.tile}>
+          <UploadGroup
+            fileList={drugDistributionCert}
+            onChange={handleDrugDistributionCertAdd}
+            onRemove={handleDrugDistributionCertRemove}
+            multiple
+            label={formatMessage({ id: 'drug_distribution_certificate_label' })}
+            hint={formatMessage({ id: 'upload_file_hint' })}
+            required
+            customStyles={{ label: { height: '32px' } }}
+          />
+        </div>
 
-          <div className={styles.tile}>
-            <UploadGroup
-              fileList={drugDistributionCert}
-              onChange={handleDrugDistributionCertAdd}
-              onRemove={handleDrugDistributionCertRemove}
-              multiple
-              label={formatMessage({ id: 'drug_distribution_certificate_label' })}
-              hint={formatMessage({ id: 'upload_file_hint' })}
-              required
-              customStyles={{ label: { height: '32px' } }}
-            />
-          </div>
-
-          <div className={styles.tile}>
-            <UploadGroup
-              fileList={goodDrugCert}
-              onChange={handleGoodDrugCertAdd}
-              onRemove={handleGoodDrugCertRemove}
-              multiple
-              label={formatMessage({ id: 'good_drug_certificate_label' })}
-              hint={formatMessage({ id: 'upload_file_hint' })}
-              required
-              customStyles={{ label: { height: '32px' } }}
-            />
-          </div>
+        <div className={styles.tile}>
+          <UploadGroup
+            fileList={goodDrugCert}
+            onChange={handleGoodDrugCertAdd}
+            onRemove={handleGoodDrugCertRemove}
+            multiple
+            label={formatMessage({ id: 'good_drug_certificate_label' })}
+            hint={formatMessage({ id: 'upload_file_hint' })}
+            required
+            customStyles={{ label: { height: '32px' } }}
+          />
         </div>
       </div>
 
