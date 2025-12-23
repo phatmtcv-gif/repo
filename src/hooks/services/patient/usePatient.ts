@@ -1,15 +1,14 @@
-import { mutate } from 'swr';
-import useSWR from 'swr';
+import useSWR, { mutate } from 'swr';
 import useSWRMutation from 'swr/mutation';
 
-import { UsePostJSON, UsePutJSON } from '@/hooks/api';
+import { UseGetAPI, UsePostJSON, UsePutJSON } from '@/hooks/api';
 import { PatientOnboardingPayload } from '@/pages/Home/component/RegisterModal/PatientOnboardingModal/types';
 import {
   PatientOnboardingResponse,
   VietnamesePatientData,
   VietnamesePatientDataResponse
 } from '@/types/external-patient';
-import { PatientProfileUpdateResponse, UpdatePatientProfileParams } from '@/types/user';
+import { PatientMedicalRecordResponse, PatientProfileUpdateResponse, UpdatePatientProfileParams } from '@/types/user';
 
 import { API_ENDPOINTS } from '../constants';
 
@@ -70,6 +69,26 @@ export const useSubmitPatientOnboarding = () => {
     isLoading: isMutating,
     error: error || null,
     isMutating
+  };
+};
+
+export const useGetPatientMedicalRecord = () => {
+  const getAPI = UseGetAPI();
+
+  const { data, error, isLoading, mutate } = useSWR<PatientMedicalRecordResponse>(
+    API_ENDPOINTS.PATIENT_MEDICAL_RECORD,
+    getAPI,
+    {
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false
+    }
+  );
+
+  return {
+    medicalRecord: data?.data,
+    isLoading,
+    error: error || null,
+    refetch: mutate
   };
 };
 

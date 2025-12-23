@@ -293,7 +293,7 @@ export function PatientOnboardingModal(): React.ReactElement {
           {renderStepContent()}
 
           <div className={styles.actions}>
-            {currentStep > 1 && (
+            {currentStep > 1 && currentStep < TOTAL_STEPS && (
               <Button
                 variant='outlined'
                 buttonSize='large'
