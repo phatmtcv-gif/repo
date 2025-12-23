@@ -14,6 +14,7 @@ import Confetti from './confetti.png';
 import Doctor1 from './doctor1.webp';
 import Doctor from './doctor.jpg';
 import doctorHoldingStethoscopeImg from './doctorHoldingStethoscope.jpg';
+import DoctorUpdateSuccess from './doctorUpdateSuccess.png';
 import facilitiesImg from './facilitiesImg.png';
 import certificateMobileImg from './footer/certificate_mobile.png';
 import downloadAppImg from './footer/downloadApp.png';
@@ -57,5 +58,6 @@ export {
   noticeUsImg,
   bannerImg,
   bgHomeImg,
-  certificateMobileImg
+  certificateMobileImg,
+  DoctorUpdateSuccess
 };

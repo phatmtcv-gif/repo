@@ -1,14 +1,14 @@
-import { mutate } from 'swr';
-import useSWR from 'swr';
+import useSWR, { mutate } from 'swr';
 import useSWRMutation from 'swr/mutation';
 
-import { UseGetAPI, UsePutJSON } from '@/hooks/api';
+import { UseGetAPI, UsePostJSON, UsePutJSON } from '@/hooks/api';
+import { PatientOnboardingPayload } from '@/pages/Home/component/RegisterModal/PatientOnboardingModal/types';
 import {
-  PatientMedicalRecordResponse,
-  PatientProfileUpdateResponse,
-  UpdatePatientMedicalRecordParams,
-  UpdatePatientProfileParams
-} from '@/types/user';
+  PatientOnboardingResponse,
+  VietnamesePatientData,
+  VietnamesePatientDataResponse
+} from '@/types/external-patient';
+import { PatientMedicalRecordResponse, PatientProfileUpdateResponse, UpdatePatientProfileParams } from '@/types/user';
 
 import { API_ENDPOINTS } from '../constants';
 
@@ -42,6 +42,36 @@ export const useUpdatePatientProfile = () => {
   };
 };
 
+export const useSubmitPatientOnboarding = () => {
+  const postJSON = UsePostJSON();
+
+  const {
+    trigger: originalTrigger,
+    isMutating,
+    error
+  } = useSWRMutation<PatientOnboardingResponse | null, Error, string, PatientOnboardingPayload>(
+    API_ENDPOINTS.PATIENT_ONBOARDING,
+    async (url: string, { arg }: { arg: PatientOnboardingPayload }) => {
+      return postJSON<PatientOnboardingResponse>(url, arg);
+    }
+  );
+
+  const submitOnboarding = async (
+    params: PatientOnboardingPayload
+  ): Promise<PatientOnboardingResponse | null | undefined> => {
+    const res = await originalTrigger(params);
+    await mutate(API_ENDPOINTS.PROFILE);
+    return res;
+  };
+
+  return {
+    submitOnboarding,
+    isLoading: isMutating,
+    error: error || null,
+    isMutating
+  };
+};
+
 export const useGetPatientMedicalRecord = () => {
   const getAPI = UseGetAPI();
 
@@ -69,18 +99,18 @@ export const useUpdatePatientMedicalRecord = () => {
     trigger: originalTrigger,
     isMutating,
     error
-  } = useSWRMutation<PatientMedicalRecordResponse | null, Error, string, UpdatePatientMedicalRecordParams>(
+  } = useSWRMutation<VietnamesePatientDataResponse | null, Error, string, VietnamesePatientData>(
     API_ENDPOINTS.PATIENT_MEDICAL_RECORD,
-    async (url: string, { arg }: { arg: UpdatePatientMedicalRecordParams }) => {
-      return putJSON<PatientMedicalRecordResponse>(url, arg);
+    async (url: string, { arg }: { arg: VietnamesePatientData }) => {
+      return putJSON<VietnamesePatientDataResponse>(url, arg);
     }
   );
 
   const updateMedicalRecord = async (
-    params: UpdatePatientMedicalRecordParams
-  ): Promise<PatientMedicalRecordResponse | null | undefined> => {
-    const res = await originalTrigger(params);
-    await mutate(API_ENDPOINTS.PATIENT_MEDICAL_RECORD);
+    data: VietnamesePatientData
+  ): Promise<VietnamesePatientDataResponse | null | undefined> => {
+    const res = await originalTrigger(data);
+    await mutate(API_ENDPOINTS.PROFILE);
     return res;
   };
 
