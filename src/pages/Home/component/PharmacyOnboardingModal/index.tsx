@@ -1,61 +1,61 @@
-import { Modal } from 'antd';
+import { Modal, Typography, message } from 'antd';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
+import { useNavigate } from 'react-router-dom';
 
-import { useGetModalAtom } from '@/atoms/ModalAtom';
-import AppLogo from '@/components/AppLogo/AppLogo';
-import { MODAL_TYPES } from '@/utils';
+import { BgUploadFile } from '@/assets/images';
+import { ROUTES, SuccessPageTypes } from '@/utils';
 
 import PharmacyOnboardingCard from './PharmacyOnboardingCard';
 import styles from './PharmacyOnboardingModal.module.scss';
 
-export function PharmacyOnboardingModal(): React.ReactElement {
+const { Text } = Typography;
+
+export interface PharmacyOnboardingModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function PharmacyOnboardingModal({ open, onClose }: PharmacyOnboardingModalProps): React.ReactElement {
   const { formatMessage } = useIntl();
-  const { isVisibleModal, closeModal, openModal } = useGetModalAtom();
-  const isVisible = isVisibleModal === MODAL_TYPES.PHARMACY_ONBOARDING_MODAL;
   const [resetStep, setResetStep] = useState(false);
+  const navigate = useNavigate();
 
   // Reset the step when modal opens
   useEffect(() => {
-    if (isVisible) {
+    if (open) {
       setResetStep(true);
       // Reset the reset flag after a short delay to allow the component to process it
       const timer = setTimeout(() => setResetStep(false), 100);
       return () => clearTimeout(timer);
     }
-  }, [isVisible]);
+  }, [open]);
 
   const handleClose = useCallback(() => {
-    closeModal();
-  }, [closeModal]);
+    onClose();
+  }, [onClose]);
 
-  const handleComplete = useCallback(() => {
-    closeModal();
-    openModal(MODAL_TYPES.PHARMACY_ONBOARDING_SUCCESS_MODAL);
-  }, [closeModal, openModal]);
+  const handleComplete = useCallback(async () => {
+    await new Promise((r) => setTimeout(r, 800));
+    message.success(formatMessage({ id: 'submit_profile_success' }));
+    handleClose();
+    navigate(ROUTES.SUCCESS_BOOKING, { state: { type: SuccessPageTypes.PHARMACY_PROFILE } });
+  }, [formatMessage, handleClose, navigate]);
 
   return (
-    <Modal
-      className={styles.modal}
-      open={isVisible}
-      onCancel={handleClose}
-      footer={null}
-      centered
-      width={500}
-      destroyOnClose
-      maskClosable={false}
-      closeIcon={<span className={styles.closeIcon}>✕</span>}
-    >
+    <Modal className={styles.modal} open={open} onCancel={handleClose} footer={null} centered>
       <div className={styles.header}>
-        <div className={styles.logoTitleContainer}>
-          <div className={styles.logo}>
-            <AppLogo width={48} height={48} />
-          </div>
-          <div className={styles.title}>{formatMessage({ id: 'pharmacy_onboarding_title' })}</div>
-        </div>
+        <img src={BgUploadFile} alt={formatMessage({ id: 'congratulations_alt' })} className={styles.bgUploadFile} />
       </div>
 
-      <div className={styles.divider} />
+      <div className={styles.content}>
+        <div className={styles.title}>{formatMessage({ id: 'account_created_successfully' })}</div>
+        <Text className='text-gray-600 text-sm'>
+          {formatMessage({ id: 'activate_pharmacy_account_prefix' })}{' '}
+          <Text className={styles.boldText}>{formatMessage({ id: 'activate_pharmacy_account_bold' })}</Text>
+          {formatMessage({ id: 'activate_pharmacy_account_suffix' })}
+        </Text>
+      </div>
 
       <PharmacyOnboardingCard reset={resetStep} onComplete={handleComplete} />
     </Modal>

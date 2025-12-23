@@ -7,15 +7,9 @@ import { IconMenu03 } from '@/assets/Icons';
 import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Button } from '@/components/ui';
 import { useGetMe } from '@/hooks';
-import { LoginModal, PharmacyOnboardingModal, RegisterModal } from '@/pages/Home/component';
+import { DoctorOnboardingModal, LoginModal, PharmacyOnboardingModal, RegisterModal } from '@/pages/Home/component';
 import ForgotPassword from '@/pages/Home/component/ForgotPassword';
 import ModalPendingApproval from '@/pages/Home/component/ModalPendingApproval';
-import { DoctorOnboardingModal } from '@/pages/Home/component/RegisterModal/DoctorOnboardingModal';
-import DoctorOnboardingSuccessModal from '@/pages/Home/component/RegisterModal/DoctorOnboardingSuccessModal';
-import {
-  getJustRegistered,
-  setJustRegistered
-} from '@/pages/Home/component/RegisterModal/DoctorOnboardingSuccessModal/DoctorOnboardingSuccessModal';
 import { Role } from '@/types/user';
 import {
   MODAL_TYPES,
@@ -41,14 +35,12 @@ const Header: React.FC = () => {
   const location = useLocation();
 
   const { meInfo } = useMeAtom();
-  const { openModal, isVisibleModal } = useGetModalAtom();
+  const { openModal, isVisibleModal, closeModal } = useGetModalAtom();
 
   useGetMe();
 
   const isVisibleDoctorModal = isVisibleModal === MODAL_TYPES.DOCTOR_ONBOARDING_MODAL;
   const isVisiblePharmacyModal = isVisibleModal === MODAL_TYPES.PHARMACY_ONBOARDING_MODAL;
-  const isVisibleDoctorSuccessModal = isVisibleModal === MODAL_TYPES.DOCTOR_ONBOARDING_SUCCESS_MODAL;
-  const isVisiblePharmacySuccessModal = isVisibleModal === MODAL_TYPES.PHARMACY_ONBOARDING_SUCCESS_MODAL;
 
   const name = useMemo(() => {
     switch (meInfo?.role) {
@@ -67,24 +59,11 @@ const Header: React.FC = () => {
   const isHomePage = location.pathname === ROUTES.HOME;
 
   useEffect(() => {
-    // Don't show approval modal if onboarding or success modals are visible
-    if (
-      isVisibleDoctorModal ||
-      isVisiblePharmacyModal ||
-      isVisibleDoctorSuccessModal ||
-      isVisiblePharmacySuccessModal
-    ) {
+    if (isVisibleDoctorModal || isVisiblePharmacyModal) {
       return;
     }
 
     if (!isHomePage) {
-      return;
-    }
-
-    // Check if user just registered in this session (global variable)
-    if (getJustRegistered()) {
-      // Clear the flag and don't show approval modal
-      // setJustRegistered(false);
       return;
     }
 
@@ -114,9 +93,7 @@ const Header: React.FC = () => {
     isVerified,
     isHomePage,
     isVisibleDoctorModal,
-    isVisiblePharmacyModal,
-    isVisibleDoctorSuccessModal,
-    isVisiblePharmacySuccessModal
+    isVisiblePharmacyModal
   ]);
 
   return (
@@ -152,9 +129,8 @@ const Header: React.FC = () => {
         )}
         <RegisterModal />
         <LoginModal />
-        <DoctorOnboardingModal />
-        <DoctorOnboardingSuccessModal />
-        <PharmacyOnboardingModal />
+        <DoctorOnboardingModal open={isVisibleDoctorModal} onClose={closeModal} />
+        <PharmacyOnboardingModal open={isVisiblePharmacyModal} onClose={closeModal} />
         <ForgotPassword />
         <ModalPendingApproval />
       </div>

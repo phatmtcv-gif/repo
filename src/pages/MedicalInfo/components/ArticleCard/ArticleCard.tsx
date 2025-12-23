@@ -1,6 +1,6 @@
 import { Card, Tag, Typography } from 'antd';
-import type { FC } from 'react';
 import { Link } from 'react-router-dom';
+import type { FC } from 'react';
 
 import type { Article } from '../../../../types/news';
 import styles from './ArticleCard.module.scss';

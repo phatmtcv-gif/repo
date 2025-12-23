@@ -7,22 +7,12 @@
   margin-bottom: 16px;
 }
 
-.logoTitleContainer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo {
-  flex-shrink: 0;
-}
-
 .title {
   font-size: 25px;
   font-weight: 600;
   color: $color-text;
   line-height: 31px;
-  margin-top: 0;
+  margin-top: 16px;
   font-family: 'Inter', sans-serif;
   letter-spacing: 0.15px;
   // text-align: center;
@@ -65,13 +55,10 @@
 
 // Step 1: Large screens (tablets in landscape and smaller desktops)
 @media (max-width: $screen-lg) {
-  .logoTitleContainer {
-    gap: 10px;
-  }
-
   .title {
     font-size: 22px;
     line-height: 28px;
+    margin-top: 14px;
   }
 
   .helper {
@@ -87,13 +74,10 @@
 
 // Step 2: Medium screens (tablets in portrait)
 @media (max-width: $screen-md) {
-  .logoTitleContainer {
-    gap: 8px;
-  }
-
   .title {
     font-size: 20px;
     line-height: 26px;
+    margin-top: 12px;
   }
 
   .helper {
@@ -113,13 +97,10 @@
 
 // Step 3: Small screens (mobile phones)
 @media (max-width: $screen-sm) {
-  .logoTitleContainer {
-    gap: 8px;
-  }
-
   .title {
     font-size: 18px;
     line-height: 24px;
+    margin-top: 10px;
   }
 
   .helper {

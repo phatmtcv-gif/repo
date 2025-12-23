@@ -5,22 +5,6 @@
     align-items: center;
     //   gap: 4px;
   }
-  
-  // Ensure the form item control takes full width
-  :global(.ant-form-item-control) {
-    width: 100%;
-    max-width: 100%;
-  }
-  
-  :global(.ant-form-item-control-input) {
-    width: 100%;
-    max-width: 100%;
-  }
-  
-  :global(.ant-form-item-control-input-content) {
-    width: 100%;
-    max-width: 100%;
-  }
 }
 
 /* our composed label node */
@@ -44,68 +28,8 @@
   font-size: 15px;
 }
 
-// Phone container with flex layout
-.phoneContainer {
-  display: flex !important;
-  flex-direction: row !important;
-  width: 100% !important;
-  gap: 8px !important;
-  align-items: stretch !important;
-  flex-wrap: nowrap !important;
-  box-sizing: border-box;
-}
-
-// Country code select styling
-.countrySelect {
-  flex: 0 0 85px !important;
-  width: 85px !important;
-  min-width: 85px !important;
-  max-width: 85px !important;
-  flex-shrink: 0 !important;
-
-  :global(.ant-select-selector) {
-    height: 54px !important;
-    display: flex;
-    align-items: center;
-    width: 85px !important;
-    padding: 0 8px !important;
-  }
-
-  :global(.ant-select-selection-item) {
-    padding-right: 4px !important;
-  }
-
-  :global(.ant-select-arrow) {
-    position: absolute !important;
-    right: 8px !important;
-    top: 100% !important;
-    transform: translateY(-50%) !important;
-    color: #637381;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-    svg {
-      width: 30px;
-      height: 30px;
-    }
-  }
-}
-
-// Phone input styling
-.phoneInput {
-  width: 100% !important;
-  
-  // Target the inputWrapper div inside the Input component
-  > div {
-    width: 100% !important;
-  }
-  
-  :global(.ant-input) {
-    height: 54px !important;
-    width: 100% !important;
-    box-sizing: border-box;
-  }
+.input {
+  height: 54px;
 }
 
 // Responsive Design - Step by Step Approach for Phone Input Heights
@@ -113,93 +37,21 @@
 
 // Step 1: Large screens (tablets in landscape and smaller desktops)
 @media (max-width: $screen-lg) {
-  .countrySelect {
-    :global(.ant-select-selector) {
-      height: 50px !important;
-    }
-
-    :global(.ant-select-arrow) {
-      top: 75% !important;
-      transform: translateY(-50%) !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      
-      svg {
-        width: 28px;
-        height: 28px;
-      }
-    }
-  }
-
-  .phoneInput {
-    :global(.ant-input) {
-      height: 50px !important;
-    }
+  .input {
+    height: 50px;
   }
 }
 
 // Step 2: Medium screens (tablets in portrait)
 @media (max-width: $screen-md) {
-  .countrySelect {
-    :global(.ant-select-selector) {
-      height: 46px !important;
-    }
-
-    :global(.ant-select-arrow) {
-      right: 6px !important;
-      top: 85% !important;
-      transform: translateY(-50%) !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      svg {
-        width: 26px;
-        height: 26px;
-      }
-    }
-  }
-
-  .phoneInput {
-    :global(.ant-input) {
-      height: 46px !important;
-    }
+  .input {
+    height: 46px;
   }
 }
 
 // Step 3: Small screens (mobile phones)
 @media (max-width: $screen-sm) {
-  .countrySelect {
-    flex: 0 0 80px !important;
-    width: 80px !important;
-    min-width: 80px !important;
-    max-width: 80px !important;
-
-    :global(.ant-select-selector) {
-      height: 42px !important;
-      width: 80px !important;
-      padding: 0 6px !important;
-    }
-
-    :global(.ant-select-arrow) {
-      right: 6px !important;
-      top: 75% !important;
-      // transform: translateY(-50%) !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      svg {
-        width: 24px;
-        height: 24px;
-      }
-    }
-  }
-
-  .phoneInput {
-    :global(.ant-input) {
-      height: 42px !important;
-    }
+  .input {
+    height: 42px;
   }
 }

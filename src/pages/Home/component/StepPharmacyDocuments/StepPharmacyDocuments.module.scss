@@ -1,41 +1,8 @@
-.sectionHeader {
-  margin-bottom: 16px;
-}
-
-.sectionTitle {
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  color: #000000;
-  margin: 0 0 4px 0;
-}
-
-.sectionSubtitle {
-  font-family: 'Inter', sans-serif;
-  font-weight: 400;
-  font-size: 13px;
-  line-height: 18px;
-  color: #6B7280;
-  margin: 0;
-}
-
-.required {
-  color: #EF4444;
-}
-
-.uploadSection {
-  background: #F9FAFB;
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 16px;
-}
-
 .uploadContainer {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  margin-bottom: 0;
+  margin-bottom: 24px;
   width: 100%;
 }
 
