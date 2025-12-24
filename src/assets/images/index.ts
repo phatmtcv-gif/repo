@@ -1,11 +1,12 @@
 import BacSiOiLogoImg from './BacSiOi.logo.jpg';
+import DesktopBannerImg from './Desktop-banner.jpg';
 import HMC4Img from './HMC4.png';
 import OHVNImg from './OHVN.png';
 import OnethousandDoctorImg from './OnethousandDoctor.png';
 import RectangleImg from './Rectangle.png';
 import IconZalo from './Zalo.png';
+import backgroundImg from './background.png';
 import bannerImg from './banner.jpg';
-import bgHomeImg from './bgHome.jpg';
 import BgUploadFile from './bg_upload_file.png';
 import bgroundImg from './bground.png';
 import Certificate from './certificate.png';
@@ -22,6 +23,7 @@ import noticeUsImg from './footer/noticeUs.png';
 import socialImg from './footer/social.png';
 import HeartImg from './heart.png';
 import hundredDoctorImg from './hundredDoctor.png';
+import MobileBannerImg from './mobile-banner.jpg';
 import PendingApprovalImg from './pendingApproval.png';
 import safetyImg from './safety.png';
 import SuccessApprovalImg from './successApproval.png';
@@ -57,7 +59,9 @@ export {
   socialImg,
   noticeUsImg,
   bannerImg,
-  bgHomeImg,
+  backgroundImg,
   certificateMobileImg,
-  DoctorUpdateSuccess
+  DoctorUpdateSuccess,
+  DesktopBannerImg,
+  MobileBannerImg
 };

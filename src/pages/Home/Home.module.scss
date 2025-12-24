@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: flex-start;
   margin: 0 auto;
-  max-width: 1152px;
+  // max-width: 1152px;
   height: 435px;
   border-bottom-left-radius: 24px;
   border-bottom-right-radius: 24px;
@@ -15,9 +15,14 @@
     top: 0;
     z-index: 0;
     overflow: hidden;
+    width: 100%;
+    height: 100%;
+
     img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
   }
 
@@ -112,8 +117,8 @@
 
 .heroText {
   position: absolute;
-  margin-left: 54px;
-  top: 25%;
+  margin-left: 120px;
+  top: 20%;
 
   h2 {
     font-weight: 600;
@@ -127,6 +132,27 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
     text-fill-color: transparent;
+  }
+
+  .heroDescription {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    // gap: 4px;
+
+    .heroDescriptionItem {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    span {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: -0.15px;
+      color: #2331f2;
+    }
   }
 }
 
@@ -277,6 +303,24 @@
       line-height: 48px;
       letter-spacing: 0.3px;
     }
+
+    .heroDescription {
+      .heroDescriptionItem {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+
+      span {
+        font-size: 6px;
+        line-height: 10px;
+      }
+
+      svg {
+        width: 6px;
+        height: 6px;
+      }
+    }
   }
 
   .searchHeader {
@@ -291,7 +335,7 @@
     max-width: 500px;
     height: auto;
     padding: 18px;
-    bottom: -60px;
+    bottom: -150px;
     gap: 14px;
   }
 
@@ -346,7 +390,7 @@
 
   .heroText {
     margin-left: 20px;
-    top: 12%;
+    top: 10%;
     width: calc(100% - 40px);
 
     h2 {
@@ -377,7 +421,7 @@
     width: 100%;
     padding: 16px;
     gap: 12px;
-    bottom: -55px;
+    bottom: -150px;
     border-radius: 12px;
     left: 50%;
     transform: translateX(-50%);
