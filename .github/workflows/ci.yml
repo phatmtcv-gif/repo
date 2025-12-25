@@ -1,19 +1,33 @@
 name: CI Pipeline
-
 on:
   push:
-    branches: [ dev ]
+    branches: [ main, dev ]
     
 jobs:
-  build:
-    name: Build with Docker Compose
-    runs-on: self-hosted
+  build-dev:
+    name: Build and Deploy Dev
+    if: github.ref == 'refs/heads/dev'
+    runs-on: [self-hosted, bacsioi-dev]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
+        
       - name: Build new image
         run: sudo docker compose -p bacsioi-webapps-dev build
-
+        
       - name: Deploy with minimal downtime
         run: sudo docker compose -p bacsioi-webapps-dev up -d
+
+  build-prod:
+    name: Build and Deploy Production
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, bacsioi-prod]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Build new image
+        run: sudo docker compose -p bacsioi-webapps-prod -f docker-compose-prod.yml build
+        
+      - name: Deploy with minimal downtime
+        run: sudo docker compose -p bacsioi-webapps-prod -f docker-compose-prod.yml up -d
