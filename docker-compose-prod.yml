@@ -2,7 +2,10 @@ version: '3.8'
 
 services:
   bacsioi-webapps-prod:
-    build: .
+    build:
+      context: .
+      args:
+        BUILD_MODE: production
     container_name: bacsioi-webapps-prod
     ports:
       - "3001:80"

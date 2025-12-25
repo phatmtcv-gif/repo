@@ -2,7 +2,10 @@ version: '3.8'
 
 services:
   bacsioi-webapps-dev:
-    build: .
+    build:
+      context: .
+      args:
+        BUILD_MODE: staging
     container_name: bacsioi-webapps-dev
     ports:
       - "3001:80"
