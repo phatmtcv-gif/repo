@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  bacsioi-webapps-prod:
+    build: .
+    container_name: bacsioi-webapps-prod
+    ports:
+      - "3001:80"
+    restart: unless-stopped
