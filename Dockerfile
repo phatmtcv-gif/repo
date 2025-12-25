@@ -1,6 +1,8 @@
 # Build stage
 FROM node:20-alpine AS builder
 
+ARG BUILD_MODE=staging
+
 # Install pnpm
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
@@ -15,8 +17,8 @@ RUN pnpm install
 # Copy source code
 COPY . .
 
-# Build for stg
-RUN pnpm exec vite build --mode staging
+# Build
+RUN pnpm exec vite build --mode $BUILD_MODE
 
 # stg stage
 FROM nginx:alpine
