@@ -63,37 +63,144 @@
   border-radius: 16px;
 
   :global {
+    .ant-form-item-label > label {
+      color: #212b36;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
     .ant-input,
     .ant-input-affix-wrapper,
-    .ant-picker,
-    .ant-select-selector {
+    .ant-picker {
       height: 54px;
+      background-color: #f9f9f9;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.2s ease;
+
+      &::placeholder {
+        color: #bdbdbd;
+      }
+
+      &:hover {
+        border-color: #d0d0d0;
+      }
+
+      &:focus {
+        background-color: #ffffff;
+        border-color: #2331f2;
+        box-shadow: none;
+        color: #212b36;
+      }
     }
 
     .ant-input-number {
       width: 100%;
+      background-color: #f9f9f9;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: #d0d0d0;
+      }
+
+      &.ant-input-number-focused {
+        background-color: #ffffff;
+        border-color: #2331f2;
+        box-shadow: none;
+      }
+
+      .ant-input-number-input {
+        height: 54px;
+        font-size: 15px;
+        color: #212b36;
+
+        &::placeholder {
+          color: #bdbdbd;
+        }
+      }
+
+      .ant-input-number-handler-wrap {
+        opacity: 0;
+      }
+
+      &:hover .ant-input-number-handler-wrap {
+        opacity: 1;
+      }
     }
 
-    .ant-input-number-input {
-      height: 54px;
+    .ant-select {
+      .ant-select-selector {
+        height: 54px !important;
+        background-color: #f9f9f9 !important;
+        border: 1px solid #e5e5e5 !important;
+        border-radius: 8px !important;
+        transition: all 0.2s ease;
+        padding: 0 16px !important;
+
+        .ant-select-selection-search-input {
+          height: 52px !important;
+        }
+
+        .ant-select-selection-item,
+        .ant-select-selection-placeholder {
+          line-height: 52px !important;
+          font-size: 15px;
+          color: #bdbdbd;
+        }
+      }
+
+      &:hover .ant-select-selector {
+        border-color: #d0d0d0 !important;
+      }
+
+      &.ant-select-focused .ant-select-selector {
+        background-color: #ffffff !important;
+        border-color: #2331f2 !important;
+        box-shadow: none !important;
+      }
+
+      &.ant-select-open .ant-select-selector {
+        background-color: #ffffff !important;
+        border-color: #2331f2 !important;
+      }
     }
   }
 }
 
 .metricsRow {
-  display: flex;
-  gap: 24px;
+  display: grid;
+  gap: 16px;
   margin-bottom: 16px;
+
+  &:first-of-type {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  &:nth-of-type(2) {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
 }
 
 .conditionQuestions {
   margin-top: 24px;
   margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
 .formItem {
-  flex: 1;
-  margin-bottom: 16px;
+  margin-bottom: 0;
+
+  :global {
+    .ant-form-item-label {
+      padding-bottom: 8px;
+    }
+  }
 }
 
 .medicalHistorySection {
@@ -103,6 +210,12 @@
 
 .dropdownFormItem {
   margin-bottom: 16px;
+
+  :global {
+    .ant-form-item-label {
+      padding-bottom: 8px;
+    }
+  }
 }
 
 .medicalHistoryTable {
@@ -115,12 +228,12 @@
 
 .tableRow {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr) auto;
+  grid-template-columns: 140px minmax(0, 1fr);
   border-bottom: 1px solid #e5e7eb;
   position: relative;
 
   &:last-child {
-    border-bottom: none;
+    border-bottom: 1px solid #e5e7eb;
   }
 }
 
@@ -247,26 +360,60 @@
   }
 }
 
-.deleteRecordButton {
-  color: #9ca3af;
-  font-size: 16px;
-  cursor: pointer;
-  padding: 12px 16px;
+.deleteRecordRow {
   display: flex;
   align-items: center;
   justify-content: center;
+  border-top: 1px solid #e5e7eb;
   background-color: #ffffff;
-  border-left: 1px solid #e5e7eb;
+  padding: 12px;
+}
+
+.deleteRecordButton {
+  color: #bdbdbd;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  padding: 4px;
+  transition: color 0.2s ease;
 
   &:hover {
     color: #ef4444;
-    background-color: #fee;
   }
 }
 
 .confirmationItem {
   margin-top: 24px;
   margin-bottom: 24px;
+
+  :global {
+    .ant-checkbox-wrapper {
+      font-size: 14px;
+      line-height: 22px;
+      color: #212b36;
+      align-items: flex-start;
+
+      .ant-checkbox {
+        top: 2px;
+
+        .ant-checkbox-inner {
+          width: 20px;
+          height: 20px;
+          border-radius: 4px;
+          border: 2px solid #d0d0d0;
+        }
+
+        &.ant-checkbox-checked .ant-checkbox-inner {
+          background-color: #2331f2;
+          border-color: #2331f2;
+        }
+      }
+    }
+  }
 }
 
 .submitButtonItem {
@@ -320,8 +467,13 @@
   }
 
   .metricsRow {
-    flex-direction: column;
-    gap: 0;
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  .conditionQuestions {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .tableRow {
@@ -367,8 +519,18 @@
     max-width: 100%;
   }
 
+  .metricsRow {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  .conditionQuestions {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
   .tableRow {
-    grid-template-columns: 100px minmax(0, 1fr) auto;
+    grid-template-columns: 100px minmax(0, 1fr);
   }
 }
 
@@ -394,9 +556,19 @@
     gap: 12px;
   }
 
+  .metricsRow {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  .conditionQuestions {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
   .tableRow {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto;
   }
 
   .tableLabel {
@@ -408,9 +580,7 @@
     border-bottom: 1px solid #e5e7eb;
   }
 
-  .deleteRecordButton {
-    border-left: none;
+  .deleteRecordRow {
     border-top: 1px solid #e5e7eb;
-    grid-column: 1;
   }
 }

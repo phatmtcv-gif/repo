@@ -19,8 +19,19 @@
   :global {
     .ant-input,
     .ant-input-affix-wrapper,
-    .ant-picker {
+    .ant-picker,
+    .ant-select-selector {
       height: 54px;
+    }
+
+    .ant-form-item {
+      margin-bottom: 24px;
+    }
+
+    .ant-form-item-label > label {
+      font-weight: 500;
+      font-size: 14px;
+      color: #212b36;
     }
   }
 }
@@ -32,4 +43,19 @@
 
 .formItem {
   flex: 1;
+}
+
+.genderGroup {
+  :global {
+    .ant-radio-wrapper {
+      margin-right: 32px;
+    }
+  }
+}
+
+@media (max-width: $screen-lg) {
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
 }
