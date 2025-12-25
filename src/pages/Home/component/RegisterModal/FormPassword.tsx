@@ -33,17 +33,11 @@ export function FormPassword(): React.ReactElement {
             validator: (_, value: string) => {
               if (!value) return Promise.resolve(); // required rule handles empty
 
-              // Only allow letters and numbers
-              const alphanumericOnly = /^[A-Za-z0-9]+$/;
-              if (!alphanumericOnly.test(value)) {
-                return Promise.reject(new Error(formatMessage({ id: 'password_alphanumeric_only' })));
-              }
-
-              // Must contain both letters and numbers
+              // Must contain both letters and numbers (special characters allowed)
               const hasLetter = /[A-Za-z]/.test(value);
               const hasNumber = /[0-9]/.test(value);
               if (!hasLetter || !hasNumber) {
-                return Promise.reject(new Error(formatMessage({ id: 'password_must_contain_letter_and_number' })));
+                return Promise.reject(new Error('Mật khẩu phải chứa cả chữ  và số'));
               }
 
               return Promise.resolve();

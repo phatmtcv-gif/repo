@@ -148,8 +148,22 @@ export default function LoginModal(): React.ReactElement {
             name='password'
             label={<Text className={styles.label}>{formatMessage({ id: 'password_label' })}</Text>}
             rules={[
-              { required: true, message: 'Vui lòng nhập mật khẩu' },
-              { min: 6, message: 'Mật khẩu phải có ít nhất 6 ký tự' }
+              { required: true, message: formatMessage({ id: 'password_required' }) },
+              { min: 8, message: formatMessage({ id: 'password_min_length' }) },
+              {
+                validator: (_, value: string) => {
+                  if (!value) return Promise.resolve(); // required rule handles empty
+
+                  // Must contain both letters and numbers (special characters allowed)
+                  const hasLetter = /[A-Za-z]/.test(value);
+                  const hasNumber = /[0-9]/.test(value);
+                  if (!hasLetter || !hasNumber) {
+                    return Promise.reject(new Error('Mật khẩu phải chứa cả chữ và số'));
+                  }
+
+                  return Promise.resolve();
+                }
+              }
             ]}
             className={styles.formItem}
           >
