@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { certificateMobileImg, downloadAppImg, noticeUsImg, socialImg } from '@/assets/images';
+import { downloadAppImg, socialImg } from '@/assets/images';
 import useWindowResize from '@/hooks/utils/useWindowResize';
 
 import styles from './Footer.module.scss';
@@ -19,13 +19,13 @@ const Footer = () => {
       { label: 'Chính sách bảo mật', href: '/privacy' },
       { label: 'Quy chế hoạt động', href: '/regulations' },
       { label: 'Trung tâm trợ giúp', href: '/support' }
-    ],
-    column3: [
-      { label: 'Thuật ngữ Y khoa', href: '/medical-terms' },
-      { label: 'Thiết bị y tế', href: '/medical-equipment' },
-      { label: 'Cộng đồng Bác Sỹ Ơi', href: '/community' },
-      { label: 'Tin tức - Tuyển dụng', href: '/news' }
     ]
+    // column3: [
+    //   { label: 'Thuật ngữ Y khoa', href: '/medical-terms' },
+    //   { label: 'Thiết bị y tế', href: '/medical-equipment' },
+    //   { label: 'Cộng đồng Bác Sỹ Ơi', href: '/community' },
+    //   { label: 'Tin tức - Tuyển dụng', href: '/news' }
+    // ]
   };
 
   return (
@@ -67,9 +67,9 @@ const Footer = () => {
               </div>
               <p className={styles.companyType}>CÔNG TY TNHH BACSIOI</p>
             </div>
-            <div className={styles.certifications}>
+            {/* <div className={styles.certifications}>
               <img src={noticeUsImg} alt='Đã đăng ký Bộ Công Thương' className={styles.certImage} />
-            </div>
+            </div> */}
           </div>
 
           <div className={styles.navigationSection}>
@@ -106,11 +106,11 @@ const Footer = () => {
                 Giấy phép đăng ký kinh doanh số 000000000 do Sở Kế hoạch & Đầu tư cấp lần đầu ngày 25/01/2025.
               </p>
             )}
-            {windowWidth && windowWidth <= 767 && (
+            {/* {windowWidth && windowWidth <= 767 && (
               <div className={styles.certifications}>
                 <img src={certificateMobileImg} alt='Đã đăng ký Bộ Công Thương' className={styles.certImage} />
               </div>
-            )}
+            )} */}
           </div>
           {windowWidth && windowWidth > 767 && (
             <div className={styles.socialLinks}>
