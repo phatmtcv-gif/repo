@@ -89,29 +89,10 @@ export default function Home() {
       style={{
         backgroundImage: `url(${backgroundImg})`,
         backgroundSize: 'cover',
-        // backgroundPosition: 'center',
         backgroundRepeat: 'repeat'
       }}
     >
       <section className={styles.hero}>
-        {/* <div className={styles.bgroundImg}>
-          <img src={bgroundImg} alt='bgroundImg' fetchPriority='high' width={1144} height={480} />
-        </div>
-        <div className={styles.hundredDoctorImg}>
-          <img src={hundredDoctorImg} alt='hundredDoctorImg' fetchPriority='high' width={191} height={87} />
-        </div>
-        <div className={styles.onethousandDoctorImg}>
-          <img src={OnethousandDoctorImg} alt='OnethousandDoctorImg' fetchPriority='high' width={207} height={79} />
-        </div>
-        <div className={styles.heroOverlay}>
-          <img src={Doctor1} alt='Doctor1' fetchPriority='high' width={376} height={423} />
-        </div>
-        <div className={styles.rectangleImg}>
-          <img src={RectangleImg} alt='RectangleImg' fetchPriority='high' width={100} height={100} />
-        </div>
-        <div className={styles.safetyImg}>
-          <img src={safetyImg} alt='safetyImg' fetchPriority='high' width={100} height={100} />
-        </div> */}
         <div className={styles.bannerImg}>
           <img
             src={windowWidth && windowWidth > 767 ? DesktopBannerImg : MobileBannerImg}

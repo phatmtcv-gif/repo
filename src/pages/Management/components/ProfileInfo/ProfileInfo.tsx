@@ -177,7 +177,6 @@ export default function ProfileInfo() {
             {(meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY) && (
               <DocumentsSection form={form} onDocumentChange={() => setIsFormDirty(true)} />
             )}
-            {meInfo?.role === ROLES.PATIENT && <PatientAdditionalInfoSection form={form} />}
           </main>
         </div>
       </Form>

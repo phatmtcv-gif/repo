@@ -17,13 +17,13 @@
   line-height: 24px;
   letter-spacing: -0.4px;
   color: #212b36;
-  margin-top: 24px;
+  margin-top: 12px;
   margin-bottom: 16px;
 }
 
 .formContainer {
   background: white;
-  padding: 24px;
+  // padding: 24px;
   border-radius: 16px;
 
   :global {
@@ -32,6 +32,16 @@
     .ant-picker,
     .ant-select-selector {
       height: 54px;
+    }
+
+    .ant-form-item {
+      margin-bottom: 24px;
+    }
+
+    .ant-form-item-label > label {
+      font-weight: 500;
+      font-size: 14px;
+      color: #212b36;
     }
   }
 }

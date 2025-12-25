@@ -347,13 +347,12 @@ export default function PatientMedicalProfile() {
                       style={{ width: '100%' }}
                     />
                   </Form.Item>
-                </div>
-
-                <div className={styles.metricsRow}>
                   <Form.Item name='nhom_mau' label='Nhóm máu' className={styles.formItem}>
                     <Select options={BLOOD_TYPE_OPTIONS} placeholder='Chọn nhóm máu' size='large' />
                   </Form.Item>
+                </div>
 
+                <div className={styles.conditionQuestions}>
                   <Form.Item name='huyet_ap_thap_nhat' label='Huyết áp thấp nhất?' className={styles.formItem}>
                     <Input placeholder='Nhập huyết áp thấp nhất' size='large' />
                   </Form.Item>
@@ -361,10 +360,6 @@ export default function PatientMedicalProfile() {
                   <Form.Item name='huyet_ap_cao_nhat' label='Huyết áp cao nhất?' className={styles.formItem}>
                     <Input placeholder='Nhập huyết áp cao nhất' size='large' />
                   </Form.Item>
-                </div>
-
-                {/* Health Condition Questions */}
-                <div className={styles.conditionQuestions}>
                   <Form.Item
                     name='ban_co_mac_benh_ho_hap_khong'
                     label='Bạn có mắc bệnh hô hấp không?'
@@ -400,7 +395,11 @@ export default function PatientMedicalProfile() {
 
                 {/* Medical History Section */}
                 <div className={styles.medicalHistorySection}>
-                  <Form.Item label='Tiểu sử bệnh án (nếu có)' className={styles.dropdownFormItem}>
+                  <Form.Item
+                    label='Tiểu sử bệnh án (nếu có)'
+                    className={styles.dropdownFormItem}
+                    style={{ marginBottom: '24px' }}
+                  >
                     <Select
                       value={selectedDisease}
                       onChange={handleDiseaseSelect}
@@ -534,6 +533,9 @@ export default function PatientMedicalProfile() {
                               )}
                           </div>
                         </div>
+                      </div>
+                      {/* Delete button row */}
+                      <div className={styles.deleteRecordRow}>
                         <DeleteOutlined
                           className={styles.deleteRecordButton}
                           onClick={() => handleDeleteRecord(record.id)}
