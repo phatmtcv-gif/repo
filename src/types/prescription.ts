@@ -42,6 +42,11 @@ export interface PrescriptionDoctor {
   specialty_id?: number;
   specialty_sub_name?: string;
   specialty_sub_id?: number;
+  specialty_list?: {
+    specialty_id: number;
+    specialty_name: string;
+    years_of_exp: number;
+  };
 }
 
 export interface PrescriptionAppointment {

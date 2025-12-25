@@ -237,9 +237,9 @@ const PrescriptionDetailView = ({ prescriptionId, onBack }: PrescriptionDetailVi
                 <span className={styles.label}>Chuyên khoa</span>
                 <span className={styles.value}>
                   {data?.doctor?.specialty && data?.doctor?.specialty.length > 0
-                    ? Array.from(new Set(data?.doctor?.specialty.map((s) => s.specialty_name).filter(Boolean))).join(
-                        ', '
-                      )
+                    ? Array.from(
+                        new Set(data?.doctor?.specialty_list?.map((s) => s.specialty_name).filter(Boolean))
+                      ).join(', ')
                     : data?.doctor?.specialty_name || 'Nội tổng hợp'}
                 </span>
               </div>
