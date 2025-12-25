@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { useMeAtom } from '@/atoms';
 import PageTitle from '@/components/PageTitle/PageTitle';
 import { Button } from '@/components/ui';
-import { useUpdateDoctorProfile, useUpdatePharmacyProfile } from '@/hooks';
+import { useSpecialties, useUpdateDoctorProfile, useUpdatePharmacyProfile } from '@/hooks';
 import { useUpdatePatientProfile } from '@/hooks/services/patient/usePatient';
 import { messageError, messageSuccess } from '@/hooks/utils/message';
 import type {
@@ -29,6 +29,7 @@ export default function ProfileInfo() {
   const { meInfo } = useMeAtom();
   const [form] = Form.useForm();
   const [isFormDirty, setIsFormDirty] = useState(false);
+  const { specialties } = useSpecialties();
 
   const { updateProfile: updateDoctorProfile, isLoading: isUpdatingDoctor } = useUpdateDoctorProfile();
   const { updateProfile: updatePharmacyProfile, isLoading: isUpdatingPharmacy } = useUpdatePharmacyProfile();
@@ -50,9 +51,24 @@ export default function ProfileInfo() {
       const values = await form.validateFields();
 
       if (meInfo?.role === ROLES.DOCTOR) {
+        // Map specialty array with specialty_name from specialties list
+        // Filter out empty items where specialty_id or years_of_exp is undefined
+        const specialtyArray = (values.specialty || meInfo.specialty || [])
+          .filter(
+            (item: { specialty_id?: number; years_of_exp?: number }) =>
+              item.specialty_id !== undefined && item.years_of_exp !== undefined
+          )
+          .map((item: { specialty_id: number; years_of_exp: number; specialty_name?: string }) => {
+            const specialtyInfo = specialties.find((s) => s.id === item.specialty_id);
+            return {
+              specialty_id: item.specialty_id,
+              specialty_name: item.specialty_name || specialtyInfo?.name || '',
+              years_of_exp: item.years_of_exp
+            };
+          });
+
         const updateParams: UpdateDoctorProfileParams = {
-          specialty_id: values.specialty_id || meInfo.specialty_id,
-          years_of_exp: values.yearsExperience || meInfo.years_of_exp,
+          specialty: specialtyArray,
           certificate: values.certificate || meInfo.certificate || [],
           other_certificate: values.other_certificate || meInfo.other_certificate || [],
           address: values.address || meInfo.address || '',

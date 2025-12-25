@@ -38,7 +38,11 @@ const DoctorInfo = (props: DoctorInfoProps) => {
             <IconBriefcase />
             <span className={styles.detailItemTitle}>{formatMessage({ id: 'doctor_specialization' })}</span>
           </div>
-          <span className={styles.value}>{doctor.specialty_name}</span>
+          <span className={styles.value}>
+            {doctor?.specialty && doctor.specialty?.length > 0
+              ? Array.from(new Set(doctor?.specialty?.map((s) => s?.specialty_name).filter(Boolean))).join(', ')
+              : doctor.specialty_name || ''}
+          </span>
         </div>
 
         <div className={styles.detailRow}>
