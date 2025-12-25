@@ -66,7 +66,6 @@ export interface DoctorProfile {
   address: string;
   address_clinic: string;
   specialty_id: number;
-  specialty: string;
   years_of_exp: number;
   is_verified: boolean;
   certificate: string[];
@@ -88,6 +87,13 @@ export interface DoctorProfile {
   gender: 'male' | 'female';
   address_hospital: string;
   education?: IProfileEducation[];
+  specialty?: [
+    {
+      specialty_id?: number;
+      specialty_name?: string;
+      years_of_exp?: number;
+    }
+  ];
 }
 
 export interface PharmacyProfile {
@@ -142,9 +148,7 @@ export interface IProfileEducation {
   time?: string; //example: 2005 - 2011
 }
 export interface UpdateDoctorProfileParams {
-  specialty_id: number;
   specialty?: { specialty_id: number; specialty_name: string; years_of_exp: number }[];
-  years_of_exp: number;
   certificate: string[];
   other_certificate: string[];
   address?: string;
