@@ -97,10 +97,10 @@ export function DoctorOnboardingModal(): React.ReactElement {
   const updateSpecialty = useCallback(
     (id: string, field: keyof SpecialtySection, value: number | string | null) => {
       setSpecialtySections((prev) =>
-        prev.map((section) => {
-          if (section.id === id) {
+        prev?.map((section) => {
+          if (section?.id === id) {
             if (field === 'specialtyId') {
-              const specialty = specialties.find((s) => s.id === value);
+              const specialty = specialties?.find((s) => s?.id === value);
               return { ...section, specialtyId: value as number, specialtyName: specialty?.name || '' };
             }
             return { ...section, [field]: value };
@@ -217,38 +217,48 @@ export function DoctorOnboardingModal(): React.ReactElement {
   const handleSubmit = async () => {
     try {
       // Validate required fields
-      const validSpecialties = specialtySections.filter((s) => s.specialtyId !== null);
+      const validSpecialties = specialtySections?.filter((s) => s?.specialtyId !== null);
 
-      if (validSpecialties.length === 0) {
+      if (!validSpecialties || validSpecialties?.length === 0) {
         messageError('Lỗi', 'Vui lòng chọn ít nhất một chuyên khoa');
         return;
       }
 
-      if (certificateUrls.length === 0) {
+      if (!certificateUrls || certificateUrls?.length === 0) {
         messageError('Lỗi', 'Vui lòng tải lên chứng chỉ hành nghề');
         return;
       }
 
-      if (documentUrls.length === 0) {
+      if (!documentUrls || documentUrls?.length === 0) {
         messageError('Lỗi', 'Vui lòng tải lên hồ sơ chuyên môn');
         return;
       }
 
       // Get the first specialty as primary (required by API)
-      const primarySpecialty = validSpecialties[0];
+      const primarySpecialty = validSpecialties?.[0];
+
+      if (!primarySpecialty || !primarySpecialty.specialtyId) {
+        messageError('Lỗi', 'Dữ liệu chuyên khoa không hợp lệ');
+        return;
+      }
 
       const params = {
-        specialty_id: primarySpecialty.specialtyId!,
-        years_of_exp: parseInt(primarySpecialty.experienceYears) || 0,
+        specialty_id: primarySpecialty.specialtyId,
+        years_of_exp: parseInt(primarySpecialty?.experienceYears) || 0,
         certificate: certificateUrls,
         other_certificate: documentUrls,
         education: [], // Empty array as it's required
         // Add all specialties information with years_of_exp in each specialty
-        specialty: validSpecialties.map((section) => ({
-          specialty_id: section.specialtyId!,
-          specialty_name: section.specialtyName,
-          years_of_exp: parseInt(section.experienceYears) || 0
-        }))
+        specialty: validSpecialties
+          ?.map((section) => {
+            if (!section?.specialtyId) return null;
+            return {
+              specialty_id: section.specialtyId,
+              specialty_name: section?.specialtyName,
+              years_of_exp: parseInt(section?.experienceYears) || 0
+            };
+          })
+          .filter(Boolean) as Array<{ specialty_id: number; specialty_name: string; years_of_exp: number }>
       };
 
       const response = await updateProfile(params);
@@ -291,12 +301,12 @@ export function DoctorOnboardingModal(): React.ReactElement {
 
       {/* Horizontal Scrollable Tabs */}
       <div className={styles.tabContainer}>
-        {specialtySections.map((section, index) => (
+        {specialtySections?.map((section, index) => (
           <button
-            key={section.id}
+            key={section?.id}
             type='button'
-            onClick={() => setActiveTab(section.id)}
-            className={`${styles.tabButton} ${activeTab === section.id ? styles.active : ''}`}
+            onClick={() => setActiveTab(section?.id)}
+            className={`${styles.tabButton} ${activeTab === section?.id ? styles.active : ''}`}
           >
             {formatMessage({ id: 'doctor_specialty_tab' })} {index + 1}
           </button>
@@ -306,35 +316,48 @@ export function DoctorOnboardingModal(): React.ReactElement {
       <div className={styles.content}>
         <Form form={form} layout='vertical'>
           {/* Active Tab Content */}
-          {specialtySections.map((section) => (
-            <div
-              key={section.id}
-              style={{ display: activeTab === section.id ? 'block' : 'none' }}
-              className={styles.tabContent}
-            >
-              <Form.Item label={formatMessage({ id: 'doctor_specialty_tab' })}>
-                <Select
-                  size='large'
-                  placeholder={formatMessage({ id: 'specialty_placeholder' })}
-                  options={specialties.map((s) => ({ label: s.name, value: s.id }))}
-                  value={section.specialtyId}
-                  onChange={(value) => updateSpecialty(section.id, 'specialtyId', value)}
-                  loading={isLoading}
-                />
-              </Form.Item>
+          {specialtySections?.map((section) => {
+            // Get all selected specialty IDs except current section
+            const selectedSpecialtyIds = specialtySections
+              ?.filter((s) => s?.id !== section?.id)
+              ?.map((s) => s?.specialtyId)
+              ?.filter(Boolean);
 
-              <Form.Item label={formatMessage({ id: 'doctor_experience_years_label' })}>
-                <Input
-                  size='large'
-                  type='number'
-                  suffix='năm'
-                  placeholder='5'
-                  value={section.experienceYears}
-                  onChange={(e) => updateSpecialty(section.id, 'experienceYears', e.target.value)}
-                />
-              </Form.Item>
-            </div>
-          ))}
+            // Filter out already selected specialties
+            const availableSpecialties = specialties?.filter(
+              (specialty) => !selectedSpecialtyIds?.includes(specialty?.id)
+            );
+
+            return (
+              <div
+                key={section?.id}
+                style={{ display: activeTab === section?.id ? 'block' : 'none' }}
+                className={styles.tabContent}
+              >
+                <Form.Item label={formatMessage({ id: 'doctor_specialty_tab' })}>
+                  <Select
+                    size='large'
+                    placeholder={formatMessage({ id: 'specialty_placeholder' })}
+                    options={availableSpecialties?.map((s) => ({ label: s?.name, value: s?.id }))}
+                    value={section?.specialtyId}
+                    onChange={(value) => updateSpecialty(section?.id, 'specialtyId', value)}
+                    loading={isLoading}
+                  />
+                </Form.Item>
+
+                <Form.Item label={formatMessage({ id: 'doctor_experience_years_label' })}>
+                  <Input
+                    size='large'
+                    type='number'
+                    suffix='năm'
+                    placeholder='5'
+                    value={section?.experienceYears}
+                    onChange={(e) => updateSpecialty(section?.id, 'experienceYears', e.target.value)}
+                  />
+                </Form.Item>
+              </div>
+            );
+          })}
 
           {/* Shared Upload Section - Outside the tab loop */}
           <div className={styles.uploadSection}>
