@@ -46,7 +46,7 @@ export interface PrescriptionDoctor {
     specialty_id: number;
     specialty_name: string;
     years_of_exp: number;
-  };
+  }[];
 }
 
 export interface PrescriptionAppointment {
