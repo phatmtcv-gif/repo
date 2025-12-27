@@ -36,77 +36,101 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
         <h3 className={styles.title}>Kinh nghiệm & Chuyên khoa</h3>
 
         <Form.List name='specialty'>
-          {(fields, { add, remove }) => (
-            <>
-              {fields.map(({ key, name, ...restField }) => (
-                <div key={key} className={styles.row} style={{ position: 'relative', paddingRight: 40 }}>
-                  <Form.Item
-                    {...restField}
-                    name={[name, 'specialty_id']}
-                    label={
-                      <span>
-                        Chuyên khoa <span style={{ color: 'red' }}>*</span>
-                      </span>
-                    }
-                    required={false}
-                    className={styles.formItem}
-                    rules={[{ required: true, message: 'Vui lòng chọn chuyên khoa' }]}
-                  >
-                    <Select
-                      showSearch
-                      suffixIcon={null}
-                      size='large'
-                      style={{ height: 54 }}
-                      placeholder='Ngoại tổng quát'
-                      options={specialties.map((specialty) => ({
-                        label: specialty.name,
-                        value: specialty.id
-                      }))}
-                      filterOption={(input, option) =>
-                        (option?.label as string)?.toLowerCase().includes(input.toLowerCase())
-                      }
-                    />
-                  </Form.Item>
+          {(fields, { add, remove }) => {
+            // Get all selected specialty IDs to filter them out from options
+            const getSelectedSpecialtyIds = () => {
+              const formValues = form.getFieldValue('specialty') || [];
+              return formValues.map((item: { specialty_id?: number }) => item?.specialty_id).filter(Boolean);
+            };
 
-                  <Form.Item
-                    {...restField}
-                    name={[name, 'years_of_exp']}
-                    label={
-                      <span>
-                        Năm kinh nghiệm <span style={{ color: 'red' }}>*</span>
-                      </span>
-                    }
-                    required={false}
-                    className={styles.formItem}
-                    rules={[{ required: true, message: 'Vui lòng nhập năm kinh nghiệm' }]}
-                  >
-                    <InputNumber placeholder='10' size='large' min={0} style={{ width: '100%' }} />
-                  </Form.Item>
+            return (
+              <>
+                {fields.map(({ key, name, ...restField }) => {
+                  const selectedIds = getSelectedSpecialtyIds();
+                  const currentSpecialtyId = form.getFieldValue(['specialty', name, 'specialty_id']);
 
-                  {fields.length > 1 && (
-                    <MinusCircleOutlined
-                      className={styles.deleteIcon}
-                      onClick={() => remove(name)}
-                      style={{
-                        position: 'absolute',
-                        top: '50%',
-                        right: 10,
-                        transform: 'translateY(-50%)',
-                        fontSize: 20,
-                        color: '#ff4d4f',
-                        cursor: 'pointer'
-                      }}
-                    />
-                  )}
-                </div>
-              ))}
-              <Form.Item>
-                <Button type='dashed' onClick={() => add()} block icon={<PlusOutlined />} style={{ marginBottom: 16 }}>
-                  Thêm chuyên khoa
-                </Button>
-              </Form.Item>
-            </>
-          )}
+                  // Filter out already selected specialties, except current one
+                  const availableSpecialties = specialties.filter(
+                    (specialty) => !selectedIds.includes(specialty.id) || specialty.id === currentSpecialtyId
+                  );
+
+                  return (
+                    <div key={key} className={styles.row} style={{ position: 'relative', paddingRight: 40 }}>
+                      <Form.Item
+                        {...restField}
+                        name={[name, 'specialty_id']}
+                        label={
+                          <span>
+                            Chuyên khoa <span style={{ color: 'red' }}>*</span>
+                          </span>
+                        }
+                        required={false}
+                        className={styles.formItem}
+                        rules={[{ required: true, message: 'Vui lòng chọn chuyên khoa' }]}
+                      >
+                        <Select
+                          showSearch
+                          suffixIcon={null}
+                          size='large'
+                          style={{ height: 54 }}
+                          placeholder='Ngoại tổng quát'
+                          options={availableSpecialties.map((specialty) => ({
+                            label: specialty.name,
+                            value: specialty.id
+                          }))}
+                          filterOption={(input, option) =>
+                            (option?.label as string)?.toLowerCase().includes(input.toLowerCase())
+                          }
+                        />
+                      </Form.Item>
+
+                      <Form.Item
+                        {...restField}
+                        name={[name, 'years_of_exp']}
+                        label={
+                          <span>
+                            Năm kinh nghiệm <span style={{ color: 'red' }}>*</span>
+                          </span>
+                        }
+                        required={false}
+                        className={styles.formItem}
+                        rules={[{ required: true, message: 'Vui lòng nhập năm kinh nghiệm' }]}
+                      >
+                        <InputNumber placeholder='10' size='large' min={0} style={{ width: '100%' }} />
+                      </Form.Item>
+
+                      {fields.length > 1 && (
+                        <MinusCircleOutlined
+                          className={styles.deleteIcon}
+                          onClick={() => remove(name)}
+                          style={{
+                            position: 'absolute',
+                            top: '50%',
+                            right: 10,
+                            transform: 'translateY(-50%)',
+                            fontSize: 20,
+                            color: '#ff4d4f',
+                            cursor: 'pointer'
+                          }}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+                <Form.Item>
+                  <Button
+                    type='dashed'
+                    onClick={() => add()}
+                    block
+                    icon={<PlusOutlined />}
+                    style={{ marginBottom: 16 }}
+                  >
+                    Thêm chuyên khoa
+                  </Button>
+                </Form.Item>
+              </>
+            );
+          }}
         </Form.List>
 
         <Form.Item

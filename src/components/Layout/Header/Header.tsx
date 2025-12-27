@@ -12,10 +12,7 @@ import ForgotPassword from '@/pages/Home/component/ForgotPassword';
 import ModalPendingApproval from '@/pages/Home/component/ModalPendingApproval';
 import { DoctorOnboardingModal } from '@/pages/Home/component/RegisterModal/DoctorOnboardingModal';
 import DoctorOnboardingSuccessModal from '@/pages/Home/component/RegisterModal/DoctorOnboardingSuccessModal';
-import {
-  getJustRegistered,
-  setJustRegistered
-} from '@/pages/Home/component/RegisterModal/DoctorOnboardingSuccessModal/DoctorOnboardingSuccessModal';
+import { getJustRegistered } from '@/pages/Home/component/RegisterModal/DoctorOnboardingSuccessModal/DoctorOnboardingSuccessModal';
 import { Role } from '@/types/user';
 import {
   MODAL_TYPES,
