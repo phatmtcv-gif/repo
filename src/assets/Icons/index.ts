@@ -57,3 +57,4 @@ export { default as IconUser02 } from './icon_user_02';
 export { default as IconMedicalCross } from './icon_medical_cross';
 export { default as IconPackage } from './icon_package';
 export { default as IconBookmarkCheck } from './icon_bookmark_check';
+export { default as IconMap01 } from './icon_map_01';
