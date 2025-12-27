@@ -133,81 +133,82 @@ export default function PatientAdditionalInfoSection({ form }: PatientAdditional
   return (
     <div className={styles.section}>
       <div className={styles.formContainer}>
-        <h3 className={styles.title}>Thông tin bổ sung</h3>
+        {/* <h3 className={styles.title}>Thông tin bổ sung</h3> */}
+
+        <Form.Item name='occupation' label='Nghề nghiệp hiện tại?'>
+          <Input placeholder='Nhập nghề nghiệp của bạn' size='large' />
+        </Form.Item>
+
+        <h4 className={styles.subtitle}>Chỗ ở hiện tại</h4>
 
         <div className={styles.row}>
-          <Form.Item name={['address_code', 'province_code']} label='Tỉnh/Thành phố' className={styles.formItem}>
+          <Form.Item name={['address_code', 'province_code']} label='Tỉnh' className={styles.formItem}>
             <Select
-              placeholder='Chọn tỉnh/thành phố'
+              placeholder='Tỉnh'
               size='large'
               options={provinceOptions}
               showSearch
               filterOption={(input, option) => (option?.label as string)?.toLowerCase().includes(input.toLowerCase())}
               onChange={handleProvinceChange}
+              suffixIcon={<span style={{ fontSize: '12px' }}>▼</span>}
             />
           </Form.Item>
 
-          <Form.Item name={['address_code', 'district_code']} label='Quận/Huyện' className={styles.formItem}>
+          <Form.Item name={['address_code', 'district_code']} label='Quận/huyện' className={styles.formItem}>
             <Select
-              placeholder='Chọn quận/huyện'
+              placeholder='Quận/huyện'
               size='large'
               options={districtOptions}
               disabled={!selectedProvinceCode}
               showSearch
               filterOption={(input, option) => (option?.label as string)?.toLowerCase().includes(input.toLowerCase())}
               onChange={handleDistrictChange}
+              suffixIcon={<span style={{ fontSize: '12px' }}>▼</span>}
             />
           </Form.Item>
         </div>
 
-        <div className={styles.row}>
-          <Form.Item name={['address_code', 'ward_code']} label='Phường/Xã' className={styles.formItem}>
-            <Select
-              placeholder='Chọn phường/xã'
-              size='large'
-              options={wardOptions}
-              disabled={!selectedDistrictCode}
-              showSearch
-              filterOption={(input, option) => (option?.label as string)?.toLowerCase().includes(input.toLowerCase())}
-            />
-          </Form.Item>
+        <Form.Item name={['address_code', 'ward_code']} label='Phường/Xã'>
+          <Select
+            placeholder='Phường/Xã'
+            size='large'
+            options={wardOptions}
+            disabled={!selectedDistrictCode}
+            showSearch
+            filterOption={(input, option) => (option?.label as string)?.toLowerCase().includes(input.toLowerCase())}
+            suffixIcon={<span style={{ fontSize: '12px' }}>▼</span>}
+          />
+        </Form.Item>
 
-          <Form.Item name={['address_code', 'street_info']} label='Số nhà, tên đường' className={styles.formItem}>
-            <Input placeholder='Nhập số nhà, tên đường' size='large' />
-          </Form.Item>
-        </div>
+        <Form.Item name={['address_code', 'street_info']}>
+          <Input placeholder='Nhập địa chỉ của bạn' size='large' />
+        </Form.Item>
 
-        <div className={styles.row}>
-          <Form.Item name='occupation' label='Nghề nghiệp' className={styles.formItem}>
-            <Input placeholder='Nhập nghề nghiệp' size='large' />
-          </Form.Item>
+        <Form.Item name='marital_status' label='Tình trạng hôn nhân'>
+          <Select
+            placeholder='Đã kết hôn'
+            size='large'
+            options={MARITAL_STATUS_OPTIONS}
+            suffixIcon={<span style={{ fontSize: '12px' }}>▼</span>}
+          />
+        </Form.Item>
 
-          <Form.Item name='marital_status' label='Tình trạng hôn nhân' className={styles.formItem}>
-            <Select placeholder='Chọn tình trạng hôn nhân' size='large' options={MARITAL_STATUS_OPTIONS} />
-          </Form.Item>
-        </div>
+        <Form.Item name='emergency_contact_name' label='Tên người liên lạc khẩn cấp'>
+          <Input placeholder='Nguyễn Văn B' size='large' />
+        </Form.Item>
 
-        <h4 className={styles.subtitle}>Thông tin người liên hệ khẩn cấp</h4>
-
-        <div className={styles.row}>
-          <Form.Item name='emergency_contact_name' label='Họ và tên' className={styles.formItem}>
-            <Input placeholder='Nhập họ và tên người liên hệ' size='large' />
-          </Form.Item>
-
-          <Form.Item
-            name='emergency_contact_phone'
-            label='Số điện thoại'
-            className={styles.formItem}
-            rules={[
-              {
-                pattern: /^[0-9]{10,11}$/,
-                message: 'Số điện thoại không hợp lệ'
-              }
-            ]}
-          >
-            <Input placeholder='Nhập số điện thoại' size='large' />
-          </Form.Item>
-        </div>
+        <Form.Item
+          name='emergency_contact_phone'
+          label='Số điện thoại người liên lạc khẩn cấp'
+          rules={[
+            {
+              pattern: /^[0-9]{10,11}$/,
+              message: 'Số điện thoại không hợp lệ'
+            }
+          ]}
+        >
+          <Input placeholder='090 856789' size='large' />
+        </Form.Item>
       </div>
     </div>
   );

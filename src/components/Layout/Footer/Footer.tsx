@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { IconMap01 } from '@/assets/Icons';
 import { downloadAppImg, socialImg } from '@/assets/images';
 import useWindowResize from '@/hooks/utils/useWindowResize';
 
@@ -7,6 +8,13 @@ import styles from './Footer.module.scss';
 
 const Footer = () => {
   const { width: windowWidth } = useWindowResize();
+
+  const handleAddressClick = () => {
+    const address = '44 Nguyễn Bỉnh Khiêm (nối dài), Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam';
+    const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+    window.open(googleMapsUrl, '_blank', 'noopener,noreferrer');
+  };
+
   const navigationLinks = {
     column1: [
       { label: 'Đặt lịch', href: '/appointment' },
@@ -65,7 +73,13 @@ const Footer = () => {
                   />
                 </svg>
               </div>
-              <p className={styles.companyType}>CÔNG TY TNHH BACSIOI</p>
+              <p className={styles.companyType}>CÔNG TY CP ĐẦU TƯ VÀ PHÁT TRIỂN CÔNG NGHỆ HEART RATE</p>
+              <div className={styles.companyAddress} onClick={handleAddressClick}>
+                <span>
+                  <IconMap01 />
+                </span>
+                <p>44 Nguyễn Bỉnh Khiêm (nối dài), Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam</p>
+              </div>
             </div>
             {/* <div className={styles.certifications}>
               <img src={noticeUsImg} alt='Đã đăng ký Bộ Công Thương' className={styles.certImage} />
@@ -100,12 +114,15 @@ const Footer = () => {
       <div className={styles.footerBottom}>
         <div className={styles.bottomContent}>
           <div className={styles.copyrightSection}>
-            <p className={styles.copyright}>© 2025 BacSiOi. All rights reserved.</p>
-            {windowWidth && windowWidth > 767 && (
+            <p className={styles.copyright}>
+              © 2025 BacsiOi. All rights reserved. Số Chứng Nhận ĐKKD: 0319262930, Cấp Ngày 12/11/2025, Tại Sở Kế Hoạch
+              Và Đầu Tư Thành Phố Hồ Chí Minh
+            </p>
+            {/* {windowWidth && windowWidth > 767 && (
               <p className={styles.businessInfo}>
                 Giấy phép đăng ký kinh doanh số 000000000 do Sở Kế hoạch & Đầu tư cấp lần đầu ngày 25/01/2025.
               </p>
-            )}
+            )} */}
             {/* {windowWidth && windowWidth <= 767 && (
               <div className={styles.certifications}>
                 <img src={certificateMobileImg} alt='Đã đăng ký Bộ Công Thương' className={styles.certImage} />

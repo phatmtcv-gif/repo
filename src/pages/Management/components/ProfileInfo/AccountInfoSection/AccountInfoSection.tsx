@@ -10,6 +10,7 @@ import { Radio } from '@/components/ui';
 import { DoctorProfile } from '@/types/user';
 import { DATE_FORMATS, ROLES } from '@/utils';
 
+import PatientAdditionalInfoSection from '../PatientAdditionalInfoSection/PatientAdditionalInfoSection';
 import styles from './AccountInfoSection.module.scss';
 
 interface AccountInfoSectionProps {
@@ -130,6 +131,7 @@ export default function AccountInfoSection({ form }: AccountInfoSectionProps) {
             </Radio.Group>
           </Form.Item>
         )}
+        {meInfo?.role === ROLES.PATIENT && <PatientAdditionalInfoSection form={form} />}
       </div>
     </div>
   );

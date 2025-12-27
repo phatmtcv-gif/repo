@@ -4,13 +4,17 @@ import { useCallback, useEffect, useState } from 'react';
 import { useMeAtom } from '@/atoms';
 import PageTitle from '@/components/PageTitle/PageTitle';
 import { Button } from '@/components/ui';
-import { useGetPatientMedicalRecord, useUpdatePatientMedicalRecord } from '@/hooks/services/patient/usePatient';
+import {
+  useGetPatientMedicalRecord,
+  useUpdatePatientMedicalRecord,
+  useUpdatePatientProfile
+} from '@/hooks/services/patient/usePatient';
 import { messageError, messageSuccess } from '@/hooks/utils/message';
 import { useParallelFileUpload } from '@/hooks/utils/useParallelFileUpload';
 import { CONDITION_FREQUENCY } from '@/pages/Home/component/RegisterModal/PatientOnboardingModal/constants';
 import type { VietnameseDiseaseRecord, VietnamesePatientData } from '@/types/external-patient';
 import type { UploadFileWithId } from '@/types/upload';
-import type { PatientProfile } from '@/types/user';
+import type { PatientProfile, UpdatePatientProfileParams } from '@/types/user';
 
 import { DeleteOutlined, FileTextOutlined, PlusOutlined } from '@ant-design/icons';
 
@@ -42,16 +46,18 @@ interface DiseaseRecordState {
 }
 
 export default function PatientMedicalProfile() {
-  const [form] = Form.useForm<VietnamesePatientData & { confirmation?: boolean }>();
+  const [form] = Form.useForm<VietnamesePatientData & { confirmation?: boolean; avatar?: string }>();
   const [isFormDirty, setIsFormDirty] = useState(false);
   const [diseaseRecords, setDiseaseRecords] = useState<DiseaseRecordState[]>([]);
   const [selectedDisease, setSelectedDisease] = useState<string | null>(null);
+  const [avatarChanged, setAvatarChanged] = useState(false);
   const { meInfo } = useMeAtom();
 
   const { medicalRecord, isLoading: isLoadingRecord } = useGetPatientMedicalRecord();
   const { updateMedicalRecord, isLoading: isUpdating } = useUpdatePatientMedicalRecord();
+  const { updateProfile: updatePatientProfile, isLoading: isUpdatingProfile } = useUpdatePatientProfile();
 
-  const isLoading = isLoadingRecord || isUpdating;
+  const isLoading = isLoadingRecord || isUpdating || isUpdatingProfile;
 
   const { uploadFiles } = useParallelFileUpload({
     onComplete: (results) => {
@@ -281,9 +287,20 @@ export default function PatientMedicalProfile() {
         tieu_su_benh_an: tieuSuBenhAn
       };
 
+      // Update medical record
       await updateMedicalRecord(updateParams);
+
+      // Update avatar if it has changed
+      if (avatarChanged && values.avatar) {
+        const profileUpdateParams: UpdatePatientProfileParams = {
+          avatar: values.avatar
+        };
+        await updatePatientProfile(profileUpdateParams);
+      }
+
       messageSuccess('Cập nhật thành công', 'Hồ sơ y tế đã được cập nhật');
       setIsFormDirty(false);
+      setAvatarChanged(false);
     } catch (error) {
       console.error('Validation failed:', error);
       messageError('Cập nhật thất bại', 'Vui lòng kiểm tra lại thông tin đã nhập');
@@ -313,7 +330,10 @@ export default function PatientMedicalProfile() {
               form={form}
               name={(meInfo as PatientProfile)?.full_name || ''}
               avatarInitial={meInfo?.avatar || 'https://cdn-icons-png.flaticon.com/512/1430/1430453.png'}
-              onAvatarChange={() => setIsFormDirty(true)}
+              onAvatarChange={() => {
+                setIsFormDirty(true);
+                setAvatarChanged(true);
+              }}
             />
           </aside>
 
@@ -347,13 +367,12 @@ export default function PatientMedicalProfile() {
                       style={{ width: '100%' }}
                     />
                   </Form.Item>
-                </div>
-
-                <div className={styles.metricsRow}>
                   <Form.Item name='nhom_mau' label='Nhóm máu' className={styles.formItem}>
                     <Select options={BLOOD_TYPE_OPTIONS} placeholder='Chọn nhóm máu' size='large' />
                   </Form.Item>
+                </div>
 
+                <div className={styles.conditionQuestions}>
                   <Form.Item name='huyet_ap_thap_nhat' label='Huyết áp thấp nhất?' className={styles.formItem}>
                     <Input placeholder='Nhập huyết áp thấp nhất' size='large' />
                   </Form.Item>
@@ -361,10 +380,6 @@ export default function PatientMedicalProfile() {
                   <Form.Item name='huyet_ap_cao_nhat' label='Huyết áp cao nhất?' className={styles.formItem}>
                     <Input placeholder='Nhập huyết áp cao nhất' size='large' />
                   </Form.Item>
-                </div>
-
-                {/* Health Condition Questions */}
-                <div className={styles.conditionQuestions}>
                   <Form.Item
                     name='ban_co_mac_benh_ho_hap_khong'
                     label='Bạn có mắc bệnh hô hấp không?'
@@ -400,7 +415,11 @@ export default function PatientMedicalProfile() {
 
                 {/* Medical History Section */}
                 <div className={styles.medicalHistorySection}>
-                  <Form.Item label='Tiểu sử bệnh án (nếu có)' className={styles.dropdownFormItem}>
+                  <Form.Item
+                    label='Tiểu sử bệnh án (nếu có)'
+                    className={styles.dropdownFormItem}
+                    style={{ marginBottom: '24px' }}
+                  >
                     <Select
                       value={selectedDisease}
                       onChange={handleDiseaseSelect}
@@ -534,6 +553,9 @@ export default function PatientMedicalProfile() {
                               )}
                           </div>
                         </div>
+                      </div>
+                      {/* Delete button row */}
+                      <div className={styles.deleteRecordRow}>
                         <DeleteOutlined
                           className={styles.deleteRecordButton}
                           onClick={() => handleDeleteRecord(record.id)}

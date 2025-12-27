@@ -21,7 +21,6 @@ import AccountInfoSection from './AccountInfoSection/AccountInfoSection';
 import CredentialsSection from './CredentialsSection/CredentialsSection';
 import DocumentsSection from './DocumentSection/DocumentsSection';
 import EducationSection from './EducationSection/EducationSection';
-import PatientAdditionalInfoSection from './PatientAdditionalInfoSection/PatientAdditionalInfoSection';
 import styles from './ProfileInfo.module.scss';
 import ProfileSidebar from './ProfileSidebar/ProfileSidebar';
 
@@ -177,7 +176,6 @@ export default function ProfileInfo() {
             {(meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY) && (
               <DocumentsSection form={form} onDocumentChange={() => setIsFormDirty(true)} />
             )}
-            {meInfo?.role === ROLES.PATIENT && <PatientAdditionalInfoSection form={form} />}
           </main>
         </div>
       </Form>
