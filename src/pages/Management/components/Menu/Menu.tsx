@@ -148,7 +148,7 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
           {meInfo?.role && ROLE_LABELS[meInfo?.role]}
         </Tag>
         <div className={styles.doctorName}>
-          {meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile).full_name || ''}
+          {meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile)?.full_name || ''}
         </div>
       </div>
 

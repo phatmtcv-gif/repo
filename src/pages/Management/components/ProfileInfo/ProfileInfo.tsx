@@ -163,7 +163,7 @@ export default function ProfileInfo() {
           <aside className={styles.sidebar}>
             <ProfileSidebar
               form={form}
-              name={meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile).full_name || ''}
+              name={meInfo?.role === ROLES.PHARMACY ? meInfo.pharmacy_name : (meInfo as DoctorProfile)?.full_name || ''}
               avatarInitial={meInfo?.avatar || 'https://cdn-icons-png.flaticon.com/512/1430/1430453.png'}
               onAvatarChange={() => setIsFormDirty(true)}
             />

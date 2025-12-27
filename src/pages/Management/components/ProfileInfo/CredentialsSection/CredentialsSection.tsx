@@ -1,4 +1,3 @@
-import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Form, Input, InputNumber, Select } from 'antd';
 import type { FormInstance } from 'antd';
 import { useEffect } from 'react';
@@ -6,6 +5,8 @@ import { useEffect } from 'react';
 import { useMeAtom } from '@/atoms';
 import { useSpecialties } from '@/hooks';
 import { ROLES } from '@/utils';
+
+import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
 
 import styles from './CredentialsSection.module.scss';
 
@@ -18,14 +19,14 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
   const { specialties } = useSpecialties();
 
   useEffect(() => {
-    if (meInfo && meInfo.role === ROLES.DOCTOR) {
+    if (meInfo && meInfo?.role === ROLES.DOCTOR) {
       // Load specialty data from meInfo, or empty array if none exists
       const specialtyData = meInfo?.specialty && meInfo?.specialty?.length > 0 ? meInfo?.specialty : [];
 
       form.setFieldsValue({
         specialty: specialtyData,
-        hospital: meInfo.hospital || '',
-        address_hospital: meInfo.address_hospital || ''
+        hospital: meInfo?.hospital || '',
+        address_hospital: meInfo?.address_hospital || ''
       });
     }
   }, [meInfo, form]);
@@ -40,18 +41,18 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
             // Get all selected specialty IDs to filter them out from options
             const getSelectedSpecialtyIds = () => {
               const formValues = form.getFieldValue('specialty') || [];
-              return formValues.map((item: { specialty_id?: number }) => item?.specialty_id).filter(Boolean);
+              return formValues?.map((item: { specialty_id?: number }) => item?.specialty_id)?.filter(Boolean);
             };
 
             return (
               <>
-                {fields.map(({ key, name, ...restField }) => {
+                {fields?.map(({ key, name, ...restField }) => {
                   const selectedIds = getSelectedSpecialtyIds();
                   const currentSpecialtyId = form.getFieldValue(['specialty', name, 'specialty_id']);
 
                   // Filter out already selected specialties, except current one
-                  const availableSpecialties = specialties.filter(
-                    (specialty) => !selectedIds.includes(specialty.id) || specialty.id === currentSpecialtyId
+                  const availableSpecialties = specialties?.filter(
+                    (specialty) => !selectedIds?.includes(specialty?.id) || specialty?.id === currentSpecialtyId
                   );
 
                   return (
@@ -74,12 +75,12 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
                           size='large'
                           style={{ height: 54 }}
                           placeholder='Ngoại tổng quát'
-                          options={availableSpecialties.map((specialty) => ({
-                            label: specialty.name,
-                            value: specialty.id
+                          options={availableSpecialties?.map((specialty) => ({
+                            label: specialty?.name,
+                            value: specialty?.id
                           }))}
                           filterOption={(input, option) =>
-                            (option?.label as string)?.toLowerCase().includes(input.toLowerCase())
+                            (option?.label as string)?.toLowerCase()?.includes(input?.toLowerCase())
                           }
                         />
                       </Form.Item>
@@ -99,7 +100,7 @@ export default function CredentialsSection({ form }: CredentialsSectionProps) {
                         <InputNumber placeholder='10' size='large' min={0} style={{ width: '100%' }} />
                       </Form.Item>
 
-                      {fields.length > 1 && (
+                      {fields?.length > 1 && (
                         <MinusCircleOutlined
                           className={styles.deleteIcon}
                           onClick={() => remove(name)}

@@ -18,11 +18,11 @@ export default function EducationSection({ form }: EducationSectionProps) {
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    if (meInfo && meInfo.role === ROLES.DOCTOR && meInfo.education) {
-      const educationWithYears = meInfo.education.map((item) => {
-        if (!item.time) return item;
+    if (meInfo && meInfo?.role === ROLES.DOCTOR && meInfo?.education) {
+      const educationWithYears = meInfo?.education?.map((item) => {
+        if (!item?.time) return item;
 
-        const [from, to] = item.time.split('-').map((part) => part.trim());
+        const [from, to] = item?.time?.split('-')?.map((part) => part?.trim()) || [];
 
         return {
           ...item,
@@ -66,17 +66,17 @@ export default function EducationSection({ form }: EducationSectionProps) {
               {fields.length === 0 && <div className={styles.emptyState}>Chưa có thông tin trình độ học vấn</div>}
 
               <div className={styles.list}>
-                {fields.map((field, index) => (
-                  <div key={field.key} className={styles.item}>
+                {fields?.map((field, index) => (
+                  <div key={field?.key} className={styles.item}>
                     <Form.Item
                       noStyle
-                      shouldUpdate={(prev, cur) => prev.education?.[field.name] !== cur.education?.[field.name]}
+                      shouldUpdate={(prev, cur) => prev?.education?.[field?.name] !== cur?.education?.[field?.name]}
                     >
                       {({ getFieldValue }) => {
-                        const value = getFieldValue(['education', field.name]) || {};
-                        const isNewItem = !value.title && !value.time && !value.description;
+                        const value = getFieldValue(['education', field?.name]) || {};
+                        const isNewItem = !value?.title && !value?.time && !value?.description;
                         const displayTime =
-                          value.from_year && value.to_year ? `${value.from_year} - ${value.to_year}` : value.time;
+                          value?.from_year && value?.to_year ? `${value?.from_year} - ${value?.to_year}` : value?.time;
 
                         return (
                           <div className={styles.itemHeader}>
@@ -84,12 +84,12 @@ export default function EducationSection({ form }: EducationSectionProps) {
                               className={styles.itemText}
                               onClick={() => setEditingIndex((prev) => (prev === index ? null : index))}
                             >
-                              <div className={styles.itemTitle}>{value.title}</div>
-                              {(value.description || displayTime) && (
+                              <div className={styles.itemTitle}>{value?.title}</div>
+                              {(value?.description || displayTime) && (
                                 <div className={styles.itemMeta}>
                                   {displayTime && <span className={styles.itemTime}>{displayTime}</span>}
-                                  {value.description && (
-                                    <span className={styles.itemDescription}>{value.description}</span>
+                                  {value?.description && (
+                                    <span className={styles.itemDescription}>{value?.description}</span>
                                   )}
                                 </div>
                               )}
@@ -101,7 +101,7 @@ export default function EducationSection({ form }: EducationSectionProps) {
                                   size='small'
                                   onClick={() => {
                                     setEditingIndex(null);
-                                    remove(field.name);
+                                    remove(field?.name);
                                   }}
                                 >
                                   Đóng
@@ -115,7 +115,7 @@ export default function EducationSection({ form }: EducationSectionProps) {
                                   >
                                     {editingIndex === index ? 'Đóng' : 'Chỉnh sửa'}
                                   </AntButton>
-                                  <AntButton type='text' danger size='small' onClick={() => remove(field.name)}>
+                                  <AntButton type='text' danger size='small' onClick={() => remove(field?.name)}>
                                     Xoá
                                   </AntButton>
                                 </>
@@ -131,7 +131,7 @@ export default function EducationSection({ form }: EducationSectionProps) {
                         <Form.Item
                           {...field}
                           label='Nơi công tác / Tên trường / chuyên ngành'
-                          name={[field.name, 'title']}
+                          name={[field?.name, 'title']}
                           rules={[
                             {
                               required: true,
@@ -147,7 +147,7 @@ export default function EducationSection({ form }: EducationSectionProps) {
                           <Form.Item
                             {...field}
                             label='Từ năm'
-                            name={[field.name, 'from_year']}
+                            name={[field?.name, 'from_year']}
                             rules={[{ required: true, message: 'Vui lòng nhập năm bắt đầu' }]}
                             className={styles.formItem}
                           >
@@ -156,12 +156,12 @@ export default function EducationSection({ form }: EducationSectionProps) {
                           <Form.Item
                             {...field}
                             label='Đến năm'
-                            name={[field.name, 'to_year']}
+                            name={[field?.name, 'to_year']}
                             rules={[
                               { required: true, message: 'Vui lòng nhập năm kết thúc' },
                               {
                                 validator: (_, value) => {
-                                  const fromYear = form.getFieldValue(['education', field.name, 'from_year']);
+                                  const fromYear = form.getFieldValue(['education', field?.name, 'from_year']);
 
                                   if (!value || !fromYear) {
                                     return Promise.resolve();
@@ -183,7 +183,7 @@ export default function EducationSection({ form }: EducationSectionProps) {
                         <Form.Item
                           {...field}
                           label='Mô tả chi tiết'
-                          name={[field.name, 'description']}
+                          name={[field?.name, 'description']}
                           className={styles.description}
                           rules={[{ required: false }]}
                         >

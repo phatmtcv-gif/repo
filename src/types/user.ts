@@ -60,7 +60,7 @@ export interface DoctorProfile {
   id: number;
   avatar?: string;
   role: Extract<Role, 'doctor'>;
-  full_name: string;
+  full_name?: string;
   image?: string;
   phone: string;
   address: string;
