@@ -164,7 +164,7 @@ const MakeAppointmentModal = (props: MakeAppointmentModalProps) => {
 
         <div className={styles.priceSection}>
           <span className={styles.priceLabel}>Phí khám bệnh(tham khảo)</span>
-          <span className={styles.priceValue}>{formatNumber(fee || 0)} đ/giờ</span>
+          <span className={styles.priceValue}>{formatNumber(fee || 0)} đ/lần</span>
         </div>
 
         <div className={styles.dateTimeSection}>
