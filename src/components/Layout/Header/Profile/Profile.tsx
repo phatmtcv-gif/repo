@@ -15,11 +15,12 @@ import {
   IconUserCircle,
   IconWarning
 } from '@/assets/Icons';
+import { useMeAtom } from '@/atoms';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import { Tag } from '@/components/ui';
 import { useLogout, useNotificationCount } from '@/hooks';
 import { useIsMobile } from '@/hooks/utils';
-import { Role } from '@/types/user';
+import { PharmacyProfile, Role } from '@/types/user';
 import { ListMenuKeys, MODAL_TYPES, ROLES, ROLE_LABELS, ROUTES } from '@/utils';
 
 import NotificationDropdown, { NotificationDropdownRef } from './NotificationDropdown/NotificationDropdown';
@@ -37,6 +38,8 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
   const [notificationDropdownOpen, setNotificationDropdownOpen] = useState(false);
   const notificationDropdownRef = useRef<NotificationDropdownRef>(null);
   const navigate = useNavigate();
+
+  const { meInfo } = useMeAtom();
 
   const { formatMessage } = useIntl();
   const { logout } = useLogout();
@@ -64,6 +67,23 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
     } else if (role === ROLES.PHARMACY) {
       openModal(MODAL_TYPES.PHARMACY_ONBOARDING_MODAL);
     }
+  };
+
+  // Check if pharmacy certificates are missing
+  const isPharmacyCertificatesMissing = () => {
+    if (role !== ROLES.PHARMACY || !meInfo) return false;
+
+    // Type narrowing for pharmacy profile
+    const pharmacyInfo = meInfo as PharmacyProfile;
+
+    const hasBusinessLicense = pharmacyInfo?.business_license && pharmacyInfo?.business_license?.length > 0;
+    const hasCertOfEligibility =
+      pharmacyInfo?.cert_of_eligibility_pharmacy && pharmacyInfo?.cert_of_eligibility_pharmacy?.length > 0;
+    const hasCertDrugDistribution =
+      pharmacyInfo?.cert_drug_distribution && pharmacyInfo?.cert_drug_distribution?.length > 0;
+    const hasCertGoodMedicine = pharmacyInfo?.cert_good_medicine && pharmacyInfo?.cert_good_medicine?.length > 0;
+
+    return !hasBusinessLicense || !hasCertOfEligibility || !hasCertDrugDistribution || !hasCertGoodMedicine;
   };
   const renderMenu = () => {
     switch (role) {
@@ -138,9 +158,19 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
           <>
             <div className={styles.menuTile}>Thông tin nhà thuốc</div>
             {!isVerified && (
-              <div className={styles.menuItem} onClick={handleUpdateCertificate}>
+              <div
+                className={styles.menuItem}
+                style={{ backgroundColor: '#FFAB0014' }}
+                onClick={isPharmacyCertificatesMissing() ? handleUpdateCertificate : undefined}
+              >
                 <IconWarning />
-                <span>{formatMessage({ id: 'update_certificate_menu' })}</span>
+                {isPharmacyCertificatesMissing() ? (
+                  <span>{formatMessage({ id: 'update_certificate_menu' })}</span>
+                ) : (
+                  <span style={{ fontSize: '12px', fontWeight: 400, color: '#B76E00' }}>
+                    {'Hồ sơ của bạn đang chờ phê duyệt'}
+                  </span>
+                )}
               </div>
             )}
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
