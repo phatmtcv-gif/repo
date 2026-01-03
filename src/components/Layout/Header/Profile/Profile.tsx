@@ -161,16 +161,12 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
               <div
                 className={styles.menuItem}
                 style={{ backgroundColor: '#FFAB0014' }}
-                onClick={isPharmacyCertificatesMissing() ? handleUpdateCertificate : undefined}
+                onClick={handleUpdateCertificate}
               >
-                <IconWarning />
-                {isPharmacyCertificatesMissing() ? (
-                  <span>{formatMessage({ id: 'update_certificate_menu' })}</span>
-                ) : (
-                  <span style={{ fontSize: '12px', fontWeight: 400, color: '#B76E00' }}>
-                    {'Hồ sơ của bạn đang chờ phê duyệt'}
-                  </span>
-                )}
+                <IconClock type='primary' />
+                <span style={{ fontSize: '12px', fontWeight: 400, color: '#B76E00' }}>
+                  {'Hồ sơ của bạn đang chờ phê duyệt'}
+                </span>
               </div>
             )}
             <div className={styles.menuItem} onClick={() => handleMenuItemClick(ListMenuKeys.ACCOUNT_INFO)}>
