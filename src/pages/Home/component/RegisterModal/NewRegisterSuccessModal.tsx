@@ -14,6 +14,7 @@ import styles from './NewRegisterSuccessModal.module.scss';
 const { Text } = Typography;
 
 interface RoleContent {
+  prefixText: string;
   boldText: string;
   suffixText: string;
 }
@@ -27,21 +28,25 @@ export default function NewRegisterSuccessModal(): React.ReactElement {
     switch (role) {
       case ROLES.PATIENT:
         return {
+          prefixText: formatMessage({ id: 'register_activate_prefix' }),
           boldText: formatMessage({ id: 'register_patient_account_bold' }),
           suffixText: formatMessage({ id: 'register_patient_account_suffix' })
         };
       case ROLES.DOCTOR:
         return {
+          prefixText: 'Để',
           boldText: formatMessage({ id: 'register_doctor_account_bold' }),
           suffixText: formatMessage({ id: 'register_doctor_account_suffix' })
         };
       case ROLES.PHARMACY:
         return {
+          prefixText: 'Để',
           boldText: formatMessage({ id: 'register_pharmacy_account_bold' }),
           suffixText: formatMessage({ id: 'register_pharmacy_account_suffix' })
         };
       default:
         return {
+          prefixText: formatMessage({ id: 'register_activate_prefix' }),
           boldText: formatMessage({ id: 'register_patient_account_bold' }),
           suffixText: formatMessage({ id: 'register_patient_account_suffix' })
         };
@@ -97,8 +102,7 @@ export default function NewRegisterSuccessModal(): React.ReactElement {
         <Text className={styles.successTitle}>{formatMessage({ id: 'register_account_created_title' })}</Text>
 
         <Text className={styles.bodyText}>
-          {formatMessage({ id: 'register_activate_prefix' })}{' '}
-          <strong className={styles.boldText}>{roleContent.boldText}</strong>
+          {roleContent.prefixText} <strong className={styles.boldText}>{roleContent.boldText}</strong>
           {roleContent.suffixText}
         </Text>
 
