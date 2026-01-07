@@ -484,27 +484,28 @@ export function DoctorOnboardingModal(): React.ReactElement {
                       <label className={styles.uploadLabel}>
                         {formatMessage({ id: 'doctor_certificate_label' })} <span className={styles.required}>*</span>
                       </label>
-
-                      <Upload
-                        beforeUpload={(file, fileList) => {
-                          const uploadFiles: UploadFile[] = fileList.map((f) => ({
-                            uid: `${Date.now()}-${Math.random()}`,
-                            name: f.name,
-                            status: 'uploading',
-                            originFileObj: f
-                          }));
-                          handleCertificateUpload(section.id, uploadFiles);
-                          return false;
-                        }}
-                        showUploadList={false}
-                        accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
-                        multiple
-                      >
-                        <button type='button' className={styles.uploadBox}>
-                          <CloudUploadOutlined className={styles.uploadIcon} />
-                          <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
-                        </button>
-                      </Upload>
+                      {section.certificateFiles.length === 0 && (
+                        <Upload
+                          beforeUpload={(file, fileList) => {
+                            const uploadFiles: UploadFile[] = fileList.map((f) => ({
+                              uid: `${Date.now()}-${Math.random()}`,
+                              name: f.name,
+                              status: 'uploading',
+                              originFileObj: f
+                            }));
+                            handleCertificateUpload(section.id, uploadFiles);
+                            return false;
+                          }}
+                          showUploadList={false}
+                          accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
+                          multiple
+                        >
+                          <button type='button' className={styles.uploadBox}>
+                            <CloudUploadOutlined className={styles.uploadIcon} />
+                            <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
+                          </button>
+                        </Upload>
+                      )}
 
                       {section.certificateFiles.length > 0 && (
                         <div className={styles.fileList}>
@@ -528,26 +529,28 @@ export function DoctorOnboardingModal(): React.ReactElement {
                         {formatMessage({ id: 'doctor_other_documents_label' })}{' '}
                         <span className={styles.required}>*</span>
                       </label>
-                      <Upload
-                        beforeUpload={(file, fileList) => {
-                          const uploadFiles: UploadFile[] = fileList.map((f) => ({
-                            uid: `${Date.now()}-${Math.random()}`,
-                            name: f.name,
-                            status: 'uploading',
-                            originFileObj: f
-                          }));
-                          handleDocumentUpload(section.id, uploadFiles);
-                          return false;
-                        }}
-                        showUploadList={false}
-                        accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
-                        multiple
-                      >
-                        <button type='button' className={styles.uploadBox}>
-                          <CloudUploadOutlined className={styles.uploadIcon} />
-                          <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
-                        </button>
-                      </Upload>
+                      {section.documentFiles.length === 0 && (
+                        <Upload
+                          beforeUpload={(file, fileList) => {
+                            const uploadFiles: UploadFile[] = fileList.map((f) => ({
+                              uid: `${Date.now()}-${Math.random()}`,
+                              name: f.name,
+                              status: 'uploading',
+                              originFileObj: f
+                            }));
+                            handleDocumentUpload(section.id, uploadFiles);
+                            return false;
+                          }}
+                          showUploadList={false}
+                          accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
+                          multiple
+                        >
+                          <button type='button' className={styles.uploadBox}>
+                            <CloudUploadOutlined className={styles.uploadIcon} />
+                            <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
+                          </button>
+                        </Upload>
+                      )}
                       {section.documentFiles.length > 0 && (
                         <div className={styles.fileList}>
                           {section.documentFiles.map((file) => (
