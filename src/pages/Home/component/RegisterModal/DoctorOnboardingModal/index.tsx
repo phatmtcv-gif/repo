@@ -1,5 +1,5 @@
 import { Checkbox, Form, Input, Modal, Select, Typography, Upload, UploadFile } from 'antd';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { useGetModalAtom } from '@/atoms/ModalAtom';
@@ -53,6 +53,10 @@ export function DoctorOnboardingModal(): React.ReactElement {
 
   const [isCheckboxChecked, setIsCheckboxChecked] = useState(false);
 
+  // Debounce refs for upload handlers
+  const certificateUploadTimeoutRef = useRef<{ [key: string]: NodeJS.Timeout }>({});
+  const documentUploadTimeoutRef = useRef<{ [key: string]: NodeJS.Timeout }>({});
+
   const { specialties, isLoading } = useSpecialties();
   const { updateProfile, isLoading: isUpdating } = useUpdateDoctorProfile();
   const { uploadFiles, isUploading } = useParallelFileUpload({
@@ -69,6 +73,12 @@ export function DoctorOnboardingModal(): React.ReactElement {
 
   // Reset all fields and state
   const resetForm = useCallback(() => {
+    // Clear all pending upload timeouts
+    Object.values(certificateUploadTimeoutRef.current).forEach((timeout) => clearTimeout(timeout));
+    Object.values(documentUploadTimeoutRef.current).forEach((timeout) => clearTimeout(timeout));
+    certificateUploadTimeoutRef.current = {};
+    documentUploadTimeoutRef.current = {};
+
     // Reset specialty sections to initial state with empty upload arrays
     setSpecialtySections([
       {
@@ -129,114 +139,136 @@ export function DoctorOnboardingModal(): React.ReactElement {
     [specialties]
   );
 
-  // Handle certificate file upload for a specific specialty section
+  // Handle certificate file upload for a specific specialty section (with debounce)
   const handleCertificateUpload = useCallback(
     async (sectionId: string, fileList: UploadFile[]) => {
-      // Update the section's certificate files
+      // Clear previous debounce timeout for this section
+      if (certificateUploadTimeoutRef.current[sectionId]) {
+        clearTimeout(certificateUploadTimeoutRef.current[sectionId]);
+      }
+
+      // Update the section's certificate files immediately for UI feedback
       setSpecialtySections((prev) =>
         prev.map((section) => (section.id === sectionId ? { ...section, certificateFiles: fileList } : section))
       );
 
-      const filesToUpload: UploadFileWithId[] = fileList
-        .filter((file) => file.originFileObj && !file.url && file.status !== 'done')
-        .map((file) => ({
-          id: `cert-${file.uid}`,
-          file: file.originFileObj as File,
-          category: 'others' as const
-        }));
+      // Debounce the actual upload by 300ms
+      certificateUploadTimeoutRef.current[sectionId] = setTimeout(async () => {
+        const filesToUpload: UploadFileWithId[] = fileList
+          .filter((file) => file.originFileObj && !file.url && file.status !== 'done')
+          .map((file) => ({
+            id: `cert-${file.uid}`,
+            file: file.originFileObj as File,
+            category: 'others' as const
+          }));
 
-      if (filesToUpload.length > 0) {
-        try {
-          const uploadResults = await uploadFiles(filesToUpload);
+        if (filesToUpload.length > 0) {
+          try {
+            const uploadResults = await uploadFiles(filesToUpload);
 
-          const updatedFileList = fileList.map((file) => {
-            const uploadResult = uploadResults.find((result) => result.fileId === `cert-${file.uid}`);
-            if (uploadResult && uploadResult.status === 'completed' && uploadResult.uploadedUrl) {
-              return {
-                ...file,
-                status: 'done' as const,
-                url: uploadResult.uploadedUrl
-              };
-            }
-            return file;
-          });
+            const updatedFileList = fileList.map((file) => {
+              const uploadResult = uploadResults.find((result) => result.fileId === `cert-${file.uid}`);
+              if (uploadResult && uploadResult.status === 'completed' && uploadResult.uploadedUrl) {
+                return {
+                  ...file,
+                  status: 'done' as const,
+                  url: uploadResult.uploadedUrl
+                };
+              }
+              return file;
+            });
 
-          const newUrls = uploadResults
-            .filter((result) => result.status === 'completed' && result.uploadedUrl)
-            .map((result) => result.uploadedUrl!);
+            const newUrls = uploadResults
+              .filter((result) => result.status === 'completed' && result.uploadedUrl)
+              .map((result) => result.uploadedUrl!);
 
-          // Update the section with completed uploads
-          setSpecialtySections((prev) =>
-            prev.map((section) =>
-              section.id === sectionId
-                ? {
+            // Update the section with completed uploads
+            setSpecialtySections((prev) => {
+              const updated = prev.map((section) => {
+                if (section.id === sectionId) {
+                  const updatedSection = {
                     ...section,
                     certificateFiles: updatedFileList,
                     certificateUrls: [...section.certificateUrls, ...newUrls]
-                  }
-                : section
-            )
-          );
-        } catch (error) {
-          console.error('Error uploading certificates:', error);
+                  };
+                  return updatedSection;
+                }
+                return section;
+              });
+              return updated;
+            });
+          } catch (error) {
+            console.error('Error uploading certificates:', error);
+          }
         }
-      }
+      }, 300); // 300ms debounce
     },
     [uploadFiles]
   );
 
-  // Handle document file upload for a specific specialty section
+  // Handle document file upload for a specific specialty section (with debounce)
   const handleDocumentUpload = useCallback(
     async (sectionId: string, fileList: UploadFile[]) => {
-      // Update the section's document files
+      // Clear previous debounce timeout for this section
+      if (documentUploadTimeoutRef.current[sectionId]) {
+        clearTimeout(documentUploadTimeoutRef.current[sectionId]);
+      }
+
+      // Update the section's document files immediately for UI feedback
       setSpecialtySections((prev) =>
         prev.map((section) => (section.id === sectionId ? { ...section, documentFiles: fileList } : section))
       );
 
-      const filesToUpload: UploadFileWithId[] = fileList
-        .filter((file) => file.originFileObj && !file.url && file.status !== 'done')
-        .map((file) => ({
-          id: `doc-${file.uid}`,
-          file: file.originFileObj as File,
-          category: 'others' as const
-        }));
+      // Debounce the actual upload by 300ms
+      documentUploadTimeoutRef.current[sectionId] = setTimeout(async () => {
+        const filesToUpload: UploadFileWithId[] = fileList
+          .filter((file) => file.originFileObj && !file.url && file.status !== 'done')
+          .map((file) => ({
+            id: `doc-${file.uid}`,
+            file: file.originFileObj as File,
+            category: 'others' as const
+          }));
 
-      if (filesToUpload.length > 0) {
-        try {
-          const uploadResults = await uploadFiles(filesToUpload);
+        if (filesToUpload.length > 0) {
+          try {
+            const uploadResults = await uploadFiles(filesToUpload);
 
-          const updatedFileList = fileList.map((file) => {
-            const uploadResult = uploadResults.find((result) => result.fileId === `doc-${file.uid}`);
-            if (uploadResult && uploadResult.status === 'completed' && uploadResult.uploadedUrl) {
-              return {
-                ...file,
-                status: 'done' as const,
-                url: uploadResult.uploadedUrl
-              };
-            }
-            return file;
-          });
+            const updatedFileList = fileList.map((file) => {
+              const uploadResult = uploadResults.find((result) => result.fileId === `doc-${file.uid}`);
+              if (uploadResult && uploadResult.status === 'completed' && uploadResult.uploadedUrl) {
+                return {
+                  ...file,
+                  status: 'done' as const,
+                  url: uploadResult.uploadedUrl
+                };
+              }
+              return file;
+            });
 
-          const newUrls = uploadResults
-            .filter((result) => result.status === 'completed' && result.uploadedUrl)
-            .map((result) => result.uploadedUrl!);
+            const newUrls = uploadResults
+              .filter((result) => result.status === 'completed' && result.uploadedUrl)
+              .map((result) => result.uploadedUrl!);
 
-          // Update the section with completed uploads
-          setSpecialtySections((prev) =>
-            prev.map((section) =>
-              section.id === sectionId
-                ? {
+            // Update the section with completed uploads
+            setSpecialtySections((prev) => {
+              const updated = prev.map((section) => {
+                if (section.id === sectionId) {
+                  const updatedSection = {
                     ...section,
                     documentFiles: updatedFileList,
                     documentUrls: [...section.documentUrls, ...newUrls]
-                  }
-                : section
-            )
-          );
-        } catch (error) {
-          console.error('Error uploading documents:', error);
+                  };
+                  return updatedSection;
+                }
+                return section;
+              });
+              return updated;
+            });
+          } catch (error) {
+            console.error('Error uploading documents:', error);
+          }
         }
-      }
+      }, 300); // 300ms debounce
     },
     [uploadFiles]
   );
@@ -283,8 +315,15 @@ export function DoctorOnboardingModal(): React.ReactElement {
         return;
       }
 
-      // Validate that each selected specialty has uploads
+      // Validate that EACH specialty has valid ID and required uploads
       for (const specialty of validSpecialties) {
+        // Check specialty ID
+        if (!specialty.specialtyId) {
+          messageError('Lỗi', `Dữ liệu chuyên khoa không hợp lệ: ${specialty.specialtyName || 'chuyên khoa'}`);
+          return;
+        }
+
+        // Check certificate uploads
         if (!specialty.certificateUrls || specialty.certificateUrls.length === 0) {
           messageError(
             'Lỗi',
@@ -292,6 +331,8 @@ export function DoctorOnboardingModal(): React.ReactElement {
           );
           return;
         }
+
+        // Check document uploads
         if (!specialty.documentUrls || specialty.documentUrls.length === 0) {
           messageError(
             'Lỗi',
@@ -302,18 +343,18 @@ export function DoctorOnboardingModal(): React.ReactElement {
       }
 
       // Get the first specialty as primary (required by API)
-      const primarySpecialty = validSpecialties?.[0];
+      const primarySpecialty = validSpecialties[0];
 
-      if (!primarySpecialty || !primarySpecialty.specialtyId) {
-        messageError('Lỗi', 'Dữ liệu chuyên khoa không hợp lệ');
-        return;
-      }
+      // Aggregate ALL certificate URLs from ALL specialties
+      const allCertificateUrls = validSpecialties.flatMap((s) => s.certificateUrls);
+      // Aggregate ALL document URLs from ALL specialties
+      const allDocumentUrls = validSpecialties.flatMap((s) => s.documentUrls);
 
       const params = {
         specialty_id: primarySpecialty.specialtyId,
         years_of_exp: parseInt(primarySpecialty?.experienceYears) || 0,
-        certificate: primarySpecialty.certificateUrls,
-        other_certificate: primarySpecialty.documentUrls,
+        certificate: allCertificateUrls, // All certificates from all specialties
+        other_certificate: allDocumentUrls, // All documents from all specialties
         education: [], // Empty array as it's required
         // Add all specialties information with their own files
         specialty: validSpecialties
@@ -443,6 +484,28 @@ export function DoctorOnboardingModal(): React.ReactElement {
                       <label className={styles.uploadLabel}>
                         {formatMessage({ id: 'doctor_certificate_label' })} <span className={styles.required}>*</span>
                       </label>
+
+                      <Upload
+                        beforeUpload={(file, fileList) => {
+                          const uploadFiles: UploadFile[] = fileList.map((f) => ({
+                            uid: `${Date.now()}-${Math.random()}`,
+                            name: f.name,
+                            status: 'uploading',
+                            originFileObj: f
+                          }));
+                          handleCertificateUpload(section.id, uploadFiles);
+                          return false;
+                        }}
+                        showUploadList={false}
+                        accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
+                        multiple
+                      >
+                        <button type='button' className={styles.uploadBox}>
+                          <CloudUploadOutlined className={styles.uploadIcon} />
+                          <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
+                        </button>
+                      </Upload>
+
                       {section.certificateFiles.length > 0 && (
                         <div className={styles.fileList}>
                           {section.certificateFiles.map((file) => (
@@ -457,28 +520,6 @@ export function DoctorOnboardingModal(): React.ReactElement {
                           ))}
                         </div>
                       )}
-                      {section.certificateFiles.length === 0 && (
-                        <Upload
-                          beforeUpload={(file, fileList) => {
-                            const uploadFiles: UploadFile[] = fileList.map((f) => ({
-                              uid: `${Date.now()}-${Math.random()}`,
-                              name: f.name,
-                              status: 'uploading',
-                              originFileObj: f
-                            }));
-                            handleCertificateUpload(section.id, uploadFiles);
-                            return false;
-                          }}
-                          showUploadList={false}
-                          accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
-                          multiple
-                        >
-                          <button type='button' className={styles.uploadBox}>
-                            <CloudUploadOutlined className={styles.uploadIcon} />
-                            <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
-                          </button>
-                        </Upload>
-                      )}
                     </div>
 
                     {/* Document Upload */}
@@ -487,6 +528,26 @@ export function DoctorOnboardingModal(): React.ReactElement {
                         {formatMessage({ id: 'doctor_other_documents_label' })}{' '}
                         <span className={styles.required}>*</span>
                       </label>
+                      <Upload
+                        beforeUpload={(file, fileList) => {
+                          const uploadFiles: UploadFile[] = fileList.map((f) => ({
+                            uid: `${Date.now()}-${Math.random()}`,
+                            name: f.name,
+                            status: 'uploading',
+                            originFileObj: f
+                          }));
+                          handleDocumentUpload(section.id, uploadFiles);
+                          return false;
+                        }}
+                        showUploadList={false}
+                        accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
+                        multiple
+                      >
+                        <button type='button' className={styles.uploadBox}>
+                          <CloudUploadOutlined className={styles.uploadIcon} />
+                          <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
+                        </button>
+                      </Upload>
                       {section.documentFiles.length > 0 && (
                         <div className={styles.fileList}>
                           {section.documentFiles.map((file) => (
@@ -500,28 +561,6 @@ export function DoctorOnboardingModal(): React.ReactElement {
                             </div>
                           ))}
                         </div>
-                      )}
-                      {section.documentFiles.length === 0 && (
-                        <Upload
-                          beforeUpload={(file, fileList) => {
-                            const uploadFiles: UploadFile[] = fileList.map((f) => ({
-                              uid: `${Date.now()}-${Math.random()}`,
-                              name: f.name,
-                              status: 'uploading',
-                              originFileObj: f
-                            }));
-                            handleDocumentUpload(section.id, uploadFiles);
-                            return false;
-                          }}
-                          showUploadList={false}
-                          accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
-                          multiple
-                        >
-                          <button type='button' className={styles.uploadBox}>
-                            <CloudUploadOutlined className={styles.uploadIcon} />
-                            <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
-                          </button>
-                        </Upload>
                       )}
                     </div>
                   </div>
