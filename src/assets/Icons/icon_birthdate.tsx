@@ -15,3 +15,4 @@ const IconBirthdate = () => {
 };
 
 export default IconBirthdate;
+

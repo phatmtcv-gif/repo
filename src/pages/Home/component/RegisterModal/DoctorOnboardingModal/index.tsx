@@ -23,6 +23,10 @@ interface SpecialtySection {
   specialtyId: number | null;
   specialtyName: string;
   experienceYears: string;
+  certificateFiles: UploadFile[];
+  certificateUrls: string[];
+  documentFiles: UploadFile[];
+  documentUrls: string[];
 }
 
 export function DoctorOnboardingModal(): React.ReactElement {
@@ -33,16 +37,20 @@ export function DoctorOnboardingModal(): React.ReactElement {
   const [form] = Form.useForm();
   const [activeTab, setActiveTab] = useState<string>('specialty-1');
 
-  // Specialty sections (only specialty + experience)
+  // Specialty sections with individual upload state
   const [specialtySections, setSpecialtySections] = useState<SpecialtySection[]>([
-    { id: 'specialty-1', specialtyId: null, specialtyName: '', experienceYears: '' }
+    {
+      id: 'specialty-1',
+      specialtyId: null,
+      specialtyName: '',
+      experienceYears: '',
+      certificateFiles: [],
+      certificateUrls: [],
+      documentFiles: [],
+      documentUrls: []
+    }
   ]);
 
-  // Shared upload state for ALL specialties
-  const [certificateFiles, setCertificateFiles] = useState<UploadFile[]>([]);
-  const [certificateUrls, setCertificateUrls] = useState<string[]>([]);
-  const [documentFiles, setDocumentFiles] = useState<UploadFile[]>([]);
-  const [documentUrls, setDocumentUrls] = useState<string[]>([]);
   const [isCheckboxChecked, setIsCheckboxChecked] = useState(false);
 
   const { specialties, isLoading } = useSpecialties();
@@ -61,15 +69,20 @@ export function DoctorOnboardingModal(): React.ReactElement {
 
   // Reset all fields and state
   const resetForm = useCallback(() => {
-    // Reset specialty sections to initial state
-    setSpecialtySections([{ id: 'specialty-1', specialtyId: null, specialtyName: '', experienceYears: '' }]);
+    // Reset specialty sections to initial state with empty upload arrays
+    setSpecialtySections([
+      {
+        id: 'specialty-1',
+        specialtyId: null,
+        specialtyName: '',
+        experienceYears: '',
+        certificateFiles: [],
+        certificateUrls: [],
+        documentFiles: [],
+        documentUrls: []
+      }
+    ]);
     setActiveTab('specialty-1');
-
-    // Clear uploaded files
-    setCertificateFiles([]);
-    setCertificateUrls([]);
-    setDocumentFiles([]);
-    setDocumentUrls([]);
 
     // Reset checkbox
     setIsCheckboxChecked(false);
@@ -87,7 +100,11 @@ export function DoctorOnboardingModal(): React.ReactElement {
         id: newId,
         specialtyId: null,
         specialtyName: '',
-        experienceYears: ''
+        experienceYears: '',
+        certificateFiles: [],
+        certificateUrls: [],
+        documentFiles: [],
+        documentUrls: []
       }
     ]);
     setActiveTab(newId);
@@ -112,10 +129,13 @@ export function DoctorOnboardingModal(): React.ReactElement {
     [specialties]
   );
 
-  // Handle certificate file upload
+  // Handle certificate file upload for a specific specialty section
   const handleCertificateUpload = useCallback(
-    async (fileList: UploadFile[]) => {
-      setCertificateFiles(fileList);
+    async (sectionId: string, fileList: UploadFile[]) => {
+      // Update the section's certificate files
+      setSpecialtySections((prev) =>
+        prev.map((section) => (section.id === sectionId ? { ...section, certificateFiles: fileList } : section))
+      );
 
       const filesToUpload: UploadFileWithId[] = fileList
         .filter((file) => file.originFileObj && !file.url && file.status !== 'done')
@@ -145,8 +165,18 @@ export function DoctorOnboardingModal(): React.ReactElement {
             .filter((result) => result.status === 'completed' && result.uploadedUrl)
             .map((result) => result.uploadedUrl!);
 
-          setCertificateFiles(updatedFileList);
-          setCertificateUrls((prev) => [...prev, ...newUrls]);
+          // Update the section with completed uploads
+          setSpecialtySections((prev) =>
+            prev.map((section) =>
+              section.id === sectionId
+                ? {
+                    ...section,
+                    certificateFiles: updatedFileList,
+                    certificateUrls: [...section.certificateUrls, ...newUrls]
+                  }
+                : section
+            )
+          );
         } catch (error) {
           console.error('Error uploading certificates:', error);
         }
@@ -155,10 +185,13 @@ export function DoctorOnboardingModal(): React.ReactElement {
     [uploadFiles]
   );
 
-  // Handle document file upload
+  // Handle document file upload for a specific specialty section
   const handleDocumentUpload = useCallback(
-    async (fileList: UploadFile[]) => {
-      setDocumentFiles(fileList);
+    async (sectionId: string, fileList: UploadFile[]) => {
+      // Update the section's document files
+      setSpecialtySections((prev) =>
+        prev.map((section) => (section.id === sectionId ? { ...section, documentFiles: fileList } : section))
+      );
 
       const filesToUpload: UploadFileWithId[] = fileList
         .filter((file) => file.originFileObj && !file.url && file.status !== 'done')
@@ -188,8 +221,18 @@ export function DoctorOnboardingModal(): React.ReactElement {
             .filter((result) => result.status === 'completed' && result.uploadedUrl)
             .map((result) => result.uploadedUrl!);
 
-          setDocumentFiles(updatedFileList);
-          setDocumentUrls((prev) => [...prev, ...newUrls]);
+          // Update the section with completed uploads
+          setSpecialtySections((prev) =>
+            prev.map((section) =>
+              section.id === sectionId
+                ? {
+                    ...section,
+                    documentFiles: updatedFileList,
+                    documentUrls: [...section.documentUrls, ...newUrls]
+                  }
+                : section
+            )
+          );
         } catch (error) {
           console.error('Error uploading documents:', error);
         }
@@ -198,19 +241,35 @@ export function DoctorOnboardingModal(): React.ReactElement {
     [uploadFiles]
   );
 
-  // Handle file removal
-  const handleRemoveCertificate = useCallback((file: UploadFile) => {
-    setCertificateFiles((prev) => prev.filter((f) => f.uid !== file.uid));
-    if (file.url) {
-      setCertificateUrls((prev) => prev.filter((url) => url !== file.url));
-    }
+  // Handle file removal for a specific specialty section
+  const handleRemoveCertificate = useCallback((sectionId: string, file: UploadFile) => {
+    setSpecialtySections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              certificateFiles: section.certificateFiles.filter((f) => f.uid !== file.uid),
+              certificateUrls: file.url
+                ? section.certificateUrls.filter((url) => url !== file.url)
+                : section.certificateUrls
+            }
+          : section
+      )
+    );
   }, []);
 
-  const handleRemoveDocument = useCallback((file: UploadFile) => {
-    setDocumentFiles((prev) => prev.filter((f) => f.uid !== file.uid));
-    if (file.url) {
-      setDocumentUrls((prev) => prev.filter((url) => url !== file.url));
-    }
+  const handleRemoveDocument = useCallback((sectionId: string, file: UploadFile) => {
+    setSpecialtySections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              documentFiles: section.documentFiles.filter((f) => f.uid !== file.uid),
+              documentUrls: file.url ? section.documentUrls.filter((url) => url !== file.url) : section.documentUrls
+            }
+          : section
+      )
+    );
   }, []);
 
   // Handle form submission
@@ -224,14 +283,22 @@ export function DoctorOnboardingModal(): React.ReactElement {
         return;
       }
 
-      if (!certificateUrls || certificateUrls?.length === 0) {
-        messageError('Lỗi', 'Vui lòng tải lên chứng chỉ hành nghề');
-        return;
-      }
-
-      if (!documentUrls || documentUrls?.length === 0) {
-        messageError('Lỗi', 'Vui lòng tải lên hồ sơ chuyên môn');
-        return;
+      // Validate that each selected specialty has uploads
+      for (const specialty of validSpecialties) {
+        if (!specialty.certificateUrls || specialty.certificateUrls.length === 0) {
+          messageError(
+            'Lỗi',
+            `Vui lòng tải lên chứng chỉ hành nghề cho ${specialty.specialtyName || 'chuyên khoa đã chọn'}`
+          );
+          return;
+        }
+        if (!specialty.documentUrls || specialty.documentUrls.length === 0) {
+          messageError(
+            'Lỗi',
+            `Vui lòng tải lên hồ sơ chuyên môn cho ${specialty.specialtyName || 'chuyên khoa đã chọn'}`
+          );
+          return;
+        }
       }
 
       // Get the first specialty as primary (required by API)
@@ -245,20 +312,28 @@ export function DoctorOnboardingModal(): React.ReactElement {
       const params = {
         specialty_id: primarySpecialty.specialtyId,
         years_of_exp: parseInt(primarySpecialty?.experienceYears) || 0,
-        certificate: certificateUrls,
-        other_certificate: documentUrls,
+        certificate: primarySpecialty.certificateUrls,
+        other_certificate: primarySpecialty.documentUrls,
         education: [], // Empty array as it's required
-        // Add all specialties information with years_of_exp in each specialty
+        // Add all specialties information with their own files
         specialty: validSpecialties
           ?.map((section) => {
             if (!section?.specialtyId) return null;
             return {
               specialty_id: section.specialtyId,
               specialty_name: section?.specialtyName,
-              years_of_exp: parseInt(section?.experienceYears) || 0
+              years_of_exp: parseInt(section?.experienceYears) || 0,
+              certificate: section.certificateUrls,
+              other_certificate: section.documentUrls
             };
           })
-          .filter(Boolean) as Array<{ specialty_id: number; specialty_name: string; years_of_exp: number }>
+          .filter(Boolean) as Array<{
+          specialty_id: number;
+          specialty_name: string;
+          years_of_exp: number;
+          certificate: string[];
+          other_certificate: string[];
+        }>
       };
 
       const response = await updateProfile(params);
@@ -355,98 +430,105 @@ export function DoctorOnboardingModal(): React.ReactElement {
                     onChange={(e) => updateSpecialty(section?.id, 'experienceYears', e.target.value)}
                   />
                 </Form.Item>
+
+                {/* Upload Section for this specific specialty */}
+                <div className={styles.uploadSection}>
+                  <Title level={5} className={styles.uploadSectionTitle}>
+                    {formatMessage({ id: 'doctor_documents_section_label' })}
+                  </Title>
+
+                  <div className={styles.uploadGrid}>
+                    {/* Certificate Upload */}
+                    <div className={styles.uploadArea}>
+                      <label className={styles.uploadLabel}>
+                        {formatMessage({ id: 'doctor_certificate_label' })} <span className={styles.required}>*</span>
+                      </label>
+                      {section.certificateFiles.length > 0 && (
+                        <div className={styles.fileList}>
+                          {section.certificateFiles.map((file) => (
+                            <div key={file.uid} className={styles.fileItem}>
+                              <FileTextOutlined className={styles.fileIcon} />
+                              <span className={styles.fileName}>{file.name}</span>
+                              <DeleteOutlined
+                                className={styles.fileDelete}
+                                onClick={() => handleRemoveCertificate(section.id, file)}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {section.certificateFiles.length === 0 && (
+                        <Upload
+                          beforeUpload={(file, fileList) => {
+                            const uploadFiles: UploadFile[] = fileList.map((f) => ({
+                              uid: `${Date.now()}-${Math.random()}`,
+                              name: f.name,
+                              status: 'uploading',
+                              originFileObj: f
+                            }));
+                            handleCertificateUpload(section.id, uploadFiles);
+                            return false;
+                          }}
+                          showUploadList={false}
+                          accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
+                          multiple
+                        >
+                          <button type='button' className={styles.uploadBox}>
+                            <CloudUploadOutlined className={styles.uploadIcon} />
+                            <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
+                          </button>
+                        </Upload>
+                      )}
+                    </div>
+
+                    {/* Document Upload */}
+                    <div className={styles.uploadArea}>
+                      <label className={styles.uploadLabel}>
+                        {formatMessage({ id: 'doctor_other_documents_label' })}{' '}
+                        <span className={styles.required}>*</span>
+                      </label>
+                      {section.documentFiles.length > 0 && (
+                        <div className={styles.fileList}>
+                          {section.documentFiles.map((file) => (
+                            <div key={file.uid} className={styles.fileItem}>
+                              <FileTextOutlined className={styles.fileIcon} />
+                              <span className={styles.fileName}>{file.name}</span>
+                              <DeleteOutlined
+                                className={styles.fileDelete}
+                                onClick={() => handleRemoveDocument(section.id, file)}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {section.documentFiles.length === 0 && (
+                        <Upload
+                          beforeUpload={(file, fileList) => {
+                            const uploadFiles: UploadFile[] = fileList.map((f) => ({
+                              uid: `${Date.now()}-${Math.random()}`,
+                              name: f.name,
+                              status: 'uploading',
+                              originFileObj: f
+                            }));
+                            handleDocumentUpload(section.id, uploadFiles);
+                            return false;
+                          }}
+                          showUploadList={false}
+                          accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
+                          multiple
+                        >
+                          <button type='button' className={styles.uploadBox}>
+                            <CloudUploadOutlined className={styles.uploadIcon} />
+                            <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
+                          </button>
+                        </Upload>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })}
-
-          {/* Shared Upload Section - Outside the tab loop */}
-          <div className={styles.uploadSection}>
-            <Title level={5} className={styles.uploadSectionTitle}>
-              {formatMessage({ id: 'doctor_documents_section_label' })}
-            </Title>
-
-            <div className={styles.uploadGrid}>
-              {/* Certificate Upload */}
-              <div className={styles.uploadArea}>
-                <label className={styles.uploadLabel}>
-                  {formatMessage({ id: 'doctor_certificate_label' })} <span className={styles.required}>*</span>
-                </label>
-                {certificateFiles.length > 0 && (
-                  <div className={styles.fileList}>
-                    {certificateFiles.map((file) => (
-                      <div key={file.uid} className={styles.fileItem}>
-                        <FileTextOutlined className={styles.fileIcon} />
-                        <span className={styles.fileName}>{file.name}</span>
-                        <DeleteOutlined className={styles.fileDelete} onClick={() => handleRemoveCertificate(file)} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {certificateFiles.length === 0 && (
-                  <Upload
-                    beforeUpload={(file, fileList) => {
-                      const uploadFiles: UploadFile[] = fileList.map((f) => ({
-                        uid: `${Date.now()}-${Math.random()}`,
-                        name: f.name,
-                        status: 'uploading',
-                        originFileObj: f
-                      }));
-                      handleCertificateUpload(uploadFiles);
-                      return false;
-                    }}
-                    showUploadList={false}
-                    accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
-                    multiple
-                  >
-                    <button type='button' className={styles.uploadBox}>
-                      <CloudUploadOutlined className={styles.uploadIcon} />
-                      <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
-                    </button>
-                  </Upload>
-                )}
-              </div>
-
-              {/* Document Upload */}
-              <div className={styles.uploadArea}>
-                <label className={styles.uploadLabel}>
-                  {formatMessage({ id: 'doctor_other_documents_label' })} <span className={styles.required}>*</span>
-                </label>
-                {documentFiles.length > 0 && (
-                  <div className={styles.fileList}>
-                    {documentFiles.map((file) => (
-                      <div key={file.uid} className={styles.fileItem}>
-                        <FileTextOutlined className={styles.fileIcon} />
-                        <span className={styles.fileName}>{file.name}</span>
-                        <DeleteOutlined className={styles.fileDelete} onClick={() => handleRemoveDocument(file)} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {documentFiles.length === 0 && (
-                  <Upload
-                    beforeUpload={(file, fileList) => {
-                      const uploadFiles: UploadFile[] = fileList.map((f) => ({
-                        uid: `${Date.now()}-${Math.random()}`,
-                        name: f.name,
-                        status: 'uploading',
-                        originFileObj: f
-                      }));
-                      handleDocumentUpload(uploadFiles);
-                      return false;
-                    }}
-                    showUploadList={false}
-                    accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp'
-                    multiple
-                  >
-                    <button type='button' className={styles.uploadBox}>
-                      <CloudUploadOutlined className={styles.uploadIcon} />
-                      <span>{formatMessage({ id: 'doctor_upload_file_button' })}</span>
-                    </button>
-                  </Upload>
-                )}
-              </div>
-            </div>
-          </div>
 
           {/* Loading indicator */}
           {isUploading && (
