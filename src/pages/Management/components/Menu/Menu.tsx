@@ -4,17 +4,18 @@ import { useLocation } from 'react-router-dom';
 
 import {
   IconCalendarCheck02,
+  IconClock,
   IconFile,
   IconFileCheck02,
   IconLogout01,
   IconMedicine,
   IconUserCircle
 } from '@/assets/Icons';
-import { useMeAtom } from '@/atoms';
+import { useGetModalAtom, useMeAtom } from '@/atoms';
 import { Tag } from '@/components/ui';
 import { useLogout } from '@/hooks';
 import { DoctorProfile } from '@/types/user';
-import { ListMenuKeys, ROLES, ROLE_LABELS } from '@/utils';
+import { ListMenuKeys, MODAL_TYPES, ROLES, ROLE_LABELS } from '@/utils';
 
 import { CalendarOutlined } from '@ant-design/icons';
 
@@ -32,6 +33,17 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
   const selectedKey = queryParams.get('selected_key') || '';
   const { meInfo } = useMeAtom();
   const { logout } = useLogout();
+  const { openModal } = useGetModalAtom();
+
+  const isVerified = meInfo?.is_verified;
+
+  const handleUpdateCertificate = () => {
+    if (meInfo?.role === ROLES.DOCTOR) {
+      openModal(MODAL_TYPES.DOCTOR_ONBOARDING_MODAL);
+    } else if (meInfo?.role === ROLES.PHARMACY) {
+      openModal(MODAL_TYPES.PHARMACY_ONBOARDING_MODAL);
+    }
+  };
 
   const renderMenuItems = () => {
     switch (meInfo?.role) {
@@ -154,6 +166,13 @@ const Menu: React.FC<MenuProps> = ({ menuKey, setMenuKey, className }) => {
 
       <div className={styles.menuContainer}>
         <div className={styles.overview}>Tổng quan</div>
+
+        {!isVerified && (meInfo?.role === ROLES.DOCTOR || meInfo?.role === ROLES.PHARMACY) && (
+          <div className={styles.pendingApprovalItem} onClick={handleUpdateCertificate}>
+            <IconClock type='primary' />
+            <span>{'Hồ sơ của bạn đang chờ phê duyệt'}</span>
+          </div>
+        )}
 
         <MenuAntd
           defaultSelectedKeys={[selectedKey]}

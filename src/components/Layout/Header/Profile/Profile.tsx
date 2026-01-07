@@ -12,15 +12,13 @@ import {
   IconFileSearch02,
   IconLogout01,
   IconMedicine,
-  IconUserCircle,
-  IconWarning
+  IconUserCircle
 } from '@/assets/Icons';
-import { useMeAtom } from '@/atoms';
 import { useGetModalAtom } from '@/atoms/ModalAtom';
 import { Tag } from '@/components/ui';
 import { useLogout, useNotificationCount } from '@/hooks';
 import { useIsMobile } from '@/hooks/utils';
-import { PharmacyProfile, Role } from '@/types/user';
+import { Role } from '@/types/user';
 import { ListMenuKeys, MODAL_TYPES, ROLES, ROLE_LABELS, ROUTES } from '@/utils';
 
 import NotificationDropdown, { NotificationDropdownRef } from './NotificationDropdown/NotificationDropdown';
@@ -38,9 +36,6 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
   const [notificationDropdownOpen, setNotificationDropdownOpen] = useState(false);
   const notificationDropdownRef = useRef<NotificationDropdownRef>(null);
   const navigate = useNavigate();
-
-  const { meInfo } = useMeAtom();
-
   const { formatMessage } = useIntl();
   const { logout } = useLogout();
   const { openModal } = useGetModalAtom();
@@ -69,22 +64,6 @@ export const Profile: React.FC<ProfileProps> = ({ name, role, isVerified = true,
     }
   };
 
-  // Check if pharmacy certificates are missing
-  const isPharmacyCertificatesMissing = () => {
-    if (role !== ROLES.PHARMACY || !meInfo) return false;
-
-    // Type narrowing for pharmacy profile
-    const pharmacyInfo = meInfo as PharmacyProfile;
-
-    const hasBusinessLicense = pharmacyInfo?.business_license && pharmacyInfo?.business_license?.length > 0;
-    const hasCertOfEligibility =
-      pharmacyInfo?.cert_of_eligibility_pharmacy && pharmacyInfo?.cert_of_eligibility_pharmacy?.length > 0;
-    const hasCertDrugDistribution =
-      pharmacyInfo?.cert_drug_distribution && pharmacyInfo?.cert_drug_distribution?.length > 0;
-    const hasCertGoodMedicine = pharmacyInfo?.cert_good_medicine && pharmacyInfo?.cert_good_medicine?.length > 0;
-
-    return !hasBusinessLicense || !hasCertOfEligibility || !hasCertDrugDistribution || !hasCertGoodMedicine;
-  };
   const renderMenu = () => {
     switch (role) {
       case ROLES.PATIENT:

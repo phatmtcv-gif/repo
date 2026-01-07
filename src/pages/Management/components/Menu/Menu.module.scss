@@ -45,6 +45,28 @@
   margin-bottom: 8px;
 }
 
+.pendingApprovalItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #FFAB0014;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #FFAB0020;
+  }
+
+  span {
+    font-size: 12px;
+    font-weight: 400;
+    color: #B76E00;
+  }
+}
+
 .menu {
   background: transparent;
 
