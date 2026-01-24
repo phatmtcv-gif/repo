@@ -26,7 +26,7 @@ const DoctorInfo = (props: DoctorInfoProps) => {
 
       <Tag className={`${styles.hospitalBadge} ${variant === 'compact' ? styles.hospitalBadgeCompact : ''}`}>
         <IconHospital />
-        <span>{doctor.hospital || 'Bệnh Viện Đại Học Y Dược TP.HCM'}</span>
+        <span>{doctor.hospital || ''}</span>
       </Tag>
 
       <div

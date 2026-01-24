@@ -128,8 +128,8 @@ export default function PrescriptionTreatment() {
                 key={prescription.id}
                 prescription={prescription}
                 role='doctor'
-                onDetailClick={prescription.status === PrescriptionStatus.NEW ? handleViewPrescription : undefined}
-                buttonText='Cập nhật'
+                onDetailClick={handleViewPrescription}
+                buttonText={prescription.status === PrescriptionStatus.NEW ? 'Cập nhật' : 'Chi tiết'}
               />
             ))}
           </div>

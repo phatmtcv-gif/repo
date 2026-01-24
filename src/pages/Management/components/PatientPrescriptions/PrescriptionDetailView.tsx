@@ -119,7 +119,7 @@ const PrescriptionDetailView = ({ prescriptionId, onBack }: PrescriptionDetailVi
       )
     },
     {
-      title: 'Thành tiền',
+      title: 'Đơn giá',
       dataIndex: 'price',
       key: 'price',
       width: '20%',

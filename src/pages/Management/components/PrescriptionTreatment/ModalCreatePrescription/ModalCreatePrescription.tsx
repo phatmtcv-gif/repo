@@ -15,6 +15,7 @@ import {
 import { useAppointments } from '@/hooks';
 import { AppointmentResponse, PrescriptionParams } from '@/types/book-appointment';
 import { AppointmentStatus } from '@/types/book-appointment';
+import { PrescriptionStatus } from '@/types/prescription';
 import { DATE_FORMATS, ROUTES, SuccessPageTypes, formatDate } from '@/utils';
 
 import { SearchOutlined } from '@ant-design/icons';
@@ -66,8 +67,10 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
   ]);
 
   const { prescription: prescriptionData } = usePrescription(prescriptionId);
+  const isReadOnly = !!(isUpdate && prescriptionData && prescriptionData.status !== PrescriptionStatus.NEW);
 
   const handleAddMedicine = () => {
+    if (isReadOnly) return;
     const newMedicine: Medicine = {
       id: Date.now().toString(),
       name: '',
@@ -113,10 +116,12 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
   }, [prescriptionId, isUpdate, prescriptionData, appointments]);
 
   const handleDeleteMedicine = (id: string) => {
+    if (isReadOnly) return;
     setMedicines(medicines.filter((med) => med.id !== id));
   };
 
   const handleMedicineChange = (id: string, field: keyof Medicine, value: string | number) => {
+    if (isReadOnly) return;
     setMedicines(medicines.map((med) => (med.id === id ? { ...med, [field]: value } : med)));
   };
 
@@ -129,6 +134,7 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
         <Input
           className={styles.medicineInput}
           value={record.name}
+          readOnly={isReadOnly}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleMedicineChange(record.id, 'name', e.target.value)}
           placeholder='Nhập tên thuốc'
         />
@@ -144,6 +150,7 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
           className={styles.medicineInput}
           type='number'
           value={record.quantity}
+          readOnly={isReadOnly}
           onChange={(e) => handleMedicineChange(record.id, 'quantity', Number(e.target.value))}
           placeholder='VD: 4'
           min={1}
@@ -159,6 +166,7 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
         <Select
           className={styles.medicineSelect}
           value={record.unit}
+          disabled={isReadOnly}
           onChange={(value) => handleMedicineChange(record.id, 'unit', value)}
           placeholder='VD: Viên'
           options={[
@@ -178,6 +186,7 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
         <Input
           className={styles.medicineInput}
           value={record.usage}
+          readOnly={isReadOnly}
           onChange={(e) => handleMedicineChange(record.id, 'usage', e.target.value)}
           placeholder='Nhập cách dùng'
           type='text'
@@ -195,8 +204,9 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
           onConfirm={() => handleDeleteMedicine(record.id)}
           okText='Có'
           cancelText='Không'
+          disabled={isReadOnly}
         >
-          <Button variant='outlined' icon={<IconTrash02 />} className={styles.deleteButton} />
+          <Button variant='outlined' icon={<IconTrash02 />} className={styles.deleteButton} disabled={isReadOnly} />
         </Popconfirm>
       )
     }
@@ -231,6 +241,9 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
   };
 
   const handleValidateAndShowSummary = async () => {
+    if (isReadOnly) {
+      return;
+    }
     try {
       await form.validateFields();
 
@@ -265,6 +278,9 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
   };
 
   const handleCreatePrescription = async () => {
+    if (isReadOnly) {
+      return;
+    }
     try {
       // Use saved form data
       if (!savedFormData || !savedFormData.diagnosis || !savedFormData.diagnosis.trim()) {
@@ -437,11 +453,11 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
 
   return (
     <Modal
-      title={isUpdate ? 'Cập nhật đơn thuốc' : 'Tạo đơn thuốc'}
+      title={isUpdate ? (isReadOnly ? 'Chi tiết đơn thuốc' : 'Cập nhật đơn thuốc') : 'Tạo đơn thuốc'}
       open={open}
       onCancel={handleModalClose}
       width={800}
-      footer={!showSummary}
+      footer={!showSummary && !isReadOnly}
       className={styles.ModalCreatePrescription}
       okText={isUpdate ? 'Cập nhật đơn thuốc' : 'Tạo đơn thuốc'}
       onOk={handleValidateAndShowSummary}
@@ -533,22 +549,22 @@ export default function ModalCreatePrescription({ open, onClose, isUpdate, presc
               placeholder='Nhập chẩn đoán bệnh án'
               autoSize={{ minRows: 1, maxRows: 5 }}
               className={styles.textarea}
+              readOnly={isReadOnly}
             />
           </Form.Item>
 
-          <div className={styles.medicinesButtonGroup}>
-            <Button
-              variant='outlined'
-              icon={<IconPlus type='primary' />}
-              onClick={handleAddMedicine}
-              className={styles.addButton}
-            >
-              Thêm thuốc
-            </Button>
-            <Button variant='outlined' icon={<IconPlus type='primary' />} className={styles.addButton}>
-              Thêm ghi chú
-            </Button>
-          </div>
+          {!isReadOnly && (
+            <div className={styles.medicinesButtonGroup}>
+              <Button
+                variant='outlined'
+                icon={<IconPlus type='primary' />}
+                onClick={handleAddMedicine}
+                className={styles.addButton}
+              >
+                Thêm thuốc
+              </Button>
+            </div>
+          )}
 
           <div className={styles.tableContainer}>
             <Table

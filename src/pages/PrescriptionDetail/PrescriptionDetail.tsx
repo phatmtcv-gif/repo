@@ -425,7 +425,7 @@ export default function PrescriptionDetailContent() {
       }
     },
     {
-      title: 'Thành tiền (VNĐ)',
+      title: 'Đơn giá (VNĐ)',
       key: 'price',
       width: 200,
       align: 'right' as const,
