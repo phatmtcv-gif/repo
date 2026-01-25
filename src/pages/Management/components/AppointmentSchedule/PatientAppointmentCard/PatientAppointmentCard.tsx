@@ -165,7 +165,7 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
     if (clinicAddress) {
       const url = getGoogleMapsUrl(clinicAddress);
       window.open(url, '_blank', 'noopener,noreferrer');
-    } {
+    } else {
       messageError('Không tìm thấy địa chỉ phòng khám');
     }
   }, [clinicAddress]);
