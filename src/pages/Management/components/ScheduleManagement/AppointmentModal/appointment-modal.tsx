@@ -160,7 +160,12 @@ export default function AppointmentModal({ open, onClose }: AppointmentModalProp
           <Input placeholder='VD: 500.000' className={styles.inputField} />
         </Form.Item>
 
-        <Form.Item name='clinicAddress' className={styles.section} label='Địa chỉ phòng khám'>
+        <Form.Item
+          name='clinicAddress'
+          className={styles.section}
+          label='Địa chỉ phòng khám'
+          rules={[{ required: true, message: 'Vui lòng nhập địa chỉ phòng khám' }]}
+        >
           <Input placeholder='VD: 22 Lý Thái Tổ, P.16, Q.10, TP.HCM' className={styles.inputField} />
         </Form.Item>
 

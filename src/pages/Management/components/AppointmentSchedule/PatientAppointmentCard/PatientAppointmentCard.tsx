@@ -6,6 +6,7 @@ import { useCallback, useMemo } from 'react';
 
 import { IconGoogleMeet, IconMarkerPin02 } from '@/assets/Icons';
 import { Button } from '@/components/ui';
+import { messageError } from '@/hooks';
 import { AppointmentResponse } from '@/types/book-appointment';
 
 import { MoreOutlined } from '@ant-design/icons';
@@ -164,6 +165,8 @@ export default function PatientAppointmentCard({ appointment, onCancelClick }: P
     if (clinicAddress) {
       const url = getGoogleMapsUrl(clinicAddress);
       window.open(url, '_blank', 'noopener,noreferrer');
+    } {
+      messageError('Không tìm thấy địa chỉ phòng khám');
     }
   }, [clinicAddress]);
 

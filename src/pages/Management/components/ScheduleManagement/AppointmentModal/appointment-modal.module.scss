@@ -29,12 +29,24 @@
 
     :global {
       .ant-form-item-row {
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         flex-direction: row;
       }
 
       .ant-form-item-label {
         padding: 0;
+      }
+
+      .ant-form-item-control {
+        max-width: 408px;
+        margin-left: auto;
+      }
+
+      .ant-form-item-explain-error {
+        text-align: left;
+        font-size: 12px;
+        margin-top: 4px;
+        margin-bottom: 10px;
       }
     }
 
