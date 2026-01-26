@@ -67,5 +67,6 @@ export const COMMON_CONDITIONS = [
 export const CONDITION_FREQUENCY = [
   { value: 'Có', label: 'Có' },
   { value: 'Không', label: 'Không' },
-  { value: 'Rất hiếm', label: 'Rất hiếm' }
+  { value: 'Rất hiếm', label: 'Rất hiếm' },
+  { value: 'Không xác định', label: 'Không xác định' }
 ];
