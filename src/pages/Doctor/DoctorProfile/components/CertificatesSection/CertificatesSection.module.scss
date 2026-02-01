@@ -42,6 +42,24 @@
   overflow: hidden;
 }
 
+.pdfThumbnail {
+  width: 140px;
+  height: 79px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdfIcon {
+  font-weight: 700;
+  font-size: 20px;
+  color: white;
+  text-transform: uppercase;
+}
+
 .certificateInfo {
   flex: 1;
 }
@@ -80,6 +98,11 @@
   }
 
   .certificateImage {
+    width: 130px;
+    height: 73px;
+  }
+
+  .pdfThumbnail {
     width: 130px;
     height: 73px;
   }
@@ -123,6 +146,15 @@
   .certificateImage {
     width: 110px;
     height: 62px;
+  }
+
+  .pdfThumbnail {
+    width: 110px;
+    height: 62px;
+
+    .pdfIcon {
+      font-size: 16px;
+    }
   }
 
   .certificateTitle {
@@ -184,4 +216,78 @@
     font-size: 11px;
     line-height: 16px;
   }
+
+  .pdfThumbnail {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+  }
+}
+
+// Modal preview styles
+.previewModal {
+  :global(.ant-modal-content) {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  :global(.ant-modal-header) {
+    padding: 16px 24px;
+    margin-bottom: 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  :global(.ant-modal-body) {
+    padding: 0;
+  }
+
+  :global(.ant-modal-close) {
+    top: 12px;
+  }
+}
+
+.previewContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f5f5;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.imageWrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.previewImage {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  z-index: 10;
+  cursor: default;
+}
+
+.pdfViewer {
+  width: 100%;
+  height: 75vh;
+  border: none;
+  display: block;
 }
