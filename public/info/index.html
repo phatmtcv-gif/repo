@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bacsiOi Health Metrics</title>
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1dE9sQplCtAJ43qCwKsHcMIVckJWpc5wO" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #2563eb;
+            --brand-deep: #1e3a8a;
+            --brand-mid: #254e9d;
+            --chart-bg: #0f2057;
+            --chart-bg2: #162b6e;
+            --surface: #f0f5ff;
+            --border: #dbeafe;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(160deg, #eef3ff 0%, #f5f8ff 60%, #e8f0fe 100%);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Option labels */
+        .option-label {
+            transition: all 0.18s ease;
+            border: 1.5px solid #e2e8f0;
+            background: #fff;
+        }
+        .option-label:has(input:checked) {
+            border-color: var(--brand-primary);
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            color: #1d4ed8;
+            box-shadow: 0 2px 12px rgba(37,99,235,0.10);
+        }
+        .option-label:has(input:checked) .radio-circle {
+            border-color: var(--brand-primary);
+            background-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+        }
+        .option-label:has(input:checked) .radio-circle::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px; height: 8px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        /* Yes/No specific styles */
+        .yn-label {
+            transition: all 0.18s ease;
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+        }
+        .yn-label:has(input[value="yes"]:checked) {
+            border-color: #f59e0b;
+            background: #fffbeb;
+            color: #b45309;
+        }
+        .yn-label:has(input[value="no"]:checked) {
+            border-color: #10b981;
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        /* Card styles */
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 2px 16px rgba(37,99,235,0.06);
+        }
+
+        /* Section header */
+        .section-header {
+            background: linear-gradient(90deg, #eff6ff, #e0eaff);
+            border-left: 4px solid var(--brand-primary);
+            border-radius: 0 10px 10px 0;
+            padding: 10px 16px;
+            margin-bottom: 16px;
+            margin-top: 28px;
+        }
+
+        /* Chart container */
+        .chart-wrapper {
+            background: linear-gradient(145deg, var(--chart-bg) 0%, var(--chart-bg2) 50%, #1a3380 100%);
+            border-radius: 24px;
+            box-shadow: 0 8px 40px rgba(15,32,87,0.35), 0 2px 8px rgba(37,99,235,0.15);
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .chart-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 50%, rgba(37,99,235,0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            font-weight: 700;
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(37,99,235,0.28);
+            transition: all 0.18s ease;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            letter-spacing: 0.01em;
+        }
+        .btn-primary:active { transform: scale(0.97); box-shadow: 0 2px 10px rgba(37,99,235,0.18); }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f0f5ff, #e8f0fe);
+            color: #1e3a8a;
+            font-weight: 600;
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(37,99,235,0.08);
+            transition: all 0.18s ease;
+            width: 100%;
+            border: 1px solid #dbeafe;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .btn-secondary:active { transform: scale(0.97); }
+
+        /* Intro hero */
+        .intro-hero {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: 24px;
+            padding: 28px 20px;
+        }
+
+        /* Input field */
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1.5px solid #bfdbfe;
+            background: #fff;
+            outline: none;
+            font-size: 15px;
+            transition: all 0.18s ease;
+            color: #1e3a8a;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+        .form-input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+        .form-input:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.10);
+        }
+        
+        select:invalid { color: #94a3b8; }
+
+        /* Bio age display */
+        .bio-age-value {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        /* Status badge */
+        .badge-warn {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+        .badge-good {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .sub-question-enter {
+            animation: slideDown 0.3s ease-out forwards;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Custom Checkbox */
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid #cbd5e1;
+            appearance: none;
+            -webkit-appearance: none;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.2s;
+            margin-top: 2px;
+        }
+        .custom-checkbox:checked {
+            background-color: var(--brand-primary);
+            border-color: var(--brand-primary);
+        }
+        .custom-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="flex justify-center min-h-screen text-gray-800">
+
+    <div class="w-full max-w-md bg-white min-h-screen shadow-xl relative flex flex-col" style="box-shadow: 0 0 60px rgba(37,99,235,0.08);">
+
+        <header class="bg-white p-4 sticky top-0 z-20 border-b border-blue-50 flex items-center justify-center gap-3" style="box-shadow: 0 2px 12px rgba(37,99,235,0.07);">
+            <img src="https://lh3.googleusercontent.com/d/15Hu8rFSfUF3GigIgPNJTH6Zoxoj6nFYY" alt="Logo" class="h-10 w-auto object-contain object-center">
+            <div class="flex items-baseline gap-1 text-xl tracking-tight text-[#2563eb]">
+                <span class="font-medium">bác sĩ</span>
+                <span class="font-bold">Ơi</span>
+            </div>
+        </header>
+
+        <main class="flex-1 p-5 overflow-y-auto pb-24" id="main-content">
+
+            <div id="step-intro" class="flex flex-col h-full justify-center space-y-5 mt-2 pb-10">
+                
+                <div class="intro-hero text-center space-y-3">
+                    <div class="inline-flex items-center gap-2 bg-white rounded-full px-4 py-1.5 text-xs font-semibold text-blue-600 border border-blue-100 shadow-sm mb-1">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 inline-block"></span>
+                        Health Assessment
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900 leading-tight">
+                        Kiểm tra đánh giá<br>
+                        <span class="text-[#2563eb]">Individual Health Metrics</span>
+                    </h2>
+                    <p class="text-gray-500 text-sm leading-relaxed">Đánh giá các chỉ số cơ thể dựa trên tần suất triệu chứng trong <strong class="text-blue-600">30 ngày qua</strong>.</p>
+                </div>
+
+                <div class="card p-5 space-y-5 bg-gray-50/50">
+                    <div>
+                        <label for="gender" class="block text-xs font-semibold text-gray-500 mb-1.5 ml-1 uppercase tracking-wider">Giới tính *</label>
+                        <select id="gender" class="form-input" required>
+                            <option value="" disabled selected hidden>Chọn giới tính</option>
+                            <option value="Nữ">Nữ</option>
+                            <option value="Nam">Nam</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="dob" class="block text-xs font-semibold text-gray-500 mb-1.5 ml-1 uppercase tracking-wider">Ngày sinh *</label>
+                        <div class="relative">
+                            <input type="text" id="dob" class="form-input bg-white pr-10" placeholder="dd/mm/yyyy" required>
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 px-1 py-1">
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" id="consentHealth" class="custom-checkbox">
+                        <span class="text-sm text-gray-600 leading-relaxed pt-0.5">Tôi đồng ý cho phép Bác Sĩ Ơi ghi nhận và phân tích các thông tin sức khỏe từ bài khảo sát này để đưa ra những gợi ý chăm sóc cá nhân hóa, tuân thủ nghiêm ngặt quy định bảo mật dữ liệu.</span>
+                    </label>
+                </div>
+
+                <button onclick="startQuiz()" class="btn-primary mt-1">
+                    Bắt đầu đánh giá ngay →
+                </button>
+            </div>
+
+            <form id="step-quiz" class="hidden space-y-1 pb-10">
+                <div id="quiz-container"></div>
+                <div class="pt-6">
+                    <button type="button" onclick="calculateResult()" class="btn-primary">
+                        Xem Kết Quả & Biểu Đồ →
+                    </button>
+                </div>
+            </form>
+
+            <div id="step-result" class="hidden flex flex-col items-center space-y-5 mt-4 pb-20">
+                <div class="text-center">
+                    <div class="inline-flex items-center gap-2 bg-blue-50 rounded-full px-4 py-1.5 text-xs font-semibold text-blue-600 border border-blue-100 shadow-sm mb-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 inline-block"></span>
+                        Individual Health Metrics
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800">Kết quả đánh giá của bạn</h3>
+                </div>
+
+                <div class="w-full chart-wrapper">
+                    <div class="w-full aspect-square flex items-center justify-center">
+                        <canvas id="healthChart" class="w-full h-full"></canvas>
+                    </div>
+                </div>
+
+                <div class="w-full card p-6 text-center">
+                    <p class="text-gray-400 text-xs font-medium uppercase tracking-widest mb-2">Tuổi sinh học dự đoán</p>
+                    <p class="bio-age-value" id="res-bio-age">0</p>
+                    <p class="text-gray-400 text-xs mt-1">tuổi</p>
+                    <div id="res-message" class="mt-4 py-2 px-6 rounded-full text-xs font-bold inline-block uppercase tracking-widest"></div>
+                </div>
+
+                <div class="w-full card p-4">
+                    <p class="text-xs font-semibold text-gray-500 mb-3 uppercase tracking-wider">Màu sắc chỉ số</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:rgba(34,197,94,0.9)"></div>
+                            <span class="text-xs text-gray-600">Rất tốt (75–100%)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:rgba(234,179,8,0.9)"></div>
+                            <span class="text-xs text-gray-600">Trung bình (50–75%)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:rgba(249,115,22,0.9)"></div>
+                            <span class="text-xs text-gray-600">Yếu (25–50%)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:rgba(239,68,68,0.9)"></div>
+                            <span class="text-xs text-gray-600">Cần cải thiện (0–25%)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="location.reload()" class="btn-secondary">
+                    ↩ Làm lại bài test
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // Cấu hình hiển thị lịch định dạng dd/mm/yyyy
+        flatpickr("#dob", {
+            dateFormat: "d/m/Y",
+            allowInput: true,
+            disableMobile: "true" // Ngăn mobile tự bật date picker mặc định để giữ đúng định dạng
+        });
+    </script>
+
+    <script>
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        const groups = {
+            CIRCULATORY: "Tuần hoàn (Circulatory)",
+            IMMUNE: "Miễn dịch (Immune)",
+            MUSCULAR: "Cơ xương khớp (Musculoskeletal)",
+            RESPIRATORY: "Hô hấp (Respiratory)",
+            DIGESTIVE: "Tiêu hóa (Digestive)",
+            NERVOUS: "Thần kinh (Nervous)"
+        };
+
+        const sectionInfo = {
+            [groups.CIRCULATORY]: { title: "Phần 1: Tuần hoàn (Circulatory)", count: 3 },
+            [groups.IMMUNE]: { title: "Phần 2: Miễn dịch (Immune)", count: 3 },
+            [groups.MUSCULAR]: { title: "Phần 3: Cơ xương khớp (Musculoskeletal)", count: 3 },
+            [groups.RESPIRATORY]: { title: "Phần 4: Hô hấp (Respiratory)", count: 3 },
+            [groups.DIGESTIVE]: { title: "Phần 5: Tiêu hóa (Digestive)", count: 4 },
+            [groups.NERVOUS]: { title: "Phần 6: Thần kinh (Nervous)", count: 4 }
+        };
+
+        const questionsData = [
+            // TUẦN HOÀN
+            { 
+                group: groups.CIRCULATORY, 
+                mainQ: "1. Bạn có cảm thấy tức ngực, nặng ngực khi vận động mạnh không?", 
+                subQ: "Tình trạng này diễn ra với tần suất như thế nào?",
+                options: [
+                    { label: "Vài tháng mới bị 1 lần", value: 4, ageMod: 0 },
+                    { label: "1 - 2 lần/tháng", value: 3, ageMod: 1 },
+                    { label: "Hàng tuần", value: 2, ageMod: 2 },
+                    { label: "Hầu như mỗi lần vận động mạnh", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.CIRCULATORY, 
+                mainQ: "2. Bạn có thấy tim đập nhanh, hồi hộp hoặc hẫng nhịp (không rõ nguyên nhân) không?", 
+                subQ: "Tần suất bạn gặp tình trạng này là bao nhiêu?",
+                options: [
+                    { label: "Vài tháng 1 lần", value: 4, ageMod: 0 },
+                    { label: "1 - 2 lần/tháng", value: 3, ageMod: 1 },
+                    { label: "1 - 2 lần/tuần", value: 2, ageMod: 2 },
+                    { label: "Hầu như mỗi ngày", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.CIRCULATORY, 
+                mainQ: "3. Bạn có bị tê bì chân tay hoặc chuột rút về đêm không?", 
+                subQ: "Tần suất tê bì/chuột rút của bạn là bao nhiêu?",
+                options: [
+                    { label: "Thi thoảng", value: 4, ageMod: 0 },
+                    { label: "1 - 2 lần/tháng", value: 3, ageMod: 1 },
+                    { label: "1 - 2 lần/tuần", value: 2, ageMod: 2 },
+                    { label: "Hầu như mỗi đêm", value: 1, ageMod: 3 }
+                ] 
+            },
+            // MIỄN DỊCH
+            { 
+                group: groups.IMMUNE, 
+                mainQ: "4. Trong 30 ngày qua, bạn có phải dùng thuốc do viêm nhiễm hoặc cảm cúm không?", 
+                subQ: "Tổng số ngày bạn bị ốm/phải dùng thuốc là khoảng bao nhiêu?",
+                options: [
+                    { label: "1 - 2 ngày", value: 4, ageMod: 0 },
+                    { label: "3 - 5 ngày", value: 3, ageMod: 1 },
+                    { label: "6 - 10 ngày", value: 2, ageMod: 2 },
+                    { label: "Hơn 10 ngày", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.IMMUNE, 
+                mainQ: "5. Bạn có hay bị nhiệt miệng, nổi mẩn ngứa hoặc dị ứng thời tiết không?", 
+                subQ: "Mức độ thường xuyên bạn gặp tình trạng này?",
+                options: [
+                    { label: "Vài tháng 1 lần", value: 4, ageMod: 0 },
+                    { label: "1 - 2 lần/tháng", value: 3, ageMod: 1 },
+                    { label: "1 - 2 lần/tuần", value: 2, ageMod: 2 },
+                    { label: "Thường xuyên, dai dẳng", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.IMMUNE, 
+                mainQ: "6. Bạn có cảm thấy kiệt sức, uể oải dù đã ngủ/nghỉ ngơi đầy đủ không?", 
+                subQ: "Tần suất bạn cảm thấy uể oải, mệt mỏi là bao nhiêu?",
+                options: [
+                    { label: "Vài ngày trong tháng", value: 4, ageMod: 0 },
+                    { label: "1 - 2 ngày/tuần", value: 3, ageMod: 1 },
+                    { label: "3 - 4 ngày/tuần", value: 2, ageMod: 2 },
+                    { label: "Hầu như mỗi ngày", value: 1, ageMod: 3 }
+                ] 
+            },
+            // CƠ XƯƠNG KHỚP
+            { 
+                group: groups.MUSCULAR, 
+                mainQ: "7. Bạn có bị đau mỏi vai gáy hoặc thắt lưng gây khó chịu không?", 
+                subQ: "Mức độ đau mỏi của bạn diễn ra như thế nào?",
+                options: [
+                    { label: "Chỉ khi ngồi làm việc quá lâu", value: 4, ageMod: 0 },
+                    { label: "1 - 2 ngày/tuần", value: 3, ageMod: 1 },
+                    { label: "3 - 4 ngày/tuần", value: 2, ageMod: 2 },
+                    { label: "Đau âm ỉ hàng ngày", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.MUSCULAR, 
+                mainQ: "8. Bạn có thấy dấu hiệu khô khớp, lục khục khớp khi vận động không?", 
+                subQ: "Dấu hiệu này xuất hiện thường xuyên không?",
+                options: [
+                    { label: "Thi thoảng khi vặn mình mạnh", value: 4, ageMod: 0 },
+                    { label: "Vài lần một tuần", value: 3, ageMod: 1 },
+                    { label: "Mỗi ngày khi leo cầu thang", value: 2, ageMod: 2 },
+                    { label: "Hầu như mọi cử động", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.MUSCULAR, 
+                mainQ: "9. Bạn có bị cứng khớp, khó cử động vào buổi sáng sau khi thức dậy không?", 
+                subQ: "Tình trạng cứng khớp thường kéo dài bao lâu?",
+                options: [
+                    { label: "Dưới 5 phút", value: 4, ageMod: 0 },
+                    { label: "5 - 15 phút", value: 3, ageMod: 1 },
+                    { label: "15 - 30 phút", value: 2, ageMod: 2 },
+                    { label: "Hơn 30 phút", value: 1, ageMod: 3 }
+                ] 
+            },
+            // HÔ HẤP
+            { 
+                group: groups.RESPIRATORY, 
+                mainQ: "10. Bạn có bị hụt hơi, thở dốc khi leo cầu thang hoặc đi bộ nhanh không?", 
+                subQ: "Bạn thường bị hụt hơi ở mức độ vận động nào?",
+                options: [
+                    { label: "Chỉ khi leo liên tục quá 3 tầng lầu", value: 4, ageMod: 0 },
+                    { label: "Khi leo 1 - 2 tầng lầu", value: 3, ageMod: 1 },
+                    { label: "Khi đi bộ hơi nhanh hoặc xách đồ nhẹ", value: 2, ageMod: 2 },
+                    { label: "Ngay cả khi đi bộ bình thường", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.RESPIRATORY, 
+                mainQ: "11. Bạn có xuất hiện các cơn ho kéo dài hoặc ho có đờm không?", 
+                subQ: "Ước tính số ngày bạn bị ho trong 30 ngày qua?",
+                options: [
+                    { label: "1 - 2 ngày", value: 4, ageMod: 0 },
+                    { label: "3 - 5 ngày", value: 3, ageMod: 1 },
+                    { label: "6 - 10 ngày", value: 2, ageMod: 2 },
+                    { label: "Gần như cả tháng", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.RESPIRATORY, 
+                mainQ: "12. Bạn có bị khó thở hoặc ngạt mũi khi nằm ngủ không?", 
+                subQ: "Tần suất khó thở/ngạt mũi khi ngủ của bạn?",
+                options: [
+                    { label: "Chỉ khi thay đổi thời tiết đột ngột", value: 4, ageMod: 0 },
+                    { label: "1 - 2 đêm/tháng", value: 3, ageMod: 1 },
+                    { label: "1 - 2 đêm/tuần", value: 2, ageMod: 2 },
+                    { label: "Hầu như đêm nào cũng bị", value: 1, ageMod: 3 }
+                ] 
+            },
+            // TIÊU HÓA
+            { 
+                group: groups.DIGESTIVE, 
+                mainQ: "13. Bạn có bị đầy bụng, khó tiêu hoặc ợ hơi sau khi ăn không?", 
+                subQ: "Tần suất đầy bụng, khó tiêu của bạn là bao nhiêu?",
+                options: [
+                    { label: "Chỉ khi ăn quá no/đồ khó tiêu", value: 4, ageMod: 0 },
+                    { label: "1 - 2 lần/tuần", value: 3, ageMod: 1 },
+                    { label: "3 - 4 lần/tuần", value: 2, ageMod: 2 },
+                    { label: "Sau hầu hết các bữa ăn", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.DIGESTIVE, 
+                mainQ: "14. Bạn có gặp vấn đề bài tiết (táo bón, tiêu chảy thất thường) không?", 
+                subQ: "Vấn đề này xảy ra với tần suất như thế nào?",
+                options: [
+                    { label: "1 - 2 lần/tháng", value: 4, ageMod: 0 },
+                    { label: "1 - 2 lần/tuần", value: 3, ageMod: 1 },
+                    { label: "3 - 4 lần/tuần", value: 2, ageMod: 2 },
+                    { label: "Thường xuyên hàng ngày", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.DIGESTIVE, 
+                mainQ: "15. Bạn có bị đau dạ dày hoặc ợ chua rát ngực không?", 
+                subQ: "Tần suất đau dạ dày/ợ chua của bạn?",
+                options: [
+                    { label: "Vài tháng mới bị 1 lần", value: 4, ageMod: 0 },
+                    { label: "1 - 2 lần/tháng", value: 3, ageMod: 1 },
+                    { label: "1 - 2 lần/tuần", value: 2, ageMod: 2 },
+                    { label: "Hầu như mỗi ngày", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.DIGESTIVE, 
+                mainQ: "16. Bạn có cảm thấy ăn không ngon miệng, hay chán ăn, bỏ bữa không?", 
+                subQ: "Tình trạng chán ăn diễn ra với tần suất nào?",
+                options: [
+                    { label: "Vài ngày trong tháng", value: 4, ageMod: 0 },
+                    { label: "1 - 2 ngày/tuần", value: 3, ageMod: 1 },
+                    { label: "3 - 4 ngày/tuần", value: 2, ageMod: 2 },
+                    { label: "Kéo dài liên tục ngày qua ngày", value: 1, ageMod: 3 }
+                ] 
+            },
+            // THẦN KINH
+            { 
+                group: groups.NERVOUS, 
+                mainQ: "17. Bạn có bị mất ngủ hoặc tỉnh giấc giữa đêm không?", 
+                subQ: "Tần suất mất ngủ của bạn là bao nhiêu?",
+                options: [
+                    { label: "1 - 2 đêm/tháng", value: 4, ageMod: 0 },
+                    { label: "1 - 2 đêm/tuần", value: 3, ageMod: 1 },
+                    { label: "3 - 4 đêm/tuần", value: 2, ageMod: 2 },
+                    { label: "Gần như thức trắng hoặc mất ngủ hàng ngày", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.NERVOUS, 
+                mainQ: "18. Bạn có bị đau đầu, chóng mặt (nhất là khi thay đổi tư thế đột ngột) không?", 
+                subQ: "Tần suất đau đầu, chóng mặt của bạn?",
+                options: [
+                    { label: "Vài tháng 1 lần", value: 4, ageMod: 0 },
+                    { label: "1 - 2 lần/tháng", value: 3, ageMod: 1 },
+                    { label: "1 - 2 lần/tuần", value: 2, ageMod: 2 },
+                    { label: "Hàng ngày", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.NERVOUS, 
+                mainQ: "19. Bạn có bị mất tập trung hoàn toàn hoặc hay quên những việc cần làm không?", 
+                subQ: "Tần suất diễn ra tình trạng này?",
+                options: [
+                    { label: "Thi thoảng khi công việc quá tải", value: 4, ageMod: 0 },
+                    { label: "1 - 2 lần/tuần", value: 3, ageMod: 1 },
+                    { label: "3 - 4 lần/tuần", value: 2, ageMod: 2 },
+                    { label: "Thường xuyên, ảnh hưởng rõ rệt đến công việc", value: 1, ageMod: 3 }
+                ] 
+            },
+            { 
+                group: groups.NERVOUS, 
+                mainQ: "20. Bạn có cảm thấy áp lực, căng thẳng hoặc lo âu quá mức không?", 
+                subQ: "Tần suất bạn cảm thấy căng thẳng, áp lực?",
+                options: [
+                    { label: "Vài ngày mỗi tháng", value: 4, ageMod: 0 },
+                    { label: "1 - 2 ngày/tuần", value: 3, ageMod: 1 },
+                    { label: "Phần lớn các ngày trong tuần", value: 2, ageMod: 2 },
+                    { label: "Liên tục, không thể tự thư giãn", value: 1, ageMod: 3 }
+                ] 
+            }
+        ];
+
+        let realAgeInput = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            let currentGroup = "";
+            let html = "";
+            questionsData.forEach((item, index) => {
+                if (item.group !== currentGroup) {
+                    const info = sectionInfo[item.group];
+                    html += `<div class="section-header"><p class="font-bold text-[#2563eb] text-xs uppercase tracking-wider">${info.title} - ${info.count} câu</p></div>`;
+                    currentGroup = item.group;
+                }
+
+                html += `
+                <div class="mb-4 bg-white p-4 rounded-2xl border border-blue-50 shadow-sm" style="box-shadow:0 2px 10px rgba(37,99,235,0.05)">
+                    <p class="font-semibold text-gray-800 mb-3 text-sm leading-relaxed">${item.mainQ}</p>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <label class="yn-label flex items-center justify-center gap-2 p-2.5 rounded-xl cursor-pointer">
+                            <input type="radio" name="q${index}_main" value="yes" class="hidden" required onchange="toggleSubQ(${index}, true)">
+                            <span class="text-sm font-semibold">Có</span>
+                        </label>
+                        <label class="yn-label flex items-center justify-center gap-2 p-2.5 rounded-xl cursor-pointer">
+                            <input type="radio" name="q${index}_main" value="no" class="hidden" required onchange="toggleSubQ(${index}, false)">
+                            <span class="text-sm font-semibold">Không</span>
+                        </label>
+                    </div>
+
+                    <div id="sub-q-${index}" class="hidden mt-4 pt-3 border-t border-gray-100 sub-question-enter">
+                        <p class="text-sm text-gray-600 mb-3 font-medium">↳ ${item.subQ}</p>
+                        <div class="grid grid-cols-1 gap-1.5 pl-2 border-l-2 border-blue-200">
+                            ${item.options.map((opt, optIndex) => `
+                                <label class="option-label flex items-center gap-3 p-3 rounded-xl cursor-pointer">
+                                    <input type="radio" name="q${index}_sub" value="${opt.value}" data-age="${opt.ageMod}" class="hidden">
+                                    <div class="radio-circle w-5 h-5 rounded-full border-2 border-gray-200 relative flex-shrink-0"></div>
+                                    <span class="text-xs text-gray-600">${opt.label}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function toggleSubQ(index, isYes) {
+            const subDiv = document.getElementById(`sub-q-${index}`);
+            const subInputs = subDiv.querySelectorAll('input[type="radio"]');
+            
+            if (isYes) {
+                subDiv.classList.remove('hidden');
+                subInputs.forEach(input => input.required = true);
+            } else {
+                subDiv.classList.add('hidden');
+                subInputs.forEach(input => {
+                    input.required = false;
+                    input.checked = false; 
+                });
+            }
+        }
+
+        function startQuiz() {
+            const dobVal = document.getElementById('dob').value;
+            const genderVal = document.getElementById('gender').value;
+            const consentHealth = document.getElementById('consentHealth').checked;
+
+            if (!genderVal) return alert("Vui lòng chọn giới tính.");
+            if (!dobVal) return alert("Vui lòng nhập ngày sinh của bạn.");
+            if (!consentHealth) {
+                return alert("Vui lòng đồng ý với điều khoản bảo mật dữ liệu để tiếp tục bài đánh giá.");
+            }
+
+            // Tách chuỗi dd/mm/yyyy từ Flatpickr để tính tuổi
+            const parts = dobVal.split('/');
+            if (parts.length !== 3) return alert("Vui lòng nhập ngày sinh hợp lệ (dd/mm/yyyy).");
+            
+            // Format cho new Date là: (Year, Month Index (0-11), Day)
+            const dob = new Date(parts[2], parts[1] - 1, parts[0]);
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+
+            if (age < 1 || age > 120) return alert("Ngày sinh không hợp lệ. Vui lòng kiểm tra lại.");
+            
+            realAgeInput = age;
+
+            // Chuyển màn hình
+            document.getElementById('step-intro').classList.add('hidden');
+            document.getElementById('step-quiz').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function calculateResult() {
+            const form = document.getElementById('step-quiz');
+            let totalAgeMod = 0;
+            const groupScores = {};
+            Object.values(groups).forEach(g => groupScores[g] = []);
+
+            for (let i = 0; i < questionsData.length; i++) {
+                const mainAns = form.querySelector(`input[name="q${i}_main"]:checked`);
+                if (!mainAns) return alert("Vui lòng trả lời câu hỏi số " + (i + 1));
+
+                let valToPush = 0;
+                
+                if (mainAns.value === "no") {
+                    valToPush = 5;
+                    totalAgeMod += -1;
+                } else {
+                    const subAns = form.querySelector(`input[name="q${i}_sub"]:checked`);
+                    if (!subAns) return alert("Vui lòng chọn mức độ/tần suất ở câu hỏi số " + (i + 1));
+                    
+                    valToPush = parseInt(subAns.value);
+                    totalAgeMod += parseInt(subAns.dataset.age);
+                }
+
+                groupScores[questionsData[i].group].push(valToPush);
+            }
+
+            const chartOrder = [
+                groups.CIRCULATORY,
+                groups.RESPIRATORY,
+                groups.DIGESTIVE,
+                groups.NERVOUS,
+                groups.MUSCULAR,
+                groups.IMMUNE
+            ];
+            const scoresRadar = chartOrder.map(g => {
+                const avg = groupScores[g].reduce((a, b) => a + b, 0) / groupScores[g].length;
+                return parseFloat(((avg - 1) / 4 * 100).toFixed(1));
+            });
+
+            showResult(realAgeInput + Math.round(totalAgeMod / 2), scoresRadar);
+        }
+
+        const logoImg = new Image();
+        logoImg.crossOrigin = "Anonymous";
+        logoImg.src = 'https://lh3.googleusercontent.com/d/15Hu8rFSfUF3GigIgPNJTH6Zoxoj6nFYY';
+        logoImg.onload = function() {
+            const chart = Chart.getChart('healthChart');
+            if (chart) chart.update();
+        };
+
+        Chart.register({
+            id: 'radarHeatmapLayer',
+            beforeDraw: (chart) => {
+                const { ctx, scales } = chart;
+                if (!scales.r) return;
+                const scale = scales.r;
+                const data = chart.data.datasets[0].data;
+                if (!data || data.length === 0) return;
+
+                const centerX = scale.xCenter;
+                const centerY = scale.yCenter;
+                const radius = scale.drawingArea;
+                if (radius <= 0) return;
+
+                const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
+                gradient.addColorStop(0,   'rgba(239, 68,  68, 0.90)');
+                gradient.addColorStop(0.30, 'rgba(249, 115, 22, 0.88)');
+                gradient.addColorStop(0.60, 'rgba(234, 179,  8, 0.88)');
+                gradient.addColorStop(1,    'rgba(34, 197,  94, 0.88)');
+
+                ctx.beginPath();
+                for (let j = 0; j < data.length; j++) {
+                    const point = scale.getPointPositionForValue(j, data[j]);
+                    if (j === 0) ctx.moveTo(point.x, point.y);
+                    else ctx.lineTo(point.x, point.y);
+                }
+                ctx.closePath();
+                ctx.fillStyle = gradient;
+                ctx.fill();
+            }
+        });
+
+        Chart.register({
+            id: 'centerLogoLayer',
+            afterDatasetsDraw: (chart) => {
+                const { ctx, scales } = chart;
+                if (!scales.r) return;
+                const scale = scales.r;
+                const centerX = scale.xCenter;
+                const centerY = scale.yCenter;
+                const hexRadius = 36;
+
+                ctx.save();
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const angle = -Math.PI/2 + (Math.PI / 3) * i;
+                    const px = centerX + hexRadius * Math.cos(angle);
+                    const py = centerY + hexRadius * Math.sin(angle);
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+
+                const hexGrad = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, hexRadius);
+                hexGrad.addColorStop(0, '#1a3387');
+                hexGrad.addColorStop(1, '#0f2057');
+                ctx.fillStyle = hexGrad;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(99,160,255,0.35)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                if (logoImg.complete && logoImg.naturalHeight !== 0) {
+                    const logoSize = 46;
+                    ctx.drawImage(logoImg, centerX - logoSize / 2, centerY - logoSize / 2, logoSize, logoSize);
+                }
+                ctx.restore();
+            }
+        });
+
+        function showResult(bioAge, scores) {
+            document.getElementById('step-quiz').classList.add('hidden');
+            document.getElementById('step-result').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('step-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+
+            document.getElementById('res-bio-age').innerText = bioAge;
+            const msg = document.getElementById('res-message');
+
+            if (bioAge > realAgeInput) {
+                msg.innerText = "Cần chú ý sức khỏe & lối sống";
+                msg.className = "mt-4 py-2 px-6 rounded-full text-xs font-bold inline-block uppercase tracking-widest badge-warn";
+            } else {
+                msg.innerText = "Chỉ số rất tốt, hãy duy trì nhé";
+                msg.className = "mt-4 py-2 px-6 rounded-full text-xs font-bold inline-block uppercase tracking-widest badge-good";
+            }
+
+            const chartLabelOrder = [
+                groups.CIRCULATORY,
+                groups.RESPIRATORY,
+                groups.DIGESTIVE,
+                groups.NERVOUS,
+                groups.MUSCULAR,
+                groups.IMMUNE
+            ];
+            const chartLabels = chartLabelOrder.map(g => {
+                let parts = g.split(" (");
+                return [parts[0], "(" + parts[1]];
+            });
+
+            new Chart(document.getElementById('healthChart'), {
+                type: 'radar',
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        data: scores,
+                        backgroundColor: 'transparent',
+                        borderColor: 'rgba(147, 197, 253, 0.6)',
+                        borderWidth: 1.5,
+                        pointRadius: 0,
+                        pointHoverRadius: 0,
+                        label: 'Chỉ số của bạn'
+                    }]
+                },
+                options: {
+                    layout: { padding: { left: 12, right: 12, top: 18, bottom: 18 } },
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 32, 87, 0.95)',
+                            titleFont: { size: 13, family: 'Inter' },
+                            bodyFont: { size: 13, family: 'Inter', weight: 'bold' },
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Điểm: ' + context.raw;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                stepSize: 25,
+                                color: 'rgba(186, 210, 255, 0.7)',
+                                backdropColor: 'transparent',
+                                font: { size: 9 },
+                                z: 1
+                            },
+                            grid: { color: 'rgba(147, 197, 253, 0.45)', lineWidth: 1.5 },
+                            angleLines: { color: 'rgba(147, 197, 253, 0.50)', lineWidth: 1.5 },
+                            pointLabels: {
+                                color: '#bfdbfe',
+                                font: { size: 11, weight: '500' },
+                                padding: 14
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        renderQuiz();
+    </script>
+</body>
+</html>
